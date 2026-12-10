@@ -1,670 +1,374 @@
 # MSPY 5120 — Contemporary Physics
-> **HKUST MSPY_5120 | MSc Physics | Modern Frontiers in Physics**  
-> **Bilingual 深度自學檔案 · 中英對照**
 
----
+> **HKUST MSc Physics · 3 credits · Contemporary research across physics**
+> **中英雙語自學指南 / Bilingual self-study guide**
 
-## 問題 1：5 個核心心智模型
-**What are the 5 core mental models every expert shares?**
+HKUST describes MSPY 5120 as a survey of recent advances in surface science; quantum and two-dimensional materials; soft matter; biophysics; lasers; computational physics; particle physics; and cosmology. The intended outcomes include explaining selected core principles, connecting physics with materials science, engineering, computing and life science, communicating findings, and recognizing technological impact.[1] This guide follows those stated boundaries. It is a study map, not a claim that every topic appears in every year's lecture sequence.
 
-1. **Symmetry + topology = new states of matter** — topological invariants (Chern number, $\mathbb{Z}_2$) classify phases; protected edge states (Hasan & Kane 2010, *Rev. Mod. Phys.*)
-2. **Quantum materials emerge from many-body** — superconductivity, quantum spin liquids, fractional quantum Hall from electron correlation (Anderson 1973, *Mater. Res. Bull.*)
-3. **Gravitational waves = spacetime curvature ripples** — $h_{ij} \approx (1/r)\ddot{Q}_{ij}$ from Einstein's equations (Abbott et al. 2016, *Phys. Rev. Lett.*)
-4. **Dark matter = 85% of matter** — WIMP miracle, direct detection: XENON1T, PandaX; indirect: Fermi-LAT gamma rays (Bertone & Hooper 2018, *Rev. Mod. Phys.*)
-5. **Quantum computing needs error correction** — surface code threshold $p < 1\%$, topological qubits (Kitaev 2003; Fowler et al. 2012)
+## How to study this course
 
----
+The course is broad by design. For each topic, identify the physical system, choose an observable, connect it to a model, and state how an experiment or computation could falsify that model. Keep a short bilingual research note: one claim, one equation or figure, one cited source, and one limitation.
 
-## 問題 2：3 個根本分歧
-**Where do experts fundamentally disagree?**
+Recommended prerequisites are undergraduate quantum mechanics, electromagnetism, thermodynamics/statistical mechanics, and basic numerical methods. Students should be able to manipulate vectors and complex amplitudes, interpret probability distributions, and write short Python programs. The course catalogue lists the outcomes; the prerequisite list here is a practical preparation recommendation rather than an official admission rule.[1]
 
-1. **WIMP vs axion dark matter** — WIMP: thermal relic, $m_\chi \sim 1$–$10^3$ GeV (LSP natural in SUSY)
-   - Axion: QCD Peccei-Quinn solution, $m_a \sim 10^{-6}$–$10^{-3}$ eV (ADMX, CASPEr experiments)
-   - Both well-motivated but no detection yet
+## 問題 1 — 5 mental models: connect microscopic mechanisms to measurable behavior
 
-2. **QBism vs Many-Worlds vs Bohmian QM** — quantum foundations
-   - QBism: quantum states are agent's beliefs; Copenhagen is inconsistent
-   - Many-Worlds: branching universe, no collapse (Everett 1957)
-   - Both explain experiments; no experimental test yet
+### MM1 — Symmetry and dimensionality constrain what can happen
 
-3. ** room-temperature superconductivity achievable?** — recent hydride discoveries
-   - Optimist: 2020 record $T_c = 287$ K (CSH, 267 GPa) suggests path to ambient (Drozdov et al. 2015)
-   - Skeptic: extreme pressures make practical use impossible; need new chemistry
+A symmetry is a transformation that leaves the physical description invariant. Its breaking can create an order parameter; its preservation can protect degeneracies or boundary modes. For graphene, the two carbon sublattices form a honeycomb lattice. Near a Dirac point, a low-energy model is
 
----
+$$H=\hbar v_F(\sigma_x k_x+\sigma_y k_y), \qquad E_\pm(k)=\pm\hbar v_F|k|.$$
 
-## 問題 3：10 個深度問題
-**Generate 10 questions that distinguish deep understanding from memorization**
+Here $v_F$ is about $10^6\ \mathrm{m\,s^{-1}}$ in clean graphene. The linear dispersion gives charge carriers a Dirac-like description, while the two-dimensional lattice makes edges, substrates, and screening unusually important. Novoselov's 2010 Nobel lecture describes graphene as a 2D atomic crystal and discusses its massless-Dirac-carrier behavior.[2] Symmetry arguments predict allowed terms; spectroscopy and transport decide which terms actually occur.
 
-1. 給定 Chern number $C = \frac{1}{2\pi}\int_{BZ} F_{xy}(k)\,d^2k$，解釋點樣從 Berry curvature 計算並證明佢係整數。
+### MM2 — Collective behavior can emerge from simple interactions
 
-2. 為什麼 LIGO 探測到 gravitational wave strain $h \sim 10^{-21}$? 推导靈敏度需求並解释 shot noise vs thermal noise。
+Many-body systems cannot generally be understood by adding isolated-particle answers. A useful starting model for interacting electrons is the Hubbard Hamiltonian,
 
-3. 給定 XENON1T direct detection，分析 WIMP-nucleus scattering rate $R \propto n_\chi \sigma_p \rho_\text{DM}/m_\chi$ 並解释 coherent enhancement。
+$$H=-t\sum_{\langle i,j\rangle,\sigma}(c^\dagger_{i\sigma}c_{j\sigma}+\mathrm{h.c.})+U\sum_i n_{i\uparrow}n_{i\downarrow}.$$
 
-4. 為什麼高溫超導仍然沒有微觀理論？解釋 cuprate phase diagram complexity。
+The hopping energy $t$ favors delocalization; the on-site repulsion $U$ penalizes double occupancy. When $U/t$ is large near one particle per site, insulating and magnetic behavior may emerge even when a one-electron band picture predicts a metal. The model is a controlled simplification, not a full material prediction. Anderson's 1973 resonating-valence-bond proposal and later correlated-material work make this tension a central research question.[3]
 
-5. 給定量子糾纏，設計 Bell inequality violation 實驗並解釋 closing of loopholes。
+### MM3 — Interfaces turn surface structure into a boundary-value problem
 
-6. 為什麼 Majorana fermion 在 topological superconductor 中出現？解釋 Kitaev chain 和 zero-bias peak。
+At a surface, translation symmetry is broken along the surface normal. A bulk material therefore terminates in a boundary with its own reconstruction, adsorbates, defects, and electronic states. The work function is
 
-7. 點樣用 neural network quantum states (Carleo & Troyer 2017) 求解 many-body Hamiltonian？
+$$\Phi=E_{\mathrm{vac}}-E_F,$$
 
-8. 為什麼 quantum advantage 在 sampling 問題上比優化更快？解釋 Google Sycamore 實驗。
+where $E_{\mathrm{vac}}$ is the vacuum energy reference and $E_F$ is the Fermi level. A change in termination or adsorbed species can shift the surface dipole and hence alter $\Phi$. Surface-sensitive photoemission, scanning probes, and diffraction each sample different observables. A surface result is not automatically a bulk result; preparation and contamination must be reported.
 
-9. 給定 cosmic microwave background power spectrum，解釋 acoustic peaks 點樣限制宇宙學參數。
+### MM4 — Disorder, fluctuations, and noise carry physical information
 
-10. 為什麼 neutrino masses 挑戰 Standard Model？解釋 seesaw mechanism 和 seesaw scale。
+A measured signal is a sample of a distribution, not an exact underlying value. In a thermal system the fluctuation-dissipation theorem relates equilibrium fluctuations to response. For a coordinate $x$ coupled to a harmonic potential with stiffness $k$, equipartition gives
 
----
+$$\langle x^2\rangle=\frac{k_B T}{k}.$$
 
-## 深入 1：拓撲絕緣體與拓撲半金屬 (Topological Insulators & Semimetals)
-**Deep Dive I**
+At $T=300\ \mathrm{K}$ and $k=0.01\ \mathrm{N\,m^{-1}}$, this predicts an RMS displacement near $0.64\ \mathrm{nm}$. The estimate assumes classical equilibrium and a harmonic mode. Einstein's 1905 analysis of Brownian motion made molecular-scale fluctuations quantitatively testable.[8] Boltzmann's 1877 statistical treatment connected microscopic states with thermodynamic probability.[9] In soft matter and biophysics, such fluctuations are often the signal rather than experimental nuisance. De Gennes' 1991 Nobel lecture links concepts from liquid crystals and polymers to broad classes of soft matter.[4]
 
-### 核心概念：拓撲不變量
+### MM5 — Models become knowledge through a measurement or computation loop
 
-拓撲絕緣體的分類依賴能帶結構的拓撲性質。Bulk-boundary 對應關係保證受保護的邊界態存在。
+A scientific model maps controllable inputs to predicted observables. The loop is: define the system, derive a prediction, measure or calculate it, compare residuals, then revise assumptions. Density-functional theory (DFT) illustrates the computational version. Hohenberg and Kohn proved that the ground-state density determines the external potential, up to a constant, for the stated ground-state setting.[5] Kohn and Sham introduced practical self-consistent equations using auxiliary orbitals and an exchange-correlation functional.[6]
 
-**Berry curvature:**
-$$\Omega_n^k = i\left\langle u_n^k\left|\nabla_k \times\right|u_n^k\right\rangle$$
+$$\left[-\frac{\hbar^2}{2m_e}\nabla^2+V_{\mathrm{eff}}[n](\mathbf r)\right]\psi_i=\epsilon_i\psi_i,\qquad n(\mathbf r)=\sum_i f_i|\psi_i(\mathbf r)|^2.$$
 
-**Chern number (整數拓撲不變量):**
-$$C_n = \frac{1}{2\pi}\int_{BZ} \Omega_n \, d^2k \in \mathbb{Z}$$
+DFT is a framework, not an automatic accuracy guarantee. Exchange-correlation approximations, finite cells, basis sets, and convergence thresholds are part of the result and must be tested.
 
-**$\mathbb{Z}_2$ 拓撲不變量（時間反演對稱）:**
-$$(-1)^{\nu} = \prod_{i=1}^{4} \sqrt{\text{det}[w(i)]}$$
+## 問題 2 — 3 divergent views: current questions with competing explanations
 
-### 重要結果
+### DG1 — What is the right low-energy description of correlated materials?
 
-| 拓撲材料 | 類型 | 邊界態 | 實驗驗證 |
-|---------|------|--------|---------|
-| HgTe/(Hg,Cd)Te QW | 2D TI (QSHE) | 1D helical edge | König et al. 2007, *Science* |
-| Bi$_2$Se$_3$ | 3D TI | Dirac surface states | Xia et al. 2009, *Nat. Phys.* |
-| Cd$_3$As$_2$ | Dirac semimetal | Fermi arcs | Liu et al. 2014, *Science* |
-| TaAs | Weyl semimetal | Fermi arcs | Xu et al. 2015, *Science* |
+**Position A — quasiparticles and controlled corrections.** Landau Fermi-liquid theory organizes low-energy excitations as long-lived quasiparticles. Its success in ordinary metals supports perturbative descriptions around a Fermi surface.
 
-### 量子自旋霍爾效應 (QSHE)
+**Position B — strong-correlation or fractionalized descriptions.** Anderson's 1973 RVB proposal emphasizes spin-singlet correlations and motivates states that do not reduce to weakly interacting electron quasiparticles.[3] Fractionalization and competing orders may matter in selected regimes.
 
-HgTe/CdTe 量子阱：$d > d_c$ 時發生能帶反轉，邊界態由 helical Dirac 模式組成，導電ance量子化 $G = 2e^2/h$。
+**Core tension.** Which observables, temperature ranges, and materials require a non-Fermi-liquid description? A phase diagram alone does not select a microscopic theory; spectroscopy, transport, and controlled calculations must discriminate.
 
-### 工程應用
+### DG2 — How should an electronic-structure calculation trade accuracy for cost?
 
-- **Topological transistor**: 利用拓撲保護的無耗散導電
-- **Quantum computing**: Majorana braiding for topological qubits
-- **Spintronics**: 拓撲材料自旋電子學
+**Position A — use semilocal DFT for efficient trends.** Local-density and generalized-gradient approximations are affordable for large cells and often useful for structures and relative trends.
+
+**Position B — use higher-level corrections when the observable demands them.** Hybrid functionals, many-body perturbation theory, or quantum chemistry may improve selected gaps and excitations at greater cost.
+
+**Core tension.** There is no method that is uniformly best for every observable. Kohn and Sham's 1965 paper formulated self-consistent equations with exchange and correlation, while practical exchange-correlation functionals remain approximations.[6] A defensible calculation tests convergence and benchmarks the property of interest.
+
+### DG3 — Is a particle-physics discovery a new particle or a statistical fluctuation?
+
+**Position A — a narrow excess may signal new physics.** A reproducible excess with a predicted signature can motivate a particle interpretation.
+
+**Position B — detector effects and look-elsewhere trials can imitate a signal.** Background modelling, calibration, and the number of searched hypotheses affect the evidential strength.
+
+**Core tension.** Discovery requires both statistical significance and independent consistency checks. The Particle Data Group reviews experimental constraints and Standard Model parameters; a candidate must fit more than one attractive plot.[7]
+
+## 問題 3 — 10 deep questions with worked answers
+
+### 1. Q1 — Why does graphene have a linear low-energy dispersion, and what should an experiment observe?
+
+**問題 / Question.** Starting from the honeycomb lattice, explain why the band energy becomes approximately linear near a Dirac point. Give one measurable consequence and one limitation.
+
+**解答 / Answer.** The honeycomb lattice has two carbon sublattices per unit cell. Nearest-neighbor tight binding produces two bands that touch at inequivalent corners of the Brillouin zone. Expanding the band Hamiltonian around a touching point gives a two-component Hamiltonian linear in wavevector, $H=\hbar v_F\boldsymbol{\sigma}\cdot\mathbf{k}$. Its eigenvalues are $E_\pm=\pm\hbar v_F|\mathbf{k}|$.
+
+The group velocity is $v_g=\hbar^{-1}\nabla_k E=\pm v_F\hat{\mathbf{k}}$, so its magnitude is approximately constant near the cone. Angle-resolved photoemission can map the dispersion; transport can probe mobility and carrier density. The linear approximation is local in energy and momentum. Substrates, disorder, interactions, and finite-size edges can change the observed spectrum. Novoselov's 2010 lecture reviews the experimental and conceptual context.[2]
+
+### 2. Q2 — How does a surface adsorbate alter a material's measured work function?
+
+**問題 / Question.** Use the definition of work function to explain why a molecular layer can change electron emission without changing the bulk composition.
+
+**解答 / Answer.** The work function is $\Phi=E_{\mathrm{vac}}-E_F$. An adsorbate can transfer charge or orient a molecular dipole at the surface. This changes the electrostatic potential step between the solid and vacuum, shifting $E_{\mathrm{vac}}$ relative to the bulk Fermi level. The bulk composition can remain unchanged while the measured surface work function moves.
+
+A Kelvin-probe measurement estimates contact potential difference, while photoelectron spectroscopy can locate electronic levels. To separate a chemical effect from contamination, compare a clean prepared surface with controlled coverage and report temperature, pressure, and calibration. A simple dipole-sheet estimate is $\Delta V\approx n_s\mu_\perp/\epsilon_0$, where $n_s$ is dipole density and $\mu_\perp$ is the perpendicular dipole moment. The sign depends on dipole orientation. The estimate neglects depolarization and chemical bonding.
+
+### 3. Q3 — When does the Hubbard model favor localization over itinerancy?
+
+**問題 / Question.** Explain the roles of $t$ and $U$. What qualitative change is expected near half filling as $U/t$ becomes large?
+
+**解答 / Answer.** The hopping term $t$ lowers kinetic energy when electrons spread across sites. The interaction $U$ raises the energy when two electrons occupy one site. At half filling and small $U/t$, a band can conduct. At large $U/t$, double occupancy is costly, charge motion is suppressed, and a Mott insulating state can form.
+
+Virtual hopping still couples neighboring spins. In the strong-coupling limit its scale is approximately $J=4t^2/U$. This can favor antiferromagnetic order on a bipartite lattice. The Hubbard model does not include all orbital, lattice, and long-range Coulomb details of a real compound. A material-specific conclusion needs additional modelling and evidence. Compare resistivity, magnetic susceptibility, and spectral weight rather than inferring a Mott state from one measurement alone.
+
+### 4. Q4 — Why can a molecular motor move directionally in a noisy thermal environment?
+
+**問題 / Question.** Explain how biochemical energy and a nonequilibrium cycle can produce directed motion despite Brownian fluctuations.
+
+**解答 / Answer.** At thermal equilibrium, detailed balance forbids sustained net motion around a closed cycle. A motor consumes chemical free energy, often through ATP hydrolysis, and drives transitions among internal states. If the transition rates are asymmetric along a spatially periodic energy landscape, the cycle can bias steps in one direction.
+
+A minimal kinetic model assigns forward and backward rates $k_+$ and $k_-$. The mean step velocity is $v=d(k_+-k_-)$ for step length $d$, in a simple one-step description. At equilibrium, the net cycle affinity is zero and $k_+=k_-$. Under chemical driving, the chemical potential difference supplies work, bounded by the free-energy drop per cycle. Single-molecule tracking measures step distributions and dwell times. Load, ATP concentration, and temperature can expose whether the proposed kinetic scheme is adequate.
+
+### 5. Q5 — What does equipartition predict for a thermally fluctuating soft-matter mode?
+
+**問題 / Question.** A bead is trapped with stiffness $k=0.01\ \mathrm{N\,m^{-1}}$ at $T=300\ \mathrm K$. Estimate its one-dimensional RMS displacement and identify assumptions.
+
+**解答 / Answer.** The harmonic energy is $U(x)=kx^2/2$. Classical equipartition assigns mean energy $k_BT/2$ to this quadratic degree of freedom, so $k\langle x^2\rangle/2=k_BT/2$. Therefore $x_{\mathrm{rms}}=\sqrt{k_BT/k}$.
+
+Using $k_B=1.380649\times10^{-23}\ \mathrm{J\,K^{-1}}$, $k_BT=4.14\times10^{-21}\ \mathrm J$. Dividing by $0.01\ \mathrm{N\,m^{-1}}$ gives $4.14\times10^{-19}\ \mathrm{m^2}$, and the square root is $6.43\times10^{-10}\ \mathrm m$, or $0.643\ \mathrm{nm}$. This assumes a harmonic potential, equilibrium, and classical statistics. Calibration and hydrodynamic coupling matter when comparing with a measured trajectory.
+
+### 6. Q6 — What does a DFT total-energy calculation actually minimize?
+
+**問題 / Question.** State the Hohenberg–Kohn variational idea and explain why Kohn–Sham orbitals do not make DFT an exact orbital theory in routine use.
+
+**解答 / Answer.** For a fixed external potential, the ground-state energy is obtained by minimizing an energy functional over admissible electron densities. The exact functional contains kinetic, electron–electron, and external-potential contributions. The 1964 Hohenberg–Kohn result establishes the density as the basic variable for the nondegenerate ground-state setting.[5]
+
+Kohn–Sham theory maps the interacting problem to auxiliary noninteracting orbitals that reproduce the density. The unknown exchange-correlation contribution is approximated in practical calculations. The orbitals are computational devices within the construction; many orbital eigenvalues are not exact electron addition or removal energies. A reliable workflow checks cutoff or basis convergence, k-point sampling, cell size, and the sensitivity of the conclusion to the functional.[6]
+
+### 7. Q7 — How does a laser reach population inversion, and what sets its threshold?
+
+**問題 / Question.** Use a simple two-level rate argument to distinguish absorption from gain. Why do practical lasers commonly use more than two levels?
+
+**解答 / Answer.** Let lower and upper state populations be $N_1$ and $N_2$. Stimulated absorption is proportional to $N_1$; stimulated emission is proportional to $N_2$. Net optical gain requires an inversion in the relevant transition, approximately $N_2/g_2>N_1/g_1$, where $g_i$ are degeneracies.
+
+A two-level system driven only by resonant radiation tends toward equal populations and cannot maintain inversion in steady state. Three- or four-level schemes pump into a higher state and use fast relaxation to accumulate population in a metastable laser level. Lasing begins when round-trip gain compensates cavity loss. For a uniform medium of length $L$, a simplified threshold condition is $R_1R_2\exp[2(g-\alpha)L]\ge1$, with mirror reflectivities $R_i$, gain coefficient $g$, and internal loss $\alpha$. Actual threshold also depends on mode overlap and saturation.
+
+### 8. Q8 — How should a Monte Carlo estimate be validated?
+
+**問題 / Question.** Estimate $\pi$ by drawing points uniformly in the unit square and counting those in the quarter circle. Give the estimator, uncertainty, and a reproducible Python implementation.
+
+**解答 / Answer.** A point $(x,y)$ lies in the quarter circle when $x^2+y^2\le1$. The indicator $I_i$ is Bernoulli with probability $p=\pi/4$. For $N$ independent points, $\hat\pi=4\bar I$ and its standard error is approximately $4\sqrt{\hat p(1-\hat p)/N}$.
+
+The statistical error decreases as $N^{-1/2}$, so multiplying sample count by $100$ reduces the error by about $10$. A reproducible seed makes debugging possible, but a single seed is not evidence of convergence. Repeat independent runs and compare the observed spread with the estimated standard error.
+
+```python
+import numpy as np
+rng = np.random.default_rng(5120)
+n = 1_000_000
+xy = rng.random((n, 2))
+inside = np.sum(np.sum(xy * xy, axis=1) <= 1.0)
+p_hat = inside / n
+pi_hat = 4.0 * p_hat
+se = 4.0 * np.sqrt(p_hat * (1.0 - p_hat) / n)
+print(f"pi={pi_hat:.6f}, estimated standard error={se:.6f}")
+```
+
+### 9. Q9 — Why does a particle-physics excess need a look-elsewhere correction?
+
+**問題 / Question.** Explain why searching many possible masses makes a local fluctuation less surprising globally. Distinguish local from global significance.
+
+**解答 / Answer.** A local p-value answers how often background alone would produce an excess at one prespecified location. If an analysis scans many masses or event selections, one may find a large fluctuation somewhere by chance. The global p-value accounts for the search procedure and is therefore at least as large as the local p-value in the usual scan setting.
+
+The trials are often correlated, so simply multiplying by the number of bins is not generally exact. Pseudoexperiments that reproduce the full search can estimate the global tail probability. A discovery claim also needs calibrated detectors, validated background models, robust selection choices, and independent confirmation. Particle Data Group reviews summarize the wider evidence base and accepted parameter measurements.[7]
+
+### 10. Q10 — How do observations constrain the expansion history of the universe?
+
+**問題 / Question.** Explain the roles of the scale factor, redshift, and Friedmann equation. Why are cosmological parameters inferred jointly rather than one at a time?
+
+**解答 / Answer.** The scale factor $a(t)$ describes the relative expansion of spatial distances. Cosmological redshift obeys $1+z=a(t_0)/a(t_{\mathrm{emit}})$ when $a(t_0)$ is normalized to one. In a homogeneous and isotropic model, the expansion rate satisfies
+
+$$H^2=\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3}.$$
+
+Different observations constrain different combinations of matter density, curvature, expansion rate, and initial conditions. For example, a distance measurement depends on integrating the expansion history. Parameters therefore covary; a change in one can be partly compensated by another. Joint fits compare a common model with multiple probes and their calibration uncertainties. The Standard Cosmological Model is a framework tested against data, not a substitute for specifying the likelihood and assumptions.
+
+## 5 deep dives: from principle to a research question
+
+### Deep Dive 1 — Two-dimensional and quantum materials
+
+**English.** In a 2D crystal, confinement changes the density of states and screening, while edges and substrates can modify the bands. Graphene's low-energy Dirac cones make a compact entry point, but the wider family includes semiconducting dichalcogenides, moiré superlattices, and topological phases. A useful study compares symmetry, band structure, interaction strength, and a directly measured observable. Novoselov's Nobel lecture describes the isolation and unusual electronic properties of graphene.[2]
+
+**中文。** 二維晶體的幾何限制會改變態密度與屏蔽；邊界和基板亦會改動能帶。石墨烯的低能 Dirac 錐是入門模型，但二維材料還包括半導體硫族化物、莫爾超晶格及拓撲相。比較對稱性、能帶、交互作用強度和可量度的物理量，才能把模型連到實驗。Novoselov 的諾貝爾講座整理了石墨烯的製備與電子特性。[2]
+
+A short computational exercise is to diagonalize a nearest-neighbor honeycomb tight-binding Hamiltonian across the Brillouin zone. Plot $E_n(\mathbf{k})$, locate band touching, and then add a sublattice mass term $m\sigma_z$. The gap becomes $2|m|$ in the simple Dirac approximation. Explain which symmetry the mass term breaks and what additional measurements would be needed to identify a real material's phase.
+
+### Deep Dive 2 — Soft matter and biophysics
+
+**English.** Soft materials have energy scales comparable to thermal energy at ordinary temperatures. Their large, slow fluctuations make continuum mechanics, statistical mechanics, and chemistry overlap. A polymer chain with $N$ freely jointed segments of length $b$ has a typical end-to-end distance $R\sim bN^{1/2}$ in the ideal-chain limit. Excluded volume and solvent quality alter the exponent. De Gennes' 1991 Nobel lecture reflects the cross-disciplinary reach of liquid-crystal and polymer concepts.[4]
+
+**中文。** 軟物質的能量尺度常與室溫熱能相近，因此會出現大幅且緩慢的熱漲落。連續介質力學、統計物理和化學在此交會。理想自由接合鏈由 $N$ 段、每段長度 $b$ 組成時，端到端距離尺度為 $R\sim bN^{1/2}$；排斥體積和溶劑品質會改變指數。de Gennes 於 1991 年的諾貝爾講座展示液晶與聚合物概念的跨領域影響。[4]
+
+In a cell-membrane or protein problem, first state what is coarse-grained and what is measured. A fluorescence trajectory may report a position distribution, not a direct molecular force. Estimate diffusion from $\langle r^2(t)\rangle=2dDt$ for isotropic free diffusion in $d$ dimensions, then test whether confinement or active motion violates the linear-in-time assumption.
+
+### Deep Dive 3 — Surface science and spectroscopy
+
+**English.** Surface science asks how atomic arrangement and chemistry at an interface control adsorption, catalysis, emission, and thin-film growth. No single probe measures all of these. LEED or X-ray diffraction probes periodic order; XPS reports elemental and chemical-state information; STM maps local electronic structure under its tunnelling conditions. Combining probes helps distinguish a changed geometry from a changed electronic state.
+
+**中文。** 表面科學研究界面原子排列與化學如何控制吸附、催化、電子逸出及薄膜成長。沒有單一儀器能同時量度這些性質。低能電子繞射或 X 光繞射量度週期結構；XPS 提供元素與化學態資訊；STM 則在特定隧穿條件下映射局部電子結構。多種量測互補，才能分辨幾何改變與電子態改變。
+
+A reproducible surface experiment reports preparation, base pressure, temperature, dose, and elapsed time before measurement. For a photoemission spectrum, energy referencing and charging must be checked. A useful project is to calculate a slab with increasing vacuum thickness and layer count, then show that the surface energy or work function has converged within a declared tolerance.
+
+### Deep Dive 4 — Computation as a physical instrument
+
+**English.** A simulation is an experiment on a model. Its predictions inherit the model's assumptions and numerical errors. In Kohn–Sham DFT, self-consistent density determines an effective potential, orbitals update the density, and iteration continues until a convergence criterion is met.[5][6] A total energy with many decimal places is not automatically accurate.
+
+**中文。** 模擬是在模型上做實驗；預測同時承受模型假設和數值誤差。Kohn–Sham DFT 由電子密度建立有效勢，再用軌域更新密度，反覆迭代至收斂條件成立。[5][6] 總能量的小數位很多，不代表物理精度很高。
+
+Separate three checks. **Numerical convergence** varies basis cutoff, k-points, and cell size. **Model sensitivity** varies exchange-correlation functional or physical assumptions. **Validation** compares an appropriate observable with independent experimental data or a higher-level calculation. Record code version, input settings, units, and convergence criterion so another learner can reproduce the result.
+
+### Deep Dive 5 — Particle physics and cosmology
+
+**English.** Particle physics connects symmetries and fields to scattering observables. Cosmology connects gravitational dynamics to large-scale observations. Both infer hidden structure from finite, noisy measurements. A credible claim states the null model, the observable, its uncertainty, and how nuisance parameters were handled. The Particle Data Group's review series provides a maintained reference for particle measurements and conventions.[7]
+
+**中文。** 粒子物理把對稱性與場連到散射觀測量；宇宙學則把引力動力學連到大尺度觀測。兩者都要從有限且含噪的資料推斷不可直接見到的結構。可信的主張須交代零假設、觀測量、不確定度及如何處理干擾參數。Particle Data Group 的年度綜述整理粒子測量和慣例。[7]
+
+For a collider search, draw the chain from collision to trigger, reconstructed object, selection, background estimate, and statistical test. For a cosmological fit, draw the chain from physical parameters to predicted spectra or distances and then to the likelihood. These diagrams make hidden assumptions inspectable and help explain why one anomaly rarely settles a field-wide question.
+
+## 10 worked solutions and computational exercises
+
+1. **Solution 1 — Estimate graphene's Dirac energy at a given wavevector.**
+
+Take $v_F=1.0\times10^6\ \mathrm{m\,s^{-1}}$ and $k=1.0\times10^8\ \mathrm{m^{-1}}$. From $E=\hbar v_Fk$, the energy is $1.055\times10^{-20}\ \mathrm J$. Dividing by $1.602\times10^{-19}\ \mathrm{J/eV}$ gives about $0.0658\ \mathrm{eV}$. The result is a linear-cone estimate, valid only near a Dirac point and absent strong perturbations. Check units: $\mathrm{J\,s}\cdot\mathrm{m\,s^{-1}}\cdot\mathrm{m^{-1}}=\mathrm J$.
+
+2. **Solution 2 — Compute the thermal wavelength scale.**
+
+For an electron at $T=300\ \mathrm K$, the thermal de Broglie wavelength convention $\lambda=h/\sqrt{2\pi m_ek_BT}$ gives approximately $4.3\ \mathrm{nm}$. This is a scale for quantum degeneracy, not a literal electron orbit. Compare it with mean particle spacing before using a classical gas approximation. Since $\lambda$ varies as $T^{-1/2}$, doubling temperature reduces it by $1/\sqrt2$. Distinguish this convention from $h/\sqrt{2mE}$ used for a specified kinetic energy.
+
+3. **Solution 3 — Estimate a harmonic thermal fluctuation.**
+
+For a bead with stiffness $k=0.02\ \mathrm{N\,m^{-1}}$ at $T=298\ \mathrm K$, use $x_{\rm rms}=\sqrt{k_BT/k}$. The numerator is $4.11\times10^{-21}\ \mathrm J$. Dividing by stiffness gives $2.06\times10^{-19}\ \mathrm{m^2}$. Thus $x_{\rm rms}\approx4.54\times10^{-10}\ \mathrm m$. Report about $0.45\ \mathrm{nm}$, not a spurious number of precise digits. The model assumes a single classical harmonic mode at equilibrium.
+
+4. **Solution 4 — Find the diffusion coefficient from a trajectory.**
+
+In two dimensions, free Brownian motion obeys $\langle r^2(t)\rangle=4Dt$. If the mean-square displacement rises by $0.80\ \mu\mathrm m^2$ over $2.0\ \mathrm s$, then $D=0.80/(4\times2.0)=0.10\ \mu\mathrm m^2\,\mathrm s^{-1}=1.0\times10^{-13}\ \mathrm{m^2\,s^{-1}}$. Fit only the linear time window. Localization error adds a short-time offset; confinement bends the curve at long times. State both effects when fitting experimental tracks.
+
+5. **Solution 5 — Derive the Stokes–Einstein scale.**
+
+For a spherical particle of radius $a$ in a Newtonian fluid of viscosity $\eta$, Stokes drag is $\zeta=6\pi\eta a$. The Einstein relation gives $D=k_BT/\zeta$. For $a=100\ \mathrm{nm}$, $\eta=1.0\times10^{-3}\ \mathrm{Pa\,s}$, and $T=300\ \mathrm K$, $D\approx2.2\times10^{-12}\ \mathrm{m^2\,s^{-1}}$. This assumes a no-slip sphere in a continuum fluid far from walls. Nanoconfinement and viscoelasticity can invalidate the estimate.
+
+6. **Solution 6 — Calculate a one-dimensional quantum-well level.**
+
+For an electron in an infinite square well of width $L=1.0\ \mathrm{nm}$, $E_n=n^2h^2/(8m_eL^2)$. The ground state is approximately $0.376\ \mathrm{eV}$, and the second state is four times higher, about $1.50\ \mathrm{eV}$. The spacing is therefore about $1.13\ \mathrm{eV}$. This model assumes infinitely high barriers and no interactions. Finite barriers lower the bound-state energies and allow wavefunction penetration.
+
+7. **Solution 7 — Demonstrate a self-consistent iteration.**
+
+A self-consistent-field loop starts with a trial density, forms an effective potential, solves the eigenproblem, builds a new density, and mixes old and new densities. The following Python fragment demonstrates stable linear mixing for a scalar fixed-point map; it is pedagogical rather than a DFT solver.
+
+```python
+x = 0.2
+alpha = 0.3
+for step in range(1000):
+    mapped = 0.5 + 0.4 * x
+    new_x = (1.0 - alpha) * x + alpha * mapped
+    residual = abs(new_x - x)
+    x = new_x
+    if residual < 1e-10:
+        break
+print(f"fixed point={x:.8f}, steps={step + 1}, residual={residual:.2e}")
+```
+
+The fixed point is $x=5/6$. Changing the mixing parameter changes convergence speed, not the fixed point when the iteration converges. In electronic-structure work, charge sloshing, occupations, and numerical noise make convergence more involved.
+
+8. **Solution 8 — Quantify Monte Carlo uncertainty.**
+
+For $N$ independent Bernoulli samples with estimated success fraction $\hat p$, the standard error of the fraction is $\sqrt{\hat p(1-\hat p)/N}$. For the quarter-circle estimator $\hat\pi=4\hat p$, multiply this uncertainty by four. With $N=10^6$ and $\hat p\approx0.785$, the standard error is about $0.0016$. A result such as $3.141\pm0.002$ is consistent with this sampling scale. Correlated samples require an effective sample size rather than the raw count.
+
+9. **Solution 9 — Determine whether an optical medium is above threshold.**
+
+For a uniform laser medium of length $L$, round-trip amplification must at least compensate mirror and internal losses. One simplified criterion is $R_1R_2\exp[2(g-\alpha)L]\ge1$. Taking logarithms yields $g\ge\alpha-\ln(R_1R_2)/(2L)$. Lower mirror reflectivity or higher internal loss raises the required gain. This model ignores spatial mode structure and gain saturation, which should be added for a real cavity. It shows why population inversion alone does not guarantee laser oscillation.
+
+10. **Solution 10 — Interpret a cosmological redshift.**
+
+Normalize the present scale factor to $a(t_0)=1$. An object observed at redshift $z=2$ emitted light when $a(t_{\rm emit})=1/(1+z)=1/3$. This statement describes the scale-factor ratio, not a static-space Doppler velocity. To infer a distance, one must specify the expansion history and integrate the appropriate cosmological distance relation. Curvature and matter content affect that integral, so redshift alone is not a unique distance measurement. State the cosmological model whenever converting $z$ to distance.
+
+## Five course-specific diagrams
+
+### Diagram 1 — From a 2D lattice to a measurable band
 
 ```mermaid
 graph TD
-    A[拓撲材料] --> B{維度}
-    B -->|2D| C[量子自旋霍爾]
-    B -->|3D| D[拓撲絕緣體]
-    B -->|3D| E[外爾/狄拉克半金屬]
-    C --> F[Helical edge states]
-    D --> G[Dirac surface states]
-    E --> H[Fermi arcs]
-    F --> I[backscattering suppressed]
-    G --> I
-    H --> J[Chiral anomaly]
-    I --> K[無耗散導電]
+    L[Honeycomb lattice, two sublattices] --> S[Nearest-neighbour hopping t]
+    S --> K[Band touching at K and K prime]
+    K --> D[Dirac Hamiltonian, E = plus or minus hbar vF k]
+    D --> M[ARPES or transport measurement]
+    M --> X[Compare dispersion and carrier density]
 ```
 
----
-
-## 深入 2：引力波物理 (Gravitational Wave Physics)
-**Deep Dive II**
-
-### Einstein 場方程的線性化
-
-在弱場極限 $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$，其中 $|h_{\mu\nu}| \ll 1$：
-
-$$\Box \bar{h}_{\mu\nu} = -\frac{16\pi G}{c^4}T_{\mu\nu}$$
-
-平面波解：$h_{ij}(t,\mathbf{r}) = \frac{G}{r c^4}\ddot{Q}_{ij}(t - r/c)$
-
-四極矩公式：引力波由非球對稱質量分佈的加速運動產生。
-
-### LIGO 探測
-
-**探測原理：** Michelson 干涉儀，臂長 $L = 4$ km
-- strain: $h = \Delta L / L \sim 10^{-21}$
-- 等效位移：$\Delta L \sim 10^{-18}$ m
-
-**靈敏度極限：**
-$$\sqrt{S_h(f)} \sim \underbrace{10^{-23}\frac{\text{Hz}^{-1/2}}{\sqrt{\text{Hz}}}}_{\text{quantum noise}} \times \underbrace{10^{-20}\frac{\text{Hz}^{-1/2}}{\sqrt{\text{Hz}}}}_{\text{thermal}} \times \underbrace{10^{-22}\frac{\text{Hz}^{-1/2}}{\sqrt{\text{Hz}}}}_{\text{seismic}}$$
-
-### 觀測結果
-
-| 事件 | 質量 ($M_\odot$) | 距離 (Mpc) | 峰值光度 ($L$) |
-|------|-----------------|-----------|--------------|
-| GW150914 | $36+29$ | $410^{+160}_{-180}$ | $3.6\times 10^{56}$ erg/s |
-| GW170817 (NS-NS) | $1.46+1.27$ | $40^{+8}_{-15}$ | kilonova |
-| GW190521 | $85+66$ | $5.3\times 10^3$ | intermediate mass BH |
-
-### 物理意義
-
-- 首次直接驗證愛因斯坦預測
-- 開創多信使天文學（引力波 + 伽馬射線暴 GRB 170817A）
-- 探測宇宙學（Hubble 參數 $H_0 = 70^{+8}_{-12}$ km/s/Mpc from GW170817）
+### Diagram 2 — Surface states and controlled transitions
 
 ```mermaid
-graph TD
-    A[Gravitational wave] --> B{Source}
-    B -->|Compact binary| C[BH-BH]
-    B -->|NS-NS| D[Neutron star merger]
-    B -->|Supernova| E[Asymmetric collapse]
-    C --> F[Highest SNR events]
-    D --> G[Kilonova + GRB]
-    G --> H[r-process nucleosynthesis]
-    F --> I[Population of BHs]
-    I --> J[Black hole mass function]
+stateDiagram-v2
+    [*] --> CleanSurface
+    CleanSurface --> PreparedSurface: anneal and characterize
+    PreparedSurface --> AdsorbateCoverage: dose molecules
+    AdsorbateCoverage --> WorkFunctionShift: surface dipole changes
+    WorkFunctionShift --> Photoemission: measure energy reference
+    Photoemission --> PreparedSurface: clean and repeat
 ```
 
----
-
-## 深入 3：暗物質物理 (Dark Matter Physics)
-**Deep Dive III**
-
-### 宇宙學證據
-
-| 觀測 | 暗物質份額 |
-|------|-----------|
-| CMB (Planck 2018) | $\Omega_\text{DM} h^2 = 0.120 \pm 0.001$ |
-| 銀冕旋轉曲線 | $M(r) \propto r$ beyond visible disk |
-| 引力透鏡 | 子弹星系團 |
-| 大尺度結構 | Ly-$\alpha$ forest |
-
-暗物質佔宇宙總能量密度 ~27%，而可見物質只 ~5%。
-
-### WIMP 奇蹟
-
-熱退耦 relic：$\Omega_\chi h^2 \approx \frac{3\times 10^{-27}\ \text{cm}^3\text{s}^{-1}}{\langle\sigma v\rangle}$
-
-若 $m_\chi \sim 100$ GeV, $\langle\sigma v\rangle \sim 3\times 10^{-26}$ cm$^3$/s → $\Omega_\chi \sim 0.1$
-
-這與電弱尺度自然吻合——WIMP 奇蹟（Jungman et al. 1996）。
-
-### 直接探測
-
-XENON1T (LNGS, Italy):
-- Target: Xe (A = 131)
-- Sensitivity: $\sigma_{SI} \sim 10^{-48}$ cm$^2$ @ 30 GeV
-- Coherent WIMP-nucleus scattering: $\sigma \propto A^2$
-
-**事件率：**
-$$R \approx 10^{-3}\ \text{events/kg/year} \times \left(\frac{100\ \text{GeV}}{m_\chi}\right)\left(\frac{\sigma}{10^{-46}\ \text{cm}^2}\right)$$
-
-### 替代候選
-
-| 候選 | 質量 | 探測方法 |
-|------|------|---------|
-| WIMP | 1–10$^3$ GeV | Direct detection, LHC |
-| Axion | 10$^{-6}$–10$^{-3}$ eV | ADMX, CASPEr (NMR) |
-| Sterile neutrino | keV | X-ray line |
-| Primordial BH | 10$^{-17}$–10$^{2}$ $M_\odot$ | Microlensing |
+### Diagram 3 — Reproducible electronic-structure workflow
 
 ```mermaid
-graph TD
-    A[Dark matter] --> B{Thermal relic?}
-    B -->|Yes| C[WIMP: SUSY, LKP]
-    B -->|No| D[Axion, FIMP, sterile ν]
-    C --> E[Direct detection: Xe, Ar, Ge]
-    C --> F[LHC: missing ET]
-    D --> G[Axion: RFM cavities]
-    D --> H[Sterile ν: X-ray]
-    E --> I[No signal yet]
-    G --> I
-    F --> I
-    I --> J[Parameter space shrinks]
-    J --> K[New theories needed]
+flowchart LR
+    A[Choose crystal structure and question] --> B[Converge basis and k mesh]
+    B --> C[Initialize electron density]
+    C --> D[Solve Kohn-Sham eigenproblem]
+    D --> E[Build and mix updated density]
+    E --> F{Density residual below tolerance?}
+    F -->|No| D
+    F -->|Yes| G[Compute target observable]
+    G --> H[Benchmark and report settings]
 ```
 
----
-
-## 深入 4：量子計算與量子模擬 (Quantum Computing & Simulation)
-**Deep Dive IV**
-
-### 超導量子比特
-
-Transmon qubit Hamiltonian:
-$$H = 4E_C(N-n_g)^2 - E_J\cos\theta$$
-
-典型參數：
-- $E_C/h \sim 200$–$300$ MHz
-- $E_J/E_C \sim 50$–$100$
-- $T_2^* \sim 50$–$100$ μs (@ dilution refrigerator $T \sim 10$ mK)
-
-**量子誤差校正：** Surface code
-- Logical qubit = $d^2$ physical qubits
-- Threshold: $p < 1\%$ physical error rate
-- 達成 $p \sim 0.1\%$ (Google Sycamore 2023)
-
-### 量子模擬
-
-Carleo & Troyer (2017, *Science*): Neural network quantum states
-$$|\psi_\theta(\mathbf{s})| = \frac{1}{Z_\theta}\exp[\theta^T F(\mathbf{s})]$$
-
-VQE (Variational Quantum Eigensolver):
-$$E(\theta) = \langle\psi(\theta)|H|\psi(\theta)\rangle$$
-
-### 量子優勢
-
-Google Sycamore (Arute et al. 2019, *Nature*):
-- 53 qubits, circuit depth ~20
-- 200 秒完成經典電腦需 10,000 年的采樣任務
-- 爭議：經典模擬改進後差距縮小
-
-### 拓撲量子計算
-
-**Majorana 零模 (Kitaev chain):**
-$$H = -\mu\sum_j c_j^\dagger c_j - t\sum_j(c_j^\dagger c_{j+1} + h.c.) + \Delta\sum_j(c_j^\dagger c_{j+1}^\dagger + h.c.)$$
-
-端點存在零能量 Majorana mode，非阿貝爾統計，可用於拓撲量子計算。
-
-**Engineering implication:** Microsoft topological qubit 項目瞄準無需誤差校正的量子計算。
+### Diagram 4 — Particle and interaction taxonomy
 
 ```mermaid
-graph TD
-    A[Quantum Computing] --> B{Implementation}
-    B -->|Superconducting| C[Transmon qubit]
-    B -->|Trapped ion| D[Yb, Ca+ qubits]
-    B -->|Photonic| E[Linear optics]
-    B -->|Topological| F[Majorana modes]
-    C --> G[Gate fidelity > 99.5%]
-    D --> H[Long coherence ~1s]
-    F --> I[Protected from decoherence]
-    G --> J[Surface code ECC]
-    H --> J
-    I --> J
-    J --> K[Fault-tolerant QC]
+classDiagram
+    class MatterParticle {
+      fermion spin_half
+      obeys Pauli exclusion
+    }
+    class Quark {
+      color charge
+      participates strong interaction
+    }
+    class Lepton {
+      no color charge
+      includes electron and neutrino
+    }
+    class GaugeBoson {
+      mediates interactions
+      photon gluon W Z
+    }
+    class HiggsBoson {
+      scalar excitation
+      couples to mass-generating sector
+    }
+    MatterParticle <|-- Quark
+    MatterParticle <|-- Lepton
+    GaugeBoson --> Quark : strong and electroweak
+    GaugeBoson --> Lepton : electroweak
+    HiggsBoson --> MatterParticle : Yukawa coupling
 ```
 
----
-
-## 深入 5：宇宙學前沿 (Cosmology Frontiers)
-**Deep Dive V**
-
-### 宇宙學危機：$H_0$  tension
-
-| 方法 | $H_0$ (km/s/Mpc) |
-|------|-----------------|
-| Planck CMB | $67.4 \pm 0.5$ |
-| SH0ES (Cepheid+SNe) | $73.2 \pm 1.3$ |
-| DESI BAO | $68.5 \pm 0.6$ |
-
-$4.2\sigma$ tension — 可能暗示新物理或系統誤差。
-
-### 暴脹理論 (Inflation)
-
-S. Guth (1981): 早期宇宙指數膨脹 $a(t) \propto e^{Ht}$，$H \sim 10^{14}$ GeV
-
-解決：視界問題、平坦度問題、磁單極問題。
-
-原初功率譜：
-$$\mathcal{P}(k) = A_s\left(\frac{k}{k_*}\right)^{n_s - 1}$$
-
-Planck 2018: $n_s = 0.9649 \pm 0.0042$ (near scale-invariant), $A_s = 2.1\times 10^{-9}$
-
-### CMB 聲學峰
-
-光子-重子流體振盪：
-- 視覺地平線：$r_* \sim 150$ Mpc
-- 峰值條件：$k_n r_* \approx n\pi$
-- $\ell_n \approx n \times 220$ (for $n=1,2,3...$)
-
-第一峰位置約束宇宙幾何（flatness → $\Omega_m + \Omega_\Lambda \approx 1$）。
-
-### 未解問題
-
-1. **暗能量本質：** $\Lambda$ 或動態暗能量 (quintessence)?
-2. **原初黑洞：** 暗物質候選或天文好奇心
-3. **宇宙暴脹：** 什麼粒子造成暴脹？
-4. **引力與量子力學統一：** 量子重力理論
+### Diagram 5 — From a cosmological observation to a constrained model
 
 ```mermaid
-graph TD
-    A[Cosmology] --> B{CMB}
-    A --> C[Large scale structure]
-    B --> D[Acoustic peaks]
-    C --> E[BAO]
-    D --> F[Ωm, ΩΛ, ns]
-    E --> G[H0 tension]
-    F --> H[Flat universe]
-    G --> I{New physics?}
-    I -->|Yes| J[Early dark energy]
-    I -->|No| K[Systematic errors]
-    H --> L[ΛCDM model]
+sequenceDiagram
+    participant Sky as Sky or source
+    participant Detector as Telescope or detector
+    participant Pipeline as Calibration pipeline
+    participant Model as Physical model
+    participant Inference as Parameter inference
+    Sky->>Detector: photons, spectra, or events
+    Detector->>Pipeline: counts with instrumental response
+    Pipeline->>Model: calibrated observable and uncertainty
+    Model->>Inference: predicted spectrum or distance
+    Inference->>Model: posterior constraints and residuals
+    Inference->>Detector: request independent cross-check
 ```
 
----
-
-## 自測 1：拓撲不變量計算
-**計算 SSH (Su-Schrieffer-Heeger) 模型中兩個拓撲相的 Chern number。**
-
-**Answer / 解答:**
-SSH Hamiltonian:
-$$H(k) = -(t_1 + t_2\cos k)\sigma_x - t_2\sin k\,\sigma_y + m\,\sigma_z$$
-
-對於 $m=0$ (chiral symmetric)：
-$$C = \frac{1}{2\pi}\int_0^{2\pi} \Omega(k)\,dk = \begin{cases} 0 & |t_1| > |t_2| \\ \text{sign}(t_2) & |t_1| < |t_2| \end{cases}$$
-
-拓撲相（$|t_1| < |t_2|$）有孤立的 edge state，能量在 gap 中間。
-
-物理意義：拓撲不變量由 Hamiltonian 參數決定，系統連續變化不改變拓撲相直到 gap 關閉（critical point）。
-
-**Engineering implication:** SSH 模型可在光子晶體、波導陣列中實現，驗證拓撲光子學。
-
----
-
-## 自測 2：LIGO 靈敏度計算
-**LIGO 的量子極限 Noise: $\sqrt{S_h} \sim 10^{-23}$ Hz$^{-1/2}$。估算 100 Hz 時 1 小時觀測的 strain 靈敏度。**
-
-**Answer / 解答:**
-頻率域累積靈敏度（相干積分）：
-$$\sigma_h \sim \frac{\sqrt{S_h(f)}}{\sqrt{T}} = \frac{10^{-23}}{\sqrt{3600}} \approx \frac{10^{-23}}{60} \approx 1.7 \times 10^{-25}$$
-
-對 4 km 臂長：
-$$\sigma_L = \sigma_h \times L = 1.7 \times 10^{-25} \times 4000 \approx 7 \times 10^{-22}\ \text{m}$$
-
-量子極限由光子 Shot noise 和 radiation pressure noise 共同決定：
-$$S_h^\text{shot} \propto \frac{1}{P},\quad S_h^\text{rp} \propto P$$
-
-最優功率 $P_\text{opt} \sim 800$ kW (Advanced LIGO)。
-
-**Engineering implication:** 提高激光功率、降低溫度、使用量子非破壞測量（squeezed light）可進一步提高靈敏度。
-
----
-
-## 自測 3：WIMP 直接探測截面
-**估算 XENON1T 對 50 GeV WIMP 的 sensitivity。假設 local DM density 0.3 GeV/cm³。**
-
-**Answer / 解答:**
-Coherent WIMP-nucleus cross section:
-$$\sigma_0 = \frac{\mu_n^2}{16\pi m_\chi^2 m_n^2} \cdot \sigma_{SI}$$
-
-Reduced mass $\mu_n = m_\chi m_n/(m_\chi + m_n) \approx 4.7$ GeV
-
-事件率：
-$$R \approx \frac{\rho_\chi}{m_\chi} \cdot \frac{\sigma_0}{A^2} \cdot \frac{m_T}{m_n}$$
-
-XENON1T 靈敏度 (2021): $\sigma_{SI} \lesssim 7 \times 10^{-48}$ cm$^2$
-
-對應每年 ~0.01 事件/kg → 需要 tonnage-scale detectors (DARWIN)。
-
-**Engineering implication:** 低本底技術（深层地下實驗室、放射性純化）是 direct detection 的關鍵。
-
----
-
-## 自測 4：量子計算誤差門檻
-**解釋表面碼 (surface code) 如何實現量子誤差校正並計算所需物理量子比特數。**
-
-**Answer / 解答:**
-Surface code: $d \times d$ 量子比特陣列，編碼 1 個邏輯量子比特
-
-物理誤差門檻：$p_c \approx 1.1\%$ (Fowler et al. 2012)
-
-邏輯誤差率：$p_L \approx 0.03 \times (p/p_c)^d$
-
-對 $p = 10^{-3}$ (near threshold), $d = 23$:
-$$p_L \approx 0.03 \times (0.9)^{23} \approx 3 \times 10^{-3}$$
-
-物理量子比特數：$(2d^2 - 1) \approx 1057$ per logical qubit
-
-To run Shor's algorithm (factor 2048-bit RSA):
-- 需要 ~4000 logical qubits
-- 總物理量子比特 ~4 million (without overhead for distillation)
-
-**Engineering implication:** 實現實用量子計算需要量子比特 quality > fidelity 99.9%。
-
----
-
-## 自測 5：CMB 聲學峰分析
-**CMB temperature power spectrum 第一峰在 $\ell \approx 220$。證明呢個位置如何約束宇宙幾何。**
-
-**Answer / 解答:**
-聲學尺度：
-$$\ell_A = \pi \frac{r_*}{c/H_*}$$
-
-其中 $r_*$ 是最後散射面的聲學視界，$c/H_*$ 是當時的 Hubble 半徑。
-
-Flat universe ($\Omega_k = 0$): $\ell_A \approx 302$
-
-第一峰在 $\ell \approx 220$ (< 302) 意味：
-$$\Omega_k < 0 \implies \text{closed universe?}$$
-
-實際分析顯示 $\Omega_m + \Omega_\Lambda \approx 1$ with $\Omega_k \approx 0$。
-
-**聲學峰分析結果（Planck 2018）：**
-- $\Omega_m = 0.315 \pm 0.007$
-- $\Omega_\Lambda = 0.685 \pm 0.007$
-- $\Omega_k = -0.001 \pm 0.003$
-
-**Engineering implication:** CMB 是宇宙學的最精確探針，決定了標準宇宙學模型 $\Lambda$CDM。
-
----
-
-## 自測 6：Majorana 零模識別
-**為什麼 Majorana zero mode 在隧道譜中表現為 zero-bias peak？如何區分其他來源？**
-
-**Answer / 解答:**
-Majorana 零模能量精確為零（ particle-hole symmetry），所以隧道譜：
-$$G(V) \propto \int \rho(E) \cdot (-\partial f/\partial E)\,dE$$
-
-若 $\rho(E) = \delta(E)$ → $G(V) \propto \delta(V)$ → zero-bias conductance peak。
-
-**區分 Majorana vs 假的 zero-bias peak：**
-1. **溫度展寬：** 真 Majorana peak width $\sim k_BT$，假峰通常更寬
-2. **磁場依賴：** Majorana 只在特定 $B$ 範圍存在
-3. **分離：** 兩個端點的 Majorana 峰的分裂
-4. **高次諧波：** Andreev bound states vs Majorana
-
-**Engineering implication:** Microsoft Majorana 1 chip (2024) 使用 topological qubit 架構。
-
----
-
-## 自測 7：Seesaw 機制
-**推導 Type-I seesaw 中 Majorana 質量項 $m_\nu \sim m_D^2/M_R$ 並估算 seesaw scale。**
-
-**Answer / 解答:**
-Lagrangian:
-$$\mathcal{L} \supset y_D \bar{L} \tilde{\Phi} N_R - \frac{1}{2}M_R \overline{N_R^c} N_R + h.c.$$
-
-After EWSB, Dirac mass: $m_D = y_D v/\sqrt{2}$
-Majorana mass: $M_R$
-
-Effective light neutrino mass (seesaw):
-$$m_\nu \approx -\frac{m_D^2}{M_R}$$
-
-If $m_\nu \sim 0.1$ eV, $m_D \sim 10$–$100$ GeV (electroweak scale):
-$$M_R \sim \frac{m_D^2}{m_\nu} \sim \frac{(10\text{--}100)^2}{0.1}\ \text{GeV} \sim 10^{13}\text{--}10^{15}\ \text{GeV}$$
-
-Seesaw scale $M_R \sim 10^{14}$ GeV 接近 Grand Unification scale。
-
-**Engineering implication:** 中微子振蕩實驗（NOvA, T2K, DUNE）測量 mixing angles 和 mass ordering。
-
----
-
-## 自測 8：量子模擬多體物理
-**解釋 quantum Monte Carlo (QMC) vs neural network quantum states (NNQS) 的優缺點。**
-
-**Answer / 解答:**
-**QMC:**
-優點：精確（無 sign problem 時），可計算基態能量、關聯函數
-缺點：Sign problem 限制應用範圍（fermions, frustrated magnets）
-複雜度：$O(N^3)$ to $O(N^4)$
-
-**NNQS (Carleo & Troyer 2017):**
-優點：可處理無 exact sign problem 的系統，自動包含 variational flexibility
-缺點：訓練複雜度，指數級 paremeter space
-表現：在 1D Hubbard model 達到比其他 variational method 更好的能量
-
-$$|\psi_\theta(\mathbf{s})| = \frac{1}{Z_\theta}\exp\left[\sum_j \theta_j^{(1)}\Phi_j^{(1)}(\mathbf{s}) + \sum_{jk}\theta_{jk}^{(2)}\Phi_{jk}^{(2)}(\mathbf{s})\right]$$
-
-**Engineering implication:** DMRG 和 NNQS 是處理強關聯系統的互補工具。
-
----
-
-## 自測 9：量子糾纏與貝爾不等式
-**CHSH 不等式最大量子違反 $S \leq 2\sqrt{2}$ vs 經典 $S \leq 2$。計算並解釋物理意義。**
-
-**Answer / 解答:**
-CHSH correlator:
-$$S = E(a,b) - E(a,b') + E(a',b) + E(a',b')$$
-
-經典：$|S| \leq 2$
-
-量子：$|S| \leq 2\sqrt{2}$ (Tsirelson bound)
-
-量子違反：
-$$E(\theta_A, \theta_B) = -\cos(\theta_A - \theta_B)$$
-
-取 $\theta_A = 0$, $\theta_A' = \pi/2$, $\theta_B = \pi/4$, $\theta_B' = 3\pi/4$:
-$$S = 2\sqrt{2} \approx 2.828$$
-
-**loophole-free Bell test (Hensen et al. 2015, Del Qublo 2022):**
-- Source-detector distance: > 1 km
-- 糾纏光子對，隨機基測量
-- 違反 $S = 2.42 \pm 0.20 > 2$ with $p < 10^{-9}$
-
-**Engineering implication:** 設備無關量子密鑰分發 (DIQKD) 基於糾纏和貝爾不等式。
-
----
-
-## 自測 10：高溫超導 phase diagram
-**解釋 cuprate phase diagram 的主要特徵及其對微觀理論的啟示。**
-
-**Answer / 解答:**
-**Phase diagram 特徵：**
-1. **Antiferromagnetic (AFM) phase** ($T=0$, doping $p=0$): 母體化合物是 Mott insulator
-2. **Pseudo-gap phase** ($T^*$, $p < 0.19$): partially gapped, 未知起源
-3. **Strang metal** ($T$-linear resistivity): 不符合 Fermi liquid $\rho \propto T^2$
-4. **Superconducting dome** ($T_c$, $0.05 < p < 0.27$): 最大 $T_c \sim 135$ K (HgBaCaCuO)
-5. **Strange metal → FL** at higher doping
-
-**微觀理論挑戰：**
-- 沒有統一的 theory 解釋整個 phase diagram
-- RVB (resonating valence bond) theory (Anderson 1987) vs spin fluctuation
-- Strong correlation: $U/t \sim 10$, LDA fails
-
-**Engineering implication:** 室溫超導的實現需要理解這些 competing orders。
-
----
-
-## 📊 Diagram 1: Contemporary Physics Frontiers
-```mermaid
-mindmap
-  root((Contemporary Physics))
-    Topological
-      Topological insulators
-      Weyl semimetals
-      Majorana fermions
-    Dark Matter
-      WIMP direct detection
-      Axion search
-      Sterile neutrinos
-    Quantum Computing
-      Superconducting qubits
-      Trapped ions
-      Topological qubits
-    Gravitational Waves
-      LIGO Virgo KAGRA
-      Space interferometers
-      Pulsar timing
-    Cosmology
-      CMB anomalies
-      H0 tension
-      Dark energy
-    Quantum Materials
-      High-Tc SC
-      Quantum spin liquids
-      Twisted bilayer graphene
-```
-
-## 📊 Diagram 2: Topological Classification
-```mermaid
-graph TD
-    A[Symmetry class] --> B{1D}
-    A --> C{2D}
-    A --> D{3D}
-    B --> E[BDI: SSH]
-    B --> F[D: Majorana]
-    C --> G[A: QSH]
-    C --> H[AII: TI]
-    D --> I[AII: 3D TI]
-    D --> J[AI: Dirac semimetal]
-    E --> K[ν = Z]
-    F --> L[Majorana zero mode]
-    G --> M[Helical edge]
-    H --> N[Protected by TR]
-    M --> O[Quantized G = 2e²/h]
-```
-
-## 📊 Diagram 3: WIMP Parameter Space
-```mermaid
-graph TD
-    A[WIMP mass GeV] --> B{Detection}
-    B -->|Direct| C[Xe TPC: PandaX]
-    B -->|Indirect| D[IceCube γ-rays]
-    B -->|Collider| E[LHC missing ET]
-    C --> F[Spin-independent σ]
-    D --> G[Annihilation cross section]
-    E --> H[Simplified models]
-    F --> I[Limits: σ < 10⁻⁴⁸ cm²]
-    G --> I
-    H --> I
-    I --> J[Natural SUSY ruled out]
-    J --> K[Light DM models]
-```
-
-## 📊 Diagram 4: Quantum Computing Stack
-```mermaid
-graph TD
-    A[Quantum Algorithm] --> B[Shor Grover VQE QAOA]
-    B --> C[Error Correction]
-    C --> D[Surface Code d=23]
-    D --> E[Physical Qubits ~1000/logical]
-    E --> F[Superconducting Transmon]
-    F --> G[T ~ 10 mK dilution fridge]
-    G --> H[Cryostat engineering]
-    H --> I[Control electronics]
-    I --> J[RF engineering]
-```
-
-## 📊 Diagram 5: Cosmology Tensions
-```mermaid
-graph TD
-    A[H0 tension 4.2σ] --> B{Local measurement}
-    A --> C{Early universe}
-    B --> D[SH0ES Cepheids]
-    C --> E[Planck CMB]
-    D --> F[73.2 ± 1.3 km/s/Mpc]
-    E --> G[67.4 ± 0.5 km/s/Mpc]
-    F --> H{New physics?}
-    G --> H
-    H -->|Yes| I[Early dark energy]
-    H -->|No| J[Systematic errors?]
-    I --> K[New interactions]
-    J --> L[CEE calibration]
-```
-
----
-
-## 深度總結 Deep Insights Summary
-
-1. **Topology protects quantum states** — 受保護的邊界態源於能帶拓撲不變量；這是拓撲量子計算的基礎。 (Hasan & Kane 2010, *Rev. Mod. Phys.*)
-
-2. **Gravitational waves open new astronomy** — LIGO/Virgo 探測到恆星質量黑洞合併；multi-messenger 天文學已成為現實。 (Abbott et al. 2016, *Phys. Rev. Lett.*)
-
-3. **Dark matter searches tighten the noose** — WIMP 參數空間被排除 8 orders of magnitude；axion 搜索正在加速。 (Aprile et al. 2021, *XENON1T*)
-
-4. **Quantum computing faces the NISQ era** — 50–1000 qubit devices now available; error correction threshold reached; practical advantage remains open. (Preskill 2018)
-
-5. **$H_0$ tension challenges $\Lambda$CDM** — 4+ sigma discrepancy between early and late universe expansion; new physics or hidden systematics. (Riess 2022, *ApJ*)
-
----
-
-**自學建議**  
-- 必讀: Hasan & Kane "Topological Insulators" (2010); Bertone & Hooper "History of Dark Matter" (2018); Preskill "Quantum Computing in the NISQ era" (2018)  
-- 參考: *Reviews of Modern Physics*, *Physics Reports* recent reviews; arXiv:hep-th, cond-mat  
-- 配對: MIT OCW 8.06 (Quantum Physics III); Perimeter Instituterecorded lectures  
-- 工具: Python (QuTiP, PennyLane), Mathematica, FEniCS  
-- 產出: Review paper on one contemporary topic (5000 words) or reproduce a key calculation from literature
+## References
+
+[1]: https://prog-crs.hkust.edu.hk/pgcourse/2025-26/MSPY "HKUST Postgraduate Course Catalog 2025-26: MSPY"
+[2]: https://www.nobelprize.org/uploads/2018/06/novoselov_lecture.pdf "Konstantin Novoselov Nobel Lecture: Graphene, Materials in the Flatland"
+[3]: https://doi.org/10.1016/0025-5408%2873%2990112-3 "P. W. Anderson, Resonating Valence Bonds: A New Kind of Insulator"
+[4]: https://www.nobelprize.org/prizes/physics/1991/degennes/lecture/ "Pierre-Gilles de Gennes Nobel Lecture"
+[5]: https://doi.org/10.1103/PhysRev.136.B864 "P. Hohenberg and W. Kohn, Inhomogeneous Electron Gas"
+[6]: https://doi.org/10.1103/PhysRev.140.A1133 "W. Kohn and L. J. Sham, Self-Consistent Equations Including Exchange and Correlation Effects"
+[7]: https://pdg.lbl.gov/2024/ "Particle Data Group, Review of Particle Physics 2024"
+[8]: https://doi.org/10.1002/andp.19053240206 "A. Einstein, On the Movement of Small Particles Suspended in Stationary Liquids Required by the Molecular-Kinetic Theory of Heat"
+[9]: https://doi.org/10.1002/andp.18772490504 "L. Boltzmann, On the Relation between the Second Law of the Mechanical Theory of Heat and Probability Calculations"

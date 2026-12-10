@@ -1,704 +1,486 @@
 # MSDM 5004 — Numerical Methods for Data-Driven Physics
-> **MSc Data-Driven Modeling Core | HKUST MSDM 5004 | Numerical PDEs, Optimization, Spectral Methods, Uncertainty Quantification**  
-> **Bilingual 深度自學檔案 · 中英對照**
 
----
+> **MSc Data-Driven Modeling Core · HKUST · 3 credits**
+> **數值方法與科學建模｜中英雙語深度自學**
+>
+> HKUST officially lists this course as **Numerical Methods and Modeling in Science**. Its stated scope includes error, speed and stability; numerical integration, differentiation, interpolation and extrapolation; least-squares fitting; linear systems; optimization; ODEs and PDEs; Fourier and spectral applications; random processes; Monte Carlo simulation; and simulated annealing. This guide uses the repository’s physics-oriented title while keeping the official course scope visible; its extended PDE and inverse-problem examples are learning connections, not claims about any particular term’s syllabus. [1]
 
-## 問題 1：5 個核心心智模型
+## Course map and measurable outcomes｜課程地圖與可驗證成果
 
-1. **Conservation laws → PDEs → Discrete systems** — every PDE in physics is a conservation law; discretization preserves these invariants (Noether's theorem, symplectic integrators)
-2. **Stability determines feasibility** — explicit methods stable only when $\Delta t < \Delta t_{CFL}$; implicit methods unconditionally stable but require iterative solves (Richtmyer & Morton 1967)
-3. **Spectral methods = exponential accuracy for smooth problems** — $N$-term Fourier series: error $\sim e^{-cN}$ for smooth $C^\infty$ functions; algebraic for non-smooth (Trefethen 2000, *Spectral Methods in MATLAB*)
-4. **Optimization landscapes determine algorithm choice** — convex (unique global min) vs non-convex (local minima matter); Newton's method $O(N)$ for convex, O($N^k$) heuristic for non-convex
-5. **UQ quantifies model imperfection** — every simulation has uncertainty; Monte Carlo, polynomial chaos, and Bayesian methods all quantify this (Ghanem et al. 2017)
+Numerical analysis is not a bag of formulas. It is the disciplined construction of a computable approximation whose error, stability, cost, and physical meaning can be explained. A useful study loop is: define the mathematical model, identify scales and invariants, choose a representation, analyze errors and stability, implement, verify against a known solution, then report uncertainty.
 
----
+By the end of this self-study module, learners should be able to estimate numerical error sources; derive difference and quadrature formulas; solve and diagnose linear systems; fit data by least squares; integrate ODEs; discretize PDEs and analyze stability; use Fourier representations appropriately; estimate expectations by Monte Carlo; compare optimizers; and produce reproducible computational reports.
 
-## 問題 2：3 個根本分歧
+**Suggested prerequisites.** Single- and multivariable calculus, linear algebra, ODEs, introductory probability, and basic Python/NumPy. The official course description does not state a detailed prerequisite list on the cited page; these are practical study prerequisites, not an admission requirement. [1]
 
-1. **Finite volume vs finite element vs spectral**
-   - Finite volume: conserves mass, works on arbitrary grids; Godunov's theorem limits to 1st order unless reconstruction used
-   - Finite element: handles complex geometry, variational basis; requires mesh generation (often the bottleneck)
-   - Spectral: exponential accuracy, but sensitive to boundaries and singularities; best for periodic domains
+## 問題 1｜Five mental models (5MM)
 
-2. **Deterministic vs stochastic optimization**
-   - Deterministic: gradient-based (SGD, Adam), guaranteed convergence for convex; sensitive to initialization for non-convex
-   - Stochastic: genetic algorithms, MCMC, simulated annealing; parallelizable, but convergence ill-defined
+### MM1 — Approximation is an error budget, not a synonym for accuracy
 
-3. **ALE vs Eulerian vs Lagrangian meshes**
-   - Eulerian: fixed grid, easy but smears interfaces (numerical diffusion)
-   - Lagrangian: mesh follows material, sharp interfaces but mesh tangles
-   - ALE: arbitrary Lagrangian-Eulerian — best of both worlds, standard for hydrocodes
+A computed answer combines model, discretization, roundoff, iterative-solver, and sampling errors. A conservative accounting is $E_{total}\lesssim E_{model}+E_{disc}+E_{round}+E_{solve}+E_{sample}$; these contributions may interact. For the forward difference $D_hf=[f(x+h)-f(x)]/h$, Taylor expansion gives $O(h)$ truncation error. Floating-point cancellation can contribute roughly $O(\epsilon_{mach}/h)$. Thus $E(h)\approx C_1h+C_2\epsilon_{mach}/h$ has a nonzero optimal step: making $h$ arbitrarily small is not a cure. NIST groups error measures, linear algebra, interpolation, differentiation, quadrature, and ODE methods in its numerical-methods chapter. [2]
 
----
+**重點：** refinement costs something and eventually reveals another error source. Plot error against step size rather than reporting one convenient answer.
 
-## 問題 3：10 個深度問題
+### MM2 — Stability asks whether perturbations grow under the algorithm
 
-1. 給定 heat equation $\partial_t u = D\nabla^2 u$, derive the CFL condition for explicit FTCS: $\Delta t \leq \Delta x^2/(2D)$。為什麼implicit BTCS unconditionally stable?
+Consistency asks whether a discrete formula approximates the equation as the mesh is refined. Stability asks whether perturbations remain controlled. Convergence asks whether the computed solution approaches the intended solution. For suitable linear well-posed initial-value problems, the Lax equivalence theorem connects consistency and stability with convergence; it is not a blanket theorem for every nonlinear computation. MIT 18.336 treats these ideas with finite differences, volumes, elements, and spectral methods. [3]
 
-2. 給定 Burgers equation $\partial_t u + u\partial_x u = \nu\partial_{xx}u$, 點樣避免 shock formation 和 numerical oscillation? 討論 Godunov's theorem 和 ENO/WENO reconstruction。
+For positive-speed advection $u_t+a u_x=0$, standard explicit upwind differencing requires $0\leq\nu=a\Delta t/\Delta x\leq1$. This is specific to the stated scheme and problem, not a universal CFL rule.
 
-3. 解釋 spectral method 的 exponential accuracy 點樣實現，並推導 Chebyshev collocation method 對 diffusion equation 的 stability。
+**重點：** a plausible plot may be unstable; a stable method may still be inaccurate through numerical diffusion or a coarse grid.
 
-4. 為什麼 Newton's method quadratic convergence near root but fails far away? 推導 basin of attraction 對 1D case。
+### MM3 — Conditioning belongs to the problem; stability belongs to the method
 
-5. 給定 Navier-Stokes equations in 3D, 討論 direct numerical simulation (DNS) 的計算量：多少網格點 needed for $Re = 10^6$?
+For $Ax=b$, a large condition number $\kappa(A)$ means small data perturbations can cause large changes in the exact solution. An unstable algorithm can add avoidable error, but backward stability cannot cure an ill-conditioned problem. A standard normwise sensitivity estimate is approximately $\|\delta x\|/\|x\|\leq\kappa(A)\|\delta b\|/\|b\|$ for sufficiently small perturbations.
 
-6. 解釋 spectral element method (SEM) 点樣 combine FEM 的幾何靈活性 和 spectral 的 accuracy，並給出 implementation example。
+In least squares, forming $A^TA$ squares the 2-norm condition number when $A$ has full column rank. QR or SVD avoids this needless worsening.
 
-7. 為什麼 symplectic integrator (e.g., Verlet) 對 Hamiltonian systems 優於 standard RK4? 推導 long-time energy drift。
+**重點：** ask separately whether the data/model is sensitive and whether the algorithm adds avoidable damage.
 
-8. 給定 uncertain parameters in PDE, 比較 MC ($O(1/\sqrt{N})$) 和 polynomial chaos expansion (PCE) ($O(1/N)$) 的收斂 rate。
+### MM4 — Structure is computational information
 
-9. 為什麼 multigrid method 可以達到 $O(N)$ complexity for elliptic PDEs? 推導 V-cycle 和 W-cycle 的 smoothing factor。
+Discretized models often yield sparse, symmetric, positive-definite, or banded matrices. Preserving structure can matter more than choosing a fashionable solver. Dense Gaussian elimination costs on the order of $n^3$ operations and $n^2$ storage; sparse iterative methods may be cheaper but need residual monitoring and preconditioning.
 
-10. 給定 inverse problem (e.g., inferring source term from boundary data), 比較 Tikhonov regularization 和 Bayesian MAP estimation。
+A diffusion equation’s flux balance couples neighboring cells. Fourier modes diagonalize constant-coefficient periodic operators. MIT 18.336 covers sparse systems, multigrid, Krylov methods, and Fourier/spectral methods. [3]
 
----
+**重點：** derive the operator and boundary conditions before choosing data structures or solvers.
 
-## 深入 1：Numerical PDEs — Finite Difference & Finite Volume
-**Deep Dive I**
+### MM5 — Verification, validation, and uncertainty answer different questions
 
-### The CFL Condition (Courant–Friedrichs–Lewy 1928)
+Verification asks whether equations were implemented and solved correctly. Validation asks whether the model represents the real system adequately. UQ asks how uncertain inputs, data, and modeling choices affect predictions. A tiny algebraic residual verifies one property of one solve; it does not validate physics.
 
-For explicit schemes, information cannot travel faster than the grid:
+For independent samples, the Monte Carlo standard error of a sample mean is $s_Y/\sqrt{N}$. Doubling precision this way requires roughly four times as many samples. An interval is conditional on stated assumptions, not proof that those assumptions are right.
 
-$$\Delta t \leq \frac{\text{CFL} \cdot \Delta x}{|u| + c}$$
+**重點：** report the tested property, evidence, unresolved uncertainty, and limits of interpretation.
 
-For heat equation ($c = \sqrt{D}$):
-$$|u| \leq c \implies \text{CFL} = \frac{\Delta x^2}{2D} \text{ (FTCS)}$$
+## 問題 2｜Three genuine method tensions (3DG)
 
-**FTCS (Forward Time Centered Space):**
-$$\frac{u_i^{n+1} - u_i^n}{\Delta t} = D\frac{u_{i+1}^n - 2u_i^n + u_{i-1}^n}{\Delta x^2}$$
+### DG1 — Local finite differences/volumes versus global spectral approximation
 
-Von Neumann stability analysis: $|r| \leq 1 \implies \Delta t \leq \Delta x^2/(2D)$
+**Position A — local methods.** Finite differences, finite volumes, and finite elements use local stencils or basis functions. Finite volumes express balance over control volumes and suit conservation laws, shocks, interfaces, and nonuniform meshes. Finite elements provide a variational framework and geometric flexibility. Neither is automatically conservative or accurate without an appropriate formulation.
 
-**BTCS (Backward Time Centered Space):**
-$$\frac{u_i^{n+1} - u_i^n}{\Delta t} = D\frac{u_{i+1}^{n+1} - 2u_i^{n+1} + u_{i-1}^{n+1}}{\Delta x^2}$$
+**Position B — spectral methods.** Fourier or orthogonal-polynomial expansions can converge very rapidly for sufficiently smooth solutions. Nonsmoothness, shocks, or awkward geometry erode the advantage. Trefethen and MIT 18.336 treat spectral approximation as an important method family, not a universal replacement. [3] [4]
 
-Unconditionally stable (no $\Delta t$ restriction) but requires solving a linear system at each step.
+**Tension / 分歧核心：** global smoothness and regular geometry versus local conservation, adaptivity, and flexibility. Choose based on regularity, domain, boundary conditions, and conserved quantities.
 
-### Physical Conservation
+### DG2 — Explicit versus implicit time stepping
 
-| Equation | Conserved Quantity | Numerical Preservation |
-|----------|-------------------|----------------------|
-| Continuity $\partial_t\rho + \nabla\cdot(\rho\mathbf{v}) = 0$ | Mass | FV: exact; FD: not guaranteed |
-| Advection $\partial_t u + \mathbf{v}\cdot\nabla u = 0$ | $\int u\,dV$ | FV: yes; FD: with upwinding |
-| Diffusion $\partial_t u = D\nabla^2 u$ | Total $u$ | FV/FD: yes |
-| Navier-Stokes | Momentum, energy | Only with special schemes |
+**Position A — explicit.** Updates are simple, parallel-friendly, and often cheap per step, but stability may restrict the step. For 1D heat diffusion with diffusivity $D$ and centered differences, forward Euler requires $r=D\Delta t/\Delta x^2\leq1/2$.
 
-### Shock Capturing: Burgers Equation
+**Position B — implicit.** Backward Euler for the same linear diffusion problem is unconditionally stable in the standard von Neumann sense but requires a linear solve every step. Unconditional stability does not mean large steps accurately resolve transients or are cheap.
 
-$$u_t + \left(\frac{u^2}{2}\right)_x = 0 \implies \text{characteristic: } \frac{dx}{dt} = u$$
+**Tension / 分歧核心：** many inexpensive restricted steps or fewer expensive solves. Accuracy, stiffness, parallel architecture, and conditioning decide. [3]
 
-Shock forms when characteristics intersect → Rankine-Hugoniot condition:
-$$s = \frac{f(u_L) - f(u_R)}{u_L - u_R}$$
+### DG3 — Deterministic local optimization versus stochastic/global search
 
-**Godunov's theorem:** Linear numerical scheme with monotone fluxes is at most 1st order accurate.
+**Position A.** Gradient, Newton, and quasi-Newton methods exploit derivatives and may converge rapidly near a well-behaved optimum. Convex structure can support global guarantees; in nonconvex problems initialization and stationary points matter.
 
-**Solution: ENO/WENO reconstruction** — adaptively chooses stencil based on smoothness.
+**Position B.** Randomized search and simulated annealing explore beyond a local neighborhood and can handle rugged objectives or unavailable derivatives, trading reproducibility and evaluation efficiency for exploration. A finite run does not prove a global optimum.
 
-**Engineering implication:** Physics-informed discretization preserves important properties.
+**Tension / 分歧核心：** exploit local geometry or explore broadly. Compare under equal evaluation budgets, constraints, initialization, and repeated seeds. HKUST lists optimization and simulated annealing among the topics. [1]
 
-```mermaid
-graph TD
-    A[PDE: conservation law] --> B{Grid type}
-    B -->|Structured| C[Finite Difference]
-    B -->|Unstructured| D[Finite Volume]
-    B -->|Spectral| E[Spectral Methods]
-    C --> F[Stability: CFL condition]
-    D --> G[Conservation: flux balance]
-    E --> H[Exponential accuracy]
-    F --> I[Explicit vs Implicit]
-    G --> I
-    H --> I
-    I --> J[Solution]
-```
+## 問題 3｜Ten probing questions with worked answers (10Q)
 
----
+### Q1. Why can a smaller finite-difference step worsen a derivative?
 
-## 深入 2：Spectral Methods & Fourier Analysis
-**Deep Dive II**
+For $f(x)=\sin x$ at $x=1$, Taylor expansion gives forward-difference error $f''(1)h/2+O(h^2)$, decreasing linearly with $h$. But floating-point arithmetic subtracts near-equal values when $h$ is tiny; cancellation amplifies perturbations roughly as $1/h$.
 
-### Fourier Spectral Method
+A first-order error model $E(h)=C_1h+C_2\epsilon/h$ minimizes at $h_*\approx\sqrt{C_2\epsilon/C_1}$, not zero. Centered differencing has $O(h^2)$ truncation but also eventually suffers cancellation. Compare several steps against an analytic or manufactured solution, and do not infer order from roundoff-dominated points.
 
-For periodic domain $[0, 2\pi]$ with $N$ grid points:
-$$u(x_j, t) = \sum_{k=-N/2}^{N/2} \hat{u}_k(t) e^{ikx_j}$$
+### Q2. Derive the explicit stability limit for 1D heat diffusion.
 
-Spectral derivative: $\partial_x u \leftrightarrow ik\hat{u}_k$
+For $u_t=D u_{xx}$, forward Euler and centered space give $u_j^{n+1}=u_j^n+r(u_{j+1}^n-2u_j^n+u_{j-1}^n)$, with $r=D\Delta t/\Delta x^2$. Substitute Fourier mode $u_j^n=G^ne^{ij\theta}$ to get $G=1-4r\sin^2(\theta/2)$.
 
-**Aliasing and the 2/3 rule:**
-$$N_{eff} = \frac{2}{3}N \implies \text{dealiasing removes aliased modes}$$
+Requiring $|G|\leq1$ for every wave number gives $0\leq r\leq1/2$, hence $\Delta t\leq\Delta x^2/(2D)$. This belongs to this equation, stencil, and time update. Halving $\Delta x$ requires a quarter-sized time step, which makes explicit diffusion expensive.
 
-### Chebyshev Collocation Method (Non-Periodic)
+### Q3. How can a consistent method fail to converge?
 
-Nodes: $x_j = \cos(j\pi/N)$, $j = 0, \ldots, N$
+Consistency controls the local residual as the grid is refined, but does not control amplification of perturbations over repeated updates. An unstable scheme can amplify truncation and roundoff disturbances even while its formula locally approaches the PDE.
 
-Differentiation matrix $D_{ij} = d^{(1)}(x_i, x_j)$ from Chebyshev polynomials.
+Convergence arguments therefore need stability and a well-posed target, under the theorem’s assumptions. Lax equivalence applies to suitable linear well-posed initial-value problems, not arbitrary nonlinear schemes. Computationally refine space and time, compare with exact/manufactured solutions, and verify theoretical rates. A smooth-looking plot is not a proof.
 
-**Diffusion equation:** $\partial_t u = \partial_{xx} u$
-$$\frac{du_j}{dt} = \sum_i D^2_{ji} u_i$$
+### Q4. Why is a small residual not enough for a linear system?
 
-**Stability:** $\Delta t \leq O(1/N^2)$ for explicit Chebyshev (unlike FD).
+For returned $\hat{x}$, residual $r=b-A\hat{x}$ measures backward error: $\hat{x}$ solves a nearby right-hand-side problem. If $A$ is ill-conditioned, a small perturbation can correspond to large forward error.
 
-**Alternative: Tau method** — imposes boundary conditions weakly.
+Report a scaled residual and assess conditioning or sensitivity. For physical fields, also check boundary conditions, conservation, and mesh convergence. A solver success flag concerns the algebraic routine, not the scientific model.
 
-### Convergence Rates
+### Q5. Why prefer QR or SVD over normal equations in difficult least squares?
 
-| Method | Smooth solution | Non-smooth solution |
-|--------|----------------|---------------------|
-| Fourier spectral | $\sim e^{-cN}$ | $O(1/N)$ |
-| Chebyshev | $O(N^{-m})$ for $C^m$ | $O(N^{-1})$ |
-| Finite difference (2nd order) | $O(\Delta x^2)$ | $O(\Delta x^2)$ |
-| Finite element (linear) | $O(h^2)$ | $O(h)$ |
+Least squares minimizes $\|Ax-y\|_2$. Normal equations $A^TAx=A^Ty$ square the condition number of $A$ in the 2-norm for full-column-rank $A$. Nearly dependent basis columns may therefore lose accuracy.
 
-**Trefethen's rule:** Spectral methods win by a factor of $e^{\sqrt{m}}$ for smooth problems with $m$ digits of accuracy needed.
+QR uses orthogonal transformations without explicitly squaring conditioning; SVD reveals small singular values and rank deficiency. Rescale predictors and inspect residual patterns. A low training residual alone does not establish extrapolation quality or physical adequacy.
 
-### Application: Solving Schrödinger Equation
+### Q6. Distinguish order of accuracy from ODE stability.
 
-$$i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi$$
+For $y'=f(t,y)$, order $p$ means local error is typically $O(\Delta t^{p+1})$ and global error $O(\Delta t^p)$ over fixed intervals under regularity assumptions. Stability describes propagation, particularly for stiff modes.
 
-Spectral split-operator method:
-$$\psi(t+\Delta t) = e^{-iV\Delta t/2\hbar} \cdot e^{-iT\Delta t/\hbar} \cdot e^{-iV\Delta t/2\hbar}\psi(t) + O(\Delta t^3)$$
+For $y'=\lambda y$, forward Euler has amplification $R(z)=1+z$, $z=\lambda\Delta t$, and is stable where $|1+z|\leq1$. A stiff problem can violate this even when the desired solution changes slowly. Implicit methods enlarge stability regions but require solves. Select from tolerance and stability, then refine.
 
-where $T = -\hbar^2\nabla^2/2m$ applied in Fourier space.
+### Q7. When is Fourier spectral differentiation effective, and when misleading?
 
-**Engineering implication:** Spectral methods are the gold standard for smooth PDEs.
+On a periodic interval, differentiation in Fourier space multiplies mode $k$ by $ik$. Analytic periodic functions can have exponentially decaying Fourier coefficients; MIT 18.336 includes spectral and FFT lectures. [3]
 
----
+A jump or incompatible periodic endpoints slow coefficient decay and create Gibbs oscillation. Nonlinear products can alias high frequencies into low ones. Filtering, dealiasing, domain decomposition, or shock-capturing local schemes may help. Check smoothness and boundary compatibility rather than assuming spectral means exact.
 
-## 深入 3：Optimization in Physics
-**Deep Dive III**
+### Q8. What does Monte Carlo standard error measure—and not measure?
 
-### Optimization Landscape Topology
+For independent identically distributed $Y_i=g(X_i)$ of finite variance, $\bar{Y}=N^{-1}\sum_iY_i$ has estimated standard error $s_Y/\sqrt{N}$. This measures sampling variability under the assumed sampling model.
 
-**Convex functions:** $f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$ → unique global minimum
-$$f^* = \min_x f(x), \quad \nabla f(x^*) = 0, \quad \nabla^2 f(x^*) \succ 0$$
+It does not include misspecified distributions, biased sampling, numerical bias in $g$, or model error. Correlated samples reduce effective sample size. Report seed, design, sample count, variance and interval method. Variance reduction may help if its assumptions are checked.
 
-**Non-convex:** multiple local minima, saddle points, plateaus
+### Q9. How can simulated annealing escape a local minimum, and why is success not proof?
 
-For high-dimensional neural networks, critical points are predominantly saddle points (Dauphin et al. 2014):
-$$\frac{\text{saddle points}}{\text{local minima}} \approx \frac{\text{dim}}{\text{data points}}$$
+Given objective change $\Delta E$, Metropolis annealing accepts uphill moves with probability $\exp(-\Delta E/T)$ and downhill moves; temperature $T$ decreases over time. High temperature permits barrier crossing, while low temperature favors refinement.
 
-### Key Algorithms
+Rapid cooling may freeze a poor basin; slow cooling costs many evaluations. The best value from a finite run is a candidate, not a certificate. Use multiple seeds, feasibility checks, fixed budgets, and deterministic baselines. HKUST includes simulated annealing in its course description. [1]
 
-| Algorithm | Convergence | Use Case |
-|-----------|-------------|----------|
-| Gradient descent | $O(1/\sqrt{N})$ | Simple, large N |
-| Newton method | Quadratic near min | Small N, smooth |
-| BFGS/L-BFGS | Superlinear | Medium N, smooth |
-| Adam | Adaptive rate | Deep learning |
-| Simulated annealing | Global (probabilistic) | Non-convex, discrete |
+### Q10. Separate model error from discretization error.
 
-**Newton's method:**
-$$x_{n+1} = x_n - [\nabla^2 f(x_n)]^{-1}\nabla f(x_n)$$
+Verify discretization against an exact or manufactured solution; refine mesh and step and check expected order. Tighten iterative tolerances so solver error does not mask refinement. This tests implementation and numerical approximation.
 
-Quadratic convergence: $|x_{n+1} - x^*| \leq C|x_n - x^*|^2$
+Then compare the converged prediction with observations or a higher-fidelity reference, including measurement and input uncertainty. A discrepancy persisting after numerical errors shrink may reflect model, input, or measurement errors; evidence may not distinguish them. Record equations, units, code version, grid sequence, tolerances, residuals, conservation, data provenance, and limits.
 
-Requires Hessian — for $N$ parameters, computing $\nabla^2 f$ is $O(N^2)$.
+## 深入 1｜Error, conditioning, floating point
 
-### Physics-Informed Neural Networks (PINNs)
+### English
 
-Raissi et al. (2019, *JCP*): Encode PDE as soft constraint in loss:
+A common model for one floating-point operation is $fl(a\circ b)=(a\circ b)(1+\delta)$ with $|\delta|$ bounded by machine precision in normal cases. Repeated operations accumulate rounding; cancellation destroys significant digits when nearby numbers are subtracted. Remedies depend on the calculation: rescaling, compensated summation, reformulating a difference, or stable factorization.
 
-$$\mathcal{L} = \underbrace{\frac{1}{N}\sum_{i=1}^N (u_{NN}(x_i,t_i) - u_{data}(x_i,t_i))^2}_{\text{data residual}} + \underbrace{\frac{\lambda}{N}\sum_{j=1}^N \left(\frac{\partial u_{NN}}{\partial t} + u_{NN}\frac{\partial u_{NN}}{\partial x} - \nu\frac{\partial^2 u_{NN}}{\partial x^2}\right)^2}_{\text{PDE residual}}$$
+Condition number describes sensitivity of the problem; backward stability describes the algorithm. Estimate conditioning, inspect residual/backward error, and compare forward answers with a trusted reference. NIST’s chapter maps arithmetic/error, linear algebra, interpolation, differentiation, quadrature, and ODE topics. [2]
 
-**PINN for Schrödinger:**
-$$\mathcal{L}_{PDE} = \left|i\hbar\frac{\partial\psi_{NN}}{\partial t} + \frac{\hbar^2}{2m}\nabla^2\psi_{NN} - V\psi_{NN}\right|^2$$
+### 中文
 
-**Engineering implication:** PINNs combine data efficiency (physics constraints) with neural network flexibility.
+浮點數把實數計算映射到有限精度表示。基本運算常以 $fl(a\circ b)=(a\circ b)(1+\delta)$ 描述；串接運算會累積捨入，接近數相減可能因消去效應丟失有效位數。可按問題縮放變數、補償求和、改寫差分或採用穩定分解。
 
----
+條件數衡量問題對輸入的敏感度；後向穩定性描述輸出能否視為鄰近問題的精確解。實作時分開檢查條件數、殘差／後向誤差及相對可信基準的前向誤差。NIST DLMF 第 3 章涵蓋算術誤差、線性代數、插值、微分、積分與 ODE。[2]
 
-## 深入 4：Uncertainty Quantification (UQ)
-**Deep Dive IV**
+## 深入 2｜Linear algebra and least-squares modeling
 
-### Sources of Uncertainty
+### English
 
-| Type | Description | Example | Method |
-|------|-------------|---------|--------|
-| Aleatory | Irreducible randomness | measurement noise | MC sampling |
-| Epistemic | Knowledge gap | boundary conditions | Bayesian inference |
-| Model | Imperfect model | closure approximation | UQ on model parameters |
+A discretized model often produces $Ax=b$. Inspect size, sparsity, symmetry, definiteness, scaling, and boundary constraints before selecting a solver. Dense LU suits modest general systems; Cholesky exploits symmetric positive definiteness; sparse direct and Krylov methods exploit large sparse structure. Iterative methods need scaled-residual criteria and preferably condition/error estimates.
 
-### Monte Carlo Methods
+Overdetermined measurements use $\min_x\|Ax-y\|_2^2$. QR is a reliable default; SVD is informative under rank deficiency or near-collinearity. Do not interpret coefficients in poorly scaled correlated bases as independent physical effects. Inspect residuals across regimes.
 
-$$I = \int_\Omega f(\mathbf{x})p(\mathbf{x})d\mathbf{x} \approx \frac{1}{N}\sum_{i=1}^N f(\mathbf{x}_i)$$
+### 中文
 
-Error: $\sigma/\sqrt{N}$ — **independent of dimension!**
+離散模型常形成 $Ax=b$。選解法前看大小、稀疏性、對稱、正定、尺度與邊界條件。小型一般系統可用 LU；對稱正定用 Cholesky；大型稀疏問題可用稀疏直接法或 Krylov 迭代法。迭代法需尺度化殘差準則與條件／誤差估計。
 
-**Variance reduction:** Importance sampling
-$$\hat{I}_{IS} = \frac{1}{N}\sum_{i=1}^N \frac{f(\mathbf{x}_i)p(\mathbf{x}_i)}{q(\mathbf{x}_i)}, \quad \mathbf{x}_i \sim q$$
+過度決定資料可求 $\min_x\|Ax-y\|_2^2$。QR 是穩健預設；近似降秩時 SVD 可揭示可識別性。基底尺度不佳或高度相關時，不應把係數直接解讀成獨立物理效應；應按狀態檢查殘差。
 
-Optimal $q^* \propto |f|p$ minimizes variance.
+## 深入 3｜ODE/PDE time stepping and stability
 
-### Polynomial Chaos Expansion (PCE)
+### English
 
-For Gaussian $x \sim \mathcal{N}(\mu,\sigma^2)$:
-$$u(x) = \sum_{n=0}^\infty u_n \phi_n(x), \quad \phi_n \in \text{Hermite polynomials}$$
+For $u_t=D u_{xx}$, 1D forward Euler with centered differences requires $r=D\Delta t/\Delta x^2\leq1/2$. In $d$ dimensions with an equal-spacing standard stencil, the corresponding bound is approximately $r\leq1/(2d)$. Backward Euler removes this linear diffusion stability restriction but solves a system each step. Crank–Nicolson is second-order in time for smooth solutions but can oscillate on unresolved sharp transients.
 
-Truncated at $N+1$ terms:
-$$u(x) \approx \sum_{n=0}^N c_n \phi_n(x), \quad c_n = \frac{\langle u, \phi_n\rangle}{\langle\phi_n, \phi_n\rangle}$$
+For advection, CFL uses wave speed and spacing; systems use the largest relevant characteristic speed. CFL compliance does not establish accuracy. Refine time and space independently and monitor continuum invariants.
 
-**Convergence:** For smooth $u(x)$, $|c_n| \sim O(n!)$ decay → fast convergence.
+### 中文
 
-**Surrogate model:** Once PCE coefficients found, $u(x)$ evaluation is instant.
+對 $u_t=D u_{xx}$，一維前向 Euler 與中央差分需 $r=D\Delta t/\Delta x^2\leq1/2$；等距 $d$ 維標準格式的典型界約為 $r\leq1/(2d)$。後向 Euler 移除線性擴散的穩定步長限制但每步須解系統；Crank–Nicolson 對平滑解時間二階，未解析急變仍可能振盪。
 
-### Bayesian Inverse Problems
+對流的 CFL 使用波速與網格距離；方程組須看最大相關特徵速度。滿足 CFL 不代表精度充分。時間與空間分開細化，並監控連續模型的不變量。
 
-$$p(\mathbf{u} | \mathbf{d}) \propto \mathcal{L}(\mathbf{d} | \mathbf{u}) p(\mathbf{u})$$
+## 深入 4｜Fourier and spectral methods
 
-Posterior mean and variance give best estimate and uncertainty.
+### English
 
-**Ensemble Kalman filter (EnKF):** For large N, replace full posterior with ensemble:
-$$\mathbf{u}^{(i)}_{n+1} = \mathbf{u}^{(i)}_n + \mathbf{C}_{ud}\mathbf{C}_{dd}^{-1}(\mathbf{d} + \eta^{(i)} - \mathbf{d}(\mathbf{u}^{(i)}_n))$$
+For periodic samples, the discrete Fourier transform expands data in modes; differentiation multiplies mode $k$ by $ik$. FFT costs $O(N\log N)$. Analytic periodic functions often have exponentially decaying truncation error, contingent on regularity and compatible endpoints. Nonlinear products can alias unresolved frequencies into low modes; filtering or dealiasing costs computation or bandwidth. Jumps ring under global Fourier approximation, where local shock-capturing methods may be preferable. [3] [4]
 
-**Engineering implication:** UQ is not optional — every simulation prediction must come with uncertainty bounds.
+### 中文
 
----
+週期資料可用離散 Fourier 模態展開；頻域微分將第 $k$ 模態乘以 $ik$，FFT 約需 $O(N\log N)$。解析且端點相容的函數可有快速衰減的截斷誤差。非線性乘積會把未解析高頻混疊至低頻；濾波或去混疊增加成本或限制頻寬。跳躍會引起振鈴，局部震波捕捉法可能更合適。[3] [4]
 
-## 深入 5：Advanced Topics — Adaptive Methods & HPC
-**Deep Dive V**
+## 深入 5｜Monte Carlo, optimization, scientific uncertainty
 
-### Adaptive Mesh Refinement (AMR)
+### English
 
-**Berger-Oliger algorithm (1984):**
-1. Start with coarse grid
-2. Identify refinement criteria (gradient, error estimate)
-3. Refine regions with finer subgrid
-4. Solve on all levels
-5. Restrict/coarsen at boundaries
+For independent samples of finite variance, Monte Carlo standard error decreases as $N^{-1/2}$; simple parallelism and broad applicability compensate for slow convergence. Variance reduction can help when assumptions hold. Correlated Markov-chain draws require diagnostics and effective sample size.
 
-** refinement criteria:**
-$$E_i = \frac{\|u_i^{n+1} - u_i^n\|}{\|u_i^n\|} > \epsilon$$
+Optimization searches for low objectives; UQ studies distributions and parameter uncertainty. A local optimizer’s convergence does not prove inverse-problem identifiability. Bayesian posterior requires likelihood and prior. Physics-informed neural networks combine observations with differential-equation residuals, but do not remove conditioning, optimization, or validation challenges (Raissi, Perdikaris & Karniadakis 2019). [5]
 
-**Block-structured AMR** (Chombo, Boxlib): standard in astrophysics (CASTRO, Enzo), CFD (Nek5000).
+### 中文
 
-### High-Performance Computing for Physics
+獨立且變異有限時，Monte Carlo 標準誤按 $N^{-1/2}$ 下降；雖慢但易平行化、適用面廣。假設成立時可用變異縮減；Markov chain 相關樣本須診斷並估計有效樣本數。
 
-**Strong scaling:**
-$$S(N) = \frac{T(1)}{T(N)} \quad \text{efficiency} = \frac{S(N)}{N}$$
+最佳化尋找低目標值；UQ 研究分布與參數不確定性。局部最佳化收斂不代表反問題可識別；Bayesian 後驗需似然與先驗。物理資訊神經網路結合觀測與微分方程殘差，但不會消除病態、最佳化或驗證困難（Raissi、Perdikaris 與 Karniadakis，2019）。[5]
 
-**Amdahl's law:**
-$$S(N) \leq \frac{1}{f + (1-f)/N}$$
+## 問題 4｜Ten executable worked computational solutions (10SL)
 
-where $f$ = fraction that must be serial.
+Each independent Python 3 example uses the standard library. Run separately. Demonstrations are not substitutes for convergence or physical validation.
 
-**Parallel efficiency:**
-- $N=1000$ cores on Navier-Stokes: ~80% efficiency if $f < 1\%$
-- Communication overhead dominates at small problem sizes
+### Solution 1 — Forward and centered derivatives
 
-**GPU acceleration:**
 ```python
-# CuPy: NumPy-compatible GPU arrays
-import cupy as cp
-A = cp.array(A_cpu)
-B = cp.dot(A, A.T)  # Runs on GPU, 10-100x faster
+import math
+x = 1.0
+truth = math.cos(x)
+for h in (1e-1, 1e-2, 1e-3, 1e-4, 1e-5):
+    f = (math.sin(x+h)-math.sin(x))/h
+    c = (math.sin(x+h)-math.sin(x-h))/(2*h)
+    print(h, abs(f-truth), abs(c-truth))
 ```
 
-### Spectral Element for Fluid Dynamics
+Centered differencing has second-order truncation for smooth functions; cancellation eventually dominates.
 
-Nek5000/NekRS: $O(N^{3/2})$ complexity for 3D spectral elements; used for:
-- Turbulent channel flow (Re=5200 DNS)
-- Thermal convection in stars
-- Cardiovascular hemodynamics
+### Solution 2 — Composite trapezoid refinement
 
-**Convergence test:**
 ```python
-# Verify exponential convergence
-errors = []
-for p in [4, 8, 12, 16]:
-    u_p = solve_spectral(n=p)
-    errors.append(max(abs(u_p - u_exact)))
-# Should see: errors ~ exp(-c*p)
+import math
+def trap(n):
+    h=1/n
+    return h*(0.5*(1+math.exp(-1))+sum(math.exp(-((i*h)**2)) for i in range(1,n)))
+for n in (20,40,80,160): print(n, f"{trap(n):.12f}")
 ```
 
-**Engineering implication:** Adaptive methods + HPC enable previously impossible simulations.
+For smooth integrands, the error ratio approaches four when halving spacing in the asymptotic second-order regime.
 
----
+### Solution 3 — Gaussian elimination with partial pivoting
 
-## 自測 1：CFL Derivation
-**Derive the CFL condition for the advection equation $\partial_t u + c\partial_x u = 0$ with FTCS scheme.**
-
-**Answer:**
-FTCS discretization:
-$$\frac{u_i^{n+1} - u_i^n}{\Delta t} + c\frac{u_{i+1}^n - u_{i-1}^n}{2\Delta x} = 0$$
-
-Von Neumann: $u_j^n = \xi^n e^{ij\theta}$, substitute:
-$$\frac{\xi - 1}{\Delta t} + c\frac{e^{i\theta} - e^{-i\theta}}{2\Delta x} = 0$$
-$$\xi = 1 - i\frac{c\Delta t}{\Delta x}\sin\theta$$
-
-$|\xi|^2 = 1 + \left(\frac{c\Delta t}{\Delta x}\right)^2\sin^2\theta > 1$ for any $\Delta t > 0$
-
-**FTCS is ALWAYS unstable for advection!** (This is the fundamental limitation of centered schemes for hyperbolic equations.)
-
-Correct approach: Upwind scheme:
-$$u_i^{n+1} = u_i^n - c\frac{\Delta t}{\Delta x}(u_i^n - u_{i-1}^n)$$
-
-Stability: $|c\Delta t/\Delta x| \leq 1$ → $CFL \leq 1$
-
-**Engineering implication:** Physical understanding (information travels at speed $c$) is essential for choosing schemes.
-
----
-
-## 自測 2：Symplectic Integrator
-**Show why Verlet integration conserves energy better than RK4 for Hamiltonian systems over long times.**
-
-**Answer:**
-Verlet (symplectic):
-$$x_{n+1} = 2x_n - x_{n-1} + \Delta t^2 a(x_n)$$
-$$v_n = \frac{x_{n+1} - x_{n-1}}{2\Delta t}$$
-
-RK4: non-symplectic → energy drifts $O(t)$ linearly
-Verlet: symplectic → energy oscillates but bounded $O(\Delta t^2)$ for all time
-
-**Proof sketch:**
-- Symplectic maps preserve phase space volume and preserve a modified Hamiltonian $\tilde{H} = H + O(\Delta t^2)$
-- Error in $H$ is bounded for all time: $|H(t) - H(0)| \leq C\Delta t^2$
-- For $N=10^6$ steps with $\Delta t = 10^{-3}$: energy error $\leq 10^{-3}$ indefinitely
-
-**Physical example:** Planetary orbit integration
-- RK4: Mercury drifts 180° in ~1000 years
-- Symplectic ( Wisdom-Holman): stable over 10^9 years
-
-**Engineering implication:** For Hamiltonian systems, use symplectic methods regardless of accuracy per step.
-
----
-
-## 自測 3：Spectral Convergence Rate
-**Estimate how many Fourier modes needed for 10-digit accuracy of $e^{\cos x}$ on $[0,2\pi]$.**
-
-**Answer:**
-$f(x) = e^{\cos x}$ is $C^\infty$ (entire function).
-
-Fourier coefficients: $f(x) = I_0(1) + 2\sum_{n=1}^\infty I_n(1)\cos(nx)$
-
-where $I_n$ = modified Bessel function of first kind.
-
-Asymptotic: $I_n(1) \sim \frac{1}{\sqrt{2\pi n}}(e/2n)^n$ for large $n$
-
-Decay rate: exponential! $I_n(1) \sim e^{-n\ln n}$ for large $n$.
-
-**N needed:** For error $< 10^{-10}$:
-$$\sum_{n=N+1}^\infty |I_n(1)| < 10^{-10} \implies N \approx 30\text{--}40 \text{ modes}$$
-
-FD at 2nd order: $h^{-2} = 10^{20}$ → $h \sim 10^{-10}$ → $N \sim 6\times 10^{10}$ points!
-
-**Spectral speedup factor: $10^9$!**
-
-**Engineering implication:** Spectral methods are transformative for smooth physics problems.
-
----
-
-## 自測 4：Newton's Method Basin
-**Find the basin of attraction for Newton's method on $f(x) = x^3 - 1$.**
-
-**Answer:**
-Newton iteration: $x_{n+1} = x_n - f(x_n)/f'(x_n) = \frac{2x_n^3 + 1}{3x_n^2}$
-
-The cubic $x^3 = 1$ has three roots: $1, \omega = e^{2\pi i/3}, \omega^2 = e^{4\pi i/3}$.
-
-**Complex plane structure:**
-- Basins of attraction are fractal (Newton fractal)
-- Initial $x_0$ converges to the root nearest in the complex plane
-- Separatrices (boundaries between basins) are fractal curves
-
-For real starting points:
-- $x_0 > 0$: converges to $x=1$
-- $x_0 < 0$: converges to complex conjugate pair → iteration diverges in real numbers
-
-**Sensitivity to initial condition:**
-$$|x_0 - x^*| < r \implies \text{convergence, else divergence}$$
-
-For physics: always start near expected answer (from physical intuition).
-
-**Engineering implication:** Newton requires good initial guess; globally convergent alternatives (homotopy) exist.
-
----
-
-## 自測 5：Multigrid V-cycle
-**Explain why multigrid achieves $O(N)$ for solving $Ax = b$ where $A$ is the discrete Laplacian.**
-
-**Answer:**
-**Key insight:** Smooth errors (low-frequency Fourier modes) are slow to converge on fine grid but look high-frequency on coarse grid.
-
-**V-cycle:**
-1. Pre-smooth: $n_1$ iterations of Jacobi/Gauss-Seidel on fine grid → reduces high-frequency error
-2. Restrict: Transfer residual to coarse grid
-3. Solve: Exactly solve $A_{2h}x_{2h} = r_{2h}$ on coarse grid
-4. Prolong: Interpolate correction back to fine grid
-5. Post-smooth: $n_2$ iterations on fine grid
-
-**Convergence:**
-- Smoothing factor $\rho \approx 0.5$ per V-cycle
-- Total work: $O(N_h + N_{2h} + N_{4h} + ...) = O(N)$
-- For $N = 256^3$: multigrid ~100x faster than Jacobi
-
-**Engineering implication:** Multigrid is the workhorse for elliptic PDEs in engineering codes.
-
----
-
-## 自測 6：Monte Carlo vs PCE
-**Compare MC and PCE for computing $\mathbb{E}[u(x)]$ where $u$ solves $\nabla^2 u = f(x,\xi)$ with random $\xi \sim \mathcal{N}(0,1)$.**
-
-**Answer:**
-**Monte Carlo ($N$ samples):**
-$$\mathbb{E}[u] \approx \frac{1}{N}\sum_{i=1}^N u(\xi_i)$$
-
-Error: $\sigma/\sqrt{N}$ — requires $N = 10^4$ for 1% accuracy.
-
-**PCE ($P+1$ terms, Legendre polynomials):**
-$$u(\xi) = \sum_{n=0}^P c_n \phi_n(\xi)$$
-
-Coefficients from orthogonality:
-$$c_n = \frac{\langle u, \phi_n\rangle}{\langle\phi_n, \phi_n\rangle} = \frac{1}{\gamma_n}\int u(\xi)\phi_n(\xi)e^{-\xi^2/2}d\xi$$
-
-For each coefficient, solve deterministic PDE → $(P+1)$ solves total.
-
-**Comparison:**
-| Method | Samples | Accuracy | Cost |
-|--------|---------|---------|------|
-| MC | $N = 10^4$ | 1% | $10^4$ PDE solves |
-| PCE (P=5) | $P+1 = 6$ | $O(10^{-3})$ | 6 PDE solves |
-
-**PCE wins when $P$ is small and solution is smooth in $\xi$.**
-
-**Engineering implication:** PCE is ideal forUQ in smooth parametric PDEs.
-
----
-
-## 自測 7：PINN Implementation
-**Design a PINN for the 1D heat equation $u_t = D u_{xx}$ with boundary conditions $u(0,t)=u(1,t)=0$ and initial condition $u(x,0) = \sin(\pi x)$.**
-
-**Answer:**
 ```python
-import torch
-import torch.autograd as grad
-
-D = 0.01  # thermal diffusivity
-
-def pinn_residual(x, t, u):
-    """Physics-informed residual"""
-    # Enable gradients w.r.t. inputs
-    u_t = grad.grad(u, t, grad_outputs=torch.ones_like(u))[0]
-    u_xx = grad.grad(u, x, grad_outputs=torch.ones_like(u))[0]
-    u_xx = grad.grad(u_xx, x, grad_outputs=torch.ones_like(u_xx))[0]
-    return u_t - D * u_xx
-
-# Training: minimize total loss
-loss_fn = torch.nn.MSELoss()
-optimizer = torch.optim.Adam(net.parameters(), lr=1e-3)
-
-for epoch in range(50000):
-    optimizer.zero_grad()
-    
-    # Data loss (initial condition)
-    x_ic = torch.linspace(0, 1, 100).reshape(-1, 1).requires_grad_(True)
-    t_ic = torch.zeros_like(x_ic)
-    u_ic = net(torch.cat([x_ic, t_ic], dim=1))
-    loss_ic = loss_fn(u_ic, torch.sin(torch.pi * x_ic))
-    
-    # PDE residual loss
-    x_physics = torch.rand(1000, 1).requires_grad_(True)
-    t_physics = torch.rand(1000, 1).requires_grad_(True)
-    u_physics = net(torch.cat([x_physics, t_physics], dim=1))
-    res = pinn_residual(x_physics, t_physics, u_physics)
-    loss_pde = loss_fn(res, torch.zeros_like(res))
-    
-    # Boundary loss
-    # ... similar implementation
-    
-    loss = loss_ic + loss_pde + loss_bc
-    loss.backward()
-    optimizer.step()
+A=[[3.,2.,-1.],[2.,-2.,4.],[-1.,.5,-1.]]; b=[1.,-2.,0.]; n=len(b)
+M=[row[:]+[v] for row,v in zip(A,b)]
+for k in range(n):
+    p=max(range(k,n),key=lambda i:abs(M[i][k])); M[k],M[p]=M[p],M[k]
+    if abs(M[k][k])<1e-14: raise ValueError("singular pivot")
+    for i in range(k+1,n):
+        q=M[i][k]/M[k][k]
+        for j in range(k,n+1): M[i][j]-=q*M[k][j]
+x=[0.]*n
+for i in range(n-1,-1,-1): x[i]=(M[i][n]-sum(M[i][j]*x[j] for j in range(i+1,n)))/M[i][i]
+r=[sum(A[i][j]*x[j] for j in range(n))-b[i] for i in range(n)]
+print(x, "residual infinity norm", max(map(abs,r)))
 ```
 
-**Exact solution:** $u(x,t) = e^{-\pi^2 D t}\sin(\pi x)$ — can validate PINN accuracy.
+Pivoting reduces avoidable small pivots; interpret residual with conditioning.
 
-**Engineering implication:** PINNs can solve PDEs without any training data.
+### Solution 4 — Least-squares line fit
 
----
+```python
+x=[0.,1.,2.,3.,4.]; y=[1.1,2.9,5.2,6.8,9.1]
+xb=sum(x)/len(x); yb=sum(y)/len(y)
+m=sum((a-xb)*(b-yb) for a,b in zip(x,y))/sum((a-xb)**2 for a in x)
+c=yb-m*xb; r=[b-(c+m*a) for a,b in zip(x,y)]
+print("intercept",c,"slope",m,"SSE",sum(v*v for v in r),"residuals",r)
+```
 
-## 自測 8：Finite Element vs Finite Volume
-**Why does finite volume preserve mass conservation while finite difference does not guarantee it?**
+This summarizes observations; it does not establish causal linearity or justify extrapolation.
 
-**Answer:**
-**Finite volume (cell-average form):**
-$$\bar{u}_i^{n+1} = \bar{u}_i^n - \frac{\Delta t}{\Delta x}(F_{i+1/2} - F_{i-1/2})$$
+### Solution 5 — Euler and RK4 on $y'=-y$
 
-where $\bar{u}_i = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} u\,dx$ and $F$ is numerical flux.
+```python
+import math
+def solve(h, rk4):
+    y=1.; n=round(1/h)
+    for _ in range(n):
+        if not rk4: y-=h*y
+        else:
+            f=lambda z:-z
+            k1=f(y); k2=f(y+h*k1/2); k3=f(y+h*k2/2); k4=f(y+h*k3)
+            y+=h*(k1+2*k2+2*k3+k4)/6
+    return y
+for h in (.2,.1,.05): print(h,abs(solve(h,False)-math.exp(-1)),abs(solve(h,True)-math.exp(-1)))
+```
 
-**Conservation proof:**
-$$\sum_i \bar{u}_i^{n+1} = \sum_i \bar{u}_i^n - \frac{\Delta t}{\Delta x}\sum_i (F_{i+1/2} - F_{i-1/2})$$
+This smooth non-stiff problem illustrates orders, not stiff stability behavior.
 
-Telescoping sum: $\sum_i (F_{i+1/2} - F_{i-1/2}) = F_{N+1/2} - F_{1/2} = 0$ (boundaries cancel or specified)
+### Solution 6 — Explicit heat-equation stability illustration
 
-$$\therefore \sum_i \bar{u}_i^{n+1} = \sum_i \bar{u}_i^n$$
+```python
+import math
+N=64; u0=[math.sin(2*math.pi*j/N) for j in range(N)]
+def run(r):
+    u=u0[:]
+    for _ in range(20): u=[u[j]+r*(u[(j+1)%N]-2*u[j]+u[(j-1)%N]) for j in range(N)]
+    return max(map(abs,u))
+for r in (.4,.6): print(r,run(r))
+```
 
-**Finite difference:** No such guarantee because derivatives approximate local gradients, not fluxes.
+The 1D bound is $r\leq1/2$; a short run illustrates but does not replace Fourier analysis.
 
-**Engineering implication:** For transport problems, FV is preferred because global conservation follows from local balance.
+### Solution 7 — Direct DFT spectral derivative
 
----
+```python
+import cmath, math
+N=16; x=[2*math.pi*j/N for j in range(N)]; u=[math.sin(3*z) for z in x]
+c=[sum(u[j]*cmath.exp(-2j*math.pi*k*j/N) for j in range(N))/N for k in range(N)]
+kval=[k if k<=N//2 else k-N for k in range(N)]
+d=[sum(1j*kval[k]*c[k]*cmath.exp(2j*math.pi*k*j/N) for k in range(N)).real for j in range(N)]
+print(max(abs(d[j]-3*math.cos(3*x[j])) for j in range(N)))
+```
 
-## 自測 9：Inverse Problem — Tikhonov vs Bayesian
-**Given noisy measurements $d = G(u) + \eta$, compare Tikhonov regularization and Bayesian MAP for recovering $u$.**
+A smooth periodic single mode is represented exactly up to floating-point error; discontinuities differ.
 
-**Answer:**
-**Tikhonov (deterministic):**
-$$u_{Tikh} = \arg\min_u \|G(u) - d\|^2 + \alpha\|Lu\|^2$$
+### Solution 8 — Monte Carlo estimate with fixed seed
 
-where $\alpha$ is regularization parameter (chosen by L-curve or GCV).
+```python
+import random, math
+rng=random.Random(5004); n=100_000; v=[rng.random()**2 for _ in range(n)]
+m=sum(v)/n; s2=sum((z-m)**2 for z in v)/(n-1)
+print(f"mean={m:.6f}, SE={math.sqrt(s2/n):.6f}, exact={1/3:.6f}")
+```
 
-**Bayesian MAP:**
-$$u_{MAP} = \arg\max_u p(d|u)p(u) = \arg\min_u [-\log p(d|u) - \log p(u)]$$
+The seed makes the realization reproducible; standard error assumes independent uniform draws.
 
-If $p(d|u) \propto \exp(-\|G(u)-d\|^2/2\sigma^2)$ and $p(u) \propto \exp(-\alpha\|Lu\|^2)$:
+### Solution 9 — Simulated annealing
 
-$$u_{MAP} = \arg\min_u \frac{1}{\sigma^2}\|G(u)-d\|^2 + \alpha\|Lu\|^2$$
+```python
+import math, random
+rng=random.Random(42)
+def f(x): return (x*x-1)**2+.08*x
+x=2.5; best=x
+for i in range(20_000):
+    T=.01**(i/19_999); q=max(-3.,min(3.,x+rng.gauss(0,.25))); d=f(q)-f(x)
+    if d<0 or rng.random()<math.exp(-d/T): x=q
+    if f(x)<f(best): best=x
+print(best,f(best))
+```
 
-**Identical form!** $\alpha = \sigma^2\alpha_{prior}$.
+One run only illustrates acceptance; repeat seeds and compare with a dense scan before claiming optimality.
 
-**Difference:** Bayesian gives full posterior $p(u|d)$, credible intervals; Tikhonov gives point estimate only.
+### Solution 10 — Propagate input uncertainty
 
-**Engineering implication:** Bayesian UQ provides richer uncertainty information than regularization alone.
+```python
+import random
+rng=random.Random(2025); y=sorted(rng.random()**2 for _ in range(50_000))
+n=len(y); mean=sum(y)/n
+print("mean",mean,"empirical central interval",y[int(.025*n)],y[int(.975*n)])
+print("analytic mean",1/3,"analytic quantiles",.025**2,.975**2)
+```
 
----
+This interval reflects the assumed input distribution, not uncertainty about that distribution or model correctness.
 
-## 自測 10：Strong vs Weak Scaling
-**Your 3D Navier-Stokes simulation has $N = 256^3 = 16,777,216$ cells. What is the expected parallel efficiency on 1000 cores?**
+## 問題 5｜Five distinct course-specific Mermaid diagrams (5MR)
 
-**Answer:**
-Parallel efficiency: $E(N_p) = S(N_p)/N_p$
+### Diagram 1 — Model to verified prediction
 
-**Amdahl's law:**
-Assume 95% of computation is parallel, 5% is serial:
-$$E(1000) \leq \frac{1}{0.05 + 0.95/1000} = \frac{1}{0.05095} \approx 0.96 = 96\%$$
-
-**Strong scaling:** Problem size fixed → efficiency decreases with more cores
-**Weak scaling:** Problem size increases with cores → efficiency stays constant
-
-**For DNS at fixed Re:** need $N \propto Re^{9/4}$ (Kolmogorov scales)
-
-At $Re = 10^6$: $N \approx (10^6/10^4)^{9/4} \times N_{Re=10^4} \approx 500 \times$ coarser resolution.
-
-**Communication overhead:** At 1000 cores, each core has $\approx 16,000$ cells → communication/interconnect matters:
-- Infiniband FDR: ~1 μs latency → negligible
-- Ethernet: ~100 μs → significant overhead
-
-**Engineering implication:** Strong scaling on 1000+ cores requires excellent strong scaling or reduce to weak scaling.
-
----
-
-## 📊 Diagram 1: Numerical Methods Map
 ```mermaid
-mindmap
-  root((Numerical Methods))
-    PDE Methods
-      Finite Difference
-      Finite Volume
-      Finite Element
-      Spectral Methods
-    Optimization
-      Gradient descent
-      Newton / Quasi-Newton
-      Global methods
-    UQ
-      Monte Carlo
-      Polynomial Chaos
-      Bayesian
-    HPC
-      Parallelization
-      GPU acceleration
-      Adaptive mesh
+flowchart TD
+    A[Specify model and units] --> B[Boundary and initial data]
+    B --> C[Choose FD FV FE or Fourier representation]
+    C --> D[Analyze consistency stability conditioning]
+    D --> E[Implement and set tolerances]
+    E --> F[Verify exact or manufactured solution]
+    F --> G{Grid refinement converges?}
+    G -->|No| C
+    G -->|Yes| H[Validate observations and report uncertainty]
 ```
 
-## 📊 Diagram 2: CFL Decision Tree
+### Diagram 2 — Heat equation stability state flow
+
 ```mermaid
-graph TD
-    A[PDE Type] --> B{Hyperbolic?}
-    A --> C{Parabolic?}
-    B -->|Transport| D[Upwind / Godunov]
-    B -->|Waves| E[LF / RK4 with limiters]
-    C -->|Diffusion| F{Implicit or explicit?}
-    F -->|Stable+| G[Implicit BTCS]
-    F -->|Fast| H[Explicit FTCS + CFL]
-    G --> I[Linear solve per step]
-    H --> J[CFL: Δt <= Δx²/2D]
+stateDiagram-v2
+    [*] --> DefineGrid: choose dx and diffusivity D
+    DefineGrid --> ComputeR: r = D dt / dx^2
+    ComputeR --> Stable: 0 <= r <= 1/2
+    ComputeR --> Unstable: r > 1/2
+    Stable --> UpdateFTCS: centered Laplacian and forward Euler
+    UpdateFTCS --> CheckError: refinement and boundaries
+    CheckError --> ComputeR: advance time
+    Unstable --> ReduceStep: dt <= dx^2 / 2D
+    ReduceStep --> ComputeR
 ```
 
-## 📊 Diagram 3: Optimization Landscape
+### Diagram 3 — Linear solver selection
+
 ```mermaid
-graph TD
-    A[Optimization Problem] --> B{Convex?}
-    B -->|Yes| C[Gradient descent]
-    B -->|Yes| D[Newton method]
-    B -->|Yes| E[Interior point]
-    B -->|No| F{Many local minima?}
-    F -->|Yes| G[SGD / Adam]
-    F -->|No| H[Quasi-Newton]
-    C --> I[O1/sqrtN convergence]
-    D --> J[Quadratic near min]
-    E --> K[Suitable for constraints]
-    G --> L[Stochastic, scalable]
+flowchart LR
+    A[Assemble Ax=b] --> B{Matrix structure?}
+    B -->|Small dense general| C[Pivoted LU]
+    B -->|Symmetric positive definite| D[Cholesky]
+    B -->|Large sparse| E{Preconditioner?}
+    E -->|Available| F[Krylov iteration]
+    E -->|Absent| G[Estimate conditioning and build preconditioner]
+    G --> F
+    C --> H[Scaled residual and forward sensitivity]
+    D --> H
+    F --> H
 ```
 
-## 📊 Diagram 4: UQ Method Comparison
+### Diagram 4 — Numerical method taxonomy
+
 ```mermaid
-graph TD
-    A[Uncertainty] --> B{Aleatory?}
-    A --> C{Epistemic?}
-    B --> D[MC / PCE]
-    C --> E[Bayesian inference]
-    B --> F[Propagation]
-    C --> F
-    D --> G[Full posterior]
-    E --> G
-    G --> H[Credible intervals]
-    G --> I[Mean + variance]
+classDiagram
+    class ApproximationMethod {
+      +domain
+      +order
+      +stability_region
+      +estimate_error()
+    }
+    class FiniteDifference {
+      +local_stencil
+      +grid_spacing_m
+    }
+    class FiniteVolume {
+      +cell_flux_balance
+      +conserved_quantity
+    }
+    class FourierSpectral {
+      +periodic_modes
+      +fft_cost_NlogN
+    }
+    class TimeIntegrator {
+      +step_size_s
+      +advance_state()
+    }
+    class ExplicitEuler {
+      +cfl_restriction
+    }
+    class ImplicitEuler {
+      +linear_solve_each_step
+    }
+    ApproximationMethod <|-- FiniteDifference
+    ApproximationMethod <|-- FiniteVolume
+    ApproximationMethod <|-- FourierSpectral
+    TimeIntegrator <|-- ExplicitEuler
+    TimeIntegrator <|-- ImplicitEuler
 ```
 
-## 📊 Diagram 5: Multigrid V-cycle
+### Diagram 5 — Monte Carlo computation sequence
+
 ```mermaid
-graph TD
-    A[Fine grid h] --> B[Pre-smooth: Jacobi/Gauss-Seidel]
-    B --> C[Restrict to 2h]
-    C --> D[Solve exactly at 4h]
-    D --> E[Prolong to 2h]
-    E --> F[Post-smooth at h]
-    F --> G[Solution]
-    D --> H[Solve exactly at 8h]
-    H --> I[Coarse grid]
-    I --> J[O(N) total work]
-    G --> J
+sequenceDiagram
+    participant R as Researcher
+    participant P as Physics model g(x)
+    participant S as Sampler seed and N
+    participant E as Error analysis
+    R->>S: Specify distribution units and seed
+    loop i = 1 to N
+        S->>P: Draw input x_i
+        P-->>S: Return output y_i = g(x_i)
+    end
+    S->>E: Send sample mean and variance
+    E->>E: Compute SE = s_y / sqrt(N)
+    E-->>R: Estimate interval assumptions limitations
 ```
 
----
+## Key equations｜統一推導
 
-## 深度總結 Deep Insights Summary
+1. Forward difference: $f'(x)\approx[f(x+h)-f(x)]/h$, truncation $O(h)$.
+2. Centered difference: $f'(x)\approx[f(x+h)-f(x-h)]/(2h)$, truncation $O(h^2)$ for smooth $f$.
+3. Composite trapezoid: $\int_a^b f dx\approx h[\frac12f_0+\sum_{j=1}^{n-1}f_j+\frac12f_n]$, global error $O(h^2)$ under smoothness assumptions.
+4. Heat FTCS: $r=D\Delta t/\Delta x^2\leq1/2$ in the stated 1D setting.
+5. Monte Carlo mean: $SE(\bar{Y})\approx s_Y/\sqrt{N}$ for independent finite-variance draws.
+6. Least squares: $\hat{x}=\arg\min_x\|Ax-y\|_2^2$.
+7. Euler stability: $R(z)=1+z$, stable where $|R(z)|\leq1$.
 
-1. **Conservation laws → PDEs → discrete systems** — every physics PDE is a conservation law; choose discretization that preserves invariants (symplectic for Hamilton, conservative for transport). (Noether 1918; LeVeque 2002)
+## Study sequence and project rubric｜學習安排
 
-2. **Stability determines feasibility** — explicit methods stable only under CFL; implicit unconditionally stable but requires solves. The CFL condition is not a constraint, it's physics. (Richtmyer & Morton 1967)
+Study numerical arithmetic and error; interpolation and differentiation; quadrature; linear algebra and least squares; ODE integration; PDE stability and spatial discretization; Fourier/spectral methods; Monte Carlo and optimization; then a reproducible project. This order tracks HKUST’s breadth without claiming to reproduce a term’s teaching schedule. [1]
 
-3. **Spectral methods win exponentially for smooth problems** — for $C^\infty$ functions, $N$ Fourier modes give $e^{-cN}$ error vs $N^{-2}$ for 2nd-order FD. Transform methods are the gold standard. (Trefethen 2000)
+**Mini-project:** solve 1D diffusion on $0\leq x\leq1$ using a manufactured smooth solution. Implement explicit and implicit time stepping; test $r\leq1/2$; compare error and runtime under separate mesh/time refinement; check boundaries; plot error versus spacing; record software version and parameters. A strong report gives model, units, expected order, stability evidence, solver tolerance, reproducibility instructions, and limitations (for example, constant diffusivity and smooth data do not test shock capturing).
 
-4. **Optimization requires understanding landscape topology** — convex/non-convex determines algorithm choice; saddle points (not local minima) dominate in high dimensions. (Dauphin et al. 2014)
+Checklist: code runs in a clean environment; analytic/manufactured result anchors comparison; at least three refinements support the claimed order; time and space errors are separated; uncertainty is not confused with model validation; plots have units; conclusions do not overreach.
 
-5. **UQ is not optional** — every simulation prediction must come with uncertainty bounds; PCE beats MC for smooth parametric dependence; Bayesian gives richest information. (Ghanem et al. 2017)
+## References
 
----
+[1]: https://msdm.hkust.edu.hk/curriculum "HKUST MSc Data-Driven Modeling curriculum"
+[2]: https://dlmf.nist.gov/3 "NIST Digital Library of Mathematical Functions Chapter 3 Numerical Methods"
+[3]: https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/pages/syllabus/ "MIT OpenCourseWare 18.336 Numerical Methods for Partial Differential Equations Syllabus"
+[4]: https://epubs.siam.org/doi/book/10.1137/1.9780898719598 "Lloyd N. Trefethen Spectral Methods in MATLAB"
+[5]: https://doi.org/10.1016/j.jcp.2018.10.045 "Raissi Perdikaris and Karniadakis Physics-informed neural networks"
+[6]: https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/pages/lecture-notes/ "MIT OpenCourseWare 18.336 Lecture Notes"
 
-**自學建議**
-- 必讀: Trefethen "Spectral Methods in MATLAB" (2000); LeVeque "Finite Volume Methods" (2002); Nocedal & Wright "Numerical Optimization" (2nd ed.)
-- 配對: MSDM 5003 (Stochastic Modeling); MSPY 5110 (Data Analysis); PHYS 3142 (Computational Methods)
-- 工具: Python (numpy, scipy, jax, CuPy), MATLAB (PDE toolbox), Nek5000/NekRS (spectral element)
-- 產出: Implement FTCS, BTCS, and spectral method for heat equation; verify convergence rates; benchmark on 3D diffusion problem
-
-**References**
-- Trefethen, L.N. (2000). *Spectral Methods in MATLAB*. SIAM.
-- LeVeque, R.J. (2002). *Finite Volume Methods for Hyperbolic Problems*. Cambridge University Press.
-- Richtmyer, R.D. & Morton, K.W. (1967). *Difference Methods for Initial-Value Problems* (2nd ed.). Wiley.
-- Ghanem, R., Higdon, D., & Owhadi, H. (2017). *Handbook of Uncertainty Quantification*. Springer.
-- Raissi, M., Perdikaris, P., & Karniadakis, G.E. (2019). "Physics-informed neural networks." *JCP*, 378, 686–707.
-- Dauphin, Y.N. et al. (2014). "Identifying and attacking the saddle point problem." *NIPS 2014*.
+Historical signposts: Richardson 1911 (extrapolation); Courant, Friedrichs & Lewy 1928 (difference equations and PDEs); Lax & Richtmyer 1956 (stability and convergence); Raissi, Perdikaris & Karniadakis 2019 (physics-informed neural networks). The cited resources above support the course scope and technical context.

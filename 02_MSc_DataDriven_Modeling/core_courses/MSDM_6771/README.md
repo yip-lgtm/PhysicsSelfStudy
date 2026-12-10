@@ -1,654 +1,437 @@
 # MSDM 6771 — MSc Physics Seminars
-> **MSc Data-Driven Modeling Core | HKUST MSDM 6771 | Research seminars, scientific communication, critical discourse, professional development**  
-> **Bilingual 深度自學檔案 · 中英對照**
 
----
+> **HKUST MSc Data-Driven Modeling core course | 1 credit | Official 2025–26 title: Data-Driven Modeling Seminars and Tutorials**
+> **Deep Study Format · English / 繁體中文**
 
-## 問題 1：5 個核心心智模型
+## 課程身分與內容邊界
 
-1. **Research seminars are compressed epistemic encounters** — a 45-minute talk compresses months/years of work; your job is to extract the essential knowledge transfer (Knorr-Cetina 1999, *Epistemic Cultures*)
-2. **Critical discourse advances understanding** — Q&A is where real scientific thinking happens; asking the right question reveals depth of knowledge (Merton 1942, *CUDOS norms*)
-3. **Scientific credibility is earned through transparent method** — reproducibility, open data, and rigorous uncertainty quantification are the currencies of modern science (Nosek et al. 2015, *Science*)
-4. **Disciplinary boundaries are dissolving** — data-driven physics requires fluency in physics + statistics + computing; the MSc seminar exposes you to this breadth (LsdNM 2021, *Nature Physics*)
-5. **Professional identity develops through community participation** — attending, asking questions, presenting, and networking at seminars shapes you as a scientist (Lave & Wenger 1991, *Situated Learning*)
+HKUST 官方課程目錄將 MSDM 6771 列為 **Data-Driven Modeling Seminars and Tutorials**。這是 MSc in Data-Driven Modeling 的必修課，為期一年，研討會和小組教學安排在兩個常規學期。課程說明指出，活動讓學生接觸數據科學與業界議題，並加強學生與業界專家及教員的溝通。評核方式列為 PP、P 或 F。[1]
 
----
+課程頁列出的教師為 Ding Pan、Junwei Liu、Tiezheng Qian、Kwok Yee Michael Wong、Yi Wang、Rui Zhang 和 Tian Wen Chen。[1] MSDM 6771 不等於 MSPY 6771；後者是 MSc Physics Seminars and Tutorials。[2] 本文依索引要求保留「MSc Physics Seminars」標題，但以下內容以數據驅動建模學生參與物理／數據科學研討會為學習情境。
 
-## 問題 2：3 個根本分歧
+官方課程頁沒有列出每場時長、出席次數、報告篇數或個別作業規格。本文的數值例子均為教學練習資料，不構成課程政策或實際研討會結果。[1]
 
-1. **Frontier science vs established consensus talks**
-   - Frontier: high uncertainty, speculative, exciting (e.g., room-temperature superconductivity claims 2023)
-   - Consensus: well-tested framework, incremental progress (e.g., standard model tests, gravitational wave astronomy)
-   - Both are necessary: frontier challenges drive paradigm shift; consensus builds cumulative knowledge
+## 可驗證的自學成果
 
-2. **Theory vs experiment vs computation in seminars**
-   - Theory: mathematical elegance, symmetry-based reasoning, predictions (e.g., Dirac's prediction of antimatter)
-   - Experiment: precision measurement, systematic uncertainty, controls (e.g., KATRIN neutrino mass bound)
-   - Computation: simulation, data-driven discovery, surrogate models (e.g., neural network for DFT)
+完成本檔案後，學生能把研討會主張拆成問題、方法、資料、推論和結論；能指出每一段推論依賴的假設；能從圖表讀出變數、單位、基線和不確定度；能用 Python 檢查簡單統計量；並能提出一個與證據相關且可回答的問題。
 
-3. **Depth vs breadth in scientific communication**
-   - Deep: few slides, many equations, assumes expertise (typical for group meetings)
-   - Broad: more context, fewer details, accessible to adjacent fields (typical for colloquia)
-   - Target audience determines the right balance
+**English.** These outcomes are study objectives derived from the published course purpose. They are not additional HKUST assessment requirements. The focus is evidence-based listening, quantitative interpretation, cross-disciplinary communication, and constructive discussion.
 
----
+## 問題 1：5 個核心心智模型 (5MM)
 
-## 問題 3：10 個深度問題
+### MM1 — 把 talk 還原成證據鏈
 
-1. 給定 seminar speaker presents data with $3\sigma$ excess claiming discovery, 點樣提出關鍵問題？discuss statistical threshold, trials factor, systematic uncertainties。
+研究主張應能拆成「問題 → 方法 → 資料 → 推論 → 結論」。每個箭頭都含有可檢查的假設。例如探測器計數率可寫成 $N_{obs}=\epsilon\Phi t+B$，其中 $\epsilon$ 是效率、$\Phi$ 是通量、$t$ 是曝光時間、$B$ 是背景。只報 $N_{obs}=120$ counts/s，尚不能得出通量；需知道效率校準與背景估計。
 
-2. 為什麼 asking questions in seminars helps your OWN research? 解釋 social learning theory 和 epistemic benefit of active engagement。
+**English.** Reconstruct the warrant behind each conclusion. A result is credible when the audience can see how measurement, calibration, model assumptions, and inference connect. Ask which link in the chain is most sensitive to a changed assumption.
 
-3. 給定 speaker uses a complex model with many parameters, 點樣 question overfitting vs physical justification?
+### MM2 — 先問估計量和不確定度，再問顯著度
 
-4. 解釋為什麼 "beauty" 或 "elegance" 唔係 scientific justification — compare Dirac's elegance vs Ptolemy's epicycles。
+若估計值為 $\hat\theta=2.4$，標準誤為 $0.8$，則標準化比率 $z=\hat\theta/SE=3.0$。此比率本身不說明效應的重要性，也不驗證模型。Greenland 等人 (2016) 指出，$p$ 值須依指定統計模型和分析假設解讀；它不是虛無假設為真的機率。[5]
 
-5. 為什麼 research seminars 通常比 lecture courses 更有效地建立 conceptual understanding? 討論 active vs passive learning。
+**English.** Ask for the effect size and uncertainty before interpreting a threshold. A small $p$ value does not identify which assumption may have failed, and statistical significance is not a measure of practical importance. [5]
 
-6. 給定 talk about Bayesian inference in physics, 點樣 compare Bayesian vs frequentist interpretations in Q&A?
+### MM3 — 分數必須配上基線與測試設計
 
-7. 解釋 scientific presentation 的「金髮女孩原則」— 太多 technical detail vs 太少 — 並給出具体衡量標準。
+若基線 RMSE 是 0.20，新模型 RMSE 是 0.16，相對改善為 $(0.20-0.16)/0.20=20\%$。但這只描述選定測試集上的分數。要追問切分是否按時間、個體或儀器批次進行，並確認兩模型使用相同調參預算。資料洩漏會令測試分數偏樂觀。
 
-8. 為什麼 cross-disciplinary seminars (e.g., ML + physics) 特别有价值但也特别难懂? 討論 transfer learning 和 conceptual bridging。
+**English.** A score is interpretable only relative to a baseline, split, and target population. Ask whether the held-out set resembles the intended deployment setting. A random split may test interpolation rather than transfer to a new instrument or time period.
 
-9. 給定 conflicting results from two experiments, 點樣在 Q&A 中提出 constructive question?
+### MM4 — 誤差有來源，計算會傳播誤差
 
-10. 為什麼 seminar attendance 係 PhD admissions 和 postdoc hiring 的隐性考核標準?
+對 $y=f(x)$，小誤差近似下有 $\sigma_y^2\approx[f'(x)]^2\sigma_x^2$。若 $y=ax$，則 $\sigma_y=|a|\sigma_x$。例如 $a=2.0$ m/s²，$x=1.50\pm0.05$ m，得 $y=3.00\pm0.10$ m²/s²。這只傳播 $x$ 的誤差；$a$ 的校準誤差與模型偏差仍須另計。
 
----
+**English.** Identify whether uncertainty bars include measurement noise, calibration, sampling variability, or model inadequacy. Error propagation through a calculation does not automatically account for systematic bias.
 
-## 深入 1：Critical Analysis of Physics Seminars
-**Deep Dive I**
+### MM5 — 問答是研究回饋的一部分
 
-### The Anatomy of a Great Physics Talk
+Corwin、Prunuske 與 Seidel (2018) 將科學報告目標整理為學習、包容與回饋，並指出傳統問答容易由少數人主導。[3] 先重述主張，再指出關心的假設，最後提出單一可回答問題，可令提問既尊重講者又檢驗證據。Merton (1973) 對科學共同體規範的討論，亦把公開檢視視為知識活動的一部分。[4]
 
-**Structure (adapted from Anson & Poole 2020):**
+**English.** A seminar is a two-way feedback process. The audience tests clarity and inference; the speaker learns which assumptions need explanation or additional checks. Critique a claim or method, not a person.
 
-| Section | Time | Purpose | Physics Example |
-|---------|------|---------|----------------|
-| Hook | 1 min | Why should I care? | "Einstein was wrong about black holes" |
-| Context | 5 min | What is known? | Gravitational wave history |
-| Gap | 2 min | What is missing? | No direct detection |
-| Method | 8 min | How did you find out? | LIGO interferometry |
-| Results | 10 min | What did you find? | SNR, masses, significance |
-| Implications | 5 min | So what? | New era of GW astronomy |
-| Future | 2 min | What's next? | LISA, next science |
-| Q&A | 15+ min | Challenges | Systematics, alternatives |
+## 問題 2：3 個根本分歧 (3DG)
 
-### Evaluating a Physics Talk (Critical Checklist)
+### DG1 — 用門檻分類，還是完整報告估計值？
 
-**Data quality:**
-- [ ] Error bars shown? $\sigma$ or systematic only?
-- [ ] Resolution vs accuracy distinguished?
-- [ ] Sample size sufficient? (power analysis reported?)
-- [ ] Controls adequate?
+**Position A.** 預先指定的檢定和決策門檻能提供一致程序，尤其在研究設計明確時。門檻的價值是規則透明，而不是讓一個數字自行裁定真理。
 
-**Method quality:**
-- [ ] Physical assumptions stated?
-- [ ] Model validated against independent data?
-- [ ] Sensitivity analysis performed?
-- [ ] Code/data publicly available?
+**Position B.** 只報「顯著／不顯著」會遺失效果大小和精確度。Greenland 等人 (2016) 強調，不應將統計檢定作為推論的唯一依據。[5]
 
-**Statistical quality:**
-- [ ] Pre-registration? (or post-hoc?)
-- [ ] $p$-value or Bayesian credible interval?
-- [ ] Trials factor accounted for?
-- [ ] Effect size reported (not just $p < 0.05$)?
+**Core tension.** 一致性與資訊保留如何平衡？可問講者：「效應量與區間是多少？分析計畫何時訂定？合理替代模型會否改變結論？」
 
-### Famous Physics Talks: What Made Them Great?
+### DG2 — 先鋪陳方法，還是先亮主要結果？
 
-**Feynman's "Surely You're Joking, Mr. Feynman" (QED lectures):**
-- Physical intuition over mathematical formalism
-- $P(\text{reflection}) = |f|^2$ with no derivation → immediate understanding
-- Laughter in the room = engagement
+**Position A.** 先說研究問題、物理圖像和測量設計，讓跨領域聽眾理解結果的意義及適用範圍。
 
-**Dirac's "The Evolution of the Physicist's Picture of Nature" (1963):**
-- Single theme: beauty in physics → mathematical elegance as guide
-- "It is more important to have beauty in one's equations than to have them fit experiment"
+**Position B.** 先報主要發現可讓熟悉領域的聽眾快速看見新意，再補證據鏈。若圖軸或不確定度不明，這種安排可能造成誇大印象。
 
-**Engineering implication:** Great talks connect physical intuition to mathematical formalism.
+**Core tension.** 敘事效率和可檢驗性各有用途。Corwin 等人 (2018) 建議依目標和聽眾設計演講。[3] 聽者可自問：「未聽背景前，我能否正確描述圖中的比較？」
 
----
+### DG3 — 物理先驗模型，還是通用資料模型？
 
-## 深入 2：Statistical Rigor in Seminar Evaluation
-**Deep Dive II**
+**Position A.** 將對稱性、守恆律或邊界條件納入模型，可限制假設空間，提升樣本效率和可解釋性。若先驗物理結構不正確，模型也可能系統性偏差。
 
-### The $5\sigma$ Standard in Physics
+**Position B.** 通用模型有機會發現研究者未預期的模式，也較容易跨資料重用。有限資料下，它可能利用混淆變數，外推結果亦不必遵守物理約束。
 
-In particle physics, a "discovery" requires:
-$$p < 3.5 \times 10^{-7} \quad (5\sigma)$$
+**Core tension.** 歸納偏置和探索彈性如何比較？與其抽象地問哪派較佳，不如要求同資料切分的消融結果、守恆量殘差和外推測試。
 
-Why so stringent?
-- Thousands of analysis channels tested
-- Trials factor: if $m$ channels, significance reduced by $\sqrt{m}$
-- Higgs search: 1000+ final states → $5\sigma$ needed for global significance
+## 問題 3：10 個深度問題 (10Q)
 
-**Seminar application:** When a speaker claims "we see evidence at $3\sigma$," ask:
-1. How many channels did you test?
-2. What is the global significance after trials correction?
-3. Has another experiment confirmed this?
+### Q1 — 聽到「準確度提高」先問什麼？
 
-### Statistical Red Flags in Talks
+先確認指標定義、資料切分、基線和測試集數量。分類資料不平衡時，accuracy 可能被多數類主導；應同時查看混淆矩陣或符合任務的其他指標。再問改善是否在獨立資料上成立。單次測試分數不能證明可泛化。
 
-| Red Flag | Question to Ask |
-|----------|----------------|
-| $p = 0.03$ claimed as discovery | How many tests? Is pre-registered? |
-| Error bars not shown | What is the uncertainty? |
-| Model with 20+ parameters | How was model selection done? |
-| Results without uncertainty | Is this a measurement or a guess? |
-| Comparison to theory without experiment | Can both be wrong? |
+**English.** Ask which metric, split, baseline, and test sample size were used. Then ask whether the gain survives an independent dataset or grouped split. The claim becomes meaningful only after its measurement is specified.
 
-### Bayesian vs Frequentist in Q&A
+### Q2 — $3\sigma$ excess 等於發現嗎？
 
-**Speaker uses Bayesian credible interval:**
-- Ask: "What prior did you use? Is the result prior-sensitive?"
-- Ask: "How did you verify posterior? MCMC diagnostics?"
+不等於。先釐清檢定統計量、背景模型、系統誤差和分析選擇是否事前指定。若掃描很多區間，局部顯著度不等同全域顯著度。詢問搜尋空間、試驗因子處理和獨立驗證計畫。$p$ 值應連同生成模型和分析流程理解。[5]
 
-**Speaker uses frequentist confidence interval:**
-- Ask: "What is the coverage probability? Does your interval cover the true value 95% of the time?"
-- Ask: "Have you done a calibration study?"
+**English.** A $3\sigma$ local excess is evidence relative to a model, not automatically a discovery. Ask about the search procedure, systematic uncertainty, and independent confirmation.
 
-**Example — Neutrino mass:**
-- Bayesian 95% CI: $m_\nu < 0.8$ eV (with neutrino oscillation priors)
-- Frequentist limit: $m_\nu < 0.9$ eV (same data)
-- Difference = prior choice matters for upper limits
+### Q3 — 如何以中性方式追問資料洩漏？
 
-**Engineering implication:** Statistical literacy is essential for evaluating any physics claim.
+先描述可能的資訊路徑，例如同一受試者的觀測同時出現在訓練集和測試集。再問切分單位是個體、儀器批次還是時間。可建議以群組切分重跑並比較分數。如此針對分析流程，而非指控研究者。
 
----
+**English.** Name the suspected path by which test information could enter training. Ask how the split was defined and whether a grouped or chronological holdout changes the result.
 
-## 深入 3：Cross-Disciplinary Research Seminars
-**Deep Dive III**
+### Q4 — 為什麼誤差棒必須命名？
 
-### The Emerging Data-Driven Physics Landscape
+標準差描述觀測散布；標準誤描述估計量的抽樣精確度；信賴區間依賴特定程序和假設。三者不同。追問誤差棒代表什麼、樣本量多少、是否含系統誤差，才可解讀兩組差距。
 
-| Domain | Core Physics | Data/Computing Tools |
-|--------|-------------|----------------------|
-| Machine learning for physics | Symmetries, conservation laws | Neural networks, diffeomorphism |
-| Physics-informed ML | PDEs, Lagrangian mechanics | PINNs, HNNs |
-| Data-driven astronomy | Stellar/galactic evolution | Gaia, LSST, JWST |
-| Quantum computing | Many-body physics | Qiskit, Cirq |
-| Climate science | Fluid dynamics, radiation | GCMs, ML emulation |
+**English.** Standard deviation, standard error, and confidence interval answer different questions. Ask for the definition, sample size, and inclusion of systematic terms.
 
-### Key Papers for Each Domain
+### Q5 — 何時能由相關性主張因果？
 
-**Physics-informed neural networks (PINNs):**
-Raissi et al. (2019, *JCP*): Encode physics as soft constraint:
-$$\mathcal{L} = \mathcal{L}_{data} + \lambda \mathcal{L}_{PDE}$$
-Applied to: Schrödinger, Navier-Stokes, Maxwell equations.
+單有相關通常不足以識別因果效應。講者需交代干預或自然實驗、時間順序、混淆控制和識別假設。隨機化也須檢查依從性與外部效度。可問：「哪個替代因果圖也能產生這個關聯？」
 
-**Neural network quantum states (Neural Quench):**
-Carleo & Troyer (2017, *Science*): Variational Monte Carlo with neural network ansatz:
-$$|\psi(\theta)\rangle = \text{NN}(\theta) |\psi_0\rangle$$
-Solving quantum many-body ground state problem.
+**English.** Ask what design identifies the causal contrast and which assumptions support it. Predictive fit by itself does not show that intervening on an input changes the outcome.
 
-**Graph neural networks for particle physics:**
-Battagli et al. (2023): GNN for jet tagging at LHC; achieves $O(1)$ scaling with jet multiplicity.
+### Q6 — 物理限制真的改善神經網路嗎？
 
-### Transfer Learning Between Domains
+需要與無限制基線比較，且保持資料切分、調參預算及計算資源相同。檢查守恆量殘差、外推區域誤差和消融結果。若只報訓練損失下降，不能證明獨立預測改善。
 
-**Core principle:** Physical symmetries (translation, rotation, parity) can be encoded as architectural biases:
-$$u(\mathbf{x}) \to u(R\mathbf{x} + t) \implies \text{Equivariant layers}$$
+**English.** Request a controlled ablation and diagnostics tied to the claimed law. Compare held-out prediction and physical residuals, not only training loss.
 
-**Example — SE(3) transformer for molecules:**
-$$f_{rot}(T \cdot x) = T \cdot f(x), \quad \forall T \in SO(3)$$
+### Q7 — 兩項實驗互相矛盾，從哪裡開始？
 
-Applied to: protein folding (AlphaFold), molecular dynamics, crystallography.
+先把數值轉成相同物理量、單位、能區或樣本母體，再比較校準、選取條件和共同系統誤差。獨立近似高斯時可算 $z=(x_1-x_2)/\sqrt{\sigma_1^2+\sigma_2^2}$。若共享校準，須納入共變異數。
 
-**Engineering implication:** The most impactful research sits at domain intersections.
+**English.** Put estimates on the same scale and compare uncertainty and shared systematics. State the independence assumption before combining errors.
 
----
+### Q8 — 如何觀察演講是否照顧多元背景？
 
-## 深入 4：Research Communication for Physicists
-**Deep Dive IV**
+檢查術語是否定義、圖軸是否解釋、核心訊息是否清楚，以及問答是否容納澄清問題。Corwin 等人 (2018) 把學習、包容和回饋列為科學報告的設計目標。[3]
 
-### The 3-Act Structure for Physics Presentations
+**English.** Look for signposting, legible figures, defined terms, and a Q&A format that welcomes clarification. Inclusion can be assessed through design and interaction.
 
-**Act 1: The Setup (30%)**
-- Hook: A compelling question or surprising fact
-- Context: What does the audience already know?
-- Gap: What is missing from current knowledge?
+### Q9 — 「可重現」究竟指什麼？
 
-**Act 2: The Journey (50%)**
-- Method: What did you do and why?
-- Results: Show the data — let the numbers speak
-- Interpretation: What do these results mean?
+可能指重跑同一程式、用新樣本複製結果，或由不同分析者得到相同推論。先界定是哪一種，再確認資料、程式、執行環境、隨機種子和分析決策是否記錄。Goodman、Fanelli 與 Ioannidis (2016) 指出重現性術語有不同定義。[6]
 
-**Act 3: The Resolution (20%)**
-- Implications: How does this change our understanding?
-- Future: What comes next?
-- Call to action: How can the audience help/contribute?
+**English.** Define the target as computational reproducibility, replication with new data, or inferential reproducibility. Then ask which materials and decisions are available to support it. [6]
 
-### The Feynman Technique for Q&A
+### Q10 — 如何把研討會轉成下一步？
 
-When asked a difficult question in Q&A:
+寫下一個連結自身研究的問題，指定一項可完成的行動，例如重讀方法、在公開資料上測試基線，或確認邊界條件。寫清楚來源和驗證標準。收集名片或術語並不等同研究計畫。
 
-1. **Restate the question** — confirms understanding
-2. **State what you know** — demonstrate knowledge
-3. **State what you don't know** — intellectual honesty
-4. **Offer a path forward** — "That's a great question I haven't fully considered, but here's my initial thinking..."
+**English.** Turn interest into a bounded action with a source, a test, and a completion condition. A useful next step could be a replication, method comparison, or precise technical question.
 
-**Example:**
-> Q: "How does your model handle boundary conditions?"
-> A: "Great question. Our current model assumes periodic boundaries, which limits us to studying bulk properties. We chose this to isolate the effect we're studying, but extending to realistic boundaries is a key next step that we're actively working on."
+## 五個深度探討 (5DD)
 
-### Elevator Pitch Formula
+### Deep Dive 1 — 觀測、模型與解釋要分層
 
-$$30\ seconds = 75\ words = 1\ message$$
+**中文。** 聽到「新模型證明材料發生相變」，可分三層記錄：直接觀測量、把觀測連到相變的模型、以及對機制的解釋。若只看到電阻下降，仍需排除接觸電阻或其他相。這種分層讓提問聚焦在哪項額外觀測能區分替代理論。
 
-Template:
-1. What do you study? (10 words)
-2. What is the problem? (15 words)
-3. What did you find? (20 words)
-4. Why does it matter? (15 words)
-5. What do you want? (15 words)
+**English.** Separate observation, measurement model, and mechanistic interpretation. A resistivity drop is an observation; identifying a phase transition requires a model and competing explanations. Ask which additional observable would discriminate between them.
 
-**Physics example:**
-> "I study stellar evolution using Gaia satellite data. We're trying to understand how binary star interactions affect white dwarf masses. We found a 15% correction to the mass-radius relation that affects supernova predictions. This matters for precision cosmology. I'm looking for collaborators in binary star theory."
+### Deep Dive 2 — 多重比較和選擇效應
 
-**Engineering implication:** Communication is a skill that, like physics, improves with deliberate practice.
+**中文。** 若在許多頻率或時間窗尋找峰值，最顯眼的局部結果會受搜尋程序影響。不可用猜測的檢定數量乘上一個簡單修正，假裝完成全域推論。應問搜尋範圍如何定義、是否用模擬估算全域虛警率、分析流程是否事前固定。依觀察到的 $p$ 值挑選報告結果會扭曲解讀。[5]
 
----
+**English.** The search process is part of the statistical model. Ask how many hypotheses and analysis choices were explored and how global error was calibrated. Simulation or a preregistered design may be more informative than an improvised correction.
 
-## 深入 5：Professional Development Through Seminars
-**Deep Dive V**
+### Deep Dive 3 — 驗證切分應反映使用情境
 
-### Building a Research Identity
+**中文。** 物理資料常有群聚、時間相關或儀器批次效應。隨機切分可能讓訓練和測試共享背景。若目標是預測下一次實驗，時間切分較合適；若目標是新儀器，應保留完整儀器批次作測試。未說明使用情境時，「泛化」沒有明確定義。
 
-**The 3-level model (Gee 2000):**
-1. **Level 1 — "Fidelity":** Master established knowledge (pass exams, reproduce results)
-2. **Level 2 — "Achievement":** Contribute new knowledge (original research)
-3. **Level 3 — "Innovation":** Change the field (paradigm shift)
+**English.** A validation split should imitate intended use. Random splitting tests interpolation among similar observations; holding out a run or instrument tests transfer. State the independence unit and deployment target before comparing model scores.
 
-Seminars accelerate movement through all three levels:
-- Attending: builds Level 1 knowledge
-- Presenting: practices Level 2 communication
-- Networking: exposes Level 3 opportunities
+### Deep Dive 4 — 圖表要讓主張可檢驗
 
-### The Citation Network of Your Career
+**中文。** 讀者應能辨認座標軸、單位、尺度、樣本數、誤差定義及比較條件。對數軸或截斷縱軸應說明。問答可請講者指出最支持結論的資料區域，以及不確定度最大的區域。這有助辨認差異是否主要由視覺尺度放大。
 
-**Citation metrics (Hirsch 2005):**
-$$h = \max\{h : \sum_{i=1}^h C_i \geq h^2\}$$
+**English.** A figure should expose the comparison, not decorate the claim. Read axes, units, scale, sample count, and uncertainty before interpreting a trend. Ask which region is diagnostic and which is least constrained.
 
-| h-range | Career stage | Goal at this stage |
-|---------|-------------|-------------------|
-| 0–5 | Early MSc | Publish first paper |
-| 5–15 | Late MSc / early PhD | Establish niche |
-| 15–40 | Postdoc | Build reputation |
-| 40–100 | Senior academic | Field leader |
-| 100+ | Nobel tier | Paradigm creator |
+### Deep Dive 5 — 尊重提問仍可提出尖銳檢驗
 
-**Building your citation network:**
-1. Co-authorship (highest signal — mutual investment)
-2. Citation (acknowledgment of influence)
-3. Conference Q&A (personal contact)
-4. Twitter/academic social media (emerging)
+**中文。** 先用一句話重述主張，再指出關心的假設，最後只問一個可回答問題。例如：「我理解此結果依賴週期邊界條件；若改成開放邊界，您預期哪個觀測量最先改變？」這比連問數題更可能得到可檢查的回覆。科學報告設計能改善回饋品質。[3]
 
-### Seminar as Career Planning Tool
+**English.** Respectful wording does not weaken a technical challenge. Restate the claim, name the assumption, and ask one answerable question. The speaker can then respond to evidence rather than defend their intentions.
 
-**Attend seminars in fields you're considering:**
-- Astrophysics: Are you excited by 10-year timescales?
-- Condensed matter: Does lab work suit you?
-- Data science: Are you comfortable with uncertainty?
-- Finance: Is quantitative modeling interesting?
+## 問題 4：10 個 worked solutions (10SL)
 
-**Questions to ask after each seminar:**
-1. What would it take for me to do research like this?
-2. What are the career paths from this field?
-3. What do people in this field love/hate about their work?
-4. How would my skills transfer here?
+所有數值均為教學用練習資料，不代表 HKUST 課程規則或實際演講結果。每段程式可獨立以 `python3` 執行，只使用標準函式庫。
 
-**Engineering implication:** Every seminar is a career exploration opportunity.
+### 1. Solution — 標準化估計
 
----
+1. 計算標準化估計並限定其解釋。
+2. 先確認標準誤與估計值屬同一參數及同一模型。
+3. 再說明標準化結果不能替代模型檢查。
 
-## 自測 1：Seminar Evaluation
-**Evaluate the following claim from a seminar: "We observe a 3σ excess in our data, consistent with a dark matter signal."**
+**Prompt.** 偏差估計 $2.4$、標準誤 $0.8$，計算 $z$ 並解釋限制。
 
-**Answer:**
-**Ask these critical questions:**
-1. **"How many analysis channels did you test?"** (Trials factor — if 100 channels, $3\sigma$ local → < 2σ global)
-2. **"What is the look-elsewhere effect correction?"** (How much did you penalize for multiple testing?)
-3. **"What are the dominant systematic uncertainties?"** (Background modeling? Detector effects?)
-4. **"Has another experiment confirmed or contradicted this?"** (Independent verification required)
-5. **"What is the physical model you're claiming? Is there an alternative astrophysical explanation?"** (Pulsars? Cosmic rays?)
-6. **"Where is the data and analysis code?"** (Reproducibility = credibility)
+**Worked answer.** $z=2.4/0.8=3.0$。這不自動代表發現；還要檢查抽樣分布、模型和分析選擇。
 
-**Statistical context:** $3\sigma$ in particle physics is "evidence" but not "discovery." Discovery requires $5\sigma$ ($p < 3.5 \times 10^{-7}$). In astrophysics, the standard is similar.
-
-**Engineering implication:** A critical questioner protects the integrity of scientific discourse.
-
----
-
-## 自測 2：Asking the Right Question
-**What is the difference between a good and a great question in Q&A?**
-
-**Answer:**
-| Question Type | Example | Impact |
-|----------------|---------|--------|
-| **Clarifying** | "What was your control group?" | Shows you followed the talk |
-| **Probing** | "How does your model handle selection effects?" | Shows critical thinking |
-| **Extending** | "Could this method apply to X?" | Shows intellectual reach |
-| **Challenging** | "If you exclude the outlier data points, does the result hold?" | Shows statistical rigor |
-| **Synthesizing** | "How does this change the consensus picture?" | Shows big-picture thinking |
-
-**Great question characteristics:**
-1. Specific (references figure, section, equation)
-2. Answerable (could actually be answered)
-3. Charitable (assumes good faith unless evidence otherwise)
-4. Constructive (advances discourse)
-
-**Physics example:**
-> "In your Figure 3, the error bars appear asymmetric. Can you explain whether this reflects physical asymmetry in the process or systematic uncertainty in the measurement? And does your conclusion change if you use the symmetric error approximation?"
-
-**Engineering implication:** Great questions accelerate collective understanding.
-
----
-
-## 自測 3：Statistical Rigor in Q&A
-**Speaker presents a neural network model that achieves 95% accuracy on test set. What do you ask?**
-
-**Answer:**
-1. **"What is the test set size and how was it split?"** (Avoid overfitting; typical 80/20 train/test)
-2. **"How did you avoid data leakage between train and test?"** (Time series: don't use future data to predict past)
-3. **"What is the baseline? Random guessing?"** (For 10-class problem, 10% is random)
-4. **"Have you done cross-validation?"** (K-fold to check robustness)
-5. **"What are the 5% failures? Are they physically meaningful?"** (Pattern in failures may reveal physics)
-6. **"Is this a physics-informed model or pure black box?"** (Physical constraints improve extrapolation)
-7. **"How does it extrapolate beyond the training distribution?"** (Critical for scientific application)
-
-**Physics context:** 95% accuracy in stellar classification means 5% misclassification — is this acceptable for scientific inference? What is the cost of a wrong classification?
-
-**Engineering implication:** Accuracy alone is insufficient; robustness, interpretability, and physical validity matter.
-
----
-
-## 自測 4：Cross-Disciplinary Communication
-**How do you ask a productive question when the talk combines ML + physics and you only know one field?**
-
-**Answer:**
-**Step 1: Identify what you DO understand**
-- If physics background: focus on physical interpretation of ML outputs
-- If ML background: focus on whether the physics constraint is correctly encoded
-
-**Step 2: Ask from your expertise**
-- ML person to physics talk: "How did you encode the conservation laws? What happens if the network violates them?"
-- Physics person to ML talk: "What physical assumption drives this result? What if that assumption is wrong?"
-
-**Step 3: Ask for clarification from non-expertise**
-- "Can you explain in physical terms what the network has learned?"
-- "What would you expect the ML to do if the physics changed?"
-
-**Physics + ML example:**
-Speaker: "We trained a GNN to predict molecular energies."
-Your question: "How does the network handle molecules with composition outside the training set? Does it extrapolate physically (e.g., energy increases with electron count) or does it fail?"
-
-**Engineering implication:** Cross-disciplinary questions advance fields precisely because they come from outside the paradigm.
-
----
-
-## 自測 5：Constructive Criticism in Q&A
-**A speaker claims a result that conflicts with a paper published last year. How do you ask about this?**
-
-**Answer:**
-**Option 1 (Direct but collaborative):**
-> "I noticed your result disagrees with Paper X (2023). They found $A = 10.3 \pm 0.2$ while you find $A = 11.1 \pm 0.3$. Can you explain the key differences in methodology that account for this discrepancy? I think understanding this would help the audience appreciate both results."
-
-**Option 2 (Through the chair):**
-> "The speaker's result differs from prior work. Perhaps the speaker could address this in the discussion?"
-
-**Why Option 1 is better:**
-- Directly addresses the conflict
-- Shows you know the literature
-- Invites collaboration rather than confrontation
-- Helps the whole audience understand the discrepancy
-
-**Key principle:** Challenge the result, not the person. Science advances through disagreement, but tone matters.
-
-**Engineering implication:** Professional discourse accelerates scientific progress.
-
----
-
-## 自測 6：Presenting Uncertainty
-**How do you decide what uncertainty to show in a physics presentation?**
-
-**Answer:**
-**Rule 1: Show total uncertainty (stat + sys combined)**
-$$u_{total} = \sqrt{u_{stat}^2 + u_{sys}^2}$$
-
-Unless the two are comparable in size, in which case report both separately.
-
-**Rule 2: Show confidence intervals, not just central values**
-$$x = 10.3 \pm 0.2\ (\text{stat}) \pm 0.1\ (\text{sys})$$
-
-**Rule 3: Use meaningful precision**
-- $10.3 \pm 0.2$ has meaningful precision
-- $10.300 \pm 0.200$ is misleading precision
-- $\Delta x / x < 2\%$ means report to 1% precision
-
-**Rule 4: Compare to prior measurements**
-If previous result: $10.0 \pm 0.3$
-Your result: $10.3 \pm 0.2$
-Tension: $|10.3 - 10.0| / \sqrt{0.2^2 + 0.3^2} = 0.3/0.36 = 0.83\sigma$ → not significant tension
-
-**Engineering implication:** Transparent uncertainty reporting builds credibility.
-
----
-
-## 自測 7：Networking at Seminars
-**You want to follow up with a speaker whose work is closely related to yours. What do you do?**
-
-**Answer:**
-**Before leaving the seminar:**
-1. Write down the one thing you found most interesting
-2. Note one question you would ask if you had more time
-3. Get their email or find them on Google Scholar/LinkedIn
-
-**Email template (send within 24-48h):**
-> Subject: Follow-up from your seminar on [topic]
->
-> Dear Dr. [Name],
->
-> I attended your seminar today on [topic] and found your approach to [specific aspect] particularly interesting. I'm working on [your work] and noticed that [connection].
->
-> Would you have time for a 30-minute chat? I'm particularly curious about [specific question].
->
-> I can share my preliminary results if that would be helpful context.
->
-> Best regards,
-> [Your name]
-> [University/Institution]
-> [Link to your work/arXiv profile]
-
-**Key principles:**
-1. Reference something specific from their talk (shows you were listening)
-2. Offer value (your preliminary results)
-3. Be specific about what you want (30-min chat, not vague "collaboration")
-4. Keep it short (150 words max)
-
-**Engineering implication:** Networking is a skill; the seminar is a gold mine of potential connections.
-
----
-
-## 自測 8：Asking About Reproducibility
-**Speaker shows results from a complex pipeline (data → model → inference). How do you question reproducibility?**
-
-**Answer:**
-**Ask these questions:**
-1. **"Is the code publicly available?"** (GitHub, MIT license)
-2. **"Is the data publicly available?"** (Zenodo DOI)
-3. **"Is the analysis pipeline version-controlled?"** (Git commit hash)
-4. **"Have you done any reproducibility checks?"** (Can someone else reproduce with your code + data?)
-5. **"What are the key assumptions that could change results?"** (Sensitivity analysis)
-
-**For physics specifically:**
-6. **"What is the baseline? What would a null model predict?"**
-7. **"If the data changed by ±1σ, would the conclusion change?"**
-
-**Evidence:** Stodden et al. (2016, *Science*): Only ~20% of published computational papers have reproducible code.
-
-**Engineering implication:** Reproducibility is the foundation of cumulative science.
-
----
-
-## 自測 9：Cross-Checking with Theory
-**Speaker presents an experimental result that differs from theoretical prediction by 2σ. What do you ask?**
-
-**Answer:**
-**Question 1 (Theory side):**
-> "What is the theoretical uncertainty? Is the prediction from first principles or does it use fitted parameters?"
-
-**Question 2 (Experiment side):**
-> "Have you considered all systematic uncertainties? Can you show the breakdown between statistical and systematic?"
-
-**Question 3 (Both sides):**
-> "What would need to change — in theory or experiment — to resolve the discrepancy?"
-
-**Physics context:** 2σ tension is common (5% of measurements should disagree by 2σ by chance)
-- "5σ to announce, 2σ to be excited" — typical particle physics wisdom
-- But persistent 2σ tensions (like Hubble tension $H_0$) drive entire subfields
-
-**Constructive framing:**
-> "This tension is exciting if it's real. What would it take to confirm or rule it out? Is there a follow-up experiment that could resolve this?"
-
-**Engineering implication:** 2σ tensions are opportunities, not failures.
-
----
-
-## 自測 10：Seminars for Career Planning
-**How do you use seminars to evaluate whether a field is right for you?**
-
-**Answer:**
-**Attend 5 seminars in a potential field and ask:**
-
-| Question | Good Sign | Red Flag |
-|----------|----------|---------|
-| Do I understand most of the talk? | I could learn the prerequisites | Completely lost |
-| Am I excited about the questions? | "What if we tried X?" | "Who cares?" |
-| Do I like the culture? | Open collaboration | Competitive/secretive |
-| What does career progression look like? | Clear path visible | Uncertain |
-| Do I respect the people? | Admirable scientists | Red flags |
-
-**Specific questions to ask speakers:**
-1. "What's a typical week like in this field?"
-2. "What do you find most challenging?"
-3. "What would you tell your younger self?"
-4. "Where do you see the field in 10 years?"
-
-**Physics career data:**
-- Academia: ~15% of PhDs become professors
-- Industry: ~60% of physics PhDs work in industry (AIP data 2024)
-- Salary: median physics PhD industry salary $120K–$180K (levels.fyi 2024)
-
-**Engineering implication:** Seminars are intelligence-gathering for career decisions.
-
----
-
-## 📊 Diagram 1: Seminar Skills Map
-```mermaid
-mindmap
-  root((Seminar Skills))
-    Critical Analysis
-      Statistical rigor
-      Method evaluation
-      Reproducibility check
-    Q&A Mastery
-      Question types
-      Feynman technique
-      Intellectual humility
-    Cross-Disciplinary
-      ML + Physics
-      Data + Theory
-      Transfer learning
-    Professional Dev
-      Research identity
-      Citation network
-      Career exploration
-    Communication
-      3-act structure
-      Uncertainty reporting
-      Elevator pitch
+```python
+estimate, se = 2.4, 0.8
+print(f"z = {estimate / se:.1f}")
 ```
 
-## 📊 Diagram 2: Statistical Evaluation
+### 2. Solution — RMSE 相對改善
+
+2. 比較新模型與基線 RMSE。
+4. 確認 RMSE 以相同目標變數單位計算。
+5. 把相對改善限定於本次測試切分。
+
+**Prompt.** 基線 RMSE 0.20，新模型 0.16，計算相對改善。
+
+**Worked answer.** $(0.20-0.16)/0.20=20\%$。結論只適用指定測試資料；公平比較要固定切分和調參預算。
+
+```python
+baseline, model = 0.20, 0.16
+print(f"improvement = {(baseline-model)/baseline:.0%}")
+```
+
+### 3. Solution — 均值標準誤
+
+3. 計算樣本平均的標準誤。
+6. 確認 n 指互相獨立的觀測次數。
+7. 若有群聚或序列相關，改用相應標準誤。
+
+**Prompt.** 25 次獨立量測的樣本標準差為 2.0，求標準誤。
+
+**Worked answer.** $SE=s/\sqrt n=2/5=0.4$。若觀測有時間相關，獨立假設不成立，需採相應模型。
+
+```python
+import math
+s, n = 2.0, 25
+print(f"SE = {s/math.sqrt(n):.2f}")
+```
+
+### 4. Solution — 獨立估計的差
+
+4. 合併獨立估計的不確定度。
+8. 先確認兩估計的單位和目標參數一致。
+9. 只在獨立近似下使用平方和合併誤差。
+
+**Prompt.** $4.2\pm0.3$ 與 $3.6\pm0.4$，計算差值的標準化量。
+
+**Worked answer.** 差值 $0.6$，合併標準誤 $0.5$，所以 $z=1.2$。若兩估計共享校準，須加入共變異數。
+
+```python
+import math
+x1,s1,x2,s2 = 4.2,0.3,3.6,0.4
+print((x1-x2)/math.sqrt(s1**2+s2**2))
+```
+
+### 5. Solution — 線性校準
+
+5. 由校準資料求斜率和截距。
+10. 先計算各資料點相對平均值的離差。
+11. 將斜率與截距代回三個校準點驗算。
+
+**Prompt.** 校準點 $(0,1),(1,3),(2,5)$，求 $y=ax+b$。
+
+**Worked answer.** 點落在 $y=2x+1$，斜率為 2、截距為 1。實際校準還需估計量測誤差與模型偏差。
+
+```python
+x,y=[0,1,2],[1,3,5]
+xm,ym=sum(x)/3,sum(y)/3
+a=sum((u-xm)*(v-ym) for u,v in zip(x,y))/sum((u-xm)**2 for u in x)
+print(a,ym-a*xm)
+```
+
+### 6. Solution — 比例誤差傳播
+
+6. 傳播比例計算中的量測誤差。
+12. 檢查乘數 a 的量綱和正負號。
+13. 將 a 自身的不確定度列為另一個誤差來源。
+
+**Prompt.** $x=1.50\pm0.05$ m，$y=2.0x$，求 $y$ 和 $x$ 傳入的誤差。
+
+**Worked answer.** $y=3.00$ m，$\sigma_y=0.10$ m。比例因子的校準誤差尚未納入。
+
+```python
+x,sx,a=1.50,0.05,2.0
+print(f"y={a*x:.2f} m; sigma={abs(a)*sx:.2f} m")
+```
+
+### 7. Solution — 樣本標準差與標準誤
+
+7. 區分樣本標準差與均值標準誤。
+14. 用 n−1 作樣本變異數的分母。
+15. 均值標準誤再除以樣本數平方根。
+
+**Prompt.** 數據 $[2,4,6]$，求平均、樣本標準差和均值標準誤。
+
+**Worked answer.** 平均 4，樣本標準差 2，標準誤約 1.155。報告需說明誤差棒是哪一種。
+
+```python
+import math
+x=[2.,4.,6.]; m=sum(x)/len(x)
+s=math.sqrt(sum((v-m)**2 for v in x)/(len(x)-1))
+print(m,s,s/math.sqrt(len(x)))
+```
+
+### 8. Solution — 基率與陽性預測值
+
+8. 用 Bayes 定理計算陽性預測值。
+16. 先列出陽性事件的先驗機率。
+17. 再分別計算真陽性和假陽性的聯合機率。
+
+**Prompt.** 假設先驗率 1%、靈敏度 90%、特異度 95%，求陽性後機率。
+
+**Worked answer.** $0.9(0.01)/[0.9(0.01)+0.05(0.99)]\approx15.38\%$。這是教學假設，非實際物理實驗資料。
+
+```python
+p,sens,spec=0.01,0.90,0.95
+post=sens*p/(sens*p+(1-spec)*(1-p))
+print(f"P(H|+) = {post:.2%}")
+```
+
+### 9. Solution — 殘差均方根
+
+9. 由殘差求均方根誤差。
+18. 逐筆計算觀測值與預測值的殘差。
+19. 先平方再平均，最後取平方根。
+
+**Prompt.** 觀測 $[1.0,2.1,2.9]$，預測 $[1.2,1.9,3.1]$，求 RMSE。
+
+**Worked answer.** 殘差為 $[-0.2,0.2,-0.2]$，RMSE 為 0.20。應再檢查殘差是否有結構。
+
+```python
+import math
+obs,pred=[1.,2.1,2.9],[1.2,1.9,3.1]
+r=math.sqrt(sum((a-b)**2 for a,b in zip(obs,pred))/len(obs))
+print(f"RMSE={r:.2f}")
+```
+
+### 10. Solution — 小樣本模型比較
+
+10. 以小樣本比較兩模型平均誤差。
+20. 確認兩模型在相同觀測上配對比較。
+21. 另以更多獨立測試資料估計差異的不確定度。
+
+**Prompt.** A 誤差 $[0.10,0.20,0.30]$，B 誤差 $[0.20,0.25,0.35]$，計算平均差。
+
+**Worked answer.** A 平均 0.20，B 約 0.267，B 高約 0.067。三筆資料不足以推論普遍優越，也未量化抽樣不確定性。
+
+```python
+A,B=[.10,.20,.30],[.20,.25,.35]
+ma,mb=sum(A)/len(A),sum(B)/len(B)
+print(f"A={ma:.3f}, B={mb:.3f}, B-A={mb-ma:.3f}")
+```
+
+## 問題 5：五個課程專屬 Mermaid 圖 (5MR)
+
+### 圖 1 — 研討會主張的證據路徑
+
 ```mermaid
 graph TD
-    A[Claim: "Discovery at 3σ"] --> B{Trials corrected?}
-    B -->|No| C[Red flag: look-elsewhere effect]
-    B -->|Yes| D{Systematic errors?}
-    D -->|Unquantified| E[Red flag: credibility issue]
-    D -->|Quantified| F{Global significance?}
-    F -->|< 5σ| G[Evidence, not discovery]
-    F -->|> 5σ| H[Discovery claim justified]
-    G --> I[Ask: what would confirm?]
-    H --> I
+    A[研究問題] --> B[測量量與 SI 單位]
+    B --> C[樣本與資料]
+    C --> D[模型假設]
+    D --> E[估計量與不確定度]
+    E --> F[物理解釋]
+    F --> G[後續可檢驗測試]
+    D --> H[替代模型檢查]
+    H --> E
 ```
 
-## 📊 Diagram 3: Cross-Disciplinary Bridge
-```mermaid
-graph LR
-    A[Physics Knowledge] -->|Symmetries| C[ML Architecture]
-    A -->|Conservation laws| C
-    C -->|Equivariant NNs| D[Better predictions]
-    B[ML Tools] -->|Pattern recognition| C
-    B -->|Optimization| D
-    D --> E[Science advancement]
-```
+### 圖 2 — 從聽講到提問的分析流程
 
-## 📊 Diagram 4: Career Development Through Seminars
 ```mermaid
-graph TD
-    A[Attend Seminars] --> B[Understand field]
-    B --> C[Ask questions]
-    C --> D[Build reputation]
-    D --> E[Network growth]
-    E --> F[Collaborations]
-    F --> G[Career opportunities]
-    A --> H[Present research]
-    H --> I[Practice communication]
-    I --> D
-```
-
-## 📊 Diagram 5: Q&A Strategy
-```mermaid
-graph TD
-    A[Question asked] --> B{Understand?}
-    B -->|No| C[Ask clarification]
-    B -->|Yes| D{Know answer?}
-    D -->|Yes| E[Give answer + evidence]
-    D -->|Partially| F[Say what you know + what you don't]
-    C --> G[Thank questioner]
-    E --> G
+flowchart LR
+    A[記下主張] --> B[定位圖表與單位]
+    B --> C{假設清楚嗎}
+    C -->|否| D[詢問模型或校準]
+    C -->|是| E{誤差來源清楚嗎}
+    E -->|否| F[詢問不確定度]
+    E -->|是| G[整理一個可回答問題]
+    D --> G
     F --> G
-    G --> H[Connect to broader context]
+    G --> H[記錄答覆與下一步]
 ```
 
----
+### 圖 3 — 學生參與研討會的狀態轉換
 
-## 深度總結 Deep Insights Summary
+```mermaid
+stateDiagram-v2
+    [*] --> 預習
+    預習 --> 聆聽: 帶入研究問題
+    聆聽 --> 記錄: 主張和證據
+    記錄 --> 提問準備: 核對單位與假設
+    提問準備 --> 討論: 提出一個問題
+    討論 --> 反思: 整理回饋
+    聆聽 --> 反思: 記錄未解問題
+    反思 --> 後續測試: 寫下驗證步驟
+    後續測試 --> [*]
+```
 
-1. **Seminars are compressed epistemic encounters** — a 45-minute talk compresses months of work; extracting the essential requires active listening and critical evaluation. (Knorr-Cetina 1999)
+### 圖 4 — 跨領域研討會的角色與責任
 
-2. **Q&A is where real science happens** — the ability to ask probing, specific, constructive questions distinguishes expert physicists; the Feynman technique provides a framework. (Merton 1942)
+```mermaid
+classDiagram
+    class Speaker {
+      +state_claim()
+      +show_method()
+      +report_uncertainty()
+    }
+    class PhysicsAudience {
+      +check_units()
+      +check_conservation()
+      +ask_boundary_question()
+    }
+    class DataAudience {
+      +check_split()
+      +check_baseline()
+      +check_metric()
+    }
+    class Chair {
+      +manage_time()
+      +invite_clarification()
+    }
+    Speaker --> PhysicsAudience : explains physical model
+    Speaker --> DataAudience : shares analysis
+    PhysicsAudience --> Speaker : tests physical inference
+    DataAudience --> Speaker : tests predictive claim
+    Chair --> Speaker : allocates response time
+```
 
-3. **Statistical literacy is non-negotiable for modern physics** — understanding $5\sigma$ discovery thresholds, trials factors, Bayesian vs frequentist interpretations, and uncertainty reporting is essential. (Ioannidis 2005)
+### 圖 5 — 問答中的證據互動
 
-4. **Cross-disciplinary seminars (ML + physics) are the frontier** — the most impactful research combines domain knowledge with computational/statistical tools; ask questions from your expertise. (Raissi et al. 2019)
+```mermaid
+sequenceDiagram
+    participant S as Speaker
+    participant A as Audience
+    participant C as Chair
+    S->>A: State question, units, and dataset
+    S->>A: Show model and uncertainty
+    A->>A: Compare claim with evidence
+    A->>C: Request clarification
+    C->>S: Invite a concise response
+    S->>A: Explain assumption or limitation
+    A->>S: Ask a testable follow-up
+    S->>A: Identify next measurement or analysis
+```
 
-5. **Seminars are career planning tools** — attending seminars in potential fields, asking speakers about their experience, and networking actively accelerates professional development. (Lave & Wenger 1991)
+## References
 
----
-
-**自學建議**
-- 必讀: Anson & Poole "Scientific and Technical Presentation" (2020); Tufte "The Visual Display of Quantitative Information" (1983)
-- 配對: MSPY 5110 (Data Analysis for Physics); MSDM 5001 (Computational Tools); PHYS 2080 (Physics Seminar I)
-- 工具: Zotero, Git, Overleaf, arXiv, ResearchGate, LinkedIn
-- 產出: Attend 10 seminars this semester; submit written evaluations (critical analysis + statistical check) to a private GitHub repo; give one practice seminar to your research group
-
-**References**
-- Knorr-Cetina, K. (1999). *Epistemic Cultures*. Harvard University Press.
-- Merton, R.K. (1942). "The Sociology of Science." *Isis*, 34(4), 331–335.
-- Nosek, B.A. et al. (2015). "Promoting open research and data." *Science*, 347(6222), 1082–1083.
-- Raissi, M., Perdikaris, P., & Karniadakis, G.E. (2019). "Physics-informed neural networks." *JCP*, 378, 686–707.
-- Lave, J. & Wenger, E. (1991). *Situated Learning*. Cambridge University Press.
-- Hirsch, J.E. (2005). "An index to quantify an individual's scientific research output." *PNAS*, 102(46), 16569–16572.
+[1]: https://researchportal.hkust.edu.hk/en/courses/2025-26-fall-msdm6771-data-driven-modeling-seminars-and-tutorials/ "HKUST 2025–26 Fall MSDM 6771 course description"
+[2]: https://researchportal.hkust.edu.hk/en/courses/2025-26-fall-mspy6771-msc-physics-seminars-and-tutorials/ "HKUST 2025–26 Fall MSPY 6771 course description"
+[3]: https://pmc.ncbi.nlm.nih.gov/articles/PMC6007782/ "Corwin, Prunuske, and Seidel, Scientific Presenting, 2018"
+[4]: https://press.uchicago.edu/ucp/books/book/chicago/S/bo28451078.html "Merton, The Sociology of Science, 1973"
+[5]: https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/ "Greenland et al., Statistical Tests, P Values, Confidence Intervals, and Power, 2016"
+[6]: https://pmc.ncbi.nlm.nih.gov/articles/PMC4815467/ "Goodman, Fanelli, and Ioannidis, What Does Research Reproducibility Mean, 2016"
+[7]: https://msdm.hkust.edu.hk/curriculum "HKUST MSc Data-Driven Modeling curriculum"

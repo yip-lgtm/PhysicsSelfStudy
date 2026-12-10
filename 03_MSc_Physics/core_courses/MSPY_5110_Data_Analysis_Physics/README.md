@@ -1,746 +1,329 @@
 # MSPY 5110 — Data Analysis for Physics
-> **HKUST MSPY_5110_Data_Analysis_Physics | MSc Physics | Statistical Inference, Fitting, Bayesian Methods**  
-> **Bilingual 深度自學檔案 · 中英對照**
 
----
+> **HKUST MSc Physics · 3 credits · Statistical analysis of physics experiments**
+> **中英雙語自學指南 | Bilingual study guide**
 
-## 問題 1：5 個核心心智模型
-**What are the 5 core mental models every expert shares?**
+HKUST describes MSPY 5110 as an introduction to statistical data analysis applied to physics experiments. Its published topics include probability distributions, Monte Carlo simulation, parameter estimation and hypothesis testing. The stated learning outcomes are to analyse experimental data, estimate statistical uncertainty, predict experimental results with Monte Carlo techniques, test hypotheses and estimate parameters. The course listing specifies undergraduate mathematics, linear algebra and calculus as background; particle physics or quantum mechanics is advantageous. This guide develops those stated themes without claiming to reproduce an instructor's weekly syllabus. [1] [2]
 
-1. **Probability as the language of uncertainty** — distributions, moments, CLT; Gaussian $\mathcal{N}(\mu,\sigma^2)$ as universal attractor (Gauss 1809, *Theoria Motus*)
-2. **χ² minimization = maximum likelihood for Gaussian data** — $\chi^2 = \sum (y_i - f(x_i;\theta))^2/\sigma_i^2$, minimized at MLE (Cowan 1998, *Statistical Data Analysis*)
-3. **Uncertainty propagation via error matrix** — $\text{Cov}(f) \approx J \cdot \Sigma \cdot J^T$ where $J_{ij} = \partial f_i/\partial x_j$ (Taylor 1997, *An Introduction to Error Analysis*)
-4. **Bayes' theorem updates beliefs with data** — $p(\theta|D) = \mathcal{L}(D|\theta)\pi(\theta)/\int\mathcal{L}(D|\theta')\pi(\theta')d\theta'$ (Bayes 1763; Jeffreys 1939)
-5. **Fourier transform reveals hidden frequencies** — $\tilde{f}(k) = \int_{-\infty}^\infty f(x)e^{-ikx}dx$, power spectrum $S(\omega) = |\tilde{f}(\omega)|^2$ (FFT: Cooley-Tukey 1965)
+## Learning outcomes and study route
 
----
+After working through this guide, a learner should be able to define an observation model, select a likelihood for measured data, estimate parameters with uncertainty, check goodness of fit, simulate a predicted distribution, and explain what a reported interval means. These outcomes unpack the official course description into verifiable skills. [1]
 
-## 問題 2：3 個根本分歧
-**Where do experts fundamentally disagree?**
+Begin with the measurement process. Define what is observed and what remains latent, state the probability model, estimate or infer its parameters, check residuals and assumptions, and report the result with units and uncertainty. Apply the same sequence to a detector count, a calibration curve and repeated measurements. The modelling choice changes with the data-generating mechanism.
 
-1. **Frequentist vs Bayesian** — confidence interval vs credible interval
-   - Frequentist: $P(\theta \in \text{CI}) = 95\%$ means 95% of CIs from repeated experiments contain $\theta$. No probability for fixed $\theta$. (Neyman-Pearson 1933)
-   - Bayesian: $P(\theta \in \text{CI} | D) = 95\%$ means 95% belief $\theta$ is in CI given data. Requires prior $\pi(\theta)$. (Jeffreys 1939, *Scientific Inference*)
+The course background is undergraduate mathematics, linear algebra and calculus. Particle physics and quantum mechanics are advantageous backgrounds, not requirements for every calculation. [1]
 
-2. **Chi-square vs likelihood ratio tests** — model comparison
-   - $\chi^2$ test: goodness-of-fit, sensitive to sample size
-   - Likelihood ratio $\Lambda = \mathcal{L}_{\max}/$nested model: $-2\ln\Lambda \approx \chi^2_\nu$ (Wilks 1938)
+## 問題 1：5 個核心心智模型 | Five mental models
 
-3. **Bootstrap vs analytic errors** — when to trust simulations
-   - Bootstrap (Efron 1979): resample data, compute distribution of estimator. Non-parametric, works when analytic intractable.
-   - Analytic: exact formulas when derivable. Faster, but assumes model correctness.
+1. **先描述生成機制，再選統計量。** A detector count in a fixed exposure may be modelled as $N\sim\operatorname{Poisson}(\lambda)$, with $P(N=n)=e^{-\lambda}\lambda^n/n!$. Its mean and variance are both $\lambda$. At $\lambda=25$, the standard deviation is 5 counts; this does not make a count of 25 exactly Gaussian. The Poisson model assumes events occur independently at a stable rate over the exposure. This distinction between the measurement mechanism and a convenient approximation underlies likelihood analysis (Cowan 1998). [3]
 
----
+2. **Likelihood turns a physical model into parameter estimates.** For independent observations $x_i$ from density $p(x_i\mid\theta)$, $L(\theta)=\prod_i p(x_i\mid\theta)$ and $\ell=\log L=\sum_i\log p(x_i\mid\theta)$. Maximising $L$ is equivalent to minimising $-2\ell$. For Gaussian observations with known standard deviations $\sigma_i$, $-2\ell$ differs from $\chi^2=\sum_i[(y_i-f(x_i;\theta))/\sigma_i]^2$ only by a constant. Weighted least squares is therefore maximum likelihood under these assumptions, not a universal rule (Fisher 1922; Cowan 1998). [3]
 
-## 問題 3：10 個深度問題
-**Generate 10 questions that distinguish deep understanding from memorization**
+3. **Uncertainty follows sensitivity and covariance.** For an output $g(\mathbf{x})$ near measured inputs $\mathbf{x}_0$, linearisation gives $\operatorname{Var}(g)\simeq\nabla g^T\Sigma\nabla g$. If $g=ab$ and $a,b$ are independent, then $\operatorname{Var}(g)\simeq b^2\sigma_a^2+a^2\sigma_b^2$. Correlation adds $2ab\operatorname{Cov}(a,b)$. For $a=2.00\pm0.02$ and $b=3.0\pm0.1$, the first-order product uncertainty is about $0.20$. Taylor's treatment remains a useful experimental reference (Taylor 1997). [4]
 
-1. 為什麼 $\chi^2$ minimization gives MLE for Gaussian data? Derive the equivalence from first principles.
+4. **A confidence procedure and a posterior answer different questions.** A frequentist 95% confidence procedure has 95% long-run coverage under its model. A Bayesian 95% credible set contains 95% posterior probability conditional on data and prior. Neither label alone specifies all assumptions. With a Gaussian likelihood and a locally flat prior far from boundaries, the numerical intervals can be close; near a physical boundary or with sparse counts, they can differ materially (Neyman 1937; Jeffreys 1939; Cowan 1998). [3]
 
-2. 給定 covariance matrix $\Sigma$, 證明為什麼 errors propagate as $\sigma_f^2 = \sum_{i,j} (\partial f/\partial x_i)\Sigma_{ij}(\partial f/\partial x_j)$。
+5. **Simulation propagates a complete model, not just a formula.** If $X$ has a specified distribution and an instrument reports $Y=h(X,\epsilon)$, sampling both $X$ and noise $\epsilon$ produces a predictive distribution for $Y$. For $10^5$ Monte Carlo draws, a predicted tail probability near 0.01 has binomial simulation standard error about $\sqrt{0.01(0.99)/10^5}=0.000315$. Accuracy depends on the model and algorithm; a large simulation cannot repair a misspecified physical model (Metropolis et al. 1953; Hastings 1970). [5]
 
-3. 為什麼 Central Limit Theorem require i.i.d. but NOT normal parents? Give a physical example where CLT fails (Cauchy distribution).
+## 問題 2：3 個根本分歧 | Three methodological tensions
 
-4. 給定 Bayesian posterior $p(\theta|D) \propto \mathcal{L}(D|\theta)\pi(\theta)$, 設計 MCMC sampler (Metropolis-Hastings) step-by-step。
+1. **Frequentist coverage vs Bayesian probability statements.** In the frequentist view, the parameter is fixed and data vary across repetitions; Neyman's construction targets calibrated coverage. In the Bayesian view, a prior and likelihood yield a posterior distribution for the parameter; Jeffreys developed invariant-prior methods. The tension matters when data are sparse, a parameter lies near a boundary or prior information is informative. State whether a reported interval is a confidence interval or credible interval and identify its construction (Neyman 1937; Jeffreys 1939). [3]
 
-5. 為什麼 power spectrum $S(\omega) = \lim_{T\to\infty} |\tilde{f}(\omega)|^2/T$ 對 stationary random processes? FFT 點樣估計佢？
+2. **Binned goodness-of-fit vs unbinned likelihood.** Pearson's $\chi^2$ statistic compares observed and expected bin counts and can be intuitive for a histogram. Its calibration depends on adequate expected counts and accounting for fitted parameters. An unbinned likelihood retains individual observations and avoids arbitrary bin edges, but requires a correctly normalised density. The choice follows the observation model rather than a universal ranking (Cowan 1998). [3]
 
-6. 給定 $N$ data points with 2 parameters, 計算 reduced $\chi^2$ 並解釋點樣 interpret。當 $\chi^2_\text{red} \ll 1$ 意味乜嘢物理？
+3. **Analytic uncertainty vs resampling or Monte Carlo.** Analytic propagation is fast and interpretable when a linear approximation and covariance matrix are adequate. Parametric Monte Carlo propagates nonlinear transformations by drawing from a specified input model. The nonparametric bootstrap resamples observed units and estimates sampling variability under an empirical approximation (Efron 1979). These methods answer related but non-identical questions. Bootstrap does not remove dependence, selection effects or model bias; first-order propagation can fail for skewness or hard boundaries. [6]
 
-7. 為什麼 Feldman-Cousins unified intervals 比 Neyman construction for upper limits 更合理 for low-statistics experiments?
+## 問題 3：10 個深度問題與解答 | Ten probing questions with solutions
 
-8. 給定 two measurements $x_1 \pm \sigma_1$ and $x_2 \pm \sigma_2$, derive weighted mean $\bar{x} = (x_1/\sigma_1^2 + x_2/\sigma_2^2)/(1/\sigma_1^2+1/\sigma_2^2)$ 並證明 $\sigma_{\bar{x}} = 1/\sqrt{1/\sigma_1^2+1/\sigma_2^2}$。
+### 1. Why does weighted least squares equal Gaussian maximum likelihood?
 
-9. 為什麼 PSD (power spectral density) of white noise is flat? 推導 shot noise $S_I(f) = 2eI$ from Poisson process。
+Suppose independent measurements $y_i$ have known Gaussian errors $\sigma_i$ and model means $f_i(\theta)$. Their joint likelihood is the product of normal densities. Taking the negative twice-log likelihood gives $-2\ell=\sum_i (y_i-f_i)^2/\sigma_i^2+\sum_i\log(2\pi\sigma_i^2)$. The second sum is constant in $\theta$. Thus maximising likelihood minimises the weighted residual sum $\chi^2(\theta)$. With correlated errors, replace diagonal weights with the inverse covariance matrix. With Poisson counts, use the Poisson likelihood. The derivation identifies the assumptions behind the equivalence (Cowan 1998). [3]
 
-10. 給定 PDF $p(x)$, 證明 quantile-quantile (Q-Q) plot 點樣診斷數據是否來自該分佈。
+### 2. How does covariance affect uncertainty in a derived quantity?
 
----
+For small input fluctuations $\delta\mathbf{x}$, expand $g(\mathbf{x})\simeq g(\boldsymbol\mu)+\nabla g^T\delta\mathbf{x}$. The variance of a linear combination $\mathbf{a}^T\delta\mathbf{x}$ is $\mathbf{a}^T\Sigma\mathbf{a}$. Setting $\mathbf{a}=\nabla g$ gives $\sigma_g^2\simeq\nabla g^T\Sigma\nabla g$. For two inputs this is $g_x^2\sigma_x^2+g_y^2\sigma_y^2+2g_xg_y\operatorname{Cov}(x,y)$. Positive correlation can increase uncertainty when derivatives share a sign. This is a local approximation; strongly nonlinear transformations call for simulation (Taylor 1997). [4]
 
-## 深入 1：概率分佈與估計 (Probability Distributions & Parameter Estimation)
-**Deep Dive I**
+### 3. When does a Gaussian approximation to a count become useful?
 
-### 核心概念：隨機變數嘅完整描述
+A Poisson variable has mean and variance $\lambda$. As $\lambda$ grows, its standardised distribution approaches a standard normal; finite-count skewness is $1/\sqrt{\lambda}$. At $\lambda=4$, skewness is 0.5, so symmetric Gaussian intervals can be poor, especially near zero. At $\lambda=100$, skewness is 0.1, and a normal approximation is often more useful, subject to the required tail accuracy. For low counts, use the Poisson likelihood and a stated interval construction. The central limit theorem does not assert that every small count is normal (Cowan 1998). [3]
 
-**累積分佈函數 (CDF):** $F(x) = P(X \leq x)$
+### 4. What does a p-value say, and what does it not say?
 
-**機率密度函數 (PDF):** $p(x) = dF/dx$
+A p-value is the probability, under a specified null model, of obtaining a statistic at least as incompatible with that model as the observed statistic. It is not the probability that the null hypothesis is true. For a two-sided standard-normal test statistic $z=2$, the p-value is about 0.0455. This does not measure effect size, practical importance or replication probability. Its interpretation requires a prespecified statistic, sampling model and attention to multiple analyses. Report an estimate and uncertainty alongside the p-value (Cowan 1998). [3]
 
-### 關鍵分佈
+### 5. How should a goodness-of-fit statistic be interpreted?
 
-| 分佈 | PDF | 物理應用 | 參數 |
-|------|-----|---------|------|
-| Gaussian $\mathcal{N}(\mu,\sigma^2)$ | $\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(x-\mu)^2/2\sigma^2}$ | 測量誤差 | $\mu, \sigma^2$ |
-| Poisson | $\frac{\lambda^n e^{-\lambda}}{n!}$ | 計數 (粒子探測器) | $\lambda$ |
-| Exponential | $\lambda e^{-\lambda x}$ | 壽命、分佈時間 | $\lambda$ |
-| Cauchy/Lorentzian | $\frac{1}{\pi}\frac{\gamma}{(x-x_0)^2+\gamma^2}$ | 共振、譜線 | $x_0, \gamma$ |
-| Chi-square $\chi^2_\nu$ | $\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}$ | 擬合優度 | $\nu$ dof |
+For independent Gaussian residuals with known variances, $\chi^2=\sum_i r_i^2/\sigma_i^2$ has approximately $\nu=N-p$ degrees of freedom when $p$ parameters are identifiable and regularity assumptions hold. The tail probability $P(\chi^2_\nu\geq\chi^2_{obs})$ assesses unusually large disagreement under that model. A reduced value near one is not proof of a correct model. A small value can arise from overestimated errors, correlations or chance. A large value can indicate model inadequacy, underestimated errors, outliers or dependence. Inspect residual structure and degrees of freedom (Cowan 1998). [3]
 
-### Central Limit Theorem (CLT)
+### 6. How would you estimate an event rate from a count?
 
-對 i.i.d. 隨機變數 $X_1, \ldots, X_n$ with mean $\mu$, variance $\sigma^2$:
-$$\bar{X} \xrightarrow{d} \mathcal{N}\left(\mu, \frac{\sigma^2}{n}\right) \quad \text{as } n \to \infty$$
+For a count $n$ accumulated over exposure $T$, let $n\sim\operatorname{Poisson}(rT)$, where $r$ is a rate. The maximum-likelihood estimate is $\hat r=n/T$. With $n=36$ and $T=12\,\mathrm{s}$, $\hat r=3.0\,\mathrm{s}^{-1}$. In the large-count approximation its standard error is $\sqrt n/T=0.5\,\mathrm{s}^{-1}$. At small $n$, that symmetric approximation can mislead; use an exact or likelihood-based interval and state its confidence level. If background contributes expected count $b$, use $n\sim\operatorname{Poisson}(rT+b)$ and include background uncertainty (Cowan 1998). [3]
 
-**物理意義：** 大多數測量誤差服從 Gaussian，即使底層分佈不是正態（Poisson → Gaussian for $n > 20$）
+### 7. What is the acceptance step in Metropolis-Hastings?
 
-### 最大似然估計 (MLE)
+Given target density $\pi(\theta)$ and proposal $q(\theta'\mid\theta)$, propose $\theta'$ from the current state. Accept it with probability $\alpha=\min\{1,\pi(\theta')q(\theta\mid\theta')/[\pi(\theta)q(\theta'\mid\theta)]\}$. For a symmetric random-walk proposal, proposal terms cancel. In log space compare $\log u$ with $\min(0,\log\pi(\theta')-\log\pi(\theta))$, where $u\sim U(0,1)$. Rejected proposals repeat the current state. After warm-up, diagnose mixing and effective sample size; a long chain alone does not establish convergence (Metropolis et al. 1953; Hastings 1970). [5]
 
-似然函數：$\mathcal{L}(\theta; D) = p(D|\theta)$
+### 8. How do Monte Carlo draws propagate a calibration uncertainty?
 
-MLE 原則：選擇使 $\mathcal{L}$ 最大化的 $\hat{\theta}$ = $\arg\max_\theta \mathcal{L}$
+Suppose a measured voltage $V$ maps to temperature $T=aV+b$, and calibration parameters $(a,b)$ have a joint covariance matrix. Draw $(a,b)$ jointly from their fitted distribution, draw voltage according to its measurement uncertainty, and calculate $T$ for every draw. The sample captures parameter correlation and nonlinearity in an extended calibration function. Drawing $a$ and $b$ independently is wrong when covariance is nonzero. Compare simulated means and quantiles with first-order covariance propagation. Record a random seed, draw count and sampling model. [5]
 
-對 Gaussian data: $\mathcal{L} \propto \exp[-\chi^2(\theta)/2]$，所以 MLE = $\chi^2$ minimizer
+### 9. When is bootstrap resampling appropriate?
 
-### 工程應用
+The ordinary nonparametric bootstrap treats observed units as an empirical approximation to the population. For each replicate, draw $n$ units with replacement and recalculate the estimator. The spread approximates sampling uncertainty when observations are exchangeable and the statistic is sufficiently regular. For time series, naive resampling destroys dependence; block bootstrap methods can preserve short-range structure. For rare events absent from the sample, empirical resampling cannot invent the tail. Efron's 1979 paper established the bootstrap framework; the resampling unit must match the experiment. [6]
 
-- 粒子計數實驗 (Poisson 統計)
-- 光譜線擬合 (Gaussian 或 Lorentzian)
-- 衰減壽命測量 (Exponential)
+### 10. How would you report a fitted physical parameter?
 
-```mermaid
-graph TD
-    A[數據類型] --> B{測量性質}
-    B -->|計數| C[Poisson: λ = mean]
-    B -->|連續測量| D[Gaussian: μ σ²]
-    B -->|壽命時間| E[Exponential: λ = 1/τ]
-    B -->|光譜線| F[Cauchy: x₀ γ]
-    C --> G[σ² = λ for large λ]
-    D --> H[σ = √variance]
-    E --> I[Mean = 1/λ]
-    F --> J[FWHM = 2γ]
-    G --> K[CLT → Gaussian]
-    H --> K
-    I --> K
-    J --> K
-```
+State the model, observable, fitted parameter and units. Give the estimate and a defined interval, specifying whether it is a standard error, confidence interval or posterior credible interval. Include relevant correlations or covariance when parameters trade off. Report the goodness-of-fit statistic and degrees of freedom when its reference distribution is valid. Show residuals against the independent variable and describe data selection or calibration. For example, $r=(3.00\pm0.50)\,\mathrm{s}^{-1}$ is incomplete unless the meaning and construction of $\pm0.50$ are stated. Reproducibility requires enough detail to reconstruct the likelihood or simulation. [3] [4]
 
----
+## 深入 1：機率模型與物理觀測 | Probability models and observables
 
-## 深入 2：χ² 擬合與誤差傳播 (χ² Fitting & Error Propagation)
-**Deep Dive II**
+**中文。** 統計分析從「實驗究竟記錄了甚麼」開始。光子計數是非負整數，可用 Poisson 模型描述固定曝光下的獨立事件；讀出電壓是連續量，常以含儀器噪聲的 Gaussian 模型近似。模型參數必須對應實驗量，例如平均事件數、衰減率或峰位。Poisson 例子為 $P(N=n\mid\lambda)=e^{-\lambda}\lambda^n/n!$，且 $E[N]=\operatorname{Var}(N)=\lambda$。背景、死時間或效率變化若重要，須納入觀測模型，而不能只調整誤差棒。
 
-### χ² 擬合
+**English.** Begin with what the apparatus records. Photon counts are non-negative integers and may follow a Poisson model for independent events in a fixed exposure. A readout voltage is continuous and may be approximated by a Gaussian model with instrumental noise. Parameters should correspond to physical quantities such as event expectation, decay rate or line position. For a Poisson count, $P(N=n\mid\lambda)=e^{-\lambda}\lambda^n/n!$, with $E[N]=\operatorname{Var}(N)=\lambda$. Include background, dead time or changing efficiency in the observation model when they matter.
 
-給定模型 $y = f(x;\theta)$ 和數據點 $(x_i, y_i)$ 及其不確定度 $\sigma_i$：
+A probability density has units reciprocal to its variable, whereas a probability mass function is dimensionless at each discrete outcome. Normalisation requires summing or integrating to one. For a continuous variable, $P(a<X<b)=\int_a^b p(x)\,dx$. Confusing density height with probability can produce invalid comparisons across units. Keep the data type and units visible when choosing a distribution (Cowan 1998). [3]
 
-$$\chi^2(\theta) = \sum_{i=1}^N \frac{(y_i - f(x_i;\theta))^2}{\sigma_i^2}$$
+## 深入 2：似然、估計與 Fisher information | Likelihood and estimation
 
-**線性最小二乘：** $f(x) = \sum_j a_j X_j(x)$，矩陣形式：
+**中文。** 似然函數把觀測資料視為已知，將未知參數作為變數。它不是參數本身的機率分佈。最大似然估計 $\hat\theta$ 令 $L(\theta)$ 最大；對數似然通常較易計算，因為獨立資料的乘積變成加總。對 $n$ 次 Bernoulli 試驗中的 $k$ 次成功，$L(p)=p^k(1-p)^{n-k}$，最大值在 $\hat p=k/n$。近似標準誤為 $\sqrt{\hat p(1-\hat p)/n}$，但當 $k$ 接近 0 或 $n$ 時，對稱近似並不理想。
 
-$$\chi^2 = (\mathbf{y} - \mathbf{Xa})^T \mathbf{V}^{-1}(\mathbf{y} - \mathbf{Xa})$$
+**English.** A likelihood treats observed data as fixed and varies the unknown parameter; it is not a probability distribution over that parameter. Maximum likelihood maximises $L(\theta)$. Log likelihood is convenient because products over independent observations become sums. For $n$ Bernoulli trials with $k$ successes, $L(p)=p^k(1-p)^{n-k}$ and $\hat p=k/n$. Its approximate standard error is $\sqrt{\hat p(1-\hat p)/n}$, but this symmetric approximation can fail near boundaries.
 
-其中 $\mathbf{V} = \text{diag}(\sigma_1^2, \ldots, \sigma_N^2)$
+Near a regular, well-identified maximum, the log likelihood is approximately quadratic. Its curvature gives local parameter precision; in multiple dimensions the inverse curvature is related to the covariance matrix. Flat directions indicate parameter degeneracy. A profile likelihood varies one parameter while re-optimising nuisance parameters. These tools show why a fitted value without uncertainty and correlation is incomplete (Fisher 1922; Cowan 1998). [3]
 
-最優估計：$\hat{\mathbf{a}} = (\mathbf{X}^T \mathbf{V}^{-1}\mathbf{X})^{-1}\mathbf{X}^T\mathbf{V}^{-1}\mathbf{y}$
+## 深入 3：誤差傳播與線性迴歸 | Propagation and regression
 
-**協方差矩陣：** $\text{Cov}(\hat{\mathbf{a}}) = (\mathbf{X}^T \mathbf{V}^{-1}\mathbf{X})^{-1}$
+**中文。** 若輸入向量 $\mathbf{x}$ 的協方差為 $\Sigma$，對可微函數 $g$ 作一階 Taylor 展開，得到 $\sigma_g^2\simeq\nabla g^T\Sigma\nabla g$。這是局部近似，並非所有非線性轉換的精確答案。線性迴歸 $\mathbf y=X\boldsymbol\beta+\boldsymbol\epsilon$ 且 $\operatorname{Cov}(\boldsymbol\epsilon)=V$ 時，加權最小平方法為 $\hat\beta=(X^TV^{-1}X)^{-1}X^TV^{-1}\mathbf y$。模型正確且誤差協方差已知時，估計量協方差是 $(X^TV^{-1}X)^{-1}$。
 
-### 擬合優度
+**English.** For inputs with covariance $\Sigma$, a first-order Taylor expansion gives $\sigma_g^2\simeq\nabla g^T\Sigma\nabla g$. This is local, not exact for every nonlinear transformation. In linear regression $\mathbf y=X\boldsymbol\beta+\boldsymbol\epsilon$ with $\operatorname{Cov}(\boldsymbol\epsilon)=V$, the weighted least-squares estimate is $\hat\beta=(X^TV^{-1}X)^{-1}X^TV^{-1}\mathbf y$. If the model is correct and error covariance is known, estimator covariance is $(X^TV^{-1}X)^{-1}$.
 
-$$\chi^2_\text{red} = \frac{\chi^2_\min}{N - p} \quad (p = \text{參數數目})$$
+Residual plots reveal structure that a single fit statistic can hide. Curvature suggests a missing nonlinear component; a funnel-shaped spread suggests heteroscedasticity; runs of same-sign residuals suggest dependence. If covariance is not diagonal, use the full $V^{-1}$ quadratic form. A visually attractive line does not establish that noise assumptions hold (Taylor 1997; Cowan 1998). [3] [4]
 
-| $\chi^2_\text{red}$ | 意義 | Action |
-|---------------------|------|--------|
-| $\approx 1$ | 擬合良好 | 報告結果 |
-| $> 2$ | 欠擬合 (模型不對或 $\sigma$ 低估) | 檢查模型 |
-| $\ll 1$ | 過擬合或 $\sigma$ 高估 | 檢查 $\sigma$ 估計 |
+## 深入 4：假設檢定與區間 | Hypothesis tests and intervals
 
-### 不確定度傳播
+**中文。** 檢定先指定虛無假設、替代假設、統計量與取樣模型，再觀察資料在虛無假設下有多極端。第一類錯誤率 $\alpha$ 是長期重複抽樣中錯誤拒絕虛無假設的機率。p 值是觀察到同樣或更極端統計量的虛無假設尾機率，不是虛無假設為真的機率。信賴區間由涵蓋程序構造；其長期覆蓋率須在模型條件下理解。檢定功效取決於效果大小、噪聲、樣本量與檢定規則。
 
-對 $f(\mathbf{x})$ with $\mathbf{x} = (x_1, \ldots, x_m)$ having covariance $\Sigma$：
+**English.** A test specifies a null, alternative, statistic and sampling model before asking how extreme the data are under the null. Type I error rate $\alpha$ is the long-run probability of rejecting a true null. A p-value is a null-tail probability for a statistic at least as extreme as observed; it is not the probability that the null is true. A confidence interval comes from a coverage procedure. Power depends on effect size, noise, sample size and decision rule.
 
-$$\text{Var}(f) \approx \sum_{i,j} \frac{\partial f}{\partial x_i}\Sigma_{ij}\frac{\partial f}{\partial x_j} = \nabla f^T \Sigma \nabla f$$
+For low-count experiments, boundaries such as a non-negative signal rate affect interval construction. Feldman and Cousins proposed a likelihood-ratio ordering construction that unifies interval and upper-limit behaviour for Poisson problems. It is a frequentist confidence procedure, not a Bayesian posterior interval (Feldman and Cousins 1998). Identify the model, confidence level or posterior probability, treatment of nuisance parameters and physical constraints. [7]
 
-**Python implementation (scipy):**
-```python
-import numpy as np
-from scipy.optimize import curve_fit
+## 深入 5：Monte Carlo 預測與診斷 | Simulation and diagnostics
 
-def model(x, a, b):
-    return a * x + b
+**中文。** Monte Carlo 模擬是從已定義的機率模型抽樣，經過與資料相同的分析流程，再比較預測和觀測。它可估計複雜積分、傳播非線性誤差或建立檢定統計量的參考分佈。偽隨機數不是物理隨機性本身；重現結果需記錄種子、產生器、模型參數和抽樣次數。模擬精度、模型正確性與實驗校準是不同問題。
 
-popt, pcov = curve_fit(model, xdata, ydata, sigma=sigma, absolute_sigma=True)
-perr = np.sqrt(np.diag(pcov))  # 1σ errors
-chisq = np.sum(((ydata - model(xdata, *popt))/sigma)**2)
-```
+**English.** Monte Carlo simulation samples from a specified probability model, applies the same analysis as used on data and compares prediction with observation. It can estimate difficult integrals, propagate nonlinear uncertainties or calibrate a test statistic. Pseudorandom draws are not physical randomness. Reproducibility requires recording the seed, generator, model parameters and number of draws. Simulation precision, model validity and experimental calibration are separate issues.
 
-### 工程應用
+Posterior sampling needs additional diagnostics. Inspect multiple chains, trace plots, effective sample size and autocorrelation; use a modern convergence statistic such as rank-normalised $\hat R$ where available. Removing warm-up does not guarantee that separated modes were explored. Posterior predictive checks compare replicated data with features that matter physically, such as count tails or peak widths. Metropolis introduced an acceptance-rejection sampling method; Hastings generalised its transition rule (Metropolis et al. 1953; Hastings 1970). [5]
 
-- 光譜擬合 (Gaussian peaks, Lorentzian resonances)
-- 校準曲線
-- 衰減擬合 (指數衰減)
-- 非線性擬合 (Levenberg-Marquardt)
+## 問題 4：10 個自學 worked solutions | Ten worked solutions
+
+### Solution 1 — Weighted mean of two measurements
+
+Let $x_1=10.0\pm1.0$ and $x_2=12.0\pm2.0$, with independent Gaussian errors. The inverse-variance weights are $w_1=1$ and $w_2=1/4$. The weighted mean is $(w_1x_1+w_2x_2)/(w_1+w_2)=10.4$. Its variance is $1/(w_1+w_2)=0.8$, so its standard error is $0.894$. Report $10.40\pm0.89$ in the same units. This assumes independent, unbiased measurements of one common value; shared calibration uncertainty violates independence. [3]
+
+### Solution 2 — Count-rate estimate
+
+A detector records $n=25$ events in $T=5.0\,\mathrm{s}$. Under a constant-rate Poisson model, $\hat r=n/T=5.0\,\mathrm{s}^{-1}$. The large-count standard error is $\sqrt n/T=1.0\,\mathrm{s}^{-1}$. The likelihood is $L(r)\propto e^{-rT}(rT)^n$. For small counts, construct an interval from this likelihood rather than assuming a symmetric Gaussian error. If exposure varies, use integrated exposure in the model. [3]
+
+### Solution 3 — Propagate a sum and product
+
+Take independent lengths $a=2.00\pm0.02\,\mathrm{m}$ and $b=3.00\pm0.10\,\mathrm{m}$. For $s=a+b$, variances add: $\sigma_s=\sqrt{0.02^2+0.10^2}=0.102\,\mathrm{m}$. For product $A=ab=6.00\,\mathrm{m}^2$, first-order variance is $b^2\sigma_a^2+a^2\sigma_b^2$. Hence $\sigma_A=\sqrt{9(0.0004)+4(0.01)}=0.208\,\mathrm{m}^2$. A correlated calibration adds $2ab\operatorname{Cov}(a,b)$ to the product variance. [4]
+
+### Solution 4 — Fit a straight line with uncertainties
+
+For points $(x_i,y_i,\sigma_i)$ and model $y_i=mx_i+c$, minimise $\chi^2=\sum_i[(y_i-mx_i-c)/\sigma_i]^2$. Build a design matrix with rows $(x_i,1)$ and weight matrix $W=\operatorname{diag}(1/\sigma_i^2)$. The solution is $\hat\beta=(X^TWX)^{-1}X^TWy$, where $\beta=(m,c)^T$. Its covariance is $(X^TWX)^{-1}$ if the variances are known and errors independent. Plot residuals against $x$ and inspect curvature before interpreting covariance. [3] [4]
+
+### Solution 5 — Reduced chi-square and degrees of freedom
+
+Suppose $N=12$ independent points are fitted with $p=2$ parameters and minimum chi-square 10. Then $\nu=N-p=10$ and $\chi^2_\nu=10/10=1.0$. This is compatible with the expected scale under assumptions, but it does not prove the model. Compute a tail probability from the $\chi^2_{10}$ distribution if needed. Inspect residuals because trends can cancel in a scalar sum. If variances were estimated from the same data or observations are correlated, the reference distribution may differ. [3]
+
+### Solution 6 — Poisson probability of a specified count
+
+For detector expectation $\lambda=3$, the probability of exactly $n=2$ is $P(2)=e^{-3}3^2/2!=0.2240$. The probability of zero events is $e^{-3}=0.0498$. These are point probabilities for a discrete count, not density heights. If $\lambda$ is estimated from the same data, its uncertainty must be included when predicting future counts. A background contribution changes the mean to signal plus background. [3]
+
+### Solution 7 — Monte Carlo uncertainty propagation
+
+Suppose $x=1.0\pm0.1$ is Gaussian and the target is $q=x^2$. Linear propagation gives approximately $q=1.00\pm0.20$. Generate draws $x_j\sim N(1.0,0.1^2)$ and calculate $q_j=x_j^2$. The output is slightly skewed and its mean exceeds 1 because $E[x^2]=\mu^2+\sigma^2=1.01$. Quantiles of $q_j$ retain nonlinearity that a symmetric linear error hides. State the input distribution and draw count. [5]
+
+### Solution 8 — A binomial proportion
+
+A detector registers 42 successes in 100 independent trials, giving $\hat p=0.42$. The plug-in standard error is $\sqrt{0.42(0.58)/100}=0.0494$. A normal approximation gives roughly $0.42\pm0.097$ for a 95% interval, but coverage varies with the true probability and can degrade near boundaries. Wilson or exact binomial intervals often perform better for finite samples. State the procedure and retain integer counts during calculation. [3]
+
+### Solution 9 — Interpret a p-value
+
+A prespecified test produces $z=2.0$ under a standard-normal null. For a two-sided test, $p=2[1-\Phi(2)]\simeq0.0455$. Under the null and model, statistics at least this extreme occur about 4.55% of the time. This does not say there is a 95.45% chance that the alternative is true. Report the effect estimate, uncertainty, hypothesis and analysis plan. [3]
+
+### Solution 10 — Bootstrap a sample mean
+
+Given observations $x_1,\ldots,x_n$, calculate their mean. For each of $B$ replicates, sample $n$ observations with replacement and recalculate the mean. The standard deviation of replicate means estimates bootstrap standard error. Use a fixed random seed and check that increasing $B$ stabilises the Monte Carlo estimate. If observations form a time series, resample blocks rather than individual points. Bootstrap reflects its resampling design, not systematic calibration bias. [6]
+
+## 問題 5：5 個課程專屬 Mermaid 圖 | Course-specific diagrams
+
+### 1. From detector events to a probability model
 
 ```mermaid
 graph TD
-    A[χ² 擬合] --> B{模型類型}
-    B -->|線性| C[直接矩陣求逆]
-    B -->|非線性| D[Levenberg-Marquardt]
-    D --> E[迭代收斂]
-    E --> F[檢查 pcov]
-    C --> G[最小方差估計]
-    G --> F
-    F --> H{χ²_red}
-    H -->|≈ 1| I[Good fit]
-    H -->|> 2| J[模型有問題]
-    H -->|<< 1| K[σ高估]
-    I --> L[Report parameters]
-    J --> M[Revise model]
-    K --> N[重新估計σ]
-```
-
----
-
-## 深入 3：貝葉斯統計 (Bayesian Statistics)
-**Deep Dive III**
-
-### 核心：Bayes 定理
-
-$$p(\theta|D) = \frac{\mathcal{L}(D|\theta)\,\pi(\theta)}{p(D)}$$
-
-其中：
-- $\pi(\theta)$ = 先驗 (prior) — 實驗前對 $\theta$ 的認識
-- $\mathcal{L}(D|\theta)$ = 似然 (likelihood) — 數據在參數值 $\theta$ 下的概率
-- $p(\theta|D)$ = 後驗 (posterior) — 實驗後對 $\theta$ 的認識
-- $p(D) = \int \mathcal{L}(D|\theta')\pi(\theta')d\theta'$ = 邊緣似然 (marginal likelihood)
-
-### 物理應用：測量引力常數 $G$
-
-先驗：均勻分佈 $\pi(G) = \text{const}$
-
-似然：$\mathcal{L}(G) \propto \exp[-(G - G_\text{obs})^2/2\sigma^2]$
-
-後驗：$p(G|D) \propto \mathcal{L}(D|G)\pi(G)$ = Gaussian centered on $G_\text{obs}$
-
-### MCMC: Metropolis-Hastings Algorithm
-
-```python
-import numpy as np
-
-def metropolis_hastings(log_post, theta0, nsteps, proposal_width):
-    theta = theta0
-    chain = [theta]
-    for i in range(nsteps):
-        theta_prop = theta + np.random.normal(0, proposal_width)
-        # Acceptance ratio
-        alpha = np.exp(log_post(theta_prop) - log_post(theta))
-        if np.random.rand() < alpha:
-            theta = theta_prop
-        chain.append(theta)
-    return np.array(chain)
-```
-
-**診斷：Gelman-Rubin $\hat{R}$ < 1.2 表示收斂**
-
-### Bayesian vs Frequentist 比較
-
-| 問題 | Frequentist | Bayesian |
-|------|------------|----------|
-| 95% CI | 95% of such intervals contain true $\theta$ | 95% posterior probability $\theta$ in interval |
-| Nuisance parameters | Profile likelihood | Marginalize with MCMC |
-| Prior choice | Not needed | Required; can use Jeffreys $\pi(\theta) \propto 1/I(\theta)^{1/2}$ |
-| Coverage | Exact (asymptotically) | Approximate |
-
-### 工程應用
-
-- 粒子物理 upper limits (Feldman-Cousins unified intervals)
-- 系統誤差估計 (prior from calibration data)
-- 模型選擇 (Bayes factor $B_{10} = p(D|M_1)/p(D|M_0)$)
-
-```mermaid
-graph LR
-    A[Prior πθ] -->|Bayes| B[Posterior pθ|D]
-    B -->|Summary| C[Mean: ∫θ pθ|D dθ]
-    C --> D[Mode: argmax pθ|D]
-    B -->|CI| E[95% HDI: shortest containing 95% mass]
-    A -->|No prior| F[Frequentist estimate θ̂]
-    F --> G[CI: invert test]
-    E --> H[Credible interval]
+    A[Physics process and exposure] --> B[Detector response and efficiency]
+    B --> C{Recorded observable}
+    C -->|Integer event count| D[Poisson likelihood: signal plus background]
+    C -->|Continuous readout| E[Gaussian or calibrated noise model]
+    D --> F[Estimate rate or signal strength]
+    E --> G[Fit calibration or response parameters]
+    F --> H[Uncertainty and predictive check]
     G --> H
 ```
 
----
-
-## 深入 4：傅立葉分析與功率譜 (Fourier Analysis & Power Spectrum)
-**Deep Dive IV**
-
-### 連續傅立葉變換
-
-$$F(\omega) = \tilde{f}(\omega) = \int_{-\infty}^{\infty} f(t)\, e^{-i\omega t}\,dt$$
-
-逆變換：$f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{i\omega t}\,d\omega$
-
-**Parseval 定理：** $\int |f(t)|^2 dt = \frac{1}{2\pi}\int |\tilde{f}(\omega)|^2 d\omega$
-
-### 功率譜密度 (PSD)
-
-對平穩隨機過程 $x(t)$：
-$$S_{xx}(\omega) = \lim_{T\to\infty} \frac{1}{T}|\tilde{x}_T(\omega)|^2$$
-
-**維納-辛欽定理：** 自相關函數 $R_{xx}(\tau) = \langle x(t)x(t+\tau)\rangle$ 是 PSD 的逆 FT
-
-$$S_{xx}(\omega) = 2\int_0^\infty R_{xx}(\tau)\cos(\omega\tau)\,d\tau$$
-
-### FFT 功率譜估計
-
-實際用 Welch's method（分段重疊平均）：
-```python
-import numpy as np
-from scipy.signal import welch
-
-f, Pxx = welch(data, fs=1.0, nperseg=1024, noverlap=512)
-```
-
-### 白噪聲 vs 粉紅噪聲
-
-| 噪聲類型 | $S(f)$ | 物理來源 |
-|---------|--------|---------|
-| White | 常數 | 電子熱噪聲 (Johnson-Nyquist), $S_V = 4k_BTR$ |
-| Pink (1/f) | $\propto 1/f$ | 電阻性膜, 許多自然過程 |
-| Red (Brownian) | $\propto 1/f^2$ | 布朗運動, 隨機行走 |
-
-### 物理應用
-
-- 噪聲分析 (LIGO, 探測器設計)
-- 功率譜估計 (CMB, 天體物理)
-- 鎖相放大器原理 (SR844)
+### 2. Parameter inference state path
 
 ```mermaid
-graph TD
-    A[信號 x(t)] --> B{Fourier Transform}
-    B --> C[Xω = ∫xe-iωtdt]
-    C --> D[頻譜]
-    D --> E{分析類型}
-    E -->|確定性| F[線譜 discrete frequencies]
-    E -->|隨機性| G[連續功率譜 Sω]
-    F --> H[Spectrum analyzer]
-    G --> I[Welch PSD]
-    I --> J[噪聲分類]
-    J --> K[白噪聲: flat]
-    J --> L[粉紅噪聲: 1/f]
+stateDiagram-v2
+    [*] --> DefineModel
+    DefineModel --> InitialiseParameters
+    InitialiseParameters --> ProposeParameter
+    ProposeParameter --> EvaluateLogPosterior
+    EvaluateLogPosterior --> Accept: log(u) < min(0, log ratio)
+    EvaluateLogPosterior --> RetainCurrent: proposal rejected
+    Accept --> RecordDraw
+    RetainCurrent --> RecordDraw
+    RecordDraw --> ProposeParameter: next iteration
+    RecordDraw --> Diagnose: chain complete
+    Diagnose --> [*]: assess mixing and convergence
 ```
 
----
-
-## 深入 5：Bootstrap 與交叉驗證 (Bootstrap & Cross-Validation)
-**Deep Dive V**
-
-### Bootstrap 原理
-
-從原始數據 $D = \{x_1, \ldots, x_n\}$ 重抽樣 $B$ 次，每次抽 $n$ 個樣本（有放回）：
-
-$$D^{(b)*} = \{x_{i_1}^*, \ldots, x_{i_n}^*\}, \quad i_j \sim \text{Uniform}\{1,\ldots,n\}$$
-
-估計參數分佈：
-$$\hat{\theta}^{(b)*} = \theta(\hat{D}^{(b)*}), \quad b = 1,\ldots, B$$
-
-標準誤差：$\hat{\sigma}_{\hat{\theta}} = \sqrt{\frac{1}{B-1}\sum_{b=1}^B(\hat{\theta}^{(b)*} - \bar{\hat{\theta}}^*)^2}$
-
-### 偏差校正 (Bias Correction)
-
-$$a = \frac{1}{B}\sum_{b=1}^B I(\hat{\theta}^{(b)*} \leq \hat{\theta}) - 0.5$$
-
-偏差校正估計：$\hat{\theta}_{BC} = \hat{\theta} + \hat{\sigma}_{\hat{\theta}} \cdot z_a$
-
-### 交叉驗證 (Cross-Validation)
-
-留一法 (LOOCV):
-$$CV_{(i)} = \frac{1}{N}\sum_{i=1}^N (y_i - \hat{y}_{(-i)}(x_i))^2$$
-
-K-fold:
-```python
-from sklearn.model_selection import cross_val_score
-from sklearn.linear_model import LinearRegression
-
-scores = cross_val_score(LinearRegression(), X, y, cv=5, scoring='neg_mean_squared_error')
-```
-
-### 物理應用
-
-- 光譜擬合的不確定度（當模型複雜無法解析計算 pcov 時）
-- 非線性擬合的 error estimation
-- 模型選擇（AIC, BIC）
-
-### AIC vs BIC
-
-$$AIC = N\ln\left(\frac{RSS}{N}\right) + 2k$$
-
-$$BIC = N\ln\left(\frac{RSS}{N}\right) + k\ln N$$
-
-選擇使 AIC/BIC 最小的模型。$k$ = 參數數目，$N$ = 數據點數目。BIC 對參數數目penalizes更重。
+### 3. Choose and validate a fit
 
 ```mermaid
-graph TD
-    A[Error Analysis] --> B{方法}
-    B -->|Analytic| C[傳播公式: σf² = Σ ∂f/∂xi Σij ∂f/∂xj]
-    B -->|Numerical| D[Monte Carlo: 抽樣輸入分布]
-    B -->|Bootstrap| E[Resample 數據: B > 1000次}
-    C --> F[精確但需derivatives]
-    D --> G[通用但需分佈假設]
-    E --> H[非參數收斂到真實分佈]
-    G --> I[Python: np.random.choice]
-    H --> I
-```
-
----
-
-## 自測 1：加權平均的推導
-**給定兩個獨立測量 $x_1 \pm \sigma_1$ 和 $x_2 \pm \sigma_2$，推導最佳加權平均和它的不確定度。**
-
-**Answer / 解答:**
-似然函數（Gaussian）：
-$$\mathcal{L} \propto \exp\left[-\frac{(x_1-\mu)^2}{2\sigma_1^2}\right]\exp\left[-\frac{(x_2-\mu)^2}{2\sigma_2^2}\right]$$
-
-最大化 $\mathcal{L}$ = 最小化：
-$$\chi^2 = \frac{(x_1-\mu)^2}{\sigma_1^2} + \frac{(x_2-\mu)^2}{\sigma_2^2}$$
-
-$\partial\chi^2/\partial\mu = 0$:
-$$-2\frac{x_1-\mu}{\sigma_1^2} - 2\frac{x_2-\mu}{\sigma_2^2} = 0$$
-$$\bar{x} = \frac{x_1/\sigma_1^2 + x_2/\sigma_2^2}{1/\sigma_1^2 + 1/\sigma_2^2}$$
-
-誤差傳播：
-$$\frac{1}{\sigma_{\bar{x}}^2} = \frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}$$
-
-當 $\sigma_1 = \sigma_2$：$\bar{x} = (x_1+x_2)/2$，$\sigma_{\bar{x}} = \sigma/\sqrt{2}$
-
-**Engineering implication:** 合併多個實驗結果時用加權平均；ATLAS/CMS 組合測量結果。
-
----
-
-## 自測 2：Poisson 計數的置信區間
-**測得 $n = 5$ 個光子。求 95% 置信水平的 Poisson 置信區間。**
-
-**Answer / 解答:**
-Poisson likelihood: $\mathcal{L}(\lambda) \propto e^{-\lambda}\lambda^n/n!$
-
-**Frequentist (Neyman):** 置信區間 $[a, b]$ such that $P(a \leq \lambda \leq b) = 0.95$
-
-使用 Feldman-Cousins unified ordering principle：
-- 觀測 $n=5$：95% CI = $[2.07, 9.42]$
-- Upper limit ($n=0$): $\lambda < 3.0$ at 95% CL
-
-**Bayesian (Jeffreys prior):** $\pi(\lambda) \propto 1/\sqrt{\lambda}$
-
-後驗：$p(\lambda|n=5) \propto \lambda^{5-0.5}e^{-\lambda}$
-
-95% credible interval: $[2.22, 9.35]$ (close to frequentist)
-
-**Engineering implication:** 低計數實驗（粒子物理、暗物質探測）必須用正確置信區間。
-
----
-
-## 自測 3：χ² 擬合診斷
-**χ²_red = 0.2 意味乜嘢？點樣處理？**
-
-**Answer / 解答:**
-$\chi^2_\text{red} = 0.2 \ll 1$ 意味：
-1. **測量誤差被高估** — 可能是 $\sigma$ 保守估計太大
-2. **數據點過擬合** — 過多自由度的模型
-3. **數據點之間不相關** — 忽略了數據相關性
-
-處理方法：
-1. 重新評估 $\sigma$ 來源（系統誤差？統計誤差？）
-2. 檢查數據是否有相關性（如果相關，需用 $\chi^2$ with covariance matrix）
-3. 如果 $\sigma$ 估計不可靠，使用 reduced $\chi^2$ 的自由度修正：
-$$\tilde{\sigma}^2 = \sigma^2 \times \chi^2_\text{red}$$
-
-scipy curve_fit 的 `absolute_sigma=True` 確保 pcov 計算正確。
-
-**Engineering implication:** 保守誤差估計是好的，但不能太保守導致無意義的小不確定度。
-
----
-
-## 自測 4：功率譜密度估計
-**用 Welch's method 估計數據的 PSD，並解釋點樣選擇 nperseg。**
-
-**Answer / 解答:**
-```python
-import numpy as np
-from scipy.signal import welch
-
-# 參數選擇原則
-fs = 1.0  # 採樣頻率 (Hz)
-nperseg = min(256, len(data))  # 每段長度
-noverlap = nperseg // 2  # 50% 重疊
-
-f, Pxx = welch(data, fs=fs, nperseg=nperseg, noverlap=noverlap)
-```
-
-**nperseg 選擇 trade-off：**
-- 大 nperseg：頻率分辨率高（$\Delta f = fs/nperseg$ 小），但方差大（段數少）
-- 小 nperseg：方差小，但頻率分辨率低
-
-典型值：$nperseg = 256$–$4096$，取決於信號特徵頻率
-
-**物理意義：** PSD 告訴你信號功率點樣分佈喺頻率上——平坦 = 白噪聲；衰減 = 粉紅/紅噪聲
-
-**Engineering implication:** 地震數據分析、引力波數據處理 (LIGO)、電噪聲分析。
-
----
-
-## 自測 5：MCMC 收斂診斷
-**解釋 Gelman-Rubin $\hat{R}$ 診斷並說明點樣interpret。**
-
-**Answer / 解答:**
-Gelman-Rubin 比較多鏈之間的方差與鏈內方差：
-
-$$\hat{R} = \sqrt{\frac{\hat{V}}{W}}$$
-
-其中：
-- $W$ = 鏈內方差：$W = \frac{1}{m}\sum_j s_j^2$，$s_j^2$ = 第 $j$ 鏈的方差
-- $\hat{V}$ = 估計的後驗方差：$\hat{V} = \frac{N-1}{N}W + \frac{1}{N}\frac{m}{m-1}(\bar{\mu}_. - \bar{\mu}_j)^2$
-
-Interpretation：
-| $\hat{R}$ | 意義 |
-|-----------|------|
-| < 1.1 | 收斂，可信 |
-| 1.1–1.2 | 輕微不收斂，需更多迭代 |
-| > 1.2 | 不收斂，需診斷和重新設計 |
-
-需至少 2 條獨立的鏈（從不同初始點開始）。
-
-**Engineering implication:** 所有 MCMC 分析必須報告 $\hat{R}$ 確保結果可信（PyMC3, emcee, stan 默認提供）。
-
----
-
-## 自測 6：系統誤差與統計誤差的組合
-**測量結果 $x \pm \sigma_\text{stat} \pm \sigma_\text{sys}$，點樣 combined uncertainty？**
-
-**Answer / 解答:**
-**獨立誤差平方和（RSS）：**
-$$\sigma_\text{comb} = \sqrt{\sigma_\text{stat}^2 + \sigma_\text{sys}^2}$$
-
-當統計和系統誤差不相關（獨立）時，這是正確的組合。
-
-**報告格式（PDG convention）：**
-$$x = 123.4 \pm 0.5\ (\text{stat}) \pm 0.3\ (\text{sys})$$
-
-或 combined：
-$$x = 123.4 \pm 0.6$$
-
-當 $\sigma_\text{sys}$ 顯著時（> 30% of $\sigma_\text{stat}$），系統誤差主導，結果報告 sys 和 stat 分開。
-
-**注意：** 如果系統誤差非高斯分佈（如 bounded systematic），需特殊處理。
-
-**Engineering implication:** LHC 和其他粒子物理實驗的測量結果必須分開報告 stat 和 sys errors。
-
----
-
-## 自測 7：Q-Q Plot 診斷
-**點樣用 Q-Q plot 診斷數據是否服從 Gaussian？**
-
-**Answer / 解答:**
-Q-Q Plot：繪製樣本分位數 vs 理論 Gaussian 分位數
-
-- 如果數據服從 Gaussian：點分佈在 $y=x$ 直線附近
-- 尾部向上彎：厚尾分佈（Cauchy, t-distribution）
-- S-形曲線：偏態（skewed distribution）
-- 結論性偏離：非正態
-
-Python:
-```python
-import scipy.stats as stats
-stats.probplot(data, dist="norm", plot=plt)
-plt.title("Q-Q Plot: Data vs Normal")
-```
-
-**常見物理偏離模式：**
-- 低端尾部凸起：測量下限截斷（detector threshold）
-- 高端尾部凸起：飽和效應
-- 整體S彎曲：對數正態分佈
-
-**Engineering implication:** 數據預處理前必須檢查分佈假設；許多參數估計假設 Gaussian 誤差。
-
----
-
-## 自測 8： Feldman-Cousins Upper Limit
-**當觀測 $n = 0$ 而 expected signal = 0.5，點樣計算 90% upper limit？**
-
-**Answer / 解答:**
-Feldman-Cousins unified ordering principle (1998)：
-- 對每個 $\mu$（信號強度），計算 likelihood ratio $\Lambda(\mu) = \mathcal{L}(\mu)/\mathcal{L}(\hat{\mu})$
-- 對所有 $n$，選擇 Likelihood ratio 最高的區間
-- 觀測 $n=0$：90% UL = $\mu < 2.44$
-
-| 觀測 $n$ | 90% UL |
-|---------|--------|
-| 0 | 2.44 |
-| 1 | 3.89 |
-| 2 | 5.32 |
-
-注意：即使 $n=0$，也不能說 $\mu=0$（上限存在）。這是 Bayesian 和 Frequentist 方法的區別之一。
-
-**Engineering implication:** 暗物質和惰性中微子搜索常用此方法報告 upper limits。
-
----
-
-## 自測 9：自相關函數與 PSD
-**證明維納-辛欽定理並解釋其物理意義。**
-
-**Answer / 解答:**
-維納-辛欽定理（Wiener-Khinchin）：
-$$S_{xx}(\omega) = 2\int_0^\infty R_{xx}(\tau)\cos(\omega\tau)\,d\tau$$
-
-物理意義：
-1. 寬帶（短相關時間）過程 → 平坦 PSD
-2. 窄帶（長相關時間）過程 → 尖峰 PSD
-3. $R_{xx}(0) = \langle x^2 \rangle = \frac{1}{2\pi}\int S_{xx}(\omega)\,d\omega$ = 總功率
-
-**物理例子：** 
-- Johnson-Nyquist 噪聲：$S_V(f) = 4k_BTR$ (白噪聲)，$R_{xx}(\tau) = (2k_BTR)\delta(\tau)$
-- 布朗運動：$S(f) \propto 1/f^2$，$R_{xx}(\tau) \propto \exp(-\gamma|\tau|)$
-
-**Engineering implication:** 噪聲分析是電路設計和探測器系統的核心工具。
-
----
-
-## 自測 10：時域 vs 頻域不確定度
-**點樣從 PSD 計算噪聲電壓的 RMS 值？**
-
-**Answer / 解答:**
-對電壓噪聲 $v_n(t)$，RMS 值：
-
-$$v_\text{RMS} = \sqrt{\langle v_n^2(t) \rangle} = \sqrt{\frac{1}{2\pi}\int_0^\infty S_V(f)\,df}$$
-
-**數值計算：**
-```python
-import numpy as np
-from scipy.signal import welch
-
-f, Pxx = welch(voltage_data, fs=fs, nperseg=1024)
-v_rms = np.sqrt(np.trapz(Pxx, f))
-```
-
-**物理意義：** RMS 是在指定帶寬內的總噪聲功率（等效電壓）。
-
-**例子：** 白噪聲 $S_V = 4k_BTR = 0.13\ \text{nV}^2/\text{Hz}$ @ 300K, $R = 50\Omega$，帶寬 $B = 10$ kHz：
-$$v_\text{RMS} = \sqrt{4k_BTR \cdot B} = \sqrt{0.13\times 10^4}\ \text{nV} \approx 36\ \mu\text{V}$$
-
-**Engineering implication:** 鎖相放大器通過窄帶濾波降低噪聲（RMS 降低 $\sqrt{B}$）。
-
----
-
-## 📊 Diagram 1: Data Analysis 統計框架
-```mermaid
-mindmap
-  root((Data Analysis Physics))
-    Probability
-      Gaussian Nμσ²
-      Poisson λ
-      Exponential τ
-      Cauchy Lorentzian
-    Estimation
-      MLE χ² minimization
-      Bayesian posterior
-      Bootstrap resampling
-    Testing
-      χ² test
-      Likelihood ratio
-      K-S test
-    Propagation
-      Taylor formula
-      Monte Carlo
-      Monte Carlo
-    Spectral
-      FFT
-      PSD Welch
-      Cross-correlation
-```
-
-## 📊 Diagram 2: χ² Fitting Pipeline
-```mermaid
-graph TD
-    A[Raw Data xi yi σi] --> B[Choose model f x;θ]
-    B --> C[Compute χ²θ]
-    C --> D{Minimize χ²?}
-    D -->|Linear| E[Direct matrix inversion]
-    D -->|Nonlinear| F[Levenberg-Marquardt]
-    E --> G[Parameter estimates θ̂]
-    F --> G
-    G --> H[pcov = Hessian⁻¹]
-    H --> I{χ²_red}
-    I -->|≈ 1| J[Good fit]
-    I -->|> 2| K[Model wrong]
-    I -->|<< 1| L[σ overestimated]
-    J --> M[Report results]
-    K --> N[Revise model]
-    L --> O[Rescale σ]
-```
-
-## 📊 Diagram 3: Bayesian vs Frequentist
-```mermaid
-graph LR
-    A[Frequentist] --> B[Probability = Frequency]
-    A --> C[θ̂ = MLE]
-    A --> D[Confidence interval]
-    A --> E[Coverage property]
-    B --> F[CI: 95% of intervals contain θ]
-    C --> G[No prior needed]
-    D --> H[Exact asymptotically]
-    I[Bayesian] --> J[Probability = Belief]
-    I --> K[Posterior pθ|D]
-    I --> L[Credible interval]
-    I --> M[Prior required]
-    K --> N[CI: 95% belief θ in interval]
-    M --> O[Jeffreys: πθ ∝ 1/√Iθ]
-```
-
-## 📊 Diagram 4: MCMC Algorithm
-```mermaid
-flowchart TD
-    A[Start: θ⁰] --> B[Propose θ' = θ + ε]
-    B --> C{Accept?}
-    C -->|α = min1 exp[log πθ' + log L |D|θ']/...]
-    C -->|α > U0,1| D[Accept: θ = θ']
-    C -->|α < U0,1| E[Reject: θ unchanged]
-    D --> F[Record θ]
-    E --> F
-    F --> B
-    F --> G[Trace plot]
-    G --> H{Gelman-Rubin R̂ < 1.2?}
-    H -->|Yes| I[Converged]
-    H -->|No| J[More iterations]
+flowchart LR
+    A[Inspect observable and units] --> B{Data model}
+    B -->|Gaussian with covariance| C[Generalised least squares]
+    B -->|Counts| D[Poisson or binomial likelihood]
+    C --> E[Optimise parameters]
+    D --> E
+    E --> F[Compute covariance or interval]
+    F --> G[Inspect residuals and model checks]
+    G --> H{Adequate for purpose?}
+    H -->|Yes| I[Report estimate uncertainty assumptions]
+    H -->|No| J[Revise response or noise model]
     J --> B
 ```
 
-## 📊 Diagram 5: PSD Estimation
+### 4. Statistical objects and their roles
+
 ```mermaid
-graph TD
-    A[Signal xt] --> B[Welch Method]
-    B --> C[Divide into L segments]
-    C --> D[50% overlap]
-    D --> E[Window each segment]
-    E --> F[Compute FFT]
-    F --> G[Average periodograms]
-    G --> H[Power Spectrum S f]
-    H --> I{Find noise type}
-    I -->|Flat| J[White noise]
-    I -->|1/f| K[Pink noise]
-    I -->|1/f²| L[Brownian noise]
-    J --> M[RMS = √∫S df]
-    K --> M
-    L --> M
+classDiagram
+    class Observation {
+      +value
+      +unit
+      +exposure
+      +quality_flags
+    }
+    class SamplingModel {
+      +probability(observation, parameters)
+      +simulate(parameters, seed)
+    }
+    class Likelihood {
+      +log_likelihood(data, parameters)
+      +profile(parameter)
+    }
+    class ParameterEstimate {
+      +value
+      +covariance
+      +interval_definition
+    }
+    class Diagnostic {
+      +residuals
+      +test_statistic
+      +reference_distribution
+    }
+    Observation --> SamplingModel : generated under
+    SamplingModel --> Likelihood : defines
+    Likelihood --> ParameterEstimate : optimised or sampled
+    ParameterEstimate --> Diagnostic : checked against data
+    SamplingModel --> Diagnostic : supplies reference
 ```
 
----
+### 5. Reproducible Monte Carlo experiment sequence
 
-## 深度總結 Deep Insights Summary
+```mermaid
+sequenceDiagram
+    participant Physicist
+    participant Model
+    participant RNG as Random generator
+    participant Analysis
+    participant Report
+    Physicist->>Model: Specify signal background and response
+    Physicist->>RNG: Record generator and seed
+    loop Each pseudo-experiment
+        RNG->>Model: Draw event and noise variables
+        Model->>Analysis: Return simulated observable
+        Analysis->>Analysis: Apply data selection and fit
+    end
+    Analysis->>Report: Summarise bias spread and coverage
+    Report->>Physicist: State assumptions draws and diagnostics
+```
 
-1. **χ² minimization = MLE for Gaussian data** — 最小二乘擬合是物理學中最常用的參數估計方法；reduced χ² 診斷模型好壞的核心工具。 (Cowan 1998, *Statistical Data Analysis*)
+## Practical reporting checklist
 
-2. **Uncertainty is multivariate** — 單一參數的誤差是不夠的；協方差矩陣 encoding correlation between parameters 必須報告。 (Taylor 1997, Ch. 3)
+A physics result identifies the measured quantity, unit, exposure or sample definition, and probability model. State which parameters were fitted and whether nuisance parameters were profiled, marginalised or fixed. Define every uncertainty interval and distinguish statistical variation from calibration or model systematics. Include residual or posterior predictive checks that address the scientific claim. Save analysis code, software versions, random seed and input-data provenance when computation or simulation affects the result.
 
-3. **Bayesian inference provides intuitive probability statements** — posterior credible intervals 直觀但依賴先驗選擇；Jeffreys prior 提供客觀參考。 (Jeffreys 1939; Gelman et al. 2003, *Bayesian Data Analysis*)
+For independent Gaussian errors, a compact report might give $\hat\theta=\theta_0\pm\sigma$ and identify $\sigma$ as a one-standard-deviation standard error. A 95% interval requires its construction to be named. For correlated fit parameters, provide covariance or correlation rather than only marginal errors. For counts, retain the integer observation and Poisson likelihood when reporting low-count results.
 
-4. **Power spectral density reveals signal structure** — FFT 是所有時序數據分析的基礎；噪聲分類直接指導實驗設計。 (Press et al. 2007, *Numerical Recipes* Ch. 13)
+## Sources and further reading
 
-5. **Bootstrap makes no assumptions** — 當解析公式難以獲得時，resampling 是最可靠的 error estimation 工具；收斂診斷 (Gelman-Rubin, autocorrelation time) 至關重要。 (Efron & Tibshirani 1993, *An Introduction to the Bootstrap*)
+[1] https://prog-crs.hkust.edu.hk/pgcourse/2026-27/MSPY "HKUST Postgraduate Course Catalog 2026–27, MSPY 5110"
+[2] https://msphy.hkust.edu.hk/courses-offering "HKUST MSc Physics, Courses Offering"
+[3] https://sherrytowers.com/cowan_statistical_data_analysis.pdf "Glen Cowan, Statistical Data Analysis, Oxford University Press, 1998"
+[4] https://global.oup.com/academic/product/an-introduction-to-error-analysis-9780935702750 "John R. Taylor, An Introduction to Error Analysis, 2nd edition, 1997"
+[5] https://doi.org/10.1090/S0002-9939-1953-0050456-7 "Nicholas Metropolis et al., Equation of State Calculations by Fast Computing Machines, 1953"
+[6] https://doi.org/10.1214/aos/1176344552 "Bradley Efron, Bootstrap Methods: Another Look at the Jackknife, 1979"
+[7] https://doi.org/10.1103/PhysRevD.57.3873 "Gary J. Feldman and Robert D. Cousins, A Unified Approach to the Classical Statistical Analysis of Small Signals, 1998"
+[8] https://doi.org/10.1098/rsta.1937.0005 "Jerzy Neyman, Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability, 1937"
+[9] https://doi.org/10.1098/rsta.1922.0009 "Ronald A. Fisher, On the Mathematical Foundations of Theoretical Statistics, 1922"
+[10] https://doi.org/10.1098/rsta.1970.0014 "W. K. Hastings, Monte Carlo Sampling Methods Using Markov Chains and Their Applications, 1970"
+[11] https://books.google.com/books?id=6MHvAAAAMAAJ "Harold Jeffreys, Theory of Probability, 3rd edition, 1961"
+[12] https://doi.org/10.1007/978-1-4757-4071-6 "Reuven Y. Rubinstein and Dirk P. Kroese, Simulation and the Monte Carlo Method, 3rd edition, 2017"
 
----
+## Reproducible Python exercise: Poisson rate and confidence simulation
 
-**自學建議**  
-- 必讀: G. Cowan "Statistical Data Analysis" (1998); J. Taylor "An Introduction to Error Analysis" (1997) Ch. 1–8  
-- 參考: A. Gelman et al. "Bayesian Data Analysis" (3rd ed.); W. Press et al. "Numerical Recipes" Ch. 14–15  
-- 配對: MIT OCW 8.333 (Statistics for Physicists); CERN ROOT tutorials  
-- 工具: Python (scipy, emcee, PyMC3), ROOT, R  
-- 產出: Analyze a published physics dataset using χ² fitting, Bayesian inference, and bootstrap error estimation
+The following standalone example estimates a detector event rate and checks the sampling distribution with pseudo-experiments. It uses only NumPy and makes the assumed rate, exposure and random seed explicit. The histogram is an educational check of repeated-sampling behaviour; it is not a substitute for a count likelihood interval in a real low-count measurement.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(5110)
+true_rate = 3.0       # events per second
+exposure = 4.0        # seconds
+experiments = 50_000
+
+counts = rng.poisson(true_rate * exposure, size=experiments)
+rate_estimates = counts / exposure
+print(f"mean rate estimate: {rate_estimates.mean():.3f} s^-1")
+print(f"empirical standard deviation: {rate_estimates.std(ddof=1):.3f} s^-1")
+print(f"Poisson prediction: {np.sqrt(true_rate / exposure):.3f} s^-1")
+```
+
+The expected estimate is $n/T$. Since $\operatorname{Var}(n)=rT$, dividing the count by exposure gives $\operatorname{Var}(\hat r)=r/T$. The predicted standard deviation is therefore $\sqrt{r/T}=0.866\,\mathrm{s}^{-1}$ for $r=3.0\,\mathrm{s}^{-1}$ and $T=4.0\,\mathrm{s}$. At this exposure the expected count is 12, so the sampling distribution remains discrete and asymmetric. Compare empirical quantiles with an interval computed from the Poisson likelihood rather than forcing a symmetric interval.
+
+A seed reproduces a pseudo-random sequence for a given generator implementation. It does not make the generated samples independent evidence, nor does it remove Monte Carlo error. Repeating the code with a larger number of experiments should stabilise the empirical standard deviation around the theoretical value. The difference between two independently estimated means scales approximately as the standard error of their Monte Carlo estimates.
+
+## Experimental design and uncertainty budget
+
+A measurement model can be written as $y=f(\theta,\eta)+\epsilon$, where $\theta$ denotes parameters of scientific interest, $\eta$ denotes nuisance quantities such as efficiency or calibration, and $\epsilon$ denotes random measurement noise. This notation makes a common source of false precision visible: treating a calibrated nuisance quantity as exact when it has uncertainty. A joint fit or simulation can propagate that uncertainty into $\theta$.
+
+For independent uncertainty components, a first-order budget adds variances. If a measured frequency has statistical uncertainty $0.20\,\mathrm{Hz}$ and independent calibration uncertainty $0.15\,\mathrm{Hz}$, the combined standard uncertainty is $\sqrt{0.20^2+0.15^2}=0.25\,\mathrm{Hz}$. If both terms share a calibration source, their covariance matters and the independent quadrature formula is not valid.
+
+Replicate measurements estimate repeatability only to the extent that they sample the relevant variation. Repeating a reading without changing alignment will not measure alignment drift. Randomisation, interleaved calibration and control measurements can reveal drift or batch effects. The design must expose sources of uncertainty that the final analysis claims to quantify.
+
+## Distinguishing prediction from parameter estimation
+
+Parameter estimation asks which parameter values are supported by observed data. Prediction asks what new observations may occur, including both uncertainty in parameters and future measurement noise. For a posterior predictive distribution, $p(y_{new}\mid D)=\int p(y_{new}\mid\theta)p(\theta\mid D)\,d\theta$. Plugging in only a best-fit parameter omits uncertainty in that parameter and usually makes predictive intervals too narrow.
+
+A useful diagnostic is to simulate replicated datasets from the fitted model and compare features chosen before inspecting the replicas. For count data, compare zero counts, upper-tail counts or totals. For a calibration curve, compare residual curvature and spread across the instrument range. A diagnostic selected after repeated searching can exaggerate apparent conflict, so explain why each feature is relevant to the physical question.
+
+## Numerical and reporting checks
+
+Before fitting, verify that the input arrays have matching lengths, finite values and consistent units. Check whether reported uncertainties are standard deviations, standard errors or expanded uncertainties. Sort or label observations consistently so that residuals can be mapped back to experimental conditions. For a weighted fit, inspect the condition number of the design matrix; near-collinear columns can make parameter estimates unstable even when the optimiser returns a result.
+
+After fitting, evaluate the model at the observed points and reproduce the objective function independently. Compare analytic covariance estimates with a simulation or profile likelihood when the likelihood is asymmetric. Confirm that the fitted parameter lies inside the physically allowed region. Save diagnostic plots with axis labels and units, and retain enough precision in the numerical output to avoid rounding a result before subsequent calculations.
+
+A compact machine-readable record can include the model name, parameter names, estimate vector, covariance matrix, interval definition, input-data checksum, software versions and random seed. Such metadata help another researcher distinguish a new analysis from a rerun with different selections. They also expose whether a quoted uncertainty includes statistical fluctuations alone or an uncertainty budget with calibration and background terms.
