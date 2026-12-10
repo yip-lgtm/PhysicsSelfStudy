@@ -701,4 +701,35 @@ classDiagram
         +detect_anti_νe()
     }
     class LiquidArgonTPC {
-       
+    }
+```
+
+### Diagram 4: Flowchart — Flavor-State Production, Propagation, and Detection [1]
+```mermaid
+flowchart LR
+    A["Charged-current production<br/>charged lepton ℓα"] --> B["Flavor state να<br/>superposition of νi"]
+    B --> C["Mass eigenstates ν1, ν2, ν3<br/>propagate with phases e⁻ⁱᴱⁱᴸ"]
+    C --> D["Relative phases change<br/>as Δm²ᵢⱼL / 4E"]
+    D --> E["Flavor state at detector<br/>να → νβ"]
+    E --> F["Charged-current interaction<br/>produces charged lepton ℓβ"]
+    C -. "no mass splitting or no mixing" .-> G["No oscillatory flavor change"]
+```
+
+### Diagram 5: Flowchart — SNO Channels Separate Electron and Total Active Flux [2]
+```mermaid
+flowchart TD
+    A["Solar ⁸B neutrino flux<br/>νe at production"] --> B["SNO heavy-water target D₂O"]
+    B --> C["CC: νe + d → p + p + e⁻<br/>electron flavor only"]
+    B --> D["NC: νx + d → p + n + νx<br/>all active flavors equally"]
+    B --> E["ES: νx + e⁻ → νx + e⁻<br/>all active flavors; νe more sensitive"]
+    C --> F["Measure Φe"]
+    D --> G["Measure total active flux Φe + Φμτ"]
+    E --> H["Cross-check flavor-sensitive rates"]
+    F --> I{Compare CC with NC}
+    G --> I
+    H --> I
+    I --> J["ΦNC greater than ΦCC<br/>supports νe flavor transformation"]
+```
+
+[1]: https://ccwww.kek.jp/pdg/2025/reviews/rpp2025-rev-neutrino-mixing.pdf "Particle Data Group 2025 Review: Neutrino Masses, Mixing, and Oscillations"
+[2]: https://arxiv.org/abs/nucl-ex/0204008 "SNO Collaboration 2002: Direct Evidence for Neutrino Flavor Transformation"

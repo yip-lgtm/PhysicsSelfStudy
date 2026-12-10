@@ -397,6 +397,19 @@ flowchart TD
 | Einstein model 愛因斯坦模型 | Single $\omega_E$ | Plateau $C$ at high $T$ | 高溫比熱 | $C=3Nk_B(\Theta_E/T)^2 e^{\Theta_E/T}/(e^{\Theta_E/T}-1)^2$ |
 | Phonon–electron coupling 聲子-電子耦合 | EPC | BCS, resistivity | 超導、電阻 | $\lambda = \sum_{\mathbf{q}\nu} \gamma_{\mathbf{q}\nu}/(\pi N \omega_{\mathbf{q}\nu}^2)$ |
 
+### Phonon branches across a diatomic chain / 雙原子鏈的聲子分支
+
+Schematic dispersion: the acoustic branch is gapless at $q=0$, while the optical branch has a finite zone-center frequency. The sketch is qualitative; its shape depends on the masses and force constants. See the [MIT graduate Theory of Solids I course outline](https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/pages/calendar/), which includes a phonons lecture.
+
+```mermaid
+xychart-beta
+    title "Schematic diatomic-chain phonon dispersion"
+    x-axis "Wavevector q" ["-pi/a", "-pi/2a", "0", "pi/2a", "pi/a"]
+    y-axis "Frequency omega" 0 --> 5
+    line [2.0, 1.5, 0.0, 1.5, 2.0]
+    line [3.0, 3.5, 4.0, 3.5, 3.0]
+```
+
 ### Key derivation: Debye $T^3$ law
 
 For acoustic phonons with linear dispersion, the density of states is $g(\omega) = 9N \omega^2 / \omega_D^3$ for $\omega \leq \omega_D$, where $\omega_D = k_B\Theta_D/\hbar$. The internal energy:
@@ -480,6 +493,15 @@ Numbers: $T_c(\text{Pb}) = 7.2$ K; $T_c(\text{Nb}) = 9.3$ K (highest elemental);
 
 **Citations:** London F. & London H. (1935) *Proc. R. Soc. A* **149**, 71; Bednorz & Müller (1986); Drozdov A.P. et al. (2015) *Nature* **525**, 73.
 
+### Magnetic-field regimes of a type-II superconductor / 第二類超導體的磁場區域
+
+At fixed temperature below $T_c$, the Meissner state gives way to a mixed state containing quantized vortices between $H_{c1}$ and $H_{c2}$; above $H_{c2}$ the material is normal. Regime definitions follow the [UCSD superconductivity lecture notes](https://courses.physics.ucsd.edu/2014/Spring/physics239/LECTURES/SUPERCONDUCTIVITY.pdf) and [MIT Applied Superconductivity Lecture 16](https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf).
+
+```mermaid
+flowchart LR
+    A["H < Hc1<br/>Meissner state<br/>flux expelled"] --> B["Hc1 < H < Hc2<br/>Mixed state<br/>quantized vortices"] --> C["H > Hc2<br/>Normal state<br/>superconductivity lost"]
+```
+
 ---
 
 ### DD-5. Topology in Condensed Matter: From QHE to Moiré
@@ -495,6 +517,17 @@ Numbers: $T_c(\text{Pb}) = 7.2$ K; $T_c(\text{Nb}) = 9.3$ K (highest elemental);
 | Majorana fermion Majorana 費米子 | $\gamma = \gamma^\dagger$ | Self-conjugate | 自共軛 | Kitaev chain |
 | Moiré superlattice 莫爾超晶格 | Twisted layers | Long-period modulation | 長週期調製 | $\lambda \approx a/(2\sin(\theta/2))$ |
 | Fractional QHE 分數量子霍爾 | $\nu = 1/3, 2/5, 5/2$ | Strongly correlated | 強關聯 | $\sigma_{xy}=\nu e^2/h$ |
+
+### Bulk-boundary correspondence / 體態－邊界對應
+
+For a gapped topological band structure, a nontrivial bulk invariant is associated with boundary states at an interface with a topologically trivial region. This conceptual diagram follows the graduate-level [Cornell lecture notes on Berry curvature and topological materials](https://arxiv.org/abs/2001.04797); it does not encode a particular material or invariant.
+
+```mermaid
+flowchart LR
+    A["Topological bulk<br/>bulk gap<br/>nontrivial invariant"] --> B["Interface<br/>bulk-boundary correspondence"]
+    B --> C["Boundary states<br/>edge or surface bands"]
+    D["Trivial bulk<br/>bulk gap<br/>trivial invariant"] --> B
+```
 
 ### Key derivation: TKNN invariant for QHE
 
