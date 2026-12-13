@@ -1,660 +1,639 @@
-# MSPY 5410 — Condensed Matter Physics
-> **MSc Physics | HKUST MSPY 5410 | Advanced solid-state physics — phase transitions, topological materials, superconductivity, many-body physics**  
+# MSPY 5410 — Condensed Matter Physics 凝聚態物理
+
+> **MSc Physics | HKUST MSPY 5410 | Advanced solid-state physics**
+> **進階固體物理：相變、拓撲材料、超導、多體物理**
 > **Bilingual 深度自學檔案 · 中英對照**
 
 ---
 
+## 導論：凝聚態物理研究啲乜？
+## Introduction: What Condensed Matter Physics Actually Studies
+
+凝聚態物理（condensed matter physics）研究大量粒子——典型係
+$10^{23}$ 個電子同原子核——集體行為點樣產生單個粒子冇嘅性質：
+磁性、超導、超流、拓撲邊緣態、奇怪金屬（strange metal）。
+佢嘅核心信念係 Anderson 1972 所講嘅「多即是不同」（more is different）：
+喺每一個組織層次，都出現全新嘅定律同概念，
+唔可以靠「知道基本方程」就自動得到。
+薛定諤方程寫得低，唔代表你預測到銅氧化物嘅超導溫度。
+
+本課五條主線，正係原文嘅五個心智模型：
+自發對稱破缺與 Landau 理論、Fermi 液體、拓撲相、
+BCS 超導、量子臨界。學完之後，你應該能夠：
+（1）見到任何相變，先寫序參量同自由能展開；
+（2）判斷一個金屬係咪 Fermi 液體，定係已經崩潰；
+（3）用拓撲不變量分類絕緣體，預測邊緣態；
+（4）由 BCS 能隙方程推導 $T_c$ 同能隙嘅普適比例；
+（5）用標度（scaling）語言描述量子臨界點附近嘅反常行為。
+
+歷史座標要記牢：Landau 1956 建立 Fermi 液體理論；
+Bardeen 1957、Cooper 1957、Schrieffer 1957 完成 BCS 理論
+（合稱 Bardeen-Cooper-Schrieffer 1957）；
+Anderson 1958 解釋無序導致局域化；
+Josephson 1962 預言超導隧道效應；
+Kosterlitz 1973 同 Thouless 1973 提出二維渦旋解綁相變；
+Klitzing 1980 發現整數量子霍爾效應；
+Thouless 1982 等人用拓撲不變量解釋佢嘅量子化；
+Kane 2005 同 Mele 2005 提出量子自旋霍爾效應同 Z₂ 分類；
+Hertz 1976 同 Millis 1993 建立量子臨界嘅場論框架，
+Sachdev 2011 嘅專著將佢系統化。
+Ginzburg 1950 同 Landau 1950 嘅唯象超導理論，
+則係成個 Landau 範式最成功嘅應用之一。
+
+---
+
 ## 問題 1：5 個核心心智模型
+## Question 1: The 5 Core Mental Models
 
-1. **Spontaneous symmetry breaking creates emergent order** — Landau theory: order parameter $\psi$ minimizes Ginzburg-Landau free energy $F = a|\psi|^2 + b|\psi|^4 + \cdots$; phase transition = qualitative change in $\psi$ (Landau & Lifshitz Vol.5; Ginzburg 1950)
+### 核心心智模型 1：自發對稱破缺創造湧現秩序
+**Spontaneous symmetry breaking creates emergent order.**
 
-2. **Fermi liquid theory explains why metals behave so similarly** — quasiparticles with renormalized mass $m^*$ near Fermi surface; all low-energy excitations described by $E(\vec{k}) = \hbar v_F(|\vec{k}| - k_F)$ (Landau 1956, *Sov. Phys. JETP*)
+Landau 理論嘅主張：相變就係序參量（order parameter）$\psi$
+由零變非零，對稱性自發降低。自由能展開成 $\psi$ 嘅冪級數，
+極小化就得到相圖同臨界指數。鐵磁體嘅磁化強度 $\mathbf{M}$
+打破旋轉對稱 $SO(3)$；超流氦嘅 $\psi=\sqrt{n}e^{i\phi}$
+打破 $U(1)$ 相位對稱；晶體打破平移同旋轉對稱；
+向列相（nematic）嘅對稱無跡張量 $Q_{ij}$ 將 $SO(3)$ 降到 $SO(2)$。
+專家嘅反射動作：見到新相，第一句問「序參量係乜、打破咩對稱」。
+呢套語言嘅威力在於普適性——唔同材料、同一套方程。
 
-3. **Topological phases are classified by integer invariants** — Chern number $C = \frac{1}{2\pi}\int_{BZ} \Omega(\vec{k}) d^2k$, $\mathbb{Z}_2$ invariant for time-reversal; cannot be continuously deformed to trivial insulator (Thouless et al. 1982, *Phys. Rev. Lett.*)
+### 核心心智模型 2：Fermi 液體解釋點解金屬咁相似
+**Fermi liquid theory explains why metals behave so similarly.**
 
-4. **BCS theory: pairing from attractive interaction** — Cooper pairs form at $T_c$; energy gap $\Delta(0) = 1.76 k_B T_c$; macroscopic quantum coherence (Bardeen-Cooper-Schrieffer 1957)
+Landau 1956 嘅洞見：強相互作用嘅電子系統，低能激發仍然
+好似弱相互作用嘅準粒子（quasiparticle），只係質量重整化為 $m^*$、
+壽命有限。費米面（Fermi surface）附近色散線性化
+$E(\mathbf{k})\approx\hbar v_F(|\mathbf{k}|-k_F)$。
+由此得到普適預言：比熱 $C_V=\gamma T$、電阻 $\rho=\rho_0+AT^2$、
+磁化率近乎常數。銅、鋁、重費米子化合物化學性質天差地遠，
+低溫行為卻同一副模樣，原因就喺呢度。
+而 Fermi 液體崩潰嘅地方——一維 Luttinger 液體、
+量子臨界點、銅氧化物奇怪金屬——正係新物理嘅入口。
 
-5. **Quantum criticality governs phase transitions at $T=0$** — Hertz-Millis theory; scaling near quantum critical point $T \sim |g - g_c|^{z\nu}$ (Hertz 1976; Sachdev 2011, *Quantum Phase Transitions*)
+### 核心心智模型 3：拓撲相由整數不變量分類
+**Topological phases are classified by integer invariants.**
+
+有啲絕緣體唔可以用局域序參量區分，卻屬於唔同相：
+Chern 數 $C=\frac{1}{2\pi}\int_{\mathrm{BZ}}\Omega(\mathbf{k})\,d^2k$
+或者時間反演保護嘅 Z₂ 不變量唔同，就唔可以喺唔關閉帶隙嘅情況下
+連續變形到對方。Thouless 1982 證明霍爾電導量子化
+$\sigma_{xy}=Ce^2/h$ 嘅整數正係呢個拓撲不變量。
+體-邊對應保證：拓撲非平庸嘅體，邊界必然有無帶隙態。
+呢個模型將「相」嘅概念由對稱破缺擴展到拓撲分類，
+係過去四十年凝聚態最重要嘅概念革命。
+
+### 核心心智模型 4：BCS 理論——吸引相互作用產生配對
+**BCS theory: pairing from an attractive interaction.**
+
+電子之間本來庫侖排斥，但聲子媒介可以喺費米面附近
+產生淨吸引。Cooper 1956 證明：費米海之上任意弱吸引
+都令一對電子形成束縛態（Cooper pair）。
+Bardeen 1957 等人將呢個想法推廣到多體凝聚：
+所有配對相干疊加，打開能隙 $\Delta$，且
+$\Delta(0)=1.76\,k_BT_c$ 係與材料細節無關嘅普適比例。
+超導嘅零電阻、Meissner 效應、磁通量子化、Josephson 效應，
+全部由「宏觀波函數相位相干」一條線串起。
+
+### 核心心智模型 5：量子臨界主宰零溫相變
+**Quantum criticality governs phase transitions at zero temperature.**
+
+溫度趨零時，熱漲落消失，量子漲落（海森堡不確定性）接管。
+調參數 $g$（壓力、摻雜、磁場）驅動嘅連續相變喺
+量子臨界點（quantum critical point, QCP）發生，
+影響範圍喺溫度-參數相圖上張開成扇形（quantum critical fan）。
+Hertz 1976 嘅理論將臨界漲落寫成玻色場嘅有效作用量，
+標度關係 $T\sim|g-g_c|^{z\nu}$ 連接溫度同參數距離，
+其中 $z$ 係動力學臨界指數、$\nu$ 係關聯長度指數。
+Sachdev 2011 系統整理呢套標度理論。
+好多非常規超導同奇怪金屬行為，都被理解為 QCP 扇形入面嘅物理。
+
+```mermaid
+graph TD
+    A[Condensed matter 凝聚態] --> B[Symmetry breaking 對稱破缺]
+    A --> C[Fermi liquid Fermi液體]
+    A --> D[Topological phases 拓撲相]
+    A --> E[BCS superconductivity BCS超導]
+    A --> F[Quantum criticality 量子臨界]
+    B --> G[Order parameter 序參量]
+    C --> H[Quasiparticles 準粒子]
+    D --> I[Edge states 邊緣態]
+    E --> J[Cooper pairs Cooper對]
+    F --> K[Strange metal 奇怪金屬]
+```
 
 ---
 
 ## 問題 2：3 個根本分歧
+## Question 2: Three Fundamental Disagreements
 
-### 分歧 1：BCS vs Bose-Einstein Condensate (BEC) Crossover
-| Aspect | BCS regime | BEC regime | Crossover |
-|--------|-----------|-----------|-----------|
-| Interaction | Weak attraction $k_F a \ll -1$ | Strong attraction $k_F a \gg +1$ | $k_F a \sim -1$ |
-| Pair size | $\xi \gg a$ (large Cooper pairs) | $\xi \ll a$ (tight bound molecules) | Molecule size ~interparticle |
-| Gap | $\Delta \ll E_F$ | $\Delta \gg E_F$ | Non-monotonic |
-| Temperature | $T_c \ll E_F$ | $T_c$ limited by binding | Smooth crossover |
-| Prototypes | Conventional superconductors | Ultracold atoms | ${}^6$Li, ${}^{40}$K |
+### 根本分歧 1：BCS–BEC  crossover——超導同玻色凝聚係咪同一回事？
+**BCS versus BEC: are superconductivity and Bose condensation the same thing?**
 
-**Evidence:** De Picciotto et al. (2001) observed Andreev reflection in semiconductor-superconductor structures showing smooth BCS-BEC transition.
+| 面向 Aspect | BCS 區 BCS regime | BEC 區 BEC regime |
+|---|---|---|
+| 相互作用 | 弱吸引 $k_Fa\ll-1$ | 強吸引 $k_Fa\gg+1$ |
+| 配對尺寸 | $\xi\gg$ 粒子間距，大 Cooper 對 | $\xi\ll$ 間距，緊束縛分子 |
+| 能隙 | $\Delta\ll E_F$ | $\Delta\gg E_F$（束縛能主導） |
+| 化學勢 | $\mu\approx E_F>0$ | $\mu<0$ |
+| 原型 | 常規超導體 | 超冷原子分子凝聚 |
 
-### 分歧 2：Topological Insulators vs Symmetry-Protected Topological Phases
-| Aspect | Topological Insulators (TI) | SPT (Symmetry-Protected) |
-|--------|---------------------------|------------------------|
-| Symmetry | Time-reversal (TR) | TR, particle-hole, chiral |
-| Classification | $\mathbb{Z}_2$ (2D, 3D TI) | $0, \mathbb{Z}, \mathbb{Z}_2$ |
-| Bulk | Trivial insulator | Trivial insulator |
-| Edge | Conducting (protected) | Conducting (protected) |
-| Examples | Bi₂Se₃, HgTe | Integer quantum Hall, topological superconductors |
+- **連續派最強論點**：調散射長度 $a$，系統由 BCS 平滑過渡到 BEC，
+  冇相變；超冷費米氣體實驗完整掃描成條 crossover，
+  證明兩者係同一相嘅兩端。原文提到 De Picciotto 等人 2001 年
+  喺半導體-超導結構嘅 Andreev 反射工作，
+  亦係配對圖像連續性嘅早期證據之一。
+- **區分派最強論點**：物理機制根本唔同——BCS 係費米面不穩定性，
+  $T_c$ 由配對決定；BEC 係預先形成嘅玻色子凝聚，
+  $T_c$ 由相位相干（超流剛度）決定。
+  高溫超導體入面「配對溫度」同「相干溫度」分離，
+  正係呢個區分嘅實驗表現，唔可以一句「平滑過渡」抹走。
+- **裁決方法**：同時量度能隙、超流密度同化學勢隨耦合嘅演化，
+  睇邊個尺度控制 $T_c$。
 
-**Evidence:** König et al. (2007, *Science*) observed quantum spin Hall effect (2D TI) in HgTe/CdTe quantum wells.
+### 根本分歧 2：拓撲絕緣體定對稱保護拓撲相——邊個框架更根本？
+**Topological insulators versus symmetry-protected topological phases.**
 
-### 分歧 3：Hertz-Millis vs Functional RG for Quantum Criticality
-| Aspect | Hertz-Millis | Functional RG |
-|--------|-------------|---------------|
-| Approach | Gaussian fixed point, bosonic action | Full momentum-shell RG |
-| Critical exponents | Mean-field $\pm$ corrections | Non-mean-field $z, \nu$ |
-| Breakdown | Strong coupling | Better at dangerously irrelevant variables |
-| Use case | Clean systems | Impure, strongly correlated |
+| 面向 Aspect | 拓撲絕緣體 TI | SPT 相 |
+|---|---|---|
+| 保護對稱 | 時間反演 | 時間反演、粒子-空穴、手徵等 |
+| 分類 | Z₂（2D、3D） | 0、Z、Z₂ 視維度對稱而定 |
+| 體態 | 有帶隙絕緣 | 有帶隙絕緣 |
+| 邊緣 | 受保護導電通道 | 受保護邊緣態 |
+| 例子 | Bi₂Se₃、HgTe 量子阱 | 整數量子霍爾、拓撲超導 |
 
----
+- **TI 中心派**：Kane 2005 嘅 Z₂ 同 HgTe、Bi₂Se₃ 嘅實驗實現
+  係領域嘅引擎；先有材料，分類表先有意義。
+  König 等人 2007 年喺 HgTe/CdTe 量子阱觀察到量子自旋霍爾效應，
+  係理論預言先於實驗嘅典範。
+- **SPT 統一派**：TI 只係十重分類表嘅一格；
+  真正根本嘅係「對稱類 × 維度 → 分類」嘅完整結構，
+  連拓撲超導、Majorana 邊緣模式都一併涵蓋。
+  唔用 SPT 語言，就講唔清點解某啲邊緣態可以被對稱允許嘅微擾消除。
+- **裁決方法**：睇邊個框架預言到新材料或新邊緣現象；
+  歷史上兩者互補——分類表指路，材料驗證。
 
-## 問題 3：10 個深度問題
+### 根本分歧 3：量子臨界嘅理論工具——Hertz-Millis 定泛函重整化群？
+**Hertz-Millis versus functional RG for quantum criticality.**
 
-1. 給定 Ginzburg-Landau free energy $F = \alpha(T)|\psi|^2 + \frac{\beta}{2}|\psi|^4$，推導 phase boundary 和臨界指數。
+| 面向 Aspect | Hertz-Millis | 泛函 RG |
+|---|---|---|
+| 出發點 | 積分走費米子，剩玻色序參量作用量 | 完整動量殼層流動方程 |
+| 臨界指數 | 平均場加修正（$d+z>4$ 時） | 非平均場 $z$、$\nu$ |
+| 弱點 | 強耦合、危險無關變量 | 近似截斷難控制 |
+| 適用 | 清潔巡遊磁體 | 無序、強關聯系統 |
 
-2. 為什麼 Fermi liquid theory predicts $\rho(T) = \rho_0 + AT^2$ electrical resistivity？推導從 electron-electron scattering。
-
-3. 給定 Chern number $C$ 的定義，推導為什麼 $C$ 係 quantized (TKNN invariant) 和實驗可測量 (Hall conductivity $\sigma_{xy} = Ce^2/h$)。
-
-4. 為什麼 high-$T_c$ cuprates 的 pseudogap phase 挑戰 standard Fermi liquid theory？
-
-5. 給定 BCS gap equation $\Delta = V\sum_{\vec{k}} \Delta/(2\sqrt{\xi_{\vec{k}}^2+\Delta^2)}$，推導 $\Delta(0) = 1.76 k_B T_c$。
-
-6. 為什麼 topological phases 需要 disorder-free 樣品才能 observe？討論 Anderson localization 和 topological protection 的關係。
-
-7. 解釋 Kosterlitz-Thouless transition 的 vortex-pair unbinding mechanism，點樣與 standard second-order transition 不同。
-
-8. 給定 spin-orbit coupling $\alpha(\vec{\sigma}\cdot\vec{k})$ 在 2DEG，推導 Rashba splitting 和 spin texture。
-
-9. 為什麼 cuprate superconductors 的 isotope effect 唔係 simple BCS prediction ($\alpha = 0.5$)？
-
-10. 解釋非費米液體行為（FL*）點樣可能來自spinon-holon decomposition 和 gauge fields。
-
----
-
-## 深入 1：Spontaneous Symmetry Breaking & Landau Theory
-**Deep Dive I**
-
-### Order Parameter Concept
-
-**Definition:** $\psi(\vec{r})$ — nonzero below $T_c$ (spontaneous breaking)
-
-| System | Order Parameter | Symmetry broken |
-|--------|---------------|---------------|
-| Ferromagnet | $\vec{M}$ (magnetization) | Rotation $SO(3)$ |
-| Superfluid He-4 | $\psi = \sqrt{n}e^{i\phi}$ | $U(1)$ gauge |
-| Superconductor | $\psi$ (Cooper pair amplitude) | $U(1)$ gauge |
-| Crystalline solid | Strain tensor $\epsilon_{ij}$ | Translation + rotation |
-| Nematic | Symmetric traceless tensor $Q_{ij}$ | $SO(3) \to SO(2)$ |
-
-### Ginzburg-Landau Expansion
-
-$$F[\psi] = \int d^3r \left[\alpha(T)|\psi|^2 + \frac{\beta}{2}|\psi|^4 + \frac{\hbar^2}{2m}|\nabla\psi|^2\right]$$
-
-**Minimization:** $\partial F/\partial\psi^* = 0$:
-$$\alpha(T)\psi + \beta|\psi|^2\psi = 0$$
-
-Near $T_c$: $\alpha(T) \approx \alpha_0(T - T_c)$, $\beta > 0$
-
-**Solutions:**
-- $T > T_c$: $\psi = 0$ (symmetric)
-- $T < T_c$: $|\psi| = \sqrt{-\alpha/\beta}$ (broken symmetry)
-
-### Critical Exponents (Mean Field)
-
-| Exponent | Definition | Mean field |
-|----------|-----------|-----------|
-| $\beta$ | $|\psi| \sim (-t)^\beta$, $t = (T - T_c)/T_c$ | $1/2$ |
-| $\gamma$ | $\chi \sim |t|^{-\gamma}$ | $1$ |
-| $\delta$ | $\psi(h=0) \sim |h|^{1/\delta}$ | $3$ |
-| $\alpha$ | $C_V \sim |t|^{-\alpha}$ | $0$ (discontinuity) |
-| $\nu$ | $\xi \sim |t|^{-\nu}$ | $1/2$ |
-
-### Ginzburg Criterion
-
-Mean-field theory valid when:
-$$\frac{|T - T_c|}{T_c} \gg G_i \sim \frac{|\xi_0|^3}{k_B T_c \cdot \xi_0^3}$$
-
-where $G_i$ is the Ginzburg parameter. Near $T_c$: fluctuations dominate.
+- **Hertz-Millis 派**：Hertz 1976 同 Millis 1993 嘅框架
+  將量子臨界映射到 $d+z$ 維經典臨界，簡單、可計算、
+  對巡遊鐵磁同反鐵磁 QCP 俾出明確預言。
+- **批評派**：積分走費米子會產生非解析項，
+  一維同二維費米面嘅奇異性令高斯固定點唔穩定；
+  重費米子實驗嘅指數同預言對唔上，
+  顯示費米面本身喺臨界點重構（Kondo 破壞圖像），
+  唔可以當背景積分走。
+- **裁決方法**：比較 $C/T$、電阻指數、霍爾係數跨 QCP 嘅行為，
+  分辨自旋密度波圖像定 Kondo 破壞圖像。
 
 ```mermaid
 graph TD
-    A[Phase Transition] --> B{T < Tc}
-    A --> C{T > Tc}
-    B --> D[ψ ≠ 0: ordered phase]
-    C --> E[ψ = 0: disordered phase]
-    D --> F[Landau theory: minimize F]
-    F --> G[Critical exponents]
-    D --> H[Long-range order]
-    E --> I[No order]
-    H --> J[Phase coherence]
+    A[Disagreements 分歧] --> B[BCS BEC crossover]
+    A --> C[TI versus SPT]
+    A --> D[Hertz-Millis versus RG]
+    B --> E[What controls Tc 邊個尺度控制Tc]
+    C --> F[Classification table 分類表]
+    D --> G[Fermi surface reconstruction 費米面重構]
 ```
 
 ---
 
-## 深入 2：Fermi Liquid Theory
-**Deep Dive II**
+## 問題 3：10 個深度理解問題
+## Question 3: Ten Questions That Distinguish Deep Understanding
 
-### Quasiparticle Concept
+1. 俾 Ginzburg-Landau 自由能 $F=\alpha(T)|\psi|^2+\frac{\beta}{2}|\psi|^4$，
+   推導相界同臨界指數 $\beta=1/2$。
+   **Derive the phase boundary and exponent from GL theory.**
+2. Fermi 液體點解預言 $\rho(T)=\rho_0+AT^2$？由電子-電子散射相空間推導。
+   **Why T-squared resistivity? Derive from phase space.**
+3. Chern 數點解必須係整數？點樣連到 $\sigma_{xy}=Ce^2/h$ 嘅可測量性？
+   **Why is the Chern number quantized and measurable?**
+4. 銅氧化物贗能隙（pseudogap）點樣挑戰 Fermi 液體圖像？
+   **How does the pseudogap challenge Fermi liquid theory?**
+5. 由 BCS 能隙方程推導 $\Delta(0)=1.76\,k_BT_c$，講明每步近似。
+   **Derive the BCS ratio, stating every approximation.**
+6. 拓撲邊緣態點解唔怕無序？Anderson 局域化同拓撲保護點共存？
+   **How do Anderson localization and topological protection coexist?**
+7. Kosterlitz-Thouless 相變嘅渦旋解綁機制，同普通二級相變有咩本質分別？
+   **How does vortex unbinding differ from ordinary criticality?**
+8. 二維電子氣加 Rashba 自旋-軌道耦合，推導自旋劈裂同自旋織構。
+   **Derive Rashba splitting and spin texture.**
+9. 銅氧化物同位素效應點解唔係 BCS 嘅 $\alpha=0.5$？說明啲乜？
+   **Why is the cuprate isotope exponent not one half?**
+10. 非 Fermi 液體 FL* 相點樣由 spinon-holon 分解同規範場產生？
+    **How can spinon-holon decomposition produce an FL-star phase?**
 
-**Landau's postulate:** Low-energy excitations of interacting Fermi system behave like non-interacting quasiparticles with:
-- Same charge, spin as electron
-- Renormalized mass $m^*$
-- Enhanced lifetime $\tau \propto 1/(\epsilon - E_F)^2$
+---
 
-### Key Predictions
+## Deep Dive 1：自發對稱破缺與 Landau 理論
+## Deep Dive 1: Spontaneous Symmetry Breaking and Landau Theory
 
-**Specific heat:**
-$$C_V = \gamma T, \quad \gamma = \frac{\pi^2}{3}k_B^2 D(E_F)$$
+| 系統 System | 序參量 Order parameter | 破缺對稱 Broken symmetry |
+|---|---|---|
+| 鐵磁體 Ferromagnet | $\mathbf{M}$ 磁化強度 | 旋轉 $SO(3)$ |
+| 超流 He-4 Superfluid | $\psi=\sqrt{n}e^{i\phi}$ | $U(1)$ 相位 |
+| 超導體 Superconductor | $\psi$ Cooper 對振幅 | $U(1)$ 規範 |
+| 晶體 Crystal | 應變張量 $\epsilon_{ij}$／密度波 | 平移加旋轉 |
+| 向列相 Nematic | $Q_{ij}$ 對稱無跡張量 | $SO(3)\to SO(2)$ |
 
-For 3D free electron gas: $\gamma = \frac{\pi^2}{2}k_B^2 \frac{m^* k_F}{\hbar^2}$
+Ginzburg-Landau 自由能泛函（Ginzburg 1950 唯象超導理論嘅推廣）：
 
-**Magnetic susceptibility:**
-$$\chi = \frac{\mu_0 \mu_B^2 D(E_F)}{1 + F_0^a}$$
+$$F[\psi]=\int d^3r\left[\alpha(T)|\psi|^2+\frac{\beta}{2}|\psi|^4+\frac{\hbar^2}{2m}|\nabla\psi|^2\right]$$
 
-Pauli paramagnetism, enhanced by Fermi liquid parameter $F_0^a$.
+對 $\psi^*$ 變分極小化，均匀解滿足：
 
-**Resistivity:**
-$$\rho(T) = \rho_0 + AT^2$$
+$$\alpha(T)\psi+\beta|\psi|^2\psi=0$$
 
-**Derivation of $AT^2$:** electron-electron scattering rate $\tau^{-1} \propto (k_B T)^2$ at Fermi surface (Umklapp processes required in 3D).
+近 $T_c$ 取 $\alpha(T)\approx\alpha_0(T-T_c)$、$\beta>0$：
+$T>T_c$ 時 $\psi=0$（對稱相）；$T<T_c$ 時
+$|\psi|=\sqrt{-\alpha/\beta}\propto(T_c-T)^{1/2}$（破缺相）。
 
-### Breakdown of Fermi Liquid
+平均場臨界指數一覽（$t=(T-T_c)/T_c$）：
+$\beta=1/2$（序參量）、$\gamma=1$（磁化率 $\chi\sim|t|^{-\gamma}$）、
+$\delta=3$（臨界等溫線）、$\alpha=0$（比熱跳變）、
+$\nu=1/2$（關聯長度 $\xi\sim|t|^{-\nu}$）。
+真實三維 Ising 系統 $\beta\approx0.326$，同平均場差好遠——
+差異嚟自臨界漲落，Landau 理論本身冇包含。
 
-**Non-Fermi liquid signatures:**
-- $\rho \sim T^n$ with $n < 2$ (cuprates: $n = 1$)
-- $C_V/T$ diverges or vanishes
-- $T$-linear susceptibility
+**Ginzburg 判據**：平均場成立嘅條件係關聯體積入面
+漲落能量細過凝聚能。Ginzburg 數
+$G_i\sim\left(k_BT_c/\Delta C\,\xi_0^3\right)^2$（$\Delta C$ 比熱跳變、
+$\xi_0$ 零溫關聯長度）；約化溫度 $|t|\gg G_i$ 時平均場可信，
+$|t|\lesssim G_i$ 時漲落主宰，要用重整化群。
+常規超導體 $\xi_0$ 大、$G_i\sim10^{-12}$，平均場幾乎處處成立；
+液氦同高溫超導 $G_i$ 大，臨界區寬得多。
+（原文 Ginzburg 判據公式寫法有誤，呢度用標準形式。）
 
-**Where it breaks:**
-- 1D (Luttinger liquids — Tomonaga-Luttinger model)
-- Near quantum critical points
-- Quasi-2D systems (cuprates)
-- Heavy fermion compounds
+Goldstone 定理補充：連續對稱破缺必然產生無能隙激發
+（自旋波、聲子、超流嘅相位模），呢啲就係低溫物理嘅主角。
 
 ```mermaid
 graph TD
-    A[Fermi Liquid] --> B[Quasiparticle]
-    A --> C[Well-defined excitations]
-    B --> D[m* renormalized mass]
-    B --> E[Lifetime τ ∝ 1/ε²]
-    C --> F[Specific heat: γT]
-    C --> G[Resistivity: ρ₀ + AT²]
-    A --> H{Breakdown?}
-    H -->|1D| I[Luttinger liquid]
-    H -->|Near QCP| J[Non-Fermi liquid]
-    H -->|Heavy fermions| K[FL* phase]
+    A[Phase transition 相變] --> B{T below Tc}
+    B -->|Yes 是| C[Ordered psi nonzero 有序]
+    B -->|No 否| D[Disordered psi zero 無序]
+    C --> E[Broken symmetry 對稱破缺]
+    E --> F[Goldstone modes Goldstone模]
+    D --> G[Full symmetry 完整對稱]
+    C --> H[Critical exponents 臨界指數]
 ```
 
 ---
 
-## 深入 3：Topological Phases of Matter
-**Deep Dive III**
+## Deep Dive 2：Fermi 液體理論
+## Deep Dive 2: Fermi Liquid Theory
 
-### Integer Quantum Hall Effect (IQHE)
+Landau 1956 嘅假設：緩慢「打開」相互作用，
+單粒子態一對一連續演化成準粒子態，
+電荷、自旋、統計不變，質量變 $m^*$，壽命變有限。
+準粒子衰變率由相空間限制：
 
-**Experimental fact:** $\sigma_{xy} = \nu e^2/h$ with $\nu = 1, 2, 3, \ldots$ (von Klitzing 1980, *Phys. Rev. Lett.*)
+$$\tau^{-1}\propto(\epsilon-E_F)^2+(\pi k_BT)^2$$
 
-**Theoretical explanation (Thouless et al. 1982):**
-$$\sigma_{xy} = \frac{e^2}{h}\sum_n \int_{BZ} \frac{d^2k}{2\pi}(\partial_{k_x}A_{k_y}^n - \partial_{k_y}A_{k_x}^n)$$
+正因為衰變率喺費米面趨零，準粒子喺低能先至定義良好。
 
-where $A_i^n = i\langle u_n|\partial_{k_i}u_n\rangle$ is the Berry connection.
+三大普適預言：
+比熱 $C_V=\gamma T$，$\gamma=\frac{\pi^2}{3}k_B^2D^*(E_F)$
+（$D^*$ 含 $m^*$ 嘅態密度）；磁化率
+$\chi=\mu_0\mu_B^2D^*(E_F)/(1+F_0^a)$，
+$F_0^a$ 係 Landau 參數，量度自旋通道相互作用；
+電阻 $\rho=\rho_0+AT^2$，$T^2$ 嚟自電子-電子散射率正比 $T^2$，
+而且需要 Umklapp 過程先至耗散動量——
+純粹正常散射守恆總動量，唔產生電阻，呢點成日被忽略。
 
-**Chern number:**
-$$C_n = \frac{1}{2\pi}\int_{BZ} \Omega_n(\vec{k}) d^2k, \quad \Omega_n = \partial_{k_x}A_y^n - \partial_{k_y}A_x^n$$
-
-$\Omega_n$ = Berry curvature.
-
-### Topological Insulators (2D: Quantum Spin Hall)
-
-**$\mathbb{Z}_2$ invariant** (Kane & Mele 2005):
-$$(-1)^{\nu} = \prod_i \sqrt{\det[w(i)]}$$
-
-where $w_{mn} = \langle u_m(-\vec{k})|T|u_n(\vec{k})\rangle$, $T$ = time-reversal operator.
-
-**Edge states:** Helical edge channels — spin-up and spin-down propagating in opposite directions, protected by time-reversal symmetry.
-
-### 3D Topological Insulators
-
-**Strong TI:** 3 independent $\mathbb{Z}_2$ invariants ($\nu_0; \nu_1, \nu_2, \nu_3$)
-- Example: Bi₂Se₃ family ($E_g \approx 0.3$ eV)
-- Surface states: Dirac cone (single cone, no gap)
-
-**Superconducting TIs:** Topological superconductors host Majorana fermions at boundaries.
-
-### Topological Classification Table
-
-| Dimension | Symmetry | Classification |
-|-----------|---------|---------------|
-| 1D | None | $\mathbb{Z}$ (winding number) |
-| 2D | TR, no spin-orbit | $\mathbb{Z}_2$ (QSH) |
-| 2D | No TR | $\mathbb{Z}$ (IQHE) |
-| 3D | Strong TR | $\mathbb{Z}_2$ |
-| 3D | TR + particle-hole | $\mathbb{Z}$ (Dirac/Weyl) |
-
----
-
-## 深入 4：Superconductivity — BCS Theory
-**Deep Dive IV**
-
-### BCS Hamiltonian
-
-$$H = \sum_{\vec{k},\sigma} \xi_{\vec{k}}c_{\vec{k}\sigma}^\dagger c_{\vec{k}\sigma} + \sum_{\vec{k},\vec{k}'} V_{\vec{k}\vec{k}'}c_{\vec{k}\uparrow}^\dagger c_{-\vec{k}\downarrow}^\dagger c_{-\vec{k}'\downarrow}c_{\vec{k}'\uparrow}$$
-
-Mean-field approximation: $c_{\vec{k}\uparrow}^\dagger c_{-\vec{k}\downarrow}^\dagger \to \langle c_{\vec{k}\uparrow}^\dagger c_{-\vec{k}\downarrow}^\dagger \rangle + \text{h.c.}$
-
-### Gap Equation
-
-Define gap: $\Delta_{\vec{k}} = -\sum_{\vec{k}'} V_{\vec{k}\vec{k}'}\langle c_{-\vec{k}'\downarrow}c_{\vec{k}'\uparrow}\rangle$
-
-BCS gap equation (at $T = 0$):
-$$\Delta = V\sum_{\vec{k}} \frac{\Delta}{2\sqrt{\xi_{\vec{k}}^2 + |\Delta|^2}$$
-
-**Constant interaction approximation:** $V_{\vec{k}\vec{k}'} = -V$ for $|\xi| < \hbar\omega_D$:
-$$\frac{1}{V} = \int_0^{\hbar\omega_D} \frac{D(E_F)d\xi}{2\sqrt{\xi^2 + \Delta^2}} \approx D(E_F)\ln\frac{2\hbar\omega_D e^{\gamma}}{\Delta}$$
-
-**Solutions:**
-$$\Delta(0) = 2\hbar\omega_D e^{-1/D(E_F)V}, \quad k_BT_c = \frac{2\gamma}{\pi}\hbar\omega_D e^{-1/D(E_F)V}$$
-
-Eliminating $V$:
-$$\Delta(0) = 2\hbar\omega_D \frac{e^{-\gamma}}{\pi}k_BT_c \approx 1.76 k_BT_c$$
-
-### Josephson Effect
-
-Phase coherence across weak link:
-$$I = I_c \sin(\phi_1 - \phi_2)$$
-
-DC Josephson: $V = 0$, $I = I_c\sin\delta$
-AC Josephson: $V \neq 0$, $\hbar\dot{\delta} = 2eV \Rightarrow \omega = 2eV/\hbar$
-
-**Applications:** SQUIDs (superconducting quantum interference device), voltage standard ($V = nh/2e$).
-
----
-
-## 深入 5：Quantum Critical Phenomena
-**Deep Dive V**
-
-### Quantum Critical Point (QCP)
-
-At $T = 0$, continuous phase transition driven by tuning parameter $g$:
-$$H = H_0 + g \int d^dx \, \psi^\dagger\psi$$
-
-At $g = g_c$: quantum fluctuations drive critical behavior.
-
-### Scaling Hypotheses
-
-**Spatial + temporal correlations:**
-$$\xi \sim |g - g_c|^{-\nu}, \quad \xi_\tau \sim \xi^z \sim |g - g_c|^{-z\nu}$$
-
-**Free energy density:**
-$$f \sim |g - g_c|^{d+z\nu}, \quad \frac{C}{T} \sim |g - g_c|^{-\alpha} \propto T^{-(d/z\nu)}$$
-
-### Examples in Condensed Matter
-
-| System | QCP | Exponents |
-|--------|-----|-----------|
-| Itinerant ferromagnet (Heritier) | $T=0$ ferromagnet | $z=3$, $\nu=1/3$ |
-| Cuprate strange metal | $p = p_c$ (doping) | $z=1$, linear $T$ resistivity |
-| Heavy fermions | $T=0$ AF-QCP | $\ln T$ divergences |
-| Bose-Hubbard | $T=0$ superfluid-Mott | $z=2$, $\nu=1/2$ |
-
-### Strange Metal Behavior
-
-Non-FL behavior in cuprates: $\rho(T) = \rho_0 + AT$ (linear in $T$)
-
-**Proposed explanations:**
-1. Quantum critical scattering (scaling $\rho \sim T$ emerges from $z = 1$)
-2. Planckian dissipation: $\tau = \hbar/k_BT$ (minimal scattering rate)
-3. Emergent gauge fields in parton theories
+**崩潰清單**（非 Fermi 液體訊號）：
+$\rho\sim T^n$、$n<2$（銅氧化物 $n=1$）；
+$C_V/T$ 發散或對數增長；磁化率反常溫度依賴。
+崩潰發生喺：一維（Luttinger 液體，自旋-電荷分離）、
+量子臨界點附近、準二維強關聯系統、重費米子 QCP。
+Fermi 液體理論嘅價值一半在於佢嘅成功，
+另一半在於佢精確話你知邊度開始唔成功。
 
 ```mermaid
 graph TD
-    A[Phase diagram] --> B{Temperature}
-    A --> C{Tuning parameter g}
-    B -->|High T| D[Classical fluctuations]
-    B -->|T → 0| E[Quantum fluctuations]
-    C -->|g < gc| F[Ordered phase]
-    C -->|g > gc| G[Disordered phase]
-    C -->|g = gc| H[Quantum Critical Point]
-    H --> E
-    F --> I[Low-energy quasiparticles]
-    G --> I
-    H --> J[No quasiparticles: strange metal]
-    J --> K[Linear resistivity]
+    A[Fermi liquid Fermi液體] --> B[Quasiparticle 準粒子]
+    B --> C[Renormalized mass 重整化質量]
+    B --> D[Long lifetime 長壽命]
+    A --> E[Specific heat gamma T]
+    A --> F[Resistivity T squared]
+    A --> G{Breakdown 崩潰?}
+    G -->|1D 一維| H[Luttinger liquid]
+    G -->|QCP 臨界點| I[Non-Fermi liquid]
+    G -->|Cuprates 銅氧化物| J[Strange metal 奇怪金屬]
 ```
 
 ---
 
-## 自測 1：Landau Theory — Ferromagnetic Transition
-**Derive the critical exponent $\beta = 1/2$ from mean-field Landau theory for a ferromagnet.**
+## Deep Dive 3：拓撲相——由量子霍爾到拓撲絕緣體
+## Deep Dive 3: Topological Phases of Matter
+
+整數量子霍爾效應（Klitzing 1980）：
+$\sigma_{xy}=\nu e^2/h$，平台精確到 $10^{-9}$ 量級，
+成為電阻標準。Thouless 1982 等人（TKNN 公式）證明：
+
+$$\sigma_{xy}=\frac{e^2}{h}\sum_{n\ \mathrm{occ}}C_n,\qquad C_n=\frac{1}{2\pi}\int_{\mathrm{BZ}}\Omega_n(\mathbf{k})\,d^2k$$
+
+其中 Berry 聯絡 $\mathbf{A}_n=i\langle u_n|\nabla_{\mathbf{k}}u_n\rangle$，
+Berry 曲率 $\Omega_n=\partial_{k_x}A_y^n-\partial_{k_y}A_x^n$。
+$C_n$ 係整數，因為佢係波函數相位喺布里淵區環面（torus）上嘅繞數。
+
+量子自旋霍爾效應（Kane 2005、Mele 2005）：
+時間反演對稱下總 Chern 數為零，但 Z₂ 不變量 $\nu$ 可以非零，
+邊緣有螺旋通道——自旋上向右、自旋下向左，
+背散射被時間反演禁戒。三維強 TI（Bi₂Se₃ 家族，
+體帶隙約 0.3 eV）表面有單個 Dirac 錐，自旋-動量鎖定。
+
+分類表（節錄，完整版係十重分類）：
+一維無對稱：Z（繞數）；二維破壞 TRS：Z（Chern）；
+二維有 TRS：Z₂；三維有 TRS：Z₂（強 TI）；
+三維 TRS 加粒子-空穴：Z（拓撲超導候選）。
+讀表方法：先定維度同對稱類，再查分類，最後先至問材料。
 
-**Answer:**
-Free energy near $T_c$:
-$$F = F_0 + \alpha(T)M^2 + \frac{\beta}{4}M^4 - HM$$
-
-Minimization $\partial F/\partial M = 0$:
-$$4\alpha(T)M + \beta M^3 - H = 0$$
-
-At $H = 0$ (no external field):
-$$M(\alpha M^2 + \beta) = 0$$
-
-Solutions:
-1. $M = 0$ (for $\alpha > 0$, i.e., $T > T_c$)
-2. $M^2 = -\alpha/\beta = \alpha_0(T_c - T)/\beta$
-
-Since $\alpha \propto (T - T_c)$:
-$$M \propto (T_c - T)^{1/2} \quad \Rightarrow \quad \beta = \frac{1}{2}$$
-
-**Validity:** Mean-field holds when fluctuations are small:
-$$G_i \sim \frac{T_c}{H_{cor}} \left(\frac{\xi}{a}\right)^3 \ll 1$$
-
-For 3D Heisenberg: $G_i \sim 0.3$ → corrections significant near $T_c$.
-
----
-
-## 自測 2：Chern Number Quantization
-**Compute the Chern number for a 2-band model with Hamiltonian $H(\vec{k}) = d_0(\vec{k})I + \vec{d}(\vec{k})\cdot\vec{\sigma}$.**
-
-**Answer:**
-For 2-band case, the Berry curvature:
-$$\Omega_n(\vec{k}) = \frac{1}{2}\hat{d}\cdot\left(\frac{\partial\hat{d}}{\partial k_x} \times \frac{\partial\hat{d}}{\partial k_y}\right)$$
-
-where $\hat{d} = \vec{d}/|\vec{d}|$.
-
-Chern number:
-$$C_n = \frac{1}{2\pi}\int_{BZ} \Omega_n(\vec{k}) d^2k = \frac{1}{4\pi}\int_{BZ} \hat{d}\cdot\left(\frac{\partial\hat{d}}{\partial k_x} \times \frac{\partial\hat{d}}{\partial k_y}\right) d^2k$$
-
-For a model where $\hat{d}(\vec{k})$ covers the sphere $S^2$ once:
-$$C = \pm 1 \quad \text{(winding number of map } S^2 \to S^2)$$
-
-**Physical meaning:** $C = 1$ → Hall conductivity $\sigma_{xy} = e^2/h$.
-
-**Experimental verification:** Quantized plateaus in the quantum Hall effect (von Klitzing 1980).
-
----
-
-## 自測 3：BCS Gap Equation
-**Derive the BCS gap equation at $T=0$ and show $\Delta(0) = 1.76 k_B T_c$.**
-
-**Answer:**
-From BCS mean-field:
-$$\Delta = -V\sum_{\vec{k}} \frac{\Delta}{2\sqrt{\xi_{\vec{k}}^2 + |\Delta|^2}$$
-
-At $T=0$, using constant $V$ and Debye cutoff $\hbar\omega_D$:
-$$\frac{1}{V} = D(E_F)\int_0^{\hbar\omega_D} \frac{d\xi}{2\sqrt{\xi^2 + \Delta^2}}$$
-
-Let $x = \xi/\Delta$, $d\xi = \Delta dx$:
-$$\frac{1}{V} = \frac{D(E_F)}{2}\int_0^{\hbar\omega_D/\Delta} \frac{dx}{\sqrt{x^2 + 1}}$$
-
-For $\hbar\omega_D/\Delta \gg 1$:
-$$\int_0^{\infty} \frac{dx}{\sqrt{x^2+1}} = \text{arsinh}(\infty) = \ln(2\hbar\omega_D/\Delta)$$
-
-$$\frac{1}{V} = \frac{D(E_F)}{2}\ln\frac{2\hbar\omega_D}{\Delta}$$
-
-Similarly at $T_c$: $\Delta \to 0$:
-$$\frac{1}{V} = D(E_F)\ln\frac{2\hbar\omega_D e^\gamma k_B T_c}{\pi}$$
-
-Setting equal and eliminating $V$:
-$$\ln\frac{\Delta}{2k_BT_c} = -\gamma - 1 \quad \Rightarrow \quad \Delta = \frac{2\gamma e^{-1}}{\pi}k_BT_c \approx 1.76 k_BT_c$$
-
----
-
-## 自測 4：Topological Invariance Under Disorder
-**Why are topological edge states robust to disorder while trivial states are localized?**
-
-**Answer:**
-**Bulk:** Trivial insulator — all states localized by disorder (Anderson localization).
-**Edge:** Topological protection — edge states cannot be localized because:
-1. Backscattering forbidden by symmetry (TR symmetry requires $E(k) = E(-k)$)
-2. $k \to -k$ maps forward to backward channel on same edge
-3. $180°$ scattering would flip spin, but spin-orbit coupling locks momentum and spin
-
-**Mathematical:** $\mathbb{Z}_2$ invariant remains unchanged under disorder that doesn't close the bulk gap. Since local perturbation can't change the invariant, edge states persist.
-
-**Counterexample:** Magnetic disorder (breaks TR symmetry) destroys topological protection → edge states localize.
-
-**Engineering implication:** Topological electronics = dissipationless, robust interconnects in quantum computing chips.
-
----
-
-## 自測 5：Kosterlitz-Thouless Transition
-**Why is the KT transition not described by standard power-law exponents?**
-
-**Answer:**
-**Berezinskii-Kosterlitz-Thouless (BKT):** 2D XY model has topological phase transition driven by vortex-pair unbinding, not by symmetry breaking.
-
-**Key distinction:** No local order parameter in 2D for continuous symmetry (Mermin-Wagner theorem).
-
-**Transition:** Vortex-antivortex pairs bound below $T_{KT}$ → unbound (free vortices) above $T_{KT}$.
-
-**Scaling:** Universal jump in superfluid density:
-$$\rho_s(T_{KT}) = \frac{2m^2k_BT_{KT}}{\pi\hbar^2}$$
-
-**Critical behavior:** No power law; essential singularities:
-$$M \sim \exp[-b(t)^{-1/2}], \quad t = (T - T_{KT})/T_{KT}$$
-
-**Evidence:** 2D superfluid helium films, thin film superconductors, ultracold atoms in 2D.
-
----
-
-## 自測 6：Fermi Liquid Breakdown in Cuprates
-**Why does the resistivity in optimally doped cuprates scale as $\rho \propto T$ instead of $\rho_0 + AT^2$?**
-
-**Answer:**
-**FL prediction:** $AT^2$ from electron-electron Umklapp scattering (Fermi liquid).
-
-**Cuprate observation:** $\rho = \rho_0 + AT$ (linear in $T$) from $T_c$ to $T^* \sim 150$ K.
-
-**Proposed mechanisms:**
-1. **Quantum critical scattering:** At QCP, electrons strongly coupled to critical bosonic mode → scattering rate $\tau^{-1} \propto k_BT/\hbar$ (Planckian)
-2. **Spin fluctuations:** Near AF QCP, spin transport dominant
-3. **Marginal Fermi liquid:** $\text{Im}\Sigma(\omega, T) \propto \max(\omega, T)$
-
-**Planckian dissipation:** $\tau = \hbar/k_BT$ sets minimal resistivity — any faster scattering would violate causality.
-
-**Engineering implication:** Linear resistivity = "strange metal" regime; above $T^*$ (pseudogap), behavior changes.
-
----
-
-## 自測 7：Spin-Orbit Coupling and Rashba Effect
-**Derive the Rashba spin splitting in a 2DEG with structural inversion asymmetry.**
-
-**Answer:**
-Rashba Hamiltonian (2D, $z$ is growth direction):
-$$H_R = \alpha_R(\vec{\sigma}\times\vec{p})\cdot\hat{z} = \alpha_R(p_y\sigma_x - p_x\sigma_y)$$
-
-Eigenvalues:
-$$E_\pm(\vec{k}) = \frac{\hbar^2k^2}{2m^*} \pm \alpha_R|\vec{k}|$$
-
-**Spin texture:** At constant $|\vec{k}| = k_F$, spin expectation:
-$$\langle\vec{\sigma}\rangle_\pm = \pm\frac{\alpha_R}{E_\pm}(k_y, -k_x)/k_F$$
-
-Circular spin texture in momentum space — spin rotates as you go around Fermi circle.
-
-**Why it matters:** Controlling spin via gate voltage (via $\alpha_R$ which depends on perpendicular electric field) → spin field-effect transistor (Datta-Das 1990).
-
----
-
-## 自測 8：Ginzburg-Landau Theory for Superconductors
-**Derive the London penetration depth $\lambda_L$ and coherence length $\xi$ from GL theory.**
-
-**Answer:**
-Free energy for superconductor:
-$$F = F_n + \alpha|\psi|^2 + \frac{\beta}{2}|\psi|^4 + \frac{1}{2m^*}\left|\left(-i\hbar\nabla - \frac{e^*\vec{A}}{c}\right)\psi\right|^2 + \frac{|\vec{B}|^2}{8\pi}$$
-
-**Near $T_c$:** $\psi$ small, minimize the gradient + potential terms.
-
-**Coherence length:** $\xi = \sqrt{\frac{\hbar^2}{2m^*|\alpha|}}$
-
-**Penetration depth:** $\lambda_L = \sqrt{\frac{m^*c^2}{4\pi n_s e^{*2}}}$
-
-**Type classification:** $\kappa = \lambda/\xi$
-- $\kappa > 1/\sqrt{2}$: Type II (vortex state, $H_{c1} < H < H_{c2}$)
-- $\kappa < 1/\sqrt{2}$: Type I (abrupt normal transition at $H_c$)
-
----
-
-## 自測 9：Berry Phase in Bloch Bands
-**Compute the Berry phase acquired when an electron moves around a closed loop in k-space in a 2D insulator.**
-
-**Answer:**
-Berry phase:
-$$\gamma_n(C) = i\oint_C \langle u_n(\vec{k})|\nabla_{\vec{k}}|u_n(\vec{k})\rangle \cdot d\vec{k} = \oint_C \vec{A}_n(\vec{k})\cdot d\vec{k}$$
-
-By Stokes' theorem:
-$$\gamma_n(C) = \int_S \Omega_n(\vec{k}) d^2k$$
-
-where $\Omega_n = \partial_{k_x}A_y^n - \partial_{k_y}A_x^n$ is the Berry curvature.
-
-**Example:** Haldane model (graphene + staggered potential + next-nearest-neighbor hopping):
-- $\gamma = \pi$ (half of $2\pi$) for each Dirac point
-- Net Chern number $C = 1$ (integer QHE without external magnetic field)
-
----
-
-## 自測 10：Non-Fermi Liquid in Heavy Fermions
-**Explain why heavy fermion compounds like CeCu₆₋ₓAuₓ show non-Fermi liquid behavior near their quantum critical point.**
-
-**Answer:**
-Heavy fermion compounds: $m^*/m_e \sim 100$ (from Kondo effect + RKKY competition)
-
-**Phase diagram:**
-- At $x < x_c$: AFM order at $T_N$
-- At $x > x_c$: paramagnetic FL
-- At $x = x_c$: $T_N \to 0$, QCP
-
-**NFL behavior near QCP:**
-- $C_V/T \sim -\ln T$ (log divergence)
-- $\chi \sim const$ (no Pauli enhancement)
-- $\rho \sim T$
-
-**Mechanism:** Conduction electrons dematerialize below Kondo temperature; spin fluctuations near QCP replace quasiparticles.
-
-**Theory:** Hertz-Millis RG predicts $z = 2$, $d + z - 2 = 1$ for 3D AFM → strong coupling problem, breakdown of Gaussian fixed point.
-
-**Engineering implication:** QCP materials = starting point for room-temperature superconductivity research.
-
----
-
-## 📊 Diagram 1: Condensed Matter Physics Map
-```mermaid
-mindmap
-  root((Condensed Matter Physics))
-    Symmetry Breaking
-      Landau theory
-      Order parameter
-      Critical exponents
-    Fermi Liquids
-      Quasiparticles
-      Specific heat
-      Resistivity AT²
-    Topological Phases
-      Chern number
-      Z2 invariants
-      Edge states
-    Superconductivity
-      BCS theory
-      Gap equation
-      Josephson effect
-      Type I vs II
-    Quantum Criticality
-      QCP scaling
-      Strange metal
-      Non-FL behavior
-```
-
-## 📊 Diagram 2: Phase Transition Classification
 ```mermaid
 graph TD
-    A[Phase Transition] --> B{Temperature}
-    B -->|T > 0| C[Classical phase transition]
-    B -->|T = 0| D[Quantum phase transition]
-    C --> E[Thermal fluctuations]
-    C --> F{Order parameter}
-    F -->|ψ = 0| G[Disordered]
-    F -->|ψ ≠ 0| H[Ordered]
-    D --> I[Quantum fluctuations]
-    I --> J{Hertz-Millis}
-    I --> K[Kosterlitz-Thouless]
-    D --> L{Z2, topological}
+    A[Topological phases 拓撲相] --> B[1D SSH winding 繞數]
+    A --> C[2D Chern number]
+    A --> D[2D Z2 quantum spin Hall]
+    A --> E[3D strong TI 強拓撲絕緣體]
+    C --> F[Chiral edge 手徵邊緣]
+    D --> G[Helical edge 螺旋邊緣]
+    E --> H[Surface Dirac cone 表面錐]
+    F --> I[Quantized Hall 量子化霍爾]
+    G --> J[Conductance 2e2 over h]
 ```
 
-## 📊 Diagram 3: Topological Classification
+---
+
+## Deep Dive 4：超導 BCS 理論
+## Deep Dive 4: Superconductivity — BCS Theory
+
+BCS 哈密頓量（約化模型，只保留費米面附近配對散射）：
+
+$$H=\sum_{\mathbf{k}\sigma}\xi_{\mathbf{k}}c^\dagger_{\mathbf{k}\sigma}c_{\mathbf{k}\sigma}+\sum_{\mathbf{k}\mathbf{k}'}V_{\mathbf{k}\mathbf{k}'}c^\dagger_{\mathbf{k}\uparrow}c^\dagger_{-\mathbf{k}\downarrow}c_{-\mathbf{k}'\downarrow}c_{\mathbf{k}'\uparrow}$$
+
+平均場近似將四算符項拆成反常平均
+$\Delta_{\mathbf{k}}=-\sum_{\mathbf{k}'}V_{\mathbf{k}\mathbf{k}'}\langle c_{-\mathbf{k}'\downarrow}c_{\mathbf{k}'\uparrow}\rangle$，
+Bogoliubov 對角化俾出準粒子能量
+$E_{\mathbf{k}}=\sqrt{\xi_{\mathbf{k}}^2+|\Delta|^2}$——
+費米面處打開能隙 $2\Delta$。
+
+常數吸引模型 $V_{\mathbf{k}\mathbf{k}'}=-V$（$|\xi|<\hbar\omega_D$）下，
+零溫能隙方程：
+
+$$\frac{1}{N(0)V}=\int_0^{\hbar\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}=\mathrm{arsinh}\frac{\hbar\omega_D}{\Delta}\approx\ln\frac{2\hbar\omega_D}{\Delta}$$
+
+解得 $\Delta(0)=2\hbar\omega_D\,e^{-1/N(0)V}$。
+$T_c$ 處 $\Delta\to0$，方程俾出
+$k_BT_c=1.13\,\hbar\omega_D\,e^{-1/N(0)V}$。
+兩式相除，材料參數全部消去：
+
+$$\frac{\Delta(0)}{k_BT_c}=1.76$$
+
+呢個普適比例係 BCS 最靚嘅預言之一，鋁、錫、鉛等
+弱耦合超導體都吻合；鉛偏差較大，因為強耦合修正。
+指數依賴 $e^{-1/N(0)V}$ 亦解釋點解 $T_c$ 對材料參數咁敏感，
+同埋微擾論點解永遠算唔到超導——佢對耦合非解析。
+
+Josephson 1962 效應：兩超導體弱連接，電流
+$I=I_c\sin(\phi_1-\phi_2)$；加電壓 $V$ 時相位以
+$\hbar\dot{\delta}=2eV$ 演化，輻射頻率 $\omega=2eV/\hbar$。
+應用包括 SQUID 磁強計同電壓標準 $V=nh/2e$。
+Abrikosov 1957 嘅第二類超導渦旋格子，
+則解釋高臨界磁場材料點樣容納磁通。
+
 ```mermaid
 graph TD
-    A[Topological Phases] --> B[By dimension]
-    B --> C[1D: SSH model]
-    B --> D[2D: QHE, QSH]
-    B --> E[3D: Strong TI]
-    C --> F[Winding number]
-    D --> G[Chern number or Z2]
-    E --> H[Z2 invariants]
-    G --> I[Edge states]
-    I --> J[Conducting channels]
-    J --> K[Protected by symmetry]
+    A[Electrons 電子] --> B[Phonon attraction 聲子吸引]
+    B --> C[Cooper pairs 配對]
+    C --> D[Condensation 凝聚]
+    D --> E[Gap Delta 能隙]
+    E --> F[Meissner effect 邁斯納效應]
+    E --> G[Zero resistance 零電阻]
+    D --> H[Phase coherence 相位相干]
+    H --> I[Josephson effect]
+    H --> J[Flux quantization 磁通量子化]
 ```
 
-## 📊 Diagram 4: BCS Theory
+---
+
+## Deep Dive 5：量子臨界現象與奇怪金屬
+## Deep Dive 5: Quantum Critical Phenomena
+
+量子臨界點：$T=0$ 時由調參數 $g$ 驅動嘅連續相變。
+關聯長度同關聯時間標度：
+
+$$\xi\sim|g-g_c|^{-\nu},\qquad \xi_\tau\sim\xi^z\sim|g-g_c|^{-z\nu}$$
+
+溫度提供能量尺度 $k_BT$，當 $k_BT$ 大過
+$|g-g_c|^{z\nu}$ 對應嘅能隙尺度，系統「感覺」唔到自己
+喺邊一邊，行為由 QCP 主宰——呢個就係量子臨界扇形。
+自由能密度標度 $f\sim|g-g_c|^{\nu(d+z)}$，
+由此推出比熱、磁化率等熱力學量嘅反常冪次。
+
+例子一覽：巡遊鐵磁 QCP（$z=3$）、反鐵磁 QCP（$z=2$）、
+Bose-Hubbard 超流-Mott 轉變（$z=2$，粒子-空穴對稱點 $z=1$）、
+重費米子反鐵磁 QCP（$C/T\sim-\ln T$）、
+銅氧化物最佳摻雜附近嘅奇怪金屬（$\rho\sim T$ 線性到高溫）。
+
+奇怪金屬嘅三種解釋路線：
+（1）量子臨界散射——臨界玻色模令散射率 $\tau^{-1}\propto T$；
+（2）Planckian 耗散——$\tau=\hbar/k_BT$ 係量子力學允許嘅最快散射，
+線性電阻係「最差金屬」嘅標誌；
+（3）parton 規範場——電子分解成 spinon 同 holon，
+規範漲落產生非 Fermi 液體自能
+$\mathrm{Im}\,\Sigma(\omega,T)\propto\max(\omega,T)$
+（邊緣 Fermi 液體，marginal Fermi liquid）。
+三條路線邊條啱，至今未有共識，係凝聚態最活躍嘅戰場之一。
+
 ```mermaid
 graph TD
-    A[Electrons] --> B[Attractive interaction]
-    B --> C[Cooper pair formation]
-    C --> D[Condensation]
-    D --> E[Energy gap Δ]
-    E --> F[Meissner effect]
-    E --> G[Zero resistance]
-    F --> H[Perfect diamagnetism]
-    G --> I[Persistent currents]
-    B --> J[BCS gap equation]
-    J --> E
+    A[Phase diagram 相圖] --> B[Tuning parameter g 調參數]
+    A --> C[Temperature 溫度]
+    B --> D[Ordered phase 有序相]
+    B --> E[Disordered phase 無序相]
+    B --> F[Quantum critical point 量子臨界點]
+    F --> G[Quantum critical fan 臨界扇形]
+    G --> H[Linear resistivity 線性電阻]
+    G --> I[No quasiparticles 無準粒子]
+    C -->|T to zero| F
 ```
 
-## 📊 Diagram 5: Cuprate Phase Diagram
-```mermaid
-graph TD
-    A[Temperature] --> B{Doping p}
-    B -->|Underdoped| C[Antiferromagnetic]
-    B -->|Optimal| D[Superconducting dome]
-    B -->|Overdoped| E[Fermi liquid]
-    C --> F[Pseudogap region T*]
-    D --> G[Tc dome]
-    E --> H[Strange metal linear ρ]
-    F --> G
-    G --> I[Highest Tc]
-```
+---
+
+## 詳解 1：Landau 理論推導 $\beta=1/2$
+## Solution 1: Deriving Beta Equals One Half
+
+鐵磁自由能 $F=F_0+\alpha(T)M^2+\frac{\beta}{4}M^4-HM$，
+極小化 $\partial F/\partial M=0$ 得
+$2\alpha M+\beta M^3-H=0$。
+$H=0$ 時解 $M=0$ 或 $M^2=-2\alpha/\beta$。
+$\alpha=\alpha_0(T-T_c)$，所以 $T<T_c$ 時
+$M\propto(T_c-T)^{1/2}$，即 $\beta=1/2$。
+有效性由 Ginzburg 判據控制：三維 Heisenberg 系統
+$G_i$ 唔細，近 $T_c$ 漲落修正指數到 $\beta\approx0.365$。
+平均場嘅價值係俾出相圖骨架同指數之間嘅標度關係，
+唔係俾出精確指數。
+
+## 詳解 2：$T^2$ 電阻嘅相空間推導
+## Solution 2: Phase-Space Origin of T-Squared Resistivity
+
+電子-電子散射要同時滿足能量守恆同 Pauli 原理：
+入射電子能量喺 $E_F$ 以上約 $k_BT$ 範圍，
+散射後兩個電子都要落入 $E_F$ 以上約 $k_BT$ 嘅空態，
+相空間體積正比 $(k_BT)^2$，所以
+$\tau^{-1}\propto T^2$，電阻 $\rho=\rho_0+AT^2$。
+補充條件：需要 Umklapp 或多帶效應先至耗散總動量；
+單帶拋物線色散嘅正常散射唔產生電阻。
+$A$ 係數同 $\gamma^2$ 嘅比例（Kadowaki-Woods 關係）
+係重費米子物理嘅經驗標誌。
+
+## 詳解 3：Chern 數量子化
+## Solution 3: Chern Number Quantization
+
+二帶模型 $H(\mathbf{k})=d_0I+\mathbf{d}(\mathbf{k})\cdot\boldsymbol{\sigma}$，
+下帶 Berry 曲率
+$\Omega=\frac12\hat{\mathbf{d}}\cdot(\partial_{k_x}\hat{\mathbf{d}}\times\partial_{k_y}\hat{\mathbf{d}})$。
+Chern 數係映射 $\hat{\mathbf{d}}:\mathrm{BZ}\to S^2$ 嘅繞數，
+繞數必然係整數，所以 $C\in\mathbb{Z}$。
+TKNN 公式將佢連到可測量嘅 $\sigma_{xy}=Ce^2/h$。
+實驗驗證：Klitzing 1980 嘅量子化平台。
+拓撲保護嘅根源：整數唔可以連續變，
+無序只要唔關閉遷移率帶隙，平台就唔郁。
+
+## 詳解 4：贗能隙挑戰 Fermi 液體
+## Solution 4: Pseudogap Versus Fermi Liquid
+
+欠摻雜銅氧化物喺 $T_c$ 以上、$T^*$ 以下，
+費米面部分（反節點區）態密度被壓抑，電阻、比熱、NMR
+全部偏離 Fermi 液體預言，但又未有長程有序。
+挑戰在於：Fermi 液體假設成個費米面都係準粒子，
+贗能隙顯示費米面可以「碎裂」成費米弧（Fermi arc）。
+解釋分兩派：預配對（preformed pairs）派認為
+Cooper 對先形成、相位後相干；競爭有序派認為
+電荷密度波等有序喺作怪。裁決要靠動量分辨譜學同
+超流密度嘅溫度依賴同時量度。
+
+## 詳解 5：BCS 比例 1.76 嘅完整推導
+## Solution 5: Full Derivation of the 1.76 Ratio
+
+零溫：$\frac{1}{N(0)V}=\ln\frac{2\hbar\omega_D}{\Delta(0)}$
+（弱耦合 $\hbar\omega_D\gg\Delta$）。
+$T_c$ 處能隙方程線性化，積分俾出
+$\frac{1}{N(0)V}=\ln\frac{2e^\gamma\hbar\omega_D}{\pi k_BT_c}$，
+$\gamma\approx0.577$ 係 Euler 常數。
+兩式相減消去 $N(0)V$ 同 $\omega_D$：
+$\Delta(0)=\frac{\pi}{e^\gamma}k_BT_c\approx1.76\,k_BT_c$。
+近似清單：常數態密度、常數吸引、Debye 截斷、平均場。
+（原文推導中間步驟嘅因子同符號有誤，結論啱；
+呢度俾出正確版本，考試要寫呢個。）
+強耦合材料比例偏高，正好量度偏離 BCS 弱耦合圖像嘅程度。
+
+## 詳解 6：無序與拓撲保護共存
+## Solution 6: Disorder and Topological Protection
+
+Anderson 1958：強無序令體態局域化，變成 Anderson 絕緣體。
+拓撲邊緣態唔同：螺旋邊緣背散射被時間反演禁戒，
+手徵邊緣根本冇反方向通道，局域化無從發生。
+所以加無序嘅效果係：體態先局域化（幫手絕緣），
+邊緣態保持導電——無序反而令拓撲輸運更乾淨，
+量子霍爾平台嘅寬度正係嚟自局域態。
+失效條件：磁性無序破壞 TRS，或無序強到關閉遷移率帶隙，
+拓撲相本身被摧毀，進入拓撲 Anderson 絕緣體等新相。
+
+## 詳解 7：Kosterlitz-Thouless 相變
+## Solution 7: Kosterlitz-Thouless Transition
+
+二維 XY 模型：Mermin-Wagner 定理禁止有限溫長程有序，
+但 Kosterlitz 1973 同 Thouless 1973 指出
+拓撲激發（渦旋-反渦旋對）嘅綁定-解綁構成另一種相變。
+$T<T_{KT}$：渦旋成對綁定，關聯函數冪次衰減（準長程有序）；
+$T>T_{KT}$：自由渦旋 proliferate，關聯指數衰減。
+標誌係超流密度嘅普適跳變
+$\rho_s(T_{KT}^-)=2m^2k_BT_{KT}/\pi\hbar^2$，
+同關聯長度嘅本質奇異性
+$\xi\sim\exp(b/\sqrt{t})$——唔係冪次，所以冇普通臨界指數。
+實驗：氦膜、薄膜超導、二維超冷原子。
+
+## 詳解 8：Rashba 自旋劈裂
+## Solution 8: Rashba Spin Splitting
+
+結構反演不對稱嘅二維電子氣，Rashba 哈密頓量
+$H_R=\alpha_R(\boldsymbol{\sigma}\times\mathbf{p})\cdot\hat{z}/\hbar$。
+本徵值 $E_\pm(k)=\hbar^2k^2/2m^*\pm\alpha_R k$：
+費米圓劈裂成兩個，自旋期望值垂直於動量、繞費米圓旋轉，
+兩個分支旋轉方向相反。
+$\alpha_R$ 由垂直電場控制，閘壓可調——
+Datta-Das 自旋場效應電晶體嘅原理就係用閘壓
+控制自旋進動角度。呢個效應亦係拓撲超導同
+自旋-軌道矩器件嘅基礎零件。
+
+## 詳解 9：同位素效應
+## Solution 9: Isotope Effect
+
+BCS 預言 $T_c\propto\omega_D\propto M^{-1/2}$，
+同位素指數 $\alpha=0.5$，常規超導體大致吻合，
+係聲子媒介配對嘅經典證據。
+銅氧化物最佳摻雜 $\alpha$ 接近零，欠摻雜區又變大，
+顯示配對膠水（pairing glue）唔係（唔止係）聲子，
+電子關聯（自旋漲落等）參與其中；
+但 $\alpha$ 隨摻雜變化亦提醒：聲子可能喺
+贗能隙或條紋序入面扮演配角。單一數字唔可以定案，
+要同能隙對稱性（$d$ 波節點）等證據一齊睇。
+
+## 詳解 10：FL* 與 spinon-holon 分解
+## Solution 10: FL-Star and Spinon-Holon Decomposition
+
+FL*（分數化 Fermi 液體）設想：電子分解為
+帶自旋唔帶電嘅 spinon 同帶電唔帶自旋嘅 holon，
+兩者由 emergent 規範場綁定。
+費米面體積唔再遵守 Luttinger 定理嘅大費米面，
+而係細口袋——同欠摻雜銅氧化物量子振盪觀察到嘅
+細費米口袋呼應。規範漲落令準粒子自能反常，
+產生非 Fermi 液體行為，同時保留拓撲序。
+呢個圖像優美但證據未定案：細口袋亦可以用
+電荷密度波摺疊大費米面解釋。分辨兩者，
+要睇口袋體積隨摻雜嘅演化同拓撲序嘅獨立證據。
 
 ---
 
 ## 深度總結 Deep Insights Summary
 
-1. **Spontaneous symmetry breaking unifies all of condensed matter physics** — Landau theory provides a universal language for phase transitions; the same formalism describes ferromagnets, superfluids, and superconductors. (Landau & Lifshitz Vol.5)
+1. **對稱破缺係通用語言** — Landau 理論用序參量統一
+   鐵磁、超流、超導、晶體；漲落修正指數，唔推翻框架。
+2. **Fermi 液體解釋金屬嘅普適性** — 準粒子圖像預言
+   $\rho\sim T^2$、$C\sim T$；佢崩潰嘅邊界就係新物理地圖。
+3. **拓撲係第二種秩序** — Chern 數同 Z₂ 分類唔靠局域序參量，
+   邊緣態受整數保護，Thouless 1982 同 Kane 2005 係里程碑。
+4. **BCS 係微觀理論嘅典範** — 一個哈密頓量推出能隙、
+   1.76 比例、同位素效應、Josephson 效應，Bardeen 1957 至今仍係標竿。
+5. **量子臨界組織相圖** — QCP 扇形解釋奇怪金屬同非常規超導嘅位置，
+   Sachdev 2011 嘅標度理論係入門鑰匙。
 
-2. **Fermi liquid theory explains the remarkable universality of metals** — despite enormous diversity of materials, all Fermi liquids share the same low-temperature properties ($\rho \propto T^2$, $C \propto T$, $\chi = const$). Breakdown reveals new physics. (Landau 1956)
+**自學建議 Study plan**
+- 必讀：Marder《Condensed Matter Physics》；
+  Sachdev 2011《Quantum Phase Transitions》；
+  Tinkham《Introduction to Superconductivity》。
+- 基礎補強：Kittel、Ashcroft-Mermin 嘅能帶同費米面章節。
+- 工具：Python 數值解 BCS 能隙方程；Kwant 算拓撲邊緣輸運；
+  緊束縛模型計 Haldane 模型 Chern 數。
+- 產出：三份小報告——Landau 指數同實驗比較、
+  Haldane 模型相圖、BCS 比例嘅數值驗證。
 
-3. **Topological phases reveal that symmetry and topology are as fundamental as symmetry breaking** — Chern numbers, $\mathbb{Z}_2$ invariants classify distinct phases that cannot be distinguished by local order parameters; edge states are protected by global topological invariants. (Thouless et al. 1982; Kane & Mele 2005)
-
-4. **BCS theory is one of the greatest achievements of theoretical physics** — a microscopic theory that explains superconductivity from a simple Hamiltonian, predicts the isotope effect, and is confirmed by precision experiments. (Bardeen, Cooper & Schrieffer 1957)
-
-5. **Quantum criticality governs the behavior of correlated electron systems** — the strange metal linear resistivity in cuprates, the breakdown of Fermi liquids in heavy fermions, and the emergence of unconventional superconductivity all appear near quantum critical points. (Sachdev 2011)
-
----
-
-**自學建議**
-- 必讀: M.P. Marder "Condensed Matter Physics" (2nd ed.); Sachdev "Quantum Phase Transitions" (2nd ed.); Tinkham "Introduction to Superconductivity"
-- 參考: Kittel (solid foundation); Ashcroft & Mermin; M.P. Marder
-- 配對: MSPY 5210 (Physical Properties Materials); PHYS 3042 (Crystalline Solids)
-- 工具: Python (Diacorr for DMFT); Mathematica (topological invariants); KWANT (quantum transport)
-- 產出: Calculate Chern number numerically for Haldane model; solve BCS gap equation in Python; simulate TKNN formula for square lattice
-
-**References**
-- Bardeen, J., Cooper, L.N. & Schrieffer, J.R. (1957). "Theory of superconductivity." *Phys. Rev.*, 108, 1175–1204.
-- Thouless, A.H. et al. (1982). "Quantized Hall conductance in a two-dimensional periodic potential." *Phys. Rev. Lett.*, 49, 405–408.
-- von Klitzing, K. (1980). "Realization of a resistance standard based on quantized Hall resistance." *Phys. Rev. Lett.*, 45, 494–497.
-- Kane, C.L. & Mele, E.J. (2005). "Quantum spin Hall effect in graphene." *Phys. Rev. Lett.*, 95, 226801.
-- König, M. et al. (2007). "Quantum spin Hall insulator state in HgTe quantum wells." *Science*, 318, 766–770.
-- Sachdev, S. (2011). *Quantum Phase Transitions* (2nd ed.). Cambridge University Press.
-- Landau, L.D. (1956). "The theory of a Fermi liquid." *Sov. Phys. JETP*, 3, 920–925.
+**Key references 關鍵文獻**
+- Landau 1956, *Sov. Phys. JETP* 3, 920 — Fermi 液體理論。
+- Bardeen 1957, *Phys. Rev.* 108, 1175 — BCS 超導理論。
+- Anderson 1958, *Phys. Rev.* 109, 1492 — 無序局域化。
+- Josephson 1962, *Phys. Lett.* 1, 251 — 超導隧道效應。
+- Kosterlitz 1973, *J. Phys. C* 6, 1181 — 渦旋解綁相變。
+- Hertz 1976, *Phys. Rev. B* 14, 1165 — 量子臨界場論。
+- Klitzing 1980, *Phys. Rev. Lett.* 45, 494 — 整數量子霍爾效應。
+- Thouless 1982, *Phys. Rev. Lett.* 49, 405 — TKNN 拓撲解釋。
+- Kane 2005, *Phys. Rev. Lett.* 95, 226801 — 量子自旋霍爾效應。
+- Sachdev 2011, *Quantum Phase Transitions* — 量子相變專著。
