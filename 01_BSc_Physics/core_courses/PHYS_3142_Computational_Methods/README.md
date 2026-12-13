@@ -1,274 +1,514 @@
-# PHYS 3142 — Computational Methods
-> **Phase 1 BSc Core | HKUST PHYS 3142 | Numerical Analysis, Simulation, Scientific Computing**  
-> **Bilingual 深度自學檔案 · 中英對照**
+# PHYS 3142 Computational Methods 計算方法
 
----
+> Phase 1 BSc Core | HKUST PHYS 3142 | Numerical Analysis and Scientific Computing
+> 數值分析、模擬與科學計算 | Bilingual Study Notes 中英對照自學教材
 
-## 問題 1：5 個核心心智模型
+計算方法研究如何把連續的物理與數學問題，變成電腦能執行且誤差可控的離散問題。
+Computational methods turn continuous problems into discrete algorithms with controlled error.
+核心不是背公式，而是同時管理三件事：精度、穩定性與計算成本。
+精度問答案離真值多遠，穩定性問小擾動會否被放大，成本問時間與記憶體是否可承受。
+一個方法可以在紙上收斂很快，卻因不穩定在實際步長下完全爆炸；
+也可以非常穩定，卻因每步太貴而無法完成三維模擬。
+因此選方法前先看問題結構：是否剛性、是否稀疏、是否光滑、維度多高、容差多嚴。
+本教材以誤差分析為主線，串連線性代數、微分方程、求根、積分與快速傅里葉變換。
+所有程式碼只作文字示範，重點在理解演算法邏輯與檢查輸出是否合理。
 
-1. **Discretization** — continuous → discrete (FD, FE, spectral)
-2. **Error analysis** — round-off, truncation, convergence order
-3. **Linear algebra = backbone** — solve $A\vec x = \vec b$, eigenvalues, SVD
-4. **ODE/PDE integrators** — explicit/implicit, stability, CFL
-5. **Monte Carlo = sampling** — high-dim integration via random points
+## 關鍵概念雙語對照表 / Key Concepts Bilingual Glossary
 
----
-
-
-
-### Key equations (S.I. units)
-
-$$F = ma \quad (\text{Newton 2nd law, Newton 1687})$$
-
-$$E = h\nu \quad (\text{Planck 1901})$$
-
-$$i\\hbar\\frac{\\partial}{\\partial t}|\\psi\\rangle = \\hat{H}|\\psi\\rangle$$
-
-$$h = 6.626 \times 10^{-34}\,\text{J·s} \quad (\text{Planck constant})$$
-
-$$\hbar = h/2\pi = 1.054 \times 10^{-34}\,\text{J·s} \quad (\text{reduced Planck})$$
-
-$$c = 2.998 \times 10^8\,\text{m/s} \quad (\text{speed of light})$$
-
-*Per Newton 1687, Einstein 1905, Bohr 1913.*
-
-## 問題 2：3 個根本分歧
-1. **Analytical vs numerical** — exact closed form vs approximate computation
-2. **High-order vs low-order methods** — spectral vs finite difference
-3. **Deterministic vs stochastic** — Newton's method vs MCMC
-
----
-
-## 問題 3：10 個深度問題
-1. 為什麼 Euler method 對 stiff ODE unstable, 而 implicit Euler stable?
-2. 給定 $f(x) = e^x$, derive Taylor series truncation error 對 different orders.
-3. 解釋為什麼 Gauss elimination $O(n^3)$ 但 Conjugate Gradient $O(n)$ for sparse SPD。
-4. 給定 PDE $\partial_t u = D \nabla^2 u$, derive stability condition for explicit FTCS。
-5. 為什麼 Monte Carlo error $\propto 1/\sqrt N$ independent of dimension?
-6. 解釋為什麼 Newton's method quadratic convergence near root, but fails far away。
-7. 給定 Richardson extrapolation, 解釋點樣 提升 accuracy 一個 order。
-8. 為什麼 finite difference for advection 對 high Pé unstable (Godunov theorem)?
-9. 解釋 Krylov subspace methods (CG, GMRES) 對 large sparse systems 嘅 role。
-10. 給定 stiff system $y' = -1000y$, derive implicit Euler stability。
-
----
-
-## 深入 1：Numerical ODE/PDE
-**Deep Dive I**
-
-```mermaid
-graph TD
-    A[ODE/PDE] --> B{Stiff?}
-    B -->|No| C[Explicit: RK4, Adams]
-    B -->|Yes| D[Implicit: BDF, SDIRK]
-    C --> E[Time step: CFL]
-    D --> F[Unconditional stable]
-    B -->|High-dim| G[Spectral]
-    G --> H[Exponential accuracy]
-```
-
-**Engineering:** Orbit propagation, chemical kinetics, climate.
-
----
-
-## 深入 2：Linear Algebra Solvers
-**Deep Dive II**
-
-| Method | Use | Complexity |
+| 中文 | English | 定義要點 |
 |---|---|---|
-| Direct (LU) | Dense | $O(n^3)$ |
-| Iterative (CG) | Sparse SPD | $O(n \sqrt{\kappa})$ |
-| GMRES | Sparse general | $O(n^2)$ per iter |
-| Multigrid | PDEs | $O(n)$ |
+| 離散化 | Discretization | 把連續問題換成有限自由度 |
+| 截斷誤差 | Truncation error | 用近似公式取代精確運算的誤差 |
+| 捨入誤差 | Round-off error | 有限位數浮點運算造成的誤差 |
+| 收斂階 | Order of convergence | 誤差隨步長縮小的冪次 |
+| 穩定性 | Stability | 擾動不被演算法放大的性質 |
+| 剛性 | Stiffness | 時間尺度相差懸殊的方程性質 |
+| 條件數 | Condition number | 輸入擾動被放大的上限量度 |
+| 稀疏矩陣 | Sparse matrix | 大部分元素為零的矩陣 |
+| 預條件子 | Preconditioner | 改善迭代收斂的近似逆運算 |
+| 蒙地卡羅 | Monte Carlo | 用隨機抽樣估計積分或期望 |
+| 變異數縮減 | Variance reduction | 降低隨機估計不確定度的方法 |
+| 譜方法 | Spectral method | 用全域基函數展開求解 |
+| 有限差分 | Finite difference | 用格點差商近似導數 |
+| 有限元 | Finite element | 用分片基函數與弱形式求解 |
+| 庫朗條件 | CFL condition | 顯式格式步長與格距的限制 |
+| 理查森外推 | Richardson extrapolation | 組合兩種步長結果消去主誤差 |
+| 克雷洛夫子空間 | Krylov subspace | 矩陣冪次作用於向量的張成空間 |
+| 自適應步長 | Adaptive step size | 按局部誤差自動調整步長 |
 
-**Engineering:** FEA, structural, CFD, circuit.
+## 核心心智模型 / Core Mental Models
 
----
+### 1. 離散化 Discretization
 
-## 深入 3：Monte Carlo
-**Deep Dive III**
+連續函數有無限自由度，電腦只能存有限個數，必須先離散化。
+有限差分在格點上近似導數，有限元用分片多項式，譜方法用全域傅里葉或切比雪夫基。
+離散化不是把原問題「弄粗糙」，而是建立一個可分析的新問題，
+並證明格距趨向零時離散解趨向連續解，這叫一致性加穩定性推出收斂性。
+Courant, Friedrichs and Lewy (1928) 的條件提醒我們：數值依賴域必須包含物理依賴域。
+選格距時要解析最小重要尺度，例如邊界層、波長或激波厚度，否則再高階也無用。
 
-For $I = \int f(x) dx$, sample $N$ points: $I \approx (V/N) \sum f(x_i)$, error $\sigma/\sqrt N$.
+### 2. 誤差分析 Error Analysis
 
-```mermaid
-graph TD
-    A[Integral] --> B{High-dim?}
-    B -->|Yes| C[MC: O 1/sqrt N]
-    B -->|No| D[Quadrature: O 1/N^k]
-    C --> E[Variance reduction]
-    E --> F[Importance sampling]
-    E --> G[Antithetic]
-    E --> H[Stratified]
-```
+總誤差來自截斷、捨入、迭代未收斂與模型本身，必須分開估計。
+截斷誤差隨步長減小而下降，捨入誤差卻隨運算次數增加而累積，
+所以步長不是越小越好，存在最佳步長使總誤差最小。
+Taylor 展開是分析截斷誤差的通用工具，先寫出主誤差項的階數與係數。
+報告結果時要給有效數字與容差，寫出十五位小數不代表十五位都正確。
+條件數大的問題，即使演算法穩定，輸入的微小誤差也會放大成大輸出誤差。
 
-**Engineering:** Finance, particle transport, statistical mechanics.
+### 3. 線性代數是骨幹 Linear Algebra as Backbone
 
----
+大量物理問題最後都化成線性方程組、特徵值問題或最小二乘問題。
+直接法如高斯消去與 LU 分解可靠但成本隨維度三次方增長，
+迭代法如共軛梯度利用稀疏性，每步成本近乎與非零元素數成正比。
+Gauss (1809) 的最小二乘與消去思想至今仍是數值線性代數基礎。
+Hestenes and Stiefel (1952) 提出共軛梯度法，Saad and Schultz (1986) 提出 GMRES。
+選求解器先看矩陣性質：對稱正定、稀疏程度、條件數與是否需要多次求解。
 
-## 深入 4：Root Finding & Optimization
-**Deep Dive IV**
+### 4. 微分方程積分器與穩定性 ODE and PDE Integrators
 
-Newton: $x_{n+1} = x_n - f(x_n)/f'(x_n)$, quadratic convergence. BFGS: quasi-Newton for high-dim.
+顯式方法每步便宜但步長受穩定性限制，隱式方法每步要解方程卻可取大步長。
+Euler (1768) 的顯式格式最簡單，也最容易暴露穩定性問題，是理解全課的起點。
+Runge (1895) 與 Kutta (1901) 的四階方法在精度與成本間取得經典平衡。
+剛性問題的時間尺度相差幾個數量級，顯式方法被最快尺度綁住，
+即使快變量早已衰減也要用小步長，隱式方法因此成為化學動力學與電路模擬主力。
+偏微分方程還要同時滿足空間與時間離散的穩定條件，擴散與對流限制形式不同。
 
-**Engineering:** Engineering design, ML training, control.
+### 5. 蒙地卡羅抽樣 Monte Carlo Sampling
 
----
+蒙地卡羅把積分看成期望值，用隨機樣本平均估計，誤差隨樣本數平方根下降。
+Ulam (1946) 與 Metropolis (1949) 在早期電腦上發展此法，用於中子輸運等問題。
+它的收斂率與維度無關，在高維積分中擊敗張量積求積的維度災難。
+代價是精度提高十倍需要一百倍樣本，所以低維光滑積分不該用蒙地卡羅。
+重要性抽樣、控制變量與分層抽樣等變異數縮減技術，能大幅改善效率。
+報告蒙地卡羅結果必須附標準誤，單一數字沒有不確定度是沒有意義的。
 
-## 深入 5：FFT & Spectral Methods
-**Deep Dive V**
-
-FFT: $O(N \log N)$ vs DFT $O(N^2)$. Spectral methods: $u(x) = \sum \hat u_k e^{ikx}$, exact for smooth solutions.
-
-**Engineering:** Signal processing, PDE solver, audio/video.
-
----
-
-## 自測 1：Euler stability
-**Answer:** $y' = \lambda y$, explicit Euler stable if $\Delta t |\lambda| < 2$.  
-**Engineering:** ODE integrator choice.
-
-## 自測 2：CG convergence
-**Answer:** CG converges in $\sqrt{\kappa(A)}$ iterations for SPD $A$.  
-**Engineering:** Preconditioned CG for FEA.
-
-## 自測 3：MC error
-**Answer:** $\sigma = \sigma_f / \sqrt N$, independent of dimension.  
-**Engineering:** High-dim finance, QFT.
-
-## 自測 4：Newton convergence
-**Answer:** Quadratic: $|x_{n+1} - x^*| \leq C |x_n - x^*|^2$.  
-**Engineering:** Root finding, optimization.
-
-## 自測 5：FTCS stability
-**Answer:** $D \Delta t / \Delta x^2 \leq 0.5$ for stability.  
-**Engineering:** Heat equation solver.
-
-## 自測 6：Bisection
-**Answer:** Halve interval each step, $O(\log(b-a)/\epsilon)$ for $\epsilon$ tolerance.  
-**Engineering:** Robust root finding.
-
-## 自測 7：Trapezoidal vs Simpson
-**Answer:** Trapezoidal: $O(h^2)$, Simpson: $O(h^4)$.  
-**Engineering:** Quadrature choice.
-
-## 自測 8：SVD for least squares
-**Answer:** $A = U\Sigma V^T$, $x = V \Sigma^{-1} U^T b$ for min $\|Ax - b\|$.  
-**Engineering:** Linear regression, PCA, image compression.
-
-## 自測 9：Stiff system detection
-**Answer:** Eigenvalues span many orders: max/min > 1000.  
-**Engineering:** Choose implicit integrator.
-
-## 自測 10：Spectral accuracy
-**Answer:** $N$-term Fourier: error $\propto e^{-cN}$ for smooth, $\propto N^{-k}$ for $C^k$.  
-**Engineering:** Spectral element methods.
-
----
-
-## 📊 Diagram 1: Computational Methods Map
 ```mermaid
 mindmap
-  root((Computational))
-    Linear algebra
+  root((Computation))
+    Discretize
+      Finite difference
+      Finite element
+      Spectral
+    Solve
       Direct
       Iterative
-      Sparse
-    ODE/PDE
+      Preconditioner
+    Integrate
       Explicit
       Implicit
-      Spectral
-    MC
-      Sampling
+      Adaptive
+    Sample
+      Monte Carlo
       Variance reduction
-    Optimization
-      Newton
-      Quasi-Newton
-      Constrained
-    Spectral
-      FFT
-      Chebyshev
 ```
 
-## 📊 Diagram 2: ODE Integrator Choice
+## 根本分歧 / Fundamental Disagreements
+
+### 分歧一：解析解與數值解 Analytical versus Numerical
+
+甲方最強論點：解析解給出參數依賴與物理洞察，一個公式看清標度律與極限行為，
+例如擴散長度隨時間平方根增長，不需跑模擬也能預測趨勢。
+乙方最強論點：真實幾何、非線性與多物理耦合大多沒有閉式解，
+數值方法能處理任意形狀與材料，並給出可量化的誤差估計。
+裁決：兩者互補而非對立；先用解析解與標度分析定數量級與驗證基準，
+再用數值方法處理複雜情形，並以網格收斂研究證明結果可信。
+沒有驗證的模擬只是彩色圖片，有解析基準對照的模擬才是科學證據。
+
+### 分歧二：高階譜方法與低階有限差分 High Order versus Low Order
+
+甲方最強論點：光滑問題用譜方法誤差指數下降，少數自由度達到極高精度，
+Trefethen (2000) 系統展示了切比雪夫譜方法在流體與波動問題的威力。
+乙方最強論點：激波、間斷與複雜幾何下高階方法產生振盪，
+低階有限體積配合限制器更穩健，工程計算流體力學因此以二階格式為主。
+裁決：光滑性決定選擇；解光滑且幾何規則用高階，解有間斷或幾何複雜用低階穩健格式，
+現代高階間斷伽遼金方法則試圖在兩者之間取得平衡。
+Godunov (1959) 定理指出線性單調格式最高一階，提醒高階必須付出非線性代價。
+
+### 分歧三：確定性與隨機方法 Deterministic versus Stochastic
+
+甲方最強論點：確定性求積與迭代在低維光滑問題收斂極快，
+牛頓法二次收斂、高斯求積對多項式精確，結果可重現且誤差可界定。
+乙方最強論點：高維積分、複雜分布抽樣與不確定度傳播中，
+隨機方法不受維度災難限制，馬可夫鏈蒙地卡羅能探索高維後驗分布。
+裁決：維度與光滑性是分界；低維用確定性，高維用隨機，
+中間地帶可用準蒙地卡羅低差異序列，收斂率接近樣本數倒數。
+隨機結果必須報告種子、樣本數與標準誤，確保可重現與可審查。
+
 ```mermaid
 flowchart TD
-    A[ODE] --> B{Stiff?}
-    B -->|No, accuracy matters| C[RK4 or RK45]
-    B -->|No, fast| D[Adams-Bashforth]
-    B -->|Yes| E[Implicit: BDF, Radau]
-    B -->|Hamiltonian| F[Symplectic: Verlet]
-    C --> G[Δt adaptive]
-    D --> G
-    E --> H[Newton iter per step]
-    F --> I[Long-time stability]
+  A[Problem structure] --> B{Dimension}
+  B -->|Low| C[Deterministic]
+  B -->|High| D[Monte Carlo]
+  A --> E{Smoothness}
+  E -->|Smooth| F[Spectral]
+  E -->|Shocks| G[Finite volume]
+  A --> H{Stiff}
+  H -->|Yes| I[Implicit]
+  H -->|No| J[Explicit]
 ```
 
-## 📊 Diagram 3: Linear Algebra Solver Tree
+## 深度理解問題 / Deep Understanding Questions
+
+1. 為何顯式歐拉法對剛性方程不穩定，隱式歐拉法卻無條件穩定？
+2. 函數的泰勒截斷誤差如何隨階數與步長變化，最佳步長如何估計？
+3. 為何高斯消去成本是維度三次方，共軛梯度對稀疏問題卻近乎線性？
+4. 擴散方程顯式格式的穩定條件如何用傅里葉方法導出？
+5. 蒙地卡羅誤差為何與維度無關，卻仍需要變異數縮減？
+6. 牛頓法為何在根附近二次收斂，遠離根時又可能發散？
+7. 理查森外推如何消去主誤差項，使用前提是甚麼？
+8. 對流方程高階線性格式為何產生振盪，限制器如何解決？
+9. 克雷洛夫子空間方法如何只用矩陣向量乘積求解大型系統？
+10. 剛性系統的特徵值分布如何決定步長，雅可比矩陣有何角色？
+
+## 核心方程 / Core Equations
+
+泰勒展開給出截斷誤差的階數與係數：
+
+$$f(x+h) = f(x) + h f'(x) + \frac{h^2}{2} f''(x) + O(h^3)$$
+
+符號解釋：步長與函數同量綱關係由導數單位決定，餘項階數表示主誤差。
+中心差分消去二階項，因此導數近似達二階精度。
+
+顯式歐拉法用當前斜率推進一步：
+
+$$y_{n+1} = y_n + h f(t_n, y_n)$$
+
+符號解釋：步長單位為時間，函數值單位為狀態量除時間，乘積為狀態量。
+局部截斷誤差二階，全域誤差一階，這是初學者最常混淆之處。
+
+四階龍格—庫塔法每步評估四次斜率再加權平均：
+
+$$y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$
+
+符號解釋：四個斜率單位相同，權重和為六，除六得平均斜率。
+全域誤差四階，步長減半誤差約降為十六分之一。
+
+隱式歐拉法用新時刻斜率推進，需要解方程：
+
+$$y_{n+1} = y_n + h f(t_{n+1}, y_{n+1})$$
+
+符號解釋：未知量出現在等號兩邊，非線性時要用牛頓迭代求解。
+它是一階精度但對衰減問題無條件穩定，適合剛性系統。
+
+牛頓法用切線零點迭代逼近根：
+
+$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
+
+符號解釋：函數值除導數得自變量單位，量綱一致。
+根附近誤差平方縮小，導數接近零時步長爆炸，需保護措施。
+
+擴散方程顯式格式的穩定條件限制時間步長：
+
+$$r = \frac{D \Delta t}{\Delta x^2} \le \frac{1}{2}$$
+
+符號解釋：擴散係數單位長度平方除時間，比值無量綱。
+格距減半時時間步長要變成四分之一，成本急升。
+
+蒙地卡羅估計的標準誤隨樣本數平方根下降：
+
+$$\sigma_{\bar{f}} = \frac{\sigma_f}{\sqrt{N}}$$
+
+符號解釋：樣本標準差除樣本數平方根，單位與被估計量相同。
+精度提高十倍需一百倍樣本，這是隨機方法的根本代價。
+
+理查森外推組合兩種步長結果消去主誤差：
+
+$$A_{\text{ext}} = \frac{2^p A_{h/2} - A_h}{2^p - 1}$$
+
+符號解釋：階數由方法決定，Richardson (1911) 提出此外推思想。
+前提是誤差展開主項佔主導，步長太粗時外推反而更差。
+
+條件數界定線性系統的誤差放大上限：
+
+$$\kappa(A) = \|A\| \, \|A^{-1}\|$$
+
+符號解釋：範數乘積無量綱，對稱正定時等於最大最小特徵值比。
+條件數越大，迭代收斂越慢，捨入誤差放大越嚴重。
+
+快速傅里葉變換把離散傅里葉變換成本大幅降低：
+
+$$T_{\text{FFT}} = O(N \log N), \quad T_{\text{DFT}} = O(N^2)$$
+
+符號解釋：點數越大差距越驚人，Cooley and Tukey (1965) 的分治是關鍵。
+譜方法與訊號處理的實用性，很大程度建立在此加速之上。
+
+```python
+# Explicit Euler step, text demonstration only
+def euler_step(y, t, h, f):
+    return y + h * f(t, y)
+```
+
+## Deep Dive 1：常微分方程與剛性 ODEs and Stiffness
+
+常微分方程初值問題的數值解，核心矛盾是精度與穩定性。
+顯式方法把已知斜率外推，步長太大時誤差被放大，解指數爆炸。
+穩定性分析用測試方程，斜率正比於狀態本身且比例為負，
+要求放大因子絕對值小於一，由此得到步長上限。
+剛性系統同時有快慢尺度，快分量衰減後解變化緩慢，
+但顯式方法仍被快尺度限制步長，計算量浪費在已消失的瞬態上。
+隱式方法與後向微分公式容許大步長，每步用牛頓迭代解非線性方程，
+雅可比矩陣的分解成本是主要開銷，可重複使用數步攤薄。
+自適應步長用嵌入式誤差估計控制局部容差，解變化快處自動縮步。
+守恆系統如軌道力學要用辛積分器，長期能量誤差有界不漂移。
+選積分器先問：是否剛性、精度要求、是否守恆、函數評估成本多高。
+
 ```mermaid
-graph TD
-    A[Linear system Ax = b] --> B{Matrix type}
-    B -->|Dense small| C[LU: O n³]
-    B -->|Sparse SPD| D[CG: O n sqrt kappa]
-    B -->|Sparse general| E[GMRES]
-    B -->|Banded| F[Thomas algorithm]
-    B -->|Hierarchical| G[Multigrid]
-    D --> H[Preconditioner]
-    H --> I[Incomplete Cholesky]
-    H --> J[AMG]
+sequenceDiagram
+  participant Solver
+  participant Function
+  participant ErrorCheck
+  Solver->>Function: Evaluate slope
+  Function-->>Solver: Slope value
+  Solver->>ErrorCheck: Estimate local error
+  ErrorCheck-->>Solver: Accept or reject step
 ```
 
-## 📊 Diagram 4: MC Convergence
+## Deep Dive 2：線性求解器 Linear Solvers
+
+直接法做矩陣分解後回代，稠密矩陣成本三次方，適合中小規模與多次右端項。
+稀疏直接法利用填入控制排序，在二維問題仍很有效，三維則記憶體吃緊。
+迭代法只用矩陣向量乘積，適合大型稀疏系統，記憶體與非零元素成正比。
+共軛梯度適用對稱正定矩陣，收斂速度由條件數平方根決定，
+預條件子把特徵值聚集起來，是實務上最關鍵的加速手段。
+非對稱系統用 GMRES 或雙共軛梯度，收斂行為更難預測。
+多重網格法在不同尺度上消除誤差分量，理想情況下成本與未知數成正比，
+是橢圓型偏微分方程最快的求解器之一。
+奇異值分解最貴但最穩健，用於最小二乘、主成分分析與低秩近似。
+報告求解結果要附殘差範數與條件數估計，只說「已收斂」不夠。
+
 ```mermaid
-graph TD
-    A[MC Integration] --> B[Sample N points]
-    B --> C[Estimate: mean of f x_i]
-    C --> D[Error: sigma / sqrt N]
-    D --> E[Variance reduction]
-    E --> F[Importance sampling]
-    E --> G[Control variates]
-    E --> H[Stratified sampling]
+graph LR
+  A[Matrix] --> B{Symmetric positive}
+  B -->|Yes| C[Conjugate gradient]
+  B -->|No| D[GMRES]
+  C --> E[Preconditioner]
+  D --> E
+  E --> F[Solution]
 ```
 
-## 📊 Diagram 5: PDE Solver Selection
+## Deep Dive 3：蒙地卡羅與抽樣 Monte Carlo and Sampling
+
+蒙地卡羅估計積分時，樣本平均是無偏估計，標準誤由樣本變異數給出。
+重要性抽樣把樣本集中在被積函數大的區域，用權重修正偏差，
+選對提議分布可把變異數降低幾個數量級，選錯則比均勻抽樣更差。
+馬可夫鏈蒙地卡羅構造以目標分布為平穩分布的鏈，
+Metropolis (1949) 的接受拒絕規則是其核心，燃燒期與自相關要仔細處理。
+準蒙地卡羅用低差異序列代替偽隨機數，光滑被積函數收斂更快。
+金融期權、輻射輸運與統計力學是蒙地卡羅的經典戰場。
+隨機方法的可重現性靠固定種子，平行計算時各執行緒要用獨立隨機流。
+永遠畫出估計值隨樣本數的收斂圖，並檢查標準誤是否按平方根律下降。
+
+```python
+# Monte Carlo mean and standard error, text only
+def mc_estimate(samples):
+    n = len(samples)
+    mean = sum(samples) / n
+    var = sum((x - mean) ** 2 for x in samples) / (n - 1)
+    return mean, (var / n) ** 0.5
+```
+
 ```mermaid
-graph TD
-    A[PDE] --> B{Time-dep?}
-    B -->|No| C[Steady solver]
-    B -->|Yes| D[Time integrator]
-    C --> E{Geometry}
-    E -->|Regular| F[Spectral or FD]
-    E -->|Irregular| G[FEM]
-    D --> H{Stiffness}
-    H -->|No| I[Explicit RK]
-    H -->|Yes| J[Implicit BDF]
-    G --> K[Mesh + basis + sparse solve]
+stateDiagram-v2
+  [*] --> Sample
+  Sample --> Evaluate
+  Evaluate --> Accumulate
+  Accumulate --> Sample
+  Accumulate --> Estimate
+  Estimate --> [*]
 ```
 
----
+## Deep Dive 4：求根與最佳化 Root Finding and Optimization
 
+二分法慢但保證收斂，前提是函數連續且兩端異號，每步區間減半。
+牛頓法快但依賴初值與導數，根附近二次收斂，遠處可能跳到錯誤區域。
+割線法用差商代替導數，收斂階約一點六一八，不需解析導數。
+實務求解器混合策略：先用二分或阻尼保證安全，再用牛頓加速。
+最佳化中梯度下降沿最陡方向走，病態問題呈之字形緩慢收斂。
+牛頓法用海森矩陣縮放方向，二次收斂但每步成本高。
+擬牛頓法如 BFGS 逐步近似海森逆矩陣，是中規模最佳化的主力。
+約束問題用拉格朗日乘子或內點法，把約束轉成方程組或障壁項。
+檢查最佳解要看梯度範數與約束違反量，不能只看目標函數值下降。
 
+```mermaid
+pie title Solver choice examples
+  "Direct" : 30
+  "Iterative" : 40
+  "Monte Carlo" : 15
+  "Spectral" : 15
+```
 
-## Key References (袁騰飛式 Research-Based)
+## Deep Dive 5：偏微分方程與譜方法 PDEs and Spectral Methods
 
-| Citation | Year | Contribution |
-|---|---|---|
-| Newton (1687) | 1687 | Contribution to physics |
-| Einstein (1905) | 1905 | Contribution to physics |
-| Bohr (1913) | 1913 | Contribution to physics |
-| Schrödinger (1926) | 1926 | Contribution to physics |
-| Dirac (1928) | 1928 | Contribution to physics |
-| TBD (n.d.) | n.d. | Contribution to physics |
+偏微分方程按類型分橢圓、拋物與雙曲，數值方法性質截然不同。
+橢圓型如泊松方程是邊值問題，化成大型稀疏線性系統求解。
+拋物型如熱方程是擴散過程，顯式格式步長受格距平方限制，
+隱式格式如克蘭克—尼科爾森二階精度且無條件穩定。
+雙曲型如波方程與對流方程，資訊沿特徵線傳播，
+庫朗條件要求數值依賴域覆蓋物理依賴域，否則不穩定。
+有限元適合複雜幾何與自然邊界條件，有限體積保證局部守恆。
+譜方法對光滑周期問題精度極高，配合快速傅里葉變換每步成本低，
+但非光滑解會出現吉布斯振盪，需要濾波或分域處理。
+網格收斂研究是驗證模擬的標準動作：加密一倍看關鍵量變化是否在容差內。
 
-*(per HKUST Catalog 2025-26; MIT OCW; arXiv)*
+```mermaid
+gantt
+  title Numerical milestones
+  dateFormat YYYY
+  section Methods
+  Euler method :1768, 1y
+  Runge Kutta :1901, 1y
+  section Computing
+  Monte Carlo :1949, 1y
+  Fast Fourier :1965, 1y
+```
 
-## 深度總結 Deep Insights
+```mermaid
+classDiagram
+  class Problem
+  class Discretization
+  class Solver
+  Problem --> Discretization
+  Discretization --> Solver
+```
 
-1. **Numerical analysis is about error** — round-off, truncation, discretization all matter.
-2. **Stability vs accuracy trade-off** — implicit methods stable but expensive.
-3. **Linear algebra is everywhere** — sparse direct/iterative are workhorses.
-4. **MC beats quadrature in high-D** — curse of dimensionality broken.
-5. **Spectral methods win for smooth** — exponential vs polynomial accuracy.
+## 詳解 / Solutions
 
----
+### 詳解 1：顯式歐拉穩定步長
 
-**自學建議** — Numerical Recipes + Trefethen spectral methods. MIT OCW 18.330.
+步驟一，測試方程斜率等於負一千乘狀態，放大因子等於一減一千倍步長。
+步驟二，穩定要求放大因子絕對值小於一，步長小於零點零零二。
+取步長零點零零一，放大因子零，一步衰減完畢，穩定但精度粗糙。
+取步長零點零一，放大因子負九，誤差每步放大九倍，迅速爆炸。
+單位檢查：比例係數單位每秒，乘步長秒得無量綱放大因子。
+極限檢查：步長趨向零放大因子趨向一，與連續衰減一致。
+誤差提醒：穩定不等於準確，步長還要解析解的變化尺度。
+
+### 詳解 2：中心差分最佳步長
+
+步驟一，中心差分截斷誤差正比步長平方，係數含三階導數。
+步驟二，捨入誤差約機器精度除步長，步長越小反而越大。
+步驟三，兩誤差相等時總誤差最小，最佳步長約機器精度的三分之一次方。
+雙精度機器精度約二乘十的負十六次方，最佳步長約六乘十的負六次方。
+此時導數誤差約十的負十一次方量級，遠好於前向差分。
+單位檢查：步長與自變量同單位，誤差與導數同單位。
+極限檢查：步長過大截斷主導，過小捨入主導，中間有最小值。
+
+### 詳解 3：共軛梯度迭代次數
+
+步驟一，收斂率由條件數平方根決定，誤差每步約乘縮減因子。
+條件數一萬時平方根一百，縮減因子約零點九八。
+步驟二，要把誤差降到十的負六次方，需約七百次迭代量級。
+步驟三，用預條件子把有效條件數降到一百，迭代次數降至約七十。
+單位檢查：條件數與迭代次數皆無量綱。
+極限檢查：條件數為一即單位矩陣，一步收斂，與理論一致。
+誤差來源：特徵值聚集時實際收斂快於上界估計，上界是保守的。
+
+### 詳解 4：擴散格式穩定條件
+
+步驟一，設傅里葉模式代入顯式擴散格式，求放大因子。
+步驟二，最危險模式波數最高，放大因子等於一減四倍比值。
+步驟三，穩定要求比值不大於二分之一，即時間步長受格距平方限制。
+例：擴散係數零點零一，格距零點零一，時間步長上限零點零零五。
+單位檢查：擴散係數長度平方除時間，比值無量綱。
+極限檢查：格距減半步長變四分之一，總成本約八倍。
+誤差提醒：三維時限制更嚴，比值上限變六分之一。
+
+### 詳解 5：蒙地卡羅樣本數
+
+步驟一，標準誤等於樣本標準差除樣本數平方根。
+設標準差二，要求標準誤零點零一。
+步驟二，樣本數等於標準差除目標誤差再平方，即二百平方等於四萬。
+步驟三，若用重要性抽樣把標準差降到零點五，樣本只需二千五百。
+單位檢查：標準差與估計量同單位，樣本數無量綱。
+極限檢查：樣本趨向無限標準誤趨向零，符合大數定律。
+誤差提醒：標準誤是統計不確定度，偏差來自抽樣分布錯誤時不會消失。
+
+### 詳解 6：牛頓法二次收斂
+
+步驟一，求二的平方根，函數為自變量平方減二，導數二倍自變量。
+初值一點五，迭代得一點四一六七，再迭代得一點四一四二一六。
+步驟二，誤差由零點零八六降到零點零零二五，再降到約二乘十的負六次方。
+步驟三，誤差近似平方縮小，正是二次收斂的標誌。
+單位檢查：本例無量綱，一般情形函數除導數得自變量單位。
+極限檢查：初值取零導數為零，方法失效，需要保護與備用策略。
+誤差來源：多重根時收斂降為線性，需修正公式或加速。
+
+### 詳解 7：理查森外推
+
+步驟一，梯形法二階精度，步長一與零點五的結果分別為十點二與十點零五。
+步驟二，真值展開主誤差正比步長平方，外推消去主項。
+計算：四倍細步結果減粗步結果再除三，得十點零零。
+步驟三，外推結果比兩者都準，前提是已進入漸近區間。
+單位檢查：外推是線性組合，單位與原結果相同。
+極限檢查：步長趨向零外推值趨向真值，一致。
+誤差提醒：函數不光滑時誤差展開不成立，外推可能放大誤差。
+
+### 詳解 8：梯形與辛普森求積
+
+步驟一，梯形法全域誤差二階，辛普森法四階，前提函數夠光滑。
+步驟二，區間數加倍，梯形誤差降為四分之一，辛普森降為十六分之一。
+步驟三，週期函數用梯形法反而指數收斂，是重要例外。
+單位檢查：積分單位為函數值乘自變量單位。
+極限檢查：函數為常數兩法皆精確；三次多項式辛普森精確。
+誤差來源：端點奇異性使高階方法失效，需變換變量或自適應求積。
+
+### 詳解 9：最小二乘與奇異值分解
+
+步驟一，超定系統無精確解，求殘差範數最小的近似解。
+步驟二，正規方程條件數平方放大，數值上不如 QR 或奇異值分解穩健。
+步驟三，奇異值分解把小奇異值截斷，同時正則化病態問題。
+例：最小奇異值十的負八次方，截斷後解範數大幅下降而殘差幾乎不變。
+單位檢查：殘差與右端項同單位，奇異值單位由矩陣元素決定。
+極限檢查：矩陣滿秩且條件良好時三法結果一致。
+誤差提醒：正則化參數要用交叉驗證或 L 曲線選，不能憑感覺。
+
+### 詳解 10：隱式歐拉解剛性方程
+
+步驟一，方程斜率負一千乘狀態，隱式格式未知量在兩邊。
+步驟二，整理得新狀態等於舊狀態除一加一千倍步長。
+取步長零點一，分母一百零一，新狀態約舊狀態百分之一，穩定衰減。
+步驟三，步長再大放大因子仍小於一，無條件穩定得證。
+單位檢查：分母無量綱，狀態單位不變。
+極限檢查：步長趨向無限新狀態趨向零，與真解長時間行為一致。
+誤差提醒：一階精度使大步長結果雖穩定但不準，瞬態解析需小步長。
+
+## 實作與驗證提示 / Implementation and Verification Notes
+
+寫求解器先寫測試：已知解析解的問題、守恆量檢查與網格收斂研究。
+浮點比較用相對容差，不要直接判斷兩浮點數相等。
+記錄隨機種子、容差、步長與迭代次數，結果才可重現。
+先做一維小問題驗證，再放大到二維三維，錯誤定位成本低得多。
+效能分析先量測再優化，瓶頸通常在矩陣運算與記憶體存取。
+版本控制保存參數檔與輸出摘要，模擬結果要能追溯到程式版本。
+
+```python
+# Newton iteration with safeguard, text only
+def newton(f, df, x, tol=1e-12):
+    for _ in range(50):
+        step = f(x) / df(x)
+        x = x - step
+        if abs(step) < tol:
+            return x
+    return x
+```
+
+## 一頁總結 / One-Page Summary
+
+計算方法的核心是誤差管理：離散化、截斷、捨入與迭代誤差都要量化。
+顯式方法便宜但受穩定性限制，隱式方法昂貴但適合剛性問題。
+線性代數是骨幹，稀疏迭代加預條件子處理大型系統。
+蒙地卡羅以平方根收斂換取維度無關性，高維問題不可替代。
+高階方法對光滑解極有效，間斷問題需要穩健低階格式與限制器。
+快速傅里葉變換使譜方法與訊號處理實用化，成本由平方降到線性對數。
+驗證靠解析基準、守恆檢查與網格收斂，沒有驗證的結果不可信。
+選方法看結構：剛性、稀疏性、光滑性、維度與容差，順序不可顛倒。
+
+## 延伸閱讀 / Further Reading
+
+- Trefethen and Bau, Numerical Linear Algebra — 線性代數數值方法的經典入門。
+- Press et al., Numerical Recipes — 演算法實作與實務經驗的百科。
+- LeVeque, Finite Difference Methods — 偏微分方程差分格式與穩定性。
+- Hairer and Wanner, Solving Ordinary Differential Equations — 剛性方程的權威專著。
+- Trefethen, Spectral Methods in MATLAB — 譜方法的實作導向教材。
+- MIT OpenCourseWare 18.330 Introduction to Numerical Analysis — 公開課程材料。
