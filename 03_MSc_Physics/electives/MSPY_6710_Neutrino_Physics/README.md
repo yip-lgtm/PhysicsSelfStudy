@@ -1,735 +1,448 @@
-# MSPY 6710 — Neutrino Physics (Enriched Deep Study Format)
-> **MSc Physics Elective | HKUST MSPY 6710 | Neutrino masses, mixing, oscillations, experiments, beyond Standard Model**  
-> **Bilingual 深度自學檔案 · 中英對照 · Enriched Edition**
+# MSPY 6710 — Neutrino Physics 中微子物理
+
+> MSc Physics Elective｜HKUST MSPY 6710｜Neutrino masses, mixing, oscillations, experiments, beyond Standard Model
+> 中微子質量、混合、振盪、實驗與超越標準模型｜中英對照深度自學檔案
+
+中微子是標準模型中最安靜的粒子，卻給出最明確的超越標準模型證據：振盪證明質量非零與味混合存在。Neutrinos are weakly interacting messengers from the Sun, supernovae, reactors, accelerators and the early universe; their tiny masses connect particle physics, nuclear physics, astrophysics and cosmology.
+
+本課的推理主線是：產生時由帶電輕子定義味本徵態，傳播時由質量本徵態累積相位，探測時再投影回味。所有振盪實驗都是在不同 $L/E$、物質密度與本底條件下，測量同一組 PMNS 參數的不同組合。
 
 ---
 
-## 🧠 5MM — 5 Mental Models
+## 核心心智模型
 
-### Model 1: The Weak-Only Interactor (弱作用的孤立子)
-**中微子是弱相互作用的孤獨信使** — Neutrinos as the "weak-only" messengers.
+### 核心心智模型 1：弱作用孤行者 The weak-only interactor
 
-- Weak neutral current cross-section at $E \sim 1$ GeV: $\sigma_\nu \sim 10^{-38}$ cm² (vs $\sigma_{\nu N}^{CC} \sim 10^{-38}$ cm²)
-- At low energy ($E \sim$ MeV): $\sigma \sim 10^{-43}$ cm²
-- Mean free path in water: $\lambda \sim 10^{15}$ m at MeV → traverses Earth ($\sim 10^7$ m) without scattering
-- **Implication:** Neutrinos probe deep interiors (Sun, supernova cores, Earth's core) inaccessible to photons.
+中微子只參與弱作用與引力，不參與電磁與強作用，因此它與物質的作用機率極低。這使中微子能帶出太陽核心、超新星核心與地球內部資訊，也使探測需要千噸至萬噸靶質量。理解「弱」到甚麼程度，必須把截面、靶核子密度與平均自由程三個數字連起來算，不能只背一個孤立的量級。
 
-$$\sigma_\nu^{CC}(E) \approx \frac{2G_F^2 M_W^2 E^2}{\pi} \approx 0.67 \times 10^{-38} \left(\frac{E}{\text{GeV}}\right)^2 \text{ cm}^2$$
+**帶電流截面的正確標度（修正版）**：在 GeV 能區，深非彈性散射（deep inelastic scattering, DIS）逐漸主導，每核子帶電流截面近似隨能量**線性**增長，而不是平方增長：
 
-where $G_F / (\hbar c)^3 = 1.166 \times 10^{-5}$ GeV$^{-2}$ (Particle Data Group 2024).
+$$\frac{\sigma_{\nu N}^{CC}}{N}\approx0.67\times10^{-38}\ {\rm cm^2}\times\left(\frac{E}{\rm GeV}\right),\qquad \frac{\sigma_{\bar\nu N}^{CC}}{N}\approx0.34\times10^{-38}\ {\rm cm^2}\times\left(\frac{E}{\rm GeV}\right)$$
 
-### Model 2: Mass–Mixing–Oscillation Triangle (質量–混合–振盪三角)
-**質量產生混合，混合產生振盪** — The trilogy of neutrino physics.
+即 $\sigma/E\approx0.67\times10^{-38}\ {\rm cm^2\,GeV^{-1}}$（中微子）與約一半的 $0.34\times10^{-38}\ {\rm cm^2\,GeV^{-1}}$（反中微子），此為 Particle Data Group 2024 彙編的等標量靶（isoscalar target）量級。反中微子截面較小，源於螺旋度與夸克／反夸克分佈的差異：中微子主要打價夸克，反中微子打價夸克時末態輕子螺旋度不利，微分截面多出 $(1-y)^2$ 壓制因子，積分後約小一倍。
 
-The Pontecorvo–Maki–Nakagawa–Sakata (PMNS) matrix links flavor and mass eigenstates (Pontecorvo 1957, 1958; Maki et al. 1962):
+適用能區必須講清楚，否則公式會被誤用。第一，約 $0.5$–$2$ GeV 是準彈性散射（quasi-elastic, QE）與共振產生（resonance production）區，截面由核子形狀因子與 $\Delta$ 共振主導，$\sigma/N$ 在 $10^{-38}\ {\rm cm^2}$ 量級趨於平台，線性式只是量級近似。第二，約 $5$–$100$ GeV 是 DIS 區，線性標度成立得最好，因為質心能量平方 $\hat s\approx2M_NE$ 隨 $E$ 線性增長，而點狀弱作用截面正比於 $G_F^2\hat s$。第三，TeV 以上 $W$ 傳播子效應使增長放緩，截面轉為約 $E^{0.3}$ 的緩慢上升，地球對 PeV 中微子開始變得不透明，這正是 IceCube 以地球吸收測量高能截面的原理。第四，MeV 能區完全是另一回事：反應爐反中微子的逆 $\beta$ 衰變截面約 $10^{-43}$–$10^{-42}\ {\rm cm^2}$（每自由質子，依能量而定），太陽中微子彈性散射更小，不能把 GeV 線性式外推到 MeV 而不加說明。原文把標度寫成 $(E/{\rm GeV})^2$ 是錯誤的：平方標度會在 $10$ GeV 高估十倍、在 $0.1$ GeV 低估十倍，量級推算全盤失真。
 
-$$|\nu_\alpha\rangle = \sum_{j=1}^{3} U_{\alpha j} |\nu_j\rangle, \quad \alpha \in \{e, \mu, \tau\}$$
+**平均自由程重算**：平均自由程 $\lambda=1/(n_N\sigma)$，其中 $n_N$ 是核子數密度。核子質量約 $1$ 原子質量單位，故 $n_N\approx\rho N_A/(1\ {\rm g\,mol^{-1}})$：水（$\rho=1.0\ {\rm g\,cm^{-3}}$）約 $6.0\times10^{23}\ {\rm cm^{-3}}$，岩石（$\rho\approx2.7\ {\rm g\,cm^{-3}}$）約 $1.6\times10^{24}\ {\rm cm^{-3}}$，鐵（$\rho\approx7.9\ {\rm g\,cm^{-3}}$）約 $4.7\times10^{24}\ {\rm cm^{-3}}$。代入上式得：
 
-$$U_{PMNS} = R_{23}(\theta_{23}) \cdot \text{diag}(1, e^{i\alpha_{21}/2}, 1) \cdot R_{13}(\theta_{13}) \cdot \text{diag}(1, 1, e^{i\alpha_{31}/2}) \cdot R_{12}(\theta_{12})$$
+| 能量 Energy | $\sigma_{\nu N}^{CC}/N$ (cm²) | $\lambda$ 水 Water (m) | $\lambda$ 岩石 Rock (m) | $\lambda$ 鐵 Iron (m) |
+|---|---|---|---|---|
+| $1$ GeV | $0.67\times10^{-38}$ | $2.5\times10^{12}$ | $9.2\times10^{11}$ | $3.1\times10^{11}$ |
+| $10$ GeV | $0.67\times10^{-37}$ | $2.5\times10^{11}$ | $9.2\times10^{10}$ | $3.1\times10^{10}$ |
+| $100$ GeV | $0.67\times10^{-36}$ | $2.5\times10^{10}$ | $9.2\times10^{9}$ | $3.1\times10^{9}$ |
 
-Each rotation parameterized by a mixing angle ($\theta_{12}, \theta_{23}, \theta_{13}$), one Dirac CP phase $\delta$, and two Majorana phases $(\alpha_{21}, \alpha_{31})$. The unitary matrix has 9 elements: 3 angles + 1 Dirac + 2 Majorana + 3 phases absorbed into charged lepton sector.
+反中微子的 $\lambda$ 約為表中兩倍。換句話說，$1$ GeV 中微子在水中的平均自由程約 $2.5\times10^{12}$ m，約等於 $17$ 個天文單位；舊稿「$10^{15}$ m 量級」的說法把 MeV 與 GeV 能區混在一起，對 GeV 中微子高估約四百倍、接近三個數量級，必須廢棄。即使取地球平均密度約 $5.5\ {\rm g\,cm^{-3}}$，$1$ GeV 中微子穿越地球直徑 $1.27\times10^{7}$ m 的光學深度也只有約 $3\times10^{-5}$，所以「穿越地球幾乎不散射」在 GeV 以下完全成立；但到 $100$ TeV 以上光學深度接近一，地球吸收不可忽略，能量依賴本身成為測量工具。
 
-### Model 3: The Oscillation Wavelength (振盪波長)
-**中微子振盪：宏觀量子干涉** — Quantum interference at kilometer scales.
+MeV 能區要分開算。以反應爐 $\bar\nu_e$（$E\approx4$ MeV）逆 $\beta$ 衰變為例，每自由質子截面約 $6.9\times10^{-43}\ {\rm cm^2}$；水中自由質子（氫核）只佔核子數的 $2/18$，折合每核子有效截面約 $7.6\times10^{-44}\ {\rm cm^2}$，故 $\lambda\approx1/(6.0\times10^{23}\times7.6\times10^{-44})\approx2.2\times10^{17}$ m，比 GeV 情形長五個數量級。這解釋了為何反應爐實驗要用噸級閃爍體、太陽實驗要用千噸靶材：不是通量太小，而是單一中微子作用的機率太小。中文理解：中微子天文學的困難不是訊號不存在，而是每單位靶質量的作用機率極低，本底控制與事例重建決定成敗；截面隨能量線性增長，也意味著高能實驗可以靠體積取勝、低能實驗必須靠純度與閾值取勝，兩種設計哲學由此分岔。
 
-$$\lambda_{osc} = \frac{4\pi E}{\Delta m^2} \approx 2.48 \text{ km} \cdot \frac{E[\text{GeV}]}{\Delta m^2[\text{eV}^2]}$$
+### 核心心智模型 2：質量—混合—振盪三角 Mass, mixing and oscillation
 
-For solar neutrinos: $E \sim 1$ MeV, $\Delta m^2_{21} \sim 7.5 \times 10^{-5}$ eV² → $\lambda \sim 33$ km.  
-For atmospheric neutrinos: $E \sim 1$ GeV, $\Delta m^2_{31} \sim 2.5 \times 10^{-3}$ eV² → $\lambda \sim 1$ km.
+味態是質量態的疊加，Pontecorvo 1957 與 Maki 1962 等人的思想發展為 PMNS 矩陣：
 
-The first oscillation maximum occurs at $L_{max} = \pi/(2 \cdot 1.27 \Delta m^2/E)$. This relationship determines optimal baselines:
-- **Solar anomaly:** $\Delta m^2_{21} \to$ requires $L \sim 100$ km at MeV
-- **Atmospheric anomaly:** $\Delta m^2_{31} \to$ requires $L \sim 1000$ km at GeV
-- **Reactor anomaly (θ₁₃):** $\Delta m^2_{31}$ at $L \sim 1-2$ km, MeV scale
+$$|\nu_\alpha\rangle=\sum_{j=1}^{3}U_{\alpha j}|\nu_j\rangle,\qquad \alpha=e,\mu,\tau$$
 
-### Model 4: The See-Saw Ladder (�蹺板梯子)
-**See-saw 機制：為什麼中微子如此輕** — Why neutrinos are 12 orders of magnitude lighter than charged leptons.
+三個混合角 $\theta_{12},\theta_{23},\theta_{13}$、一個 Dirac CP 相位 $\delta$，以及若為 Majorana 粒子時的兩個 Majorana 相位，構成完整參數集。與夸克 CKM 小角度不同，中微子混合角大：$\theta_{12}\approx33.4^\circ$、$\theta_{23}\approx42^\circ$–$49^\circ$、$\theta_{13}\approx8.6^\circ$。大混合本身是味理論必須解釋的圖案。
 
-The Type-I see-saw (Minkowski 1977; Yanagida 1979; Gell-Mann, Ramond, Slansky 1979; Mohapatra, Senjanović 1980):
+### 核心心智模型 3：振盪波長決定基線 Oscillation wavelength sets baselines
 
-$$m_\nu \approx \frac{m_D^2}{M_R}$$
+兩味近似下存活機率為：
 
-where $m_D = y_\nu v / \sqrt{2}$ is the Dirac mass ($y_\nu$ = Yukawa, $v = 246$ GeV = Higgs VEV) and $M_R$ is the heavy right-handed Majorana mass.
+$$P(\nu_\alpha\to\nu_\alpha)=1-\sin^22\theta\,\sin^2\left(\frac{\Delta m^2L}{4E}\right)$$
 
-With $y_\nu \sim 1$, $M_R \sim 10^{15}$ GeV (GUT scale):
-$$m_\nu \sim \frac{(100 \text{ GeV})^2}{10^{15} \text{ GeV}} \sim 10^{-2} \text{ eV}$$
+相位約 $1.27\,\Delta m^2[{\rm eV^2}]L[{\rm km}]/E[{\rm GeV}]$。太陽尺度 $\Delta m_{21}^2\sim7.5\times10^{-5}\ {\rm eV^2}$ 需百公里級 MeV 基線，大氣尺度 $\Delta m_{31}^2\sim2.5\times10^{-3}\ {\rm eV^2}$ 需千公里級 GeV 基線，反應爐測 $\theta_{13}$ 用約 $1$–$2$ km。實驗設計先算 $L/E$，再談探測器。
 
-**Engineering implication:** Natural explanation for $m_\nu \ll m_q, m_\ell$ without fine-tuning of Yukawa couplings.
+### 核心心智模型 4：蹺蹺板階梯 The see-saw ladder
 
-### Model 5: The Majorana Identity (馬約拉納恆等式)
-**馬約拉納 vs 迪拉克：粒子身份的哲學** — Neutrino: its own antiparticle?
+Type-I see-saw 由 Minkowski 1977、Yanagida 1979、Gell-Mann 1979 等人提出：加入重右手中微子，輕質量被重尺度壓低。
 
-If $\nu = \bar{\nu}$ (Majorana 1937), lepton number $L$ is violated by two units. Observable signature:
-$$(A, Z) \xrightarrow{0\nu\beta\beta} (A, Z+2) + 2e^-$$
+$$m_\nu\approx\frac{m_D^2}{M_R}$$
 
-The half-life formula (Avignone, Elliott, Engel 2008):
-$$\left[T_{1/2}^{0\nu}\right]^{-1} = G^{0\nu}(Q, Z) \left|M^{0\nu}\right|^2 \frac{|m_{\beta\beta}|^2}{m_e^2}$$
+若 $m_D\sim100$ GeV、$M_R\sim10^{15}$ GeV，則 $m_\nu\sim10^{-2}$ eV，接近觀測尺度。中文要點：中微子輕不是因為 Yukawa 必須極小，而是因為分母有大統一尺度；輕與重在同一公式中互相解釋。Type-II、III、逆 see-saw 與線性 see-saw 則把重部門放在不同表示中，預言不同的對撞機與味破壞信號。
 
-where $m_{\beta\beta} = \left|\sum_j U_{ej}^2 m_j\right|$ is the effective Majorana mass. The matrix element $|M^{0\nu}| \sim 1-5$ carries nuclear physics uncertainty, $G^{0\nu}$ contains phase space. Current limit: $m_{\beta\beta} < 36$ meV–165 meV depending on nuclear matrix element (GERDA Final 2020, KamLAND-Zen 2022).
+### 核心心智模型 5：Majorana 身份問題 Dirac or Majorana
 
----
+若中微子是自身反粒子，Majorana 1937 的圖像成立，輕子數被破壞兩單位，無中微子雙 $\beta$ 衰變成為關鍵檢驗：
 
-## ⚔️ 3DG — 3 Fundamental Disagreements
+$$(A,Z)\to(A,Z+2)+2e^-,\qquad [T_{1/2}^{0\nu}]^{-1}=G^{0\nu}|M^{0\nu}|^2\frac{|m_{\beta\beta}|^2}{m_e^2}$$
 
-### Disagreement 1: Mass Ordering — Normal vs Inverted Hierarchy
-**層次結構之爭：正序 vs 反序**
+有效質量 $m_{\beta\beta}=|\sum_jU_{ej}^2m_j|$ 含 Majorana 相位干涉。現有限制依核矩陣元約在 $36$–$165$ meV 區間討論。觀測到 $0\nu\beta\beta$ 將同時證明輕子數破壞與 Majorana 性質；未觀測則可能只是質量太小或相位相消。
 
-**Position A (Normal Hierarchy, NH):** $m_1 < m_2 < m_3$, with $m_3 \approx \sqrt{\Delta m_{31}^2} \approx 0.05$ eV (for $m_1 \to 0$).  
-**Position B (Inverted Hierarchy, IH):** $m_3 < m_1 \approx m_2 \approx \sqrt{|\Delta m_{31}^2|} \approx 0.05$ eV.
-
-The **tension**: Both are consistent with current oscillation data; only $\Delta m_{21}^2$ and $|\Delta m_{31}^2|$ are measured, not absolute scale. NOvA 2023 data mildly favors NH; T2K 2023 data mildly favors IH. Global fits (Esteban et al. 2024, NuFIT 6.0) give:
-- NH preferred at $\Delta\chi^2 \approx 1.5$–$3$ over IH (weak preference, no $5\sigma$).
-
-**Matter effects (Wolfenstein 1978; Mikheyev, Smirnov 1985):**  
-In Earth matter with $V = \sqrt{2} G_F n_e \approx 1.0 \times 10^{-13}$ eV (at core), $\nu_\mu \to \nu_e$ transition probability differs between NH and IH. Antineutrinos show opposite hierarchy effect.
-
-**Experiments that resolve:**  
-- **DUNE (1300 km baseline, expected 2029+):** $\nu_\mu \to \nu_e$ appearance in matter-rich baseline — sensitive to sign of $\Delta m_{31}^2$. Expected $5\sigma$ significance by 2035.  
-- **JUNO (53 km, 2025+):** Oscillation pattern fine structure from interference between $\Delta m_{31}^2$ and $\Delta m_{21}^2$ — resolves at $3-4\sigma$.  
-- **Hyper-K (295 km, 2027+):** Atmospheric neutrino resonance in multi-GeV range.
-
-### Disagreement 2: Dirac vs Majorana Nature
-**迪拉克 vs 馬約拉納本性**
-
-**Position A (Dirac):** $\nu \neq \bar{\nu}$; lepton number $L$ conserved. Implies small Dirac mass via Higgs mechanism; right-handed $\nu_R$ exists.  
-**Position B (Majorana):** $\nu = \bar{\nu}$; $L$ violated by 2 units. Mass generated via see-saw or other L-violating mechanism.
-
-**Tension:** Oscillation data only reveals mass-squared differences; the absolute nature is unconstrained. Cosmology (Planck 2018) places $\sum m_\nu < 0.12$ eV (95% C.L.), consistent with either.
-
-**Test: Neutrinoless Double Beta Decay ($0\nu\beta\beta$)**  
-The Schechter–Valle theorem (1982): if $0\nu\beta\beta$ is observed, neutrinos are Majorana — but with caveats about mechanism (black box theorem, Arnold et al. 2013).
-
-Current experimental status (90% C.L.):
-| Experiment | Isotope | $T_{1/2}^{0\nu}$ Limit | $m_{\beta\beta}$ Limit | Year |
-|------------|---------|-------------------------|-----------------------|------|
-| GERDA Final | $^{76}$Ge | $>1.8 \times 10^{26}$ yr | $<79$–$180$ meV | 2020 |
-| KamLAND-Zen 800 | $^{136}$Xe | $>2.3 \times 10^{26}$ yr | $<36$–$156$ meV | 2022 |
-| CUORE | $^{130}$Te | $>2.2 \times 10^{25}$ yr | $<75$–$220$ meV | 2022 |
-| EXO-200 | $^{136}$Xe | $>3.5 \times 10^{25}$ yr | $<93$–$286$ meV | 2019 |
-
-**Future sensitivity** (10–20 meV): LEGEND-1000 ($^{76}$Ge, 2025+), nEXO ($^{136}$Xe, 2030+), CUPID ($^{100}$Mo, 2030+).
-
-### Disagreement 3: Sterile Neutrinos — Real or Artifact?
-**惰性中微子：真實存在還是偽影？**
-
-**Position A (Sterile Real):** A 4th (or more) neutrino state $\nu_s$ with no SM gauge coupling. Light ($\sim 1$ eV) sterile states could explain anomalies.  
-**Position B (Sterile Fading):** All anomalies have mundane explanations; no confirmed sterile exists.
-
-**Evidence catalog and status (Boser et al. 2020 review; Particle Data Group 2024):**
-- **LSND (Athanassopoulos et al. 1995, 1996):** $\bar{\nu}_\mu \to \bar{\nu}_e$ appearance at $L \sim 30$ m, $E \sim 30$ MeV, $\Delta m^2 \sim 0.2-10$ eV². Originally 3.8σ.
-- **MiniBooNE (Aguilar-Arevalo et al. 2021):** Updated 14.6σ excess in $\nu_e$ + $\bar{\nu}_e$ appearance. Best fit $\Delta m^2 \sim 0.04$ eV².
-- **Gallium anomaly (Laveder et al. 2007):** GALLEX/SAGE calibration deficit $\sim 6$–$10$%. Updated by BEST (2022): deficit confirmed at $\sim 5\sigma$ with $^{51}$Cr source.
-- **Reactor antineutrino anomaly (Mention et al. 2011):** ~6% deficit in measured vs predicted reactor flux. Partially resolved by updated flux calculations (Hayes et al. 2014; Huber 2011): re-evaluated deficit now 3-4%.
-- **Cosmology ($N_{eff}$):** Planck 2018 gives $N_{eff} = 2.99 \pm 0.17$, consistent with 3.046 (Mangano et al. 2005; de Salas & Pastor 2016). Excludes fully thermalized sterile.
-
-**Tension:** Local anomalies suggest $\Delta m^2 \sim 1$ eV² sterile, but cosmology strongly disfavors a fully thermalized fourth species. Resolutions: non-standard cosmology, self-interacting sterile, or experimental systematics.
-
-**Future tests:** MicroBooNE (final results 2022 show no $\nu_e$ excess), JSNS² ($L \sim 24$ m), SBN program (SBND + MicroBooNE + ICARUS), and reactor experiments PROSPECT, STEREO, DANSS (current results mixed; DANSS 2020 sees oscillation pattern but others do not).
-
----
-
-## 🔬 10Q — 10 Probing Questions
-
-### Q1: Why are neutrinos left-handed in the Standard Model?
-**為什麼 SM 中只有左手態中微子？**
-
-The weak interaction maximally violates parity (Wu et al. 1957 experimental confirmation of Lee–Yang 1956 prediction). In the SM, the charged current couples only to left-handed fermions:
-
-$$\mathcal{L}_{CC} = \frac{g}{\sqrt{2}} W_\mu^+ \bar{\nu}_L \gamma^\mu P_L e_L + \frac{g}{\sqrt{2}} W_\mu^- \bar{e}_L \gamma^\mu P_L \nu_L + \text{h.c.}$$
-
-where $P_L = (1 - \gamma^5)/2$ is the left-chiral projection operator. The right-handed $\nu_R$ is an $SU(2)_L$ singlet — it doesn't appear in any SM gauge interaction. This is built into the gauge structure: $SU(2)_L$ doublets are $L$-handed, $SU(2)_L$ singlets are $R$-handed. Neutrinos have no right-handed gauge partner (unlike quarks $q_R$ and charged leptons $\ell_R$, which are singlets and have right-handed components).
-
-**Consequence:** In the massless limit, helicity is well-defined; neutrinos are always left-helical (negative helicity), antineutrinos right-helical. Massive neutrinos have a tiny admixture (Goldhaber 1958 experiment with $^{152}$Eu; confirmed negative helicity). For $m_\nu \sim 0.1$ eV, $E \sim 1$ MeV: chirality flip probability $\sim (m_\nu/2E)^2 \sim 10^{-8}$, utterly negligible.
-
-### Q2: Why are Standard Model neutrinos massless?
-**為什麼 SM 中微子無質量？**
-
-The SM Lagrangian contains only left-handed neutrino fields $\nu_L \in (\mathbf{1}, \mathbf{2}, -1/2)$. Mass terms require a chirality flip:
-- **Dirac mass:** $m_D \bar{\nu}_L \nu_R + \text{h.c.}$ requires $\nu_R$, which is absent from SM.
-- **Majorana mass:** $\frac{1}{2} m_M \nu_L^T C^{-1} \nu_L + \text{h.c.}$ — violates lepton number $L$ by 2 units. The SM has exact $U(1)_L$ accidental symmetry; Majorana mass breaks it.
-
-After electroweak symmetry breaking (EWSB, $v \approx 246$ GeV), the SM Lagrangian contains no mass term for neutrinos. The charged lepton Dirac mass is $m_\ell = y_\ell v/\sqrt{2}$ — generated via Yukawa coupling to Higgs. Neutrinos have no such Yukawa because no $\nu_R$ exists to couple.
-
-**Conclusion:** Neutrino mass is "smoking gun" of BSM physics. Most economical extensions: add $\nu_R$ (Dirac) + see-saw (Majorana). Gell-Mann, Ramond, Slansky (1979) and Yanagida (1979) proposed the see-saw; Mohapatra & Senjanović (1980) added gauge structure.
-
-### Q3: Why are neutrino mixing angles so large compared to quark mixing?
-**為什麼中微子混合角比夸克混合角大？**
-
-Quark mixing (CKM matrix, Cabibbo 1963; Kobayashi–Maskawa 1973):
-$$\theta_{12}^q \approx 13°, \theta_{23}^q \approx 2.4°, \theta_{13}^q \approx 0.2°$$
-
-Lepton mixing (PMNS, current best-fit from NuFIT 6.0, Esteban et al. 2024):
-$$\theta_{12}^\ell \approx 33.4°, \theta_{23}^\ell \approx 42°\text{–}49°, \theta_{13}^\ell \approx 8.6°$$
-
-The contrast: **CKM angles are hierarchical** (small angles, large ones would contradict quark mass hierarchy), while **PMNS angles are non-hierarchical** (two near-maximal, one small).
-
-**Proposed explanations:**
-1. **Quark-Lepton Complementarity** (Smirnov 2005): $\theta_{12}^\ell + \theta_C \approx 45°$ — suggestive but not predictive.
-2. **Flavor symmetries** (Altarelli & Feruglio 2010 review): Discrete groups $A_4, S_4, \mu-\tau$ symmetry enforces $\theta_{23} = 45°$. Predicts specific relations, some tested.
-3. **Anarchical** (Hall, Murayama, Weiner 2000): No symmetry explains; mixing is random, just happens to be large.
-4. **Texture zeros** (Frampton, Glashow, Marfatia 2002): Specific Yukawa textures produce observed pattern.
-5. **Modular flavor symmetries** (Feruglio 2017 review): Modular forms $\eta(\tau)$ from string compactification.
-
-**Engineering implication:** Quark and lepton mass generation may be physically distinct mechanisms — possibly see-saw creates large mixing via heavy sector.
-
-### Q4: Derive the vacuum oscillation probability
-**推導真空振盪公式**
-
-Two-flavor system: $|\nu_\alpha\rangle = \cos\theta |\nu_1\rangle + \sin\theta |\nu_2\rangle$. At $t = 0$, a pure $\nu_\alpha$ state evolves:
-
-$$|\nu(t)\rangle = \cos\theta \, e^{-iE_1 t} |\nu_1\rangle + \sin\theta \, e^{-iE_2 t} |\nu_2\rangle$$
-
-For relativistic neutrinos: $E_j \approx p + m_j^2/(2p) \approx E + m_j^2/(2E)$. The amplitude for finding $\nu_\beta$:
-
-$$\langle \nu_\beta | \nu(t)\rangle = \left[\cos\theta \langle \nu_\beta|\nu_1\rangle + \sin\theta \langle \nu_\beta|\nu_2\rangle\right] \text{phase terms}$$
-
-Using $\langle \nu_\beta|\nu_j\rangle = U_{\beta j}^*$ and the standard parametrization, the survival probability is:
-
-$$P(\nu_\alpha \to \nu_\alpha) = 1 - \sin^2(2\theta) \sin^2\left(\frac{\Delta m^2 L}{4E}\right)$$
-
-where $L \approx t$ (natural units) is the baseline. The transition probability $P(\nu_\alpha \to \nu_\beta)$ ($\alpha \neq \beta$) is identical in form for two flavors.
-
-**Three-flavor generalization** (Bilenky, Hosek, Petcov 1980):
-$$P(\nu_\alpha \to \nu_\beta) = \delta_{\alpha\beta} - 4 \sum_{i>j} \text{Re}(U_{\alpha i} U_{\beta i}^* U_{\alpha j}^* U_{\beta j}) \sin^2\left(\frac{\Delta m_{ij}^2 L}{4E}\right) + 2 \sum_{i>j} \text{Im}(...) \sin\left(\frac{\Delta m_{ij}^2 L}{2E}\right)$$
-
-**Oscillation phase:** $\Delta_{ij} \equiv \Delta m_{ij}^2 L / 4E \approx 1.27 \cdot \Delta m^2[\text{eV}^2] \cdot L[\text{km}] / E[\text{GeV}]$.
-
-### Q5: How does the MSW effect modify oscillations?
-**MSW 效應如何改變振盪？**
-
-In matter, electrons contribute a charged-current potential $V_{CC} = \sqrt{2} G_F n_e$ to $\nu_e$ only (not $\nu_\mu, \nu_\tau$). All flavors feel $V_{NC} = -\sqrt{2} G_F n_e / 2$ from coherent NC scattering, but this is flavor-blind.
-
-Effective Hamiltonian in matter (Wolfenstein 1978; Mikheyev & Smirnov 1985):
-$$H_{eff} = \frac{1}{2E} U \begin{pmatrix} 0 & 0 \\ 0 & \Delta m^2 \end{pmatrix} U^\dagger + \begin{pmatrix} V_{CC} & 0 \\ 0 & 0 \end{pmatrix}$$
-
-The effective mixing angle in matter:
-$$\sin^2 2\theta_m = \frac{\sin^2 2\theta}{(\cos 2\theta - A)^2 + \sin^2 2\theta}$$
-
-where $A \equiv 2\sqrt{2} G_F n_e E / \Delta m^2$. **Resonance** occurs when $A = \cos 2\theta$, giving $\theta_m = 45°$.
-
-**Adiabatic conversion** (Parke 1986): For slowly-varying density (e.g., solar), if neutrino produced at high density passes through resonance, flavor conversion is complete: $\nu_e \to \nu_{\mu/\tau}$ with high probability.
-
-**Solar neutrinos:** Produced at Sun's core ($n_e \sim 10^{26}$ cm$^{-3}$), traverse adiabatically to surface. $\nu_e$ from $^{8}$B (high energy, $\Delta m^2_{31}$ dominant) experience MSW at $\sim 0.7 R_\odot$; low-energy pp neutrinos (no resonance, vacuum oscillation).
-
-### Q6: How did SNO solve the solar neutrino problem?
-**SNO 如何解決太陽中微子問題？**
-
-The chlorine experiment (Davis Jr. 1964-1994) measured $\nu_e$ capture rate ~33% of Standard Solar Model (SSM, Bahcall 1964) prediction — the "solar neutrino problem" (Bahcall 1969; Davis Jr. 1978). Three hypotheses: (a) SSM wrong, (b) experiment wrong, (c) flavor conversion.
-
-SNO (Chen 1985 proposed; Ahmad et al. 2001, 2002 results; Nobel Prize 2015) used 1 kton heavy water with three channels:
-- **CC (charged current):** $\nu_e + d \to p + p + e^-$ — sensitive only to $\nu_e$
-- **NC (neutral current):** $\nu_x + d \to p + n + \nu_x$ — all flavors equal (since $\nu_e, \nu_\mu, \nu_\tau$ all have NC)
-- **ES (elastic scattering):** $\nu_x + e^- \to \nu_x + e^-$ — all flavors, but $\nu_e$ cross-section $\sim 6.5 \times$ larger
-
-Results (Ahmad et al. 2002):
-- $\Phi_{CC} = (1.76 \pm 0.11) \times 10^{6}$ cm$^{-2}$ s$^{-1}$
-- $\Phi_{NC} = (5.09 \pm 0.64) \times 10^{6}$ cm$^{-2}$ s$^{-1}$
-- $\Phi_{ES} = (2.39 \pm 0.34) \times 10^{6}$ cm$^{-2}$ s$^{-1}$
-
-Key insight: $\Phi_{NC}$ matches SSM total flux ($5.05 \times 10^6$), confirming solar model. $\Phi_{CC}/\Phi_{NC} = 0.346 \pm 0.066$ — only 35% of arriving neutrinos are $\nu_e$; 65% converted to $\nu_\mu + \nu_\tau$. Solution: neutrino oscillation + MSW effect (Ahmad et al. 2002; Bellerive et al. 2004 SNO final).
-
-### Q7: Explain the atmospheric neutrino anomaly
-**解釋大氣中微子反常**
-
-Atmospheric neutrinos produced by cosmic ray interactions: $\pi^\pm \to \mu^\pm + \nu_\mu(\bar{\nu}_\mu)$, then $\mu^\pm \to e^\pm + \nu_e(\bar{\nu}_e) + \bar{\nu}_\mu(\nu_\mu)$. Initial flavor ratio $\nu_\mu/\nu_e \approx 2$.
-
-Super-Kamiokande (Fukuda et al. 1998; Ashie et al. 2005 final; Nobel 2015) measured:
-- **Up-down asymmetry** in $\mu$-like events: $A = (U-D)/(U+D) \approx -0.32$ for sub-GeV, $-0.65$ for multi-GeV. Expected without oscillation: $\sim 0$.
-- **$L/E$ dependence:** deficit correlates with $L/E$, exactly as predicted by $\nu_\mu \to \nu_\tau$ oscillation.
-- **Zenith angle:** Up-going $\nu_\mu$ (from below, $L \sim 10^4$ km Earth diameter) show strong deficit; down-going (atmosphere, $L \sim 10$ km) show no deficit.
-
-Best-fit (Asahi et al. 2005): $\Delta m_{32}^2 = 2.1 \times 10^{-3}$ eV², $\sin^2 2\theta_{23} = 1.0$ (maximal mixing). Updated NuFIT 6.0: $\Delta m_{31}^2 = (2.507 \pm 0.026) \times 10^{-3}$ eV², $\sin^2 \theta_{23} = 0.538 \pm 0.015$ (NH).
-
-**Mechanism:** Vacuum oscillation $\nu_\mu \to \nu_\tau$ with $\Delta m^2 \sim 10^{-3}$ eV². Multi-GeV neutrinos traversing Earth diameter ($L \sim 12700$ km) at $E \sim$ GeV reach $\sin^2(\Delta m^2 L/4E) \approx 1$ — maximal oscillation. The $\tau$ is too short to be detected directly; "disappearance" rather than "appearance" signature (later confirmed by OPERA 2010, $\nu_\tau$ appearance 4.1σ; DONUT 2000).
-
-### Q8: What did Daya Bay discover?
-**Daya Bay 發現了什麼？**
-
-Reactor antineutrinos ($\bar{\nu}_e$ from $\beta$ decays of fission products) detected via inverse beta decay $\bar{\nu}_e + p \to e^+ + n$ in gadolinium-doped liquid scintillator.
-
-Daya Bay (An et al. 2012; discovery paper), with 6 reactors and 8 detectors at near (360–500 m) and far (1648–1985 m) halls, measured:
-$$\sin^2 2\theta_{13} = 0.092 \pm 0.016 (\text{stat}) \pm 0.005 (\text{syst})$$
-$$\Rightarrow \sin^2 \theta_{13} = 0.0224 \pm 0.001$$
-
-This established $\theta_{13} \neq 0$ at 5.2σ (An et al. 2012), opening the door to:
-- CP violation searches (long-baseline experiments need $\theta_{13} > 0$)
-- Mass ordering determination via matter effects
-- Re-optimized experimental designs
-
-Independent confirmation: RENO (Ahn et al. 2012, $\sin^2 2\theta_{13} = 0.113 \pm 0.013$), Double Chooz (Abe et al. 2012, $\sin^2 2\theta_{13} = 0.109 \pm 0.030$).
-
-**Why reactor experiments?** $P(\bar{\nu}_e \to \bar{\nu}_e) = 1 - \sin^2 2\theta_{13} \sin^2(\Delta m_{31}^2 L/4E) - \cos^4 \theta_{13} \sin^2 2\theta_{12} \sin^2(\Delta m_{21}^2 L/4E)$. At $L \sim 2$ km, $\Delta m_{31}^2 L/4E \sim 1$ (first oscillation maximum), giving maximum sensitivity to $\theta_{13}$. Reactor flux is well-predicted and very high ($\sim 10^{20}$ per GW per second).
-
-### Q9: Explain the $0\nu\beta\beta$ mass formula
-**解釋無中微子雙β衰變質量公式**
-
-The decay $(A, Z) \to (A, Z+2) + 2e^-$ proceeds via exchange of a virtual Majorana neutrino. Half-life (Doi et al. 1985; Avignone, Elliott, Engel 2008):
-
-$$\left[T_{1/2}^{0\nu}\right]^{-1} = G^{0\nu}(Q, Z) \left|M^{0\nu}\right|^2 \frac{|m_{\beta\beta}|^2}{m_e^2}$$
-
-where:
-- $G^{0\nu}$: phase space integral (depends on $Q$-value and nuclear charge), typically $\sim 10^{-14}$ yr$^{-1}$ eV$^{-2}$
-- $|M^{0\nu}|$: nuclear matrix element, $\sim 1-5$ (theoretical uncertainty $\sim 2-3\times$)
-- $m_{\beta\beta} = \left|\sum_{j=1}^{3} U_{ej}^2 m_j\right|$: effective Majorana mass (observable)
-
-The $m_{\beta\beta}$ expression in detail (including Majorana phases $\alpha_{21}, \alpha_{31}$):
-$$m_{\beta\beta} = \left| c_{13}^2 (c_{12}^2 m_1 e^{i\alpha_{21}} + s_{12}^2 m_2) + s_{13}^2 m_3 e^{i(\alpha_{31} - 2\delta)}\right|$$
-
-**For NH:** $m_{\beta\beta}$ can be small ($< 1$ meV in $m_1 \to 0$ limit), depending on phases.  
-**For IH:** $m_{\beta\beta} > 18$ meV regardless of phases (lower bound, due to $\sqrt{\Delta m_{31}^2}$ contributions from $m_1, m_2$).
-
-**Combined with cosmology:** $\sum m_\nu < 0.12$ eV (Planck 2018, 95% C.L.) constrains allowed regions.
-
-### Q10: Why does cosmology constrain neutrino mass?
-**為什麼宇宙學能約束中微子質量？**
-
-Massive neutrinos affect cosmology in three ways (Lesgourgues & Pastor 2006 review; Wong 2011):
-
-1. **Relativistic energy density at recombination:** Contributes $\Omega_\nu h^2 = \sum m_\nu / 93.14$ eV. CMB measures $\Omega_m h^2$ — neutrinos with $\sum m_\nu < 1$ eV contribute negligibly at $z \sim 1100$.
-
-2. **Effective number of species, $N_{eff}$:** Neutrino decoupling at $T \sim 2$ MeV gives $N_{eff} = 3.046$ (Mangano et al. 2002; de Salas & Pastor 2016) — slightly more than 3 due to non-instantaneous decoupling. Planck 2018: $N_{eff} = 2.99 \pm 0.17$ (Planck Collaboration 2020).
-
-3. **Free-streaming:** Massive neutrinos suppress growth of structure below their free-streaming scale. Sound speed $c_s \approx c$ for relativistic neutrinos, free-streaming length $\lambda_{FS} \sim$ Mpc for $m_\nu \sim$ eV. Suppresses small-scale power in matter correlation function.
-
-**Current constraint (Planck 2018 + BAO + lensing):**
-$$\sum m_\nu < 0.12 \text{ eV} \quad (95\% \text{ C.L.})$$
-
-Future: EUCLID, DESI, Roman Space Telescope, CMB-S4 expected to reach $\sigma(\sum m_\nu) \sim 0.02$ eV — sensitive to minimum IH mass ($\sim 0.1$ eV).
-
-**Tension with lab measurements:** Tritium β-decay (KATRIN, Aker et al. 2021, 2024) measures $m_\nu^2 < 0.8$ eV² (single flavor assumption). Lab and cosmology probe different things: KATRIN measures kinematic effect on decay endpoint, sensitive to heaviest mass eigenstate; cosmology measures summed mass.
-
----
-
-## 🌍 5DD — 5 Deep Dives (中英對照 Bilingual)
-
-### Deep Dive I: Discovery and Detection (發現與探測)
-**中微子發現史 — The neutrino discovery saga**
-
-The story of the neutrino begins with a paradox. In 1914, James Chadwick observed continuous energy spectra in nuclear β-decay, contradicting the two-body kinematics that should yield a discrete line. Niels Bohr even proposed abandoning energy conservation (Bohr 1929), but Wolfgang Pauli in 1930 proposed a "desperate remedy" — a neutral, weakly interacting particle carrying the missing energy and spin (Pauli 1930 letter to "Liebe Radioaktive Damen und Herren").
-
-Pauli named it "neutron" (not to be confused with Chadwick's 1932 discovery), later renamed "neutrino" by Edoardo Amaldi in a 1933 conversation with Fermi, after Fermi's proposed theory. Fermi (1934) constructed the four-fermion theory of β-decay with coupling $G_F$:
-$$\mathcal{L}_F = \frac{G_F}{\sqrt{2}} (\bar{p} \gamma^\mu n)(\bar{e} \gamma_\mu (1 - \gamma^5) \nu_e) + \text{h.c.}$$
-
-The neutrino eluded detection for over two decades. The first attempt — Davis Jr. (1955) using $^{37}$Cl + $\nu_e \to ^{37}$Ar + $e^-$ — failed, correctly predicting too small cross-section. The first successful detection came in 1956 by Reines & Cowan (Cowan et al. 1956; Reines & Cowan 1956) using inverse beta decay near the Hanford and Savannah River reactors:
-$$\bar{\nu}_e + p \to e^+ + n$$
-
-The positron annihilated ($e^+ e^- \to 2\gamma$), and the neutron captured in Cd-doped scintillator with $\sim 5$ μs delay. The delayed coincidence was the discovery signature. Reines received the 1995 Nobel Prize.
-
-**Discovery timeline 中英對照:**
-| Year | Discovery | Physicist(s) |
-|------|-----------|--------------|
-| 1930 | 提出中微子假說 | Pauli |
-| 1933 | Fermi 提出 β 衰變理論 | Fermi |
-| 1956 | 首次探測反電子中微子 | Reines & Cowan |
-| 1962 | 發現 $\nu_\mu$ | Lederman, Schwartz, Steinberger |
-| 1968 | 太陽中微子反常 | Davis |
-| 1978 | 太陽中微子問題確認 | Bahcall, Davis |
-| 1985 | SNO 提出 | Chen |
-| 1987 | 大麥哲倫雲超新星 SN1987A | Kamiokande, IMB |
-| 1998 | 大氣中微子振盪 | Super-K |
-| 2000 | 首次 $\nu_\tau$ 直接探測 | DONUT |
-| 2001-2002 | 太陽中微子振盪確認 | SNO |
-| 2010 | 首次 $\nu_\tau$ 出現 | OPERA |
-| 2012 | 發現 $\theta_{13} \neq 0$ | Daya Bay |
-| 2015 | SNO + Super-K 諾貝爾獎 | McDonald, Kajita |
-| 2017 | COHERENT — 中微子相干散射 | Akimov et al. |
-
-### Deep Dive II: Neutrino Mass and the See-Saw Mechanism (中微子質量與 See-saw 機制)
-**為什麼中微子這麼輕？ — Why so light?**
-
-The Standard Model contains exactly three left-handed neutrinos. After electroweak symmetry breaking, charged fermion masses are:
-$$m_f = y_f \frac{v}{\sqrt{2}}, \quad v = 246 \text{ GeV}$$
-
-For Dirac neutrinos, this would require $y_\nu \sim 10^{-12}$ for $m_\nu \sim 0.1$ eV — fine-tuned relative to other Yukawas ($y_t \sim 1$, $y_e \sim 10^{-6}$).
-
-**The Type-I see-saw (Minkowski 1977; Yanagida 1979; Gell-Mann, Ramond, Slansky 1979)** provides a natural explanation. Add right-handed neutrinos $\nu_R$ (SM singlets) with Majorana mass term:
-$$\mathcal{L}_{mass} = -m_D \bar{\nu}_L \nu_R - \frac{1}{2} M_R \bar{\nu}_R^c \nu_R + \text{h.c.}$$
-
-In block form: $\mathcal{L}_{mass} = -\frac{1}{2} (\bar{\nu}_L, \bar{\nu}_R^c) \begin{pmatrix} 0 & m_D \\ m_D & M_R \end{pmatrix} \begin{pmatrix} \nu_L^c \\ \nu_R \end{pmatrix}$
-
-Diagonalization: $M_R \gg m_D$ gives eigenvalues $\lambda_\pm \approx \frac{M_R \pm \sqrt{M_R^2 + 4m_D^2}}{2}$.
-
-- Heavy eigenstate: $\lambda_+ \approx M_R$
-- Light eigenstate: $\lambda_- \approx m_D^2/M_R$
-
-With $m_D \sim v$ and $M_R \sim M_{GUT} \sim 10^{15}$ GeV:
-$$\lambda_- \sim \frac{(100 \text{ GeV})^2}{10^{15} \text{ GeV}} = 10^{-2} \text{ eV}$$
-
-This automatically produces small neutrino masses without Yukawa fine-tuning. **Engineering implication:** The see-saw mechanism connects the neutrino mass scale to the grand unification scale.
-
-**Variants of see-saw:**
-- **Type II** (Magg, Wetterich 1980; Lazarides 1981; Mohapatra, Senjanović 1981): Add $SU(2)_L$ scalar triplet $\Delta_L$ with $Y=2$.
-- **Type III** (Foot, Lew, He, Joshi 1989): Add $SU(2)_L$ fermion triplet $\Sigma_R$.
-- **Inverse see-saw** (Mohapatra, Valle 1986): Two $\nu_R$ states; small lepton number breaking $\mu$ gives $m_\nu \sim m_D^2/\mu$.
-- **Linear see-saw** (Akhmadov et al. 2008): Small Dirac mass between $\nu_L$ and $\nu_R$ at tree level.
-
-### Deep Dive III: Three-Flavor Oscillation Framework (三代振�框架)
-**完整振盪公式 — Full oscillation framework**
-
-The complete three-flavor oscillation probability (Bilenky, Hosek, Petcov 1980; Barger, Whisnant, Phillips 1980):
-$$P(\nu_\alpha \to \nu_\beta) = \delta_{\alpha\beta} - 4 \sum_{i>j} \text{Re}(W_{\alpha\beta}^{ij}) \sin^2\left(\frac{\Delta m_{ij}^2 L}{4E}\right) + 2 \sum_{i>j} \text{Im}(W_{\alpha\beta}^{ij}) \sin\left(\frac{\Delta m_{ij}^2 L}{2E}\right)$$
-
-where $W_{\alpha\beta}^{ij} \equiv U_{\alpha i} U_{\beta i}^* U_{\alpha j}^* U_{\beta j}$.
-
-For $\nu_\mu \to \nu_e$ appearance (DUNE/T2K relevant), ignoring matter effects:
-$$P(\nu_\mu \to \nu_e) \approx \sin^2 \theta_{23} \sin^2 2\theta_{13} \sin^2\left(\frac{\Delta m_{31}^2 L}{4E}\right) \cdot \cos^2\theta_{13} + \alpha \cos 2\theta_{13} \sin 2\theta_{12} \sin 2\theta_{13} \sin 2\theta_{23} \sin \frac{\Delta m_{31}^2 L}{4E} \sin \frac{\Delta m_{21}^2 L}{4E} \cos\left(\delta + \frac{\Delta m_{31}^2 L}{4E}\right) + O(\alpha^2)$$
-
-where $\alpha \equiv \Delta m_{21}^2/\Delta m_{31}^2$.
-
-**Matter effects in long-baseline experiments:**
-
-For $\nu_\mu \to \nu_e$ in Earth matter at constant density, the probability becomes (Cervera et al. 2000):
-$$P(\nu_\mu \to \nu_e) \approx \sin^2 \theta_{23} \frac{\sin^2 2\theta_{13}^m}{(1 - \hat{A})^2} \sin^2\left(\frac{\hat{\Delta}_{31} L}{4E}\right)(1 - \hat{A})^2 + \alpha \cos\theta_{13} \sin 2\theta_{12} \sin 2\theta_{13} \sin 2\theta_{23} \cos(\Delta \pm \delta) \sin\left(\frac{\hat{\Delta}_{31} L}{4E}\right) \sin\left(\frac{\hat{\Delta}_{31} L}{4E}\right) \sin\left(\frac{\Delta_{21} L}{4E}\right) + \alpha^2 \cos^2\theta_{23} \sin^2 2\theta_{12} \sin^2\left(\frac{\Delta_{21} L}{4E}\right)$$
-
-where $\hat{A} \equiv A/\Delta m_{31}^2$, $A = 2\sqrt{2} G_F n_e E$, and $\hat{\Delta}_{31}^2$ is modified in matter.
-
-**Engineering implication:** Three-flavor effects matter at percent-level precision. Approximating to 2-flavor underestimates systematic uncertainties.
-
-### Deep Dive IV: Reactor and Accelerator Experiments (反應爐與加速器實驗)
-**現代實驗技術 — Modern experimental techniques**
-
-**Reactor experiments — 反應爐實驗:**
-- **Daya Bay** (An et al. 2012): 6 reactors × 2 near + 2 far halls; 20-ton Gd-LS detectors.
-- **RENO** (Ahn et al. 2012): 6 reactors at Hanbit; near (294 m) + far (1383 m).
-- **Double Chooz** (Abe et al. 2012): 2 reactors; near (400 m) + far (1050 m).
-- **JUNO** (expected 2025): single reactor complex; 53 km baseline (maximal $\Delta m_{21}^2$ oscillation). 20-kton LS detector, 3% energy resolution.
-
-JUNO's physics goals:
-1. **Determine mass ordering** at $\sim 3-4\sigma$ via oscillation pattern fine structure.
-2. **Precision $\Delta m_{21}^2$ and $|\Delta m_{31}^2|$**: $\sigma(\Delta m^2)/(\Delta m^2) < 0.5\%$.
-3. **Supernova neutrino detection** (galactic, ~$10^4$ events expected).
-4. **Atmospheric, geo-neutrinos, proton decay.**
-
-**Accelerator long-baseline experiments — 加速器長基線實驗:**
-- **T2K** (Abe et al. 2011+): J-PARC $\to$ Super-K, 295 km, 0.6 GeV off-axis. $\nu_e$ appearance: $\delta \approx -1.0\pi$ to $-1.4\pi$ (90% C.L., T2K 2023).
-- **NOvA** (Ayres et al. 2007+): NuMI $\to$ Ash River, 810 km, 14 mrad off-axis. $\nu_e$ appearance weakly favors NH; 2023 data ambiguous.
-- **DUNE** (expected 2029+): FNAL $\to$ Sanford, 1300 km. 10 kt + 20 kt liquid argon TPC. Matter effects strong.
-- **Hyper-K** (expected 2027+): J-PARC $\to$ HK, 295 km. 260 kt water Cherenkov (8× Super-K).
-
-**Atmospheric/Solar neutrino experiments — 大氣/太陽中微子:**
-- **Super-K** (HK continues): atmospheric, solar, supernova relic.
-- **IceCube** (Aartsen et al. 2013+): 1 km³ Antarctic ice; high-energy atmospheric neutrinos.
-- **SNO+** (Chen 2006+): SNO cavity filled with LS; $^{130}$Te $0\nu\beta\beta$.
-
-### Deep Dive V: Open Questions and Future Prospects (未解之謎與未來展望)
-**未來十年：中微子物理學 — The next decade**
-
-**Five key questions — 五個關鍵問題:**
-
-1. **Mass ordering** — DUNE, JUNO, Hyper-K (2027-2035). $5\sigma$ determination expected.
-
-2. **CP violation phase $\delta$** — DUNE + Hyper-K combined will measure $\delta$ to $\sim 5-10°$. Currently T2K favors $\delta \sim -1.4\pi$, NOvA prefers $\delta \sim -0.8\pi$; tension at $\sim 2\sigma$ (T2K 2023; NOvA 2023).
-
-3. **Majorana vs Dirac** — $0\nu\beta\beta$ experiments: LEGEND-1000 ($^{76}$Ge, $\sigma(m_{\beta\beta}) \sim 10-15$ meV, 2025+); nEXO ($^{136}$Xe, $\sigma \sim 5-10$ meV, 2030+); CUPID ($^{100}$Mo, $\sigma \sim 10-15$ meV).
-
-4. **Absolute mass scale** — KATRIN (tritium, currently $m_\nu < 0.8$ eV, final sensitivity 0.2 eV); cosmology (Planck + DESI, expected $\sigma(\sum m_\nu) \sim 0.02$ eV).
-
-5. **Sterile neutrinos** — SBN program (SBND + MicroBooNE + ICARUS at FNAL); reactor experiments (DANSS, PROSPECT, STEREO, BEST++).
-
-**Theoretical implications — 理論含義:**
-- **Leptogenesis** (Fukugita, Yanagida 1986): L-violation + CP violation in see-saw explains baryon asymmetry. Testable via $\delta$ and Majorana phases.
-- **Lepton number violation at colliders** (Keung, Senjanović 1983; LHC): Same-sign dilepton + jets at LHC could probe see-saw up to $M_R \sim 10$ TeV.
-- **Connections to dark matter** (Ma 2006): scotogenic model — neutrinos get mass via loop with dark matter. Sterile $\nu$ as warm DM.
-- **Cosmological tensions** (Verde, Treu, Riess 2019 review): $\sum m_\nu$ influences $H_0$ and $\sigma_8$ tensions.
-- **Probes of fundamental symmetries** — CPT tests, equivalence principle tests with neutrino oscillations.
-
-**Engineering implication:** Multi-pronged approach will determine neutrino sector by 2035.
-
----
-
-## ✍️ 10SL — 10 Self-Test Solutions
-
-### Self-Test 1: Left-Handed Coupling
-
-**Problem:** Show that in the SM, only left-handed neutrinos couple to the weak gauge bosons.
-
-**Solution:**
-The SM is built on the gauge group $SU(3)_c \times SU(2)_L \times U(1)_Y$. The left-handed fermion doublets are $Q_L = (u_L, d_L)^T$ and $L_L = (\nu_L, e_L)^T$, both transforming as $\mathbf{2}$ under $SU(2)_L$. The right-handed singlets ($u_R, d_R, e_R$) transform as $\mathbf{1}$. The charged current coupling is:
-$$\mathcal{L}_{CC} = \frac{g}{\sqrt{2}} W_\mu^+ (\bar{u}_L \gamma^\mu d_L + \bar{\nu}_L \gamma^\mu e_L) + \text{h.c.}$$
-
-Since no right-handed neutrino $\nu_R$ is included in the SM field content, there is no $\nu_R$ term. The chirality projector $P_L = (1 - \gamma^5)/2$ acts on all fermion bilinears — neutrinos are coupled only through their left-handed component. The maximal parity violation observed in $^{60}$Co decay (Wu et al. 1957) confirmed this chiral structure.
-
-**Engineering implication:** Any massive neutrino model must extend the SM by adding $\nu_R$ (Dirac) or allowing lepton number violation (Majorana).
-
-### Self-Test 2: Massless SM Neutrinos
-
-**Problem:** Demonstrate that SM neutrinos are massless.
-
-**Solution:**
-In the SM, fermion masses arise from Yukawa coupling to the Higgs doublet $H$:
-$$\mathcal{L}_{Yuk} = -y_d \bar{Q}_L H d_R - y_u \bar{Q}_L \tilde{H} u_R - y_e \bar{L}_L H e_R + \text{h.c.}$$
-
-where $\tilde{H} = i\sigma_2 H^*$. After EWSB, $\langle H \rangle = (0, v/\sqrt{2})^T$, giving charged fermion masses $m_f = y_f v/\sqrt{2}$.
-
-For neutrinos, no analogous term exists: there is no $\nu_R$ field, so $y_\nu \bar{L}_L \tilde{H} \nu_R$ cannot be written. The only possible mass term in a renormalizable theory is Majorana: $\frac{1}{2} m_M \nu_L^T C^{-1} \nu_L + \text{h.c.}$, but this requires a Higgs triplet or higher-dimension operator (Weinberg 1979, 1980):
-$$\mathcal{L}_5 = \frac{c_{ij}}{\Lambda} (\bar{L}_i \tilde{H})(\tilde{H}^T L_j^c) + \text{h.c.}$$
-
-After EWSB, $\mathcal{L}_5 \to -\frac{c_{ij} v^2}{2\Lambda} \nu_i \nu_j$, giving Majorana mass $m_\nu \sim v^2/\Lambda$. This is the **Weinberg operator** — minimum mass term for SM neutrinos.
-
-**Engineering implication:** Neutrino mass requires either (i) BSM physics adding $\nu_R$, (ii) BSM physics breaking lepton number, or (iii) Planck-suppressed higher-dimension operators. The dimension-5 Weinberg operator is the lowest-order possibility.
-
-### Self-Test 3: Large Mixing Angles
-
-**Problem:** Why are PMNS angles so different from CKM angles?
-
-**Solution:**
-The CKM matrix has angles $\theta_{12}^q \approx 13°$, $\theta_{23}^q \approx 2.4°$, $\theta_{13}^q \approx 0.2°$ (PDG 2024), reflecting quark mass hierarchy: $m_u \ll m_c \ll m_t$. The Wolfenstein parametrization (1983) shows hierarchical structure: $V_{us} \sim \lambda$, $V_{cb} \sim \lambda^2$, $V_{ub} \sim \lambda^3$ (with $\lambda \approx 0.225$).
-
-The PMNS matrix has $\theta_{12}^\ell \approx 33.4°$, $\theta_{23}^\ell \approx 42$–$49°$, $\theta_{13}^\ell \approx 8.6°$ (NuFIT 6.0, Esteban et al. 2024). Two angles are large or near-maximal; neutrino masses are nearly degenerate (similar hierarchy ratio $\sqrt{\Delta m_{21}^2/|\Delta m_{31}^2|} \approx 0.17$).
-
-Theoretical frameworks:
-- **Anarchy** (Hall, Murayama, Weiner 2000): No flavor symmetry; PMNS angles are random. Predicts large angles statistically, $\theta_{13}$ should be sizable — confirmed.
-- **Discrete flavor symmetries** ($A_4$, $S_4$, $\mu$-$\tau$): Predict specific angle relations. $\mu$-$\tau$ symmetry forces $\theta_{13} = 0$ (excluded) or specific extensions.
-- **Modular symmetry** (Feruglio 2017): Yukawas as modular forms. Predicts specific PMNS structure.
-
-**Engineering implication:** Quark and lepton mass generation likely involve different mechanisms, supporting see-saw vs Higgs-Yukawa distinction.
-
-### Self-Test 4: Vacuum Oscillation
-
-**Problem:** Derive $P(\nu_\alpha \to \nu_\beta) = \sin^2(2\theta) \sin^2(\Delta m^2 L/4E)$.
-
-**Solution:**
-In two-flavor approximation: $|\nu_\alpha\rangle = \cos\theta |\nu_1\rangle + \sin\theta |\nu_2\rangle$. Time evolution in mass basis:
-$$|\nu(t)\rangle = \cos\theta \, e^{-i E_1 t} |\nu_1\rangle + \sin\theta \, e^{-i E_2 t} |\nu_2\rangle$$
-
-The probability of finding $\nu_\beta = -\sin\theta |\nu_1\rangle + \cos\theta |\nu_2\rangle$ at time $t$:
-$$\langle \nu_\beta | \nu(t)\rangle = -\sin\theta \cos\theta \, e^{-i E_1 t} + \cos\theta \sin\theta \, e^{-i E_2 t} = \sin\theta \cos\theta (e^{-i E_2 t} - e^{-i E_1 t})$$
-
-$$|\langle \nu_\beta | \nu(t)\rangle|^2 = \sin^2 \theta \cos^2 \theta \cdot 2(1 - \cos(\Delta E \cdot t))$$
-
-Using $\Delta E \approx \Delta m^2/(2E)$ (relativistic limit) and $L \approx ct$ (natural units), with trig identity $1 - \cos x = 2 \sin^2(x/2)$:
-$$P(\nu_\alpha \to \nu_\beta) = \sin^2(2\theta) \sin^2\left(\frac{\Delta m^2 L}{4E}\right)$$
-
-Three-flavor generalization (Bilenky, Petcov 1987) introduces CP terms and $\Delta m_{ij}$ sum:
-$$P(\nu_\alpha \to \nu_\beta) = \delta_{\alpha\beta} - 4 \sum_{i>j} \text{Re}(W_{\alpha\beta}^{ij}) \sin^2\left(\frac{\Delta m_{ij}^2 L}{4E}\right) + 2 \sum_{i>j} \text{Im}(W_{\alpha\beta}^{ij}) \sin\left(\frac{\Delta m_{ij}^2 L}{2E}\right)$$
-
-**Engineering implication:** The oscillation phase $\Delta_{ij} = 1.27 \cdot \Delta m^2[\text{eV}^2] \cdot L[\text{km}] / E[\text{GeV}]$ determines experimental baselines.
-
-### Self-Test 5: MSW Effect
-
-**Problem:** Derive the matter-modified mixing angle.
-
-**Solution:**
-In matter, the effective Hamiltonian for two flavors is:
-$$H_{eff} = \frac{1}{4E} \begin{pmatrix} -\Delta m^2 \cos 2\theta + 2A & \Delta m^2 \sin 2\theta \\ \Delta m^2 \sin 2\theta & \Delta m^2 \cos 2\theta - 2A \end{pmatrix}$$
-
-where $A = 2\sqrt{2} G_F n_e E$. The eigenvalues give the effective $\Delta m_m^2$:
-$$\Delta m_m^2 = \Delta m^2 \sqrt{(\cos 2\theta - A/\Delta m^2)^2 + \sin^2 2\theta}$$
-
-The matter-modified mixing angle:
-$$\sin^2 2\theta_m = \frac{\sin^2 2\theta}{(\cos 2\theta - A/\Delta m^2)^2 + \sin^2 2\theta}$$
-
-**Resonance:** $\sin^2 2\theta_m = 1$ when $A/\Delta m^2 = \cos 2\theta$, i.e., $2\sqrt{2} G_F n_e E = \Delta m^2 \cos 2\theta$.
-
-**Solar neutrinos:** Born in high-density core ($n_e \sim 10^{26}$ cm$^{-3}$), propagate outward adiabatically. If passing through resonance ($\sin^2 2\theta_m = 1$ at some radius), state follows mass eigenstate from there outward. Final flavor depends on adiabaticity:
-$$\gamma = \frac{\Delta m^2 \sin^2 2\theta}{2E \cos 2\theta \cdot |d\ln n_e/dr|_R}$$
-
-For solar neutrinos, $\gamma \gg 1$ → adiabatic → complete conversion $\nu_e \to \nu_{\mu/\tau}$ at high $E$ (LMA solution, $\sin^2\theta_{12} > 1/2$).
-
-**Engineering implication:** Solar neutrino experiments observe $P_{ee}(E)$ energy-dependent suppression from MSW + vacuum.
-
-### Self-Test 6: SNO Solution
-
-**Problem:** How did SNO prove flavor conversion?
-
-**Solution:**
-SNO (Ahmad et al. 2002) measured three reactions in 1 kton D₂O:
-- **CC:** $\nu_e + d \to p + p + e^-$, threshold 1.4 MeV, sensitive to $\nu_e$ only.
-- **NC:** $\nu_x + d \to p + n + \nu_x$, threshold 2.2 MeV, equally sensitive to all flavors (NC is flavor-blind).
-- **ES:** $\nu_x + e^- \to \nu_x + e^-$, all flavors, $\sigma_{\nu_e}/\sigma_{\nu_{\mu,\tau}} \approx 6.5$.
-
-Measured fluxes (Ahmad et al. 2002):
-- $\Phi_{CC} = (1.76 \pm 0.11) \times 10^6$ cm$^{-2}$ s$^{-1}$
-- $\Phi_{NC} = (5.09 \pm 0.64) \times 10^6$ cm$^{-2}$ s$^{-1}$
-- $\Phi_{ES} = (2.39 \pm 0.34) \times 10^6$ cm$^{-2}$ s$^{-1}$
-
-SSM prediction (Bahcall et al. 2001): $\Phi_{total}^{SSM} = (5.05 \pm 0.91) \times 10^6$ cm$^{-2}$ s$^{-1}$.
-
-Comparison: $\Phi_{NC}$ matches SSM — solar physics correct. $\Phi_{CC}/\Phi_{NC} = 0.346 \pm 0.066$ — only 35% of arriving neutrinos are $\nu_e$. Conclusion: 65% have converted to $\nu_\mu + \nu_\tau$. The puzzle of missing solar neutrinos (Davis Jr. 1968-1994) is resolved: they converted flavor, not missing in total.
-
-**Engineering implication:** SNO demonstrated neutrino flavor transformation is the solution; combined with KamLAND (Eguchi et al. 2003) confirming $\Delta m_{21}^2$ via reactor disappearance, oscillation framework was solidified.
-
-### Self-Test 7: Atmospheric Deficit
-
-**Problem:** Explain Super-K evidence for atmospheric oscillation.
-
-**Solution:**
-Cosmic ray interactions in upper atmosphere produce pions: $\pi^+ \to \mu^+ + \nu_\mu$, then $\mu^+ \to e^+ + \nu_e + \bar{\nu}_\mu$. Ratio $\nu_\mu/\nu_e \approx 2$ at production, modified by oscillation during propagation.
-
-Super-Kamiokande (50 kton water Cherenkov, Fukuda et al. 1998; Ashie et al. 2005) measured $\mu$-like and $e$-like events with:
-- **Up-down asymmetry:** $A_{\mu} = (U-D)/(U+D) \approx -0.32$ (sub-GeV) to $-0.65$ (multi-GeV). Without oscillation, $A \approx 0$.
-- **Zenith angle dependence:** Up-going $\nu$ traverse $L \sim 10^4$ km (Earth diameter); down-going $\sim 10$ km.
-- **$L/E$ analysis:** Deficit scales with $L/E$ — oscillation pattern.
-
-Best-fit (Asahi et al. 2005): $\Delta m_{32}^2 \approx 2.1 \times 10^{-3}$ eV², $\sin^2 2\theta_{23} \approx 1.0$.
-
-Mechanism: $\nu_\mu \to \nu_\tau$ vacuum oscillation. The $\tau$ is too short-lived to be detected at GeV energies (decay length $\sim$ mm), so disappearance of $\nu_\mu$ rather than appearance of $\nu_\tau$ is observed. Later confirmed by OPERA (Agafonova et al. 2010) using emulsion cloud chamber, 4.1σ $\nu_\tau$ appearance; DONUT (Kodama et al. 2001) direct $\nu_\tau$ detection.
-
-**Engineering implication:** Super-K established the atmospheric L/E oscillation, the second pillar of three-flavor oscillation physics.
-
-### Self-Test 8: Reactor Anomalies
-
-**Problem:** What anomalies motivated sterile neutrino searches?
-
-**Solution:**
-- **LSND** (Athanassopoulos et al. 1995, 1996): $\bar{\nu}_\mu \to \bar{\nu}_e$ appearance at LAMPF, $L \sim 30$ m, $E \sim 30$ MeV. Excess $0.031 \pm 0.011$ at $\Delta m^2 \sim 0.2-10$ eV², originally 3.8σ.
-- **MiniBooNE** (Aguilar-Arevalo et al. 2021): Designed to test LSND. Updated 14.6σ excess in combined $\nu_e + \bar{\nu}_e$ appearance.
-- **Gallium anomaly** (Laveder et al. 2007; Abdurashitov et al. 2006): GALLEX/SAGE calibration using $^{51}$Cr and $^{37}$Ar sources showed deficit of $R = 0.86 \pm 0.05$. BEST (Barinov et al. 2022) confirmed with 5.0σ deficit using $^{51}$Cr.
-- **Reactor anomaly** (Mention et al. 2011): Re-evaluation of reactor flux calculations showed measured rate 6% below prediction. Updated calculations (Huber 2011; Hayes et al. 2014) reduced deficit to 3-4%.
-
-Each anomaly suggests $\Delta m^2 \sim 1$ eV² sterile state. However:
-- Cosmology (Planck 2018): $N_{eff} = 2.99 \pm 0.17$ excludes fully thermalized 4th neutrino.
-- MicroBooNE (2022): No $\nu_e$ excess in BNB beam.
-- Reactor experiment tensions: DANSS sees oscillation pattern; STEREO, PROSPECT, SoLid do not.
-
-**Engineering implication:** Sterile neutrino hypothesis remains untested; future SBN program (SBND, MicroBooNE, ICARUS) and reactor experiments will resolve within next decade.
-
-### Self-Test 9: 0νββ Mass
-
-**Problem:** Given $T_{1/2}^{0\nu} = (G^{0\nu}|M^{0\nu}|^2 m_{\beta\beta}^2)^{-1}$, interpret.
-
-**Solution:**
-The effective Majorana mass $m_{\beta\beta}$ (Haxton, Stephenson, Strottman 1982 review):
-$$m_{\beta\beta} = \left|\sum_{j=1}^{3} U_{ej}^2 m_j\right|$$
-
-For IH (large $m_1, m_2 \sim 0.05$ eV):
-$$m_{\beta\beta}^{IH} \approx |c_{12}^2 m_1 + s_{12}^2 m_2| \approx \sqrt{\Delta m_{31}^2}|c_{12}^2 + s_{12}^2 e^{i\alpha_{21}}|$$
-
-The minimum IH value (destructive interference): $m_{\beta\beta}^{IH,min} \approx 0.018$ eV.
-
-For NH (small $m_1, m_2 \ll m_3$):
-$$m_{\beta\beta}^{NH} \approx |c_{12}^2 m_1 e^{i\alpha_{21}} + s_{12}^2 m_2 + s_{13}^2 m_3 e^{i(\alpha_{31}-2\delta)}|$$
-
-The minimum NH value: $m_{\beta\beta}^{NH,min} \to 0$ as $m_1 \to 0$.
-
-**Current experimental limits** ($m_{\beta\beta}$ depends on nuclear matrix elements, with factor $\sim 3$ uncertainty):
-- GERDA Final (Agostini et al. 2020): $m_{\beta\beta} < 79-180$ meV.
-- KamLAND-Zen 800 (Abe et al. 2022): $m_{\beta\beta} < 36-156$ meV.
-- CUORE (Adams et al. 2022): $m_{\beta\beta} < 75-220$ meV.
-
-**Future experiments** aim for $m_{\beta\beta} \sim 10$ meV: LEGEND-1000, nEXO, CUPID. This reaches the IH floor but NH may require even more ambitious ton-scale experiments.
-
-**Engineering implication:** $0\nu\beta\beta$ is the most stringent test of Majorana nature; combined with cosmology, determines absolute neutrino mass.
-
-### Self-Test 10: Cosmology Bound
-
-**Problem:** Why does cosmology constrain $\sum m_\nu < 0.12$ eV?
-
-**Solution:**
-Relic neutrinos ($T_\nu \sim 1.95$ K, de Couesnel 1994) decouple at $T \sim 2$ MeV, just before $e^+e^-$ annihilation. Their present-day number density: $n_\nu = 112$ cm$^{-3}$ per species.
-
-Massive neutrinos transition from relativistic to non-relativistic at $z_{nr} = m_\nu/(5.93 T_\nu)$ when $T(z_{nr}) = m_\nu/3$:
-- For $m_\nu = 0.1$ eV: $z_{nr} \approx 100$.
-- For $m_\nu = 1$ eV: $z_{nr} \approx 1000$ (near recombination).
-
-Effects on cosmology:
-1. **CMB temperature/N-spectrum:** Massive neutrinos contribute to $N_{eff}$ at decoupling ($T \sim 0.26$ eV today, $z \sim 1100$). $N_{eff} = 3.046$ (Mangano et al. 2002) is robust.
-2. **Late-time density:** $\Omega_\nu = \sum m_\nu / (93.14 h^2 \text{ eV})$. Affects CMB peak structure.
-3. **Free-streaming:** Suppresses structure growth below $\lambda_{FS} \sim \sqrt{6/T_\nu/m_\nu}$ Mpc, $\sim 100$ Mpc for $m_\nu \sim 0.1$ eV.
-
-**Observational constraints** (Planck 2018 + BAO + lensing, Planck Collaboration 2020):
-$$\sum m_\nu < 0.12 \text{ eV} \quad (95\% \text{ C.L.})$$
-
-Tension with KATRIN (kinematic): KATRIN measures $m^2(\nu_e) = \sum |U_{ej}|^2 m_j^2$, current $m^2_\nu < 0.8$ eV². Both are consistent with hierarchy scenarios.
-
-**Future precision** (CMB-S4, DESI, EUCLID): $\sigma(\sum m_\nu) \sim 0.02-0.04$ eV — sufficient to detect minimum IH mass ($\sim 0.1$ eV) at $>3\sigma$.
-
-**Engineering implication:** Cosmology will probe mass scale; combined with KATRIN and oscillation data, fully determine neutrino sector.
-
----
-
-## 📊 5MR — 5 Mermaid Diagrams (Distinct Types)
-
-### Diagram 1: Flowchart — Neutrino Mass Generation Pathways
-```mermaid
-flowchart TD
-    A["Standard Model<br/>(no ν_R)"] --> B["Add right-handed<br/>neutrino ν_R"]
-    A --> C["Weinberg operator<br/>(dim-5)"]
-    B --> D["Dirac mass:<br/>m_D = y v/√2"]
-    B --> E["Majorana mass:<br/>m_M ν_R ν_R"]
-    C --> F["m_ν = c v²/Λ"]
-    E --> G["See-saw Type-I:<br/>m_ν ~ m_D²/M_R"]
-    E --> H["See-saw Type-II:<br/>SU(2) triplet"]
-    E --> I["See-saw Type-III:<br/>fermion triplet"]
-    D --> J["Tiny Dirac mass<br/>requires y ~ 10⁻¹²"]
-    G --> K["Light neutrinos<br/>+ heavy ν_R<br/>Majorana"]
-    F --> K
-    H --> K
-    I --> K
-    J --> L["Fine-tuned<br/>Yukawa"]
-    K --> M["BSM Physics"]
-    L --> M
-```
-
-### Diagram 2: State Diagram — Neutrino Oscillation in Flavor Space
-```mermaid
-stateDiagram-v2
-    [*] --> νe: Production
-    νe --> νμ: MSW resonance
-    νe --> ντ: Vacuum osc.
-    νμ --> ντ: LBL accelerator
-    ντ --> νμ: OPERA detected
-    νμ --> νe: T2K/DUNE appearance
-    νe --> νe: SNO NC/CC ratio
-    νμ --> νμ: Reactor exp.
-    ντ --> ντ: Direct detection
-    νe --> [*]: Detection
-    νμ --> [*]: Detection
-    ντ --> [*]: Detection
-    note right of νe: Three flavors<br/>e, μ, τ
-    note left of νμ: Mass eigenstates<br/>ν₁, ν₂, ν₃
-```
-
-### Diagram 3: Class Diagram — Experimental Apparatus Architecture
-```mermaid
-classDiagram
-    class Detector {
-        +target_mass: float
-        +energy_threshold: float
-        +position_resolution: float
-        +detect(channel)
-    }
-    class WaterCherenkov {
-        +light_sensor: PMT
-        +medium: H₂O
-        +detect_νe()
-        +detect_νμ()
-    }
-    class LiquidScintillator {
-        +medium: LAB+PPO
-        +detect_νe()
-        +detect_anti_νe()
-    }
-    class LiquidArgonTPC {
-    }
-```
-
-### Diagram 4: Flowchart — Flavor-State Production, Propagation, and Detection [1]
 ```mermaid
 flowchart LR
-    A["Charged-current production<br/>charged lepton ℓα"] --> B["Flavor state να<br/>superposition of νi"]
-    B --> C["Mass eigenstates ν1, ν2, ν3<br/>propagate with phases e⁻ⁱᴱⁱᴸ"]
-    C --> D["Relative phases change<br/>as Δm²ᵢⱼL / 4E"]
-    D --> E["Flavor state at detector<br/>να → νβ"]
-    E --> F["Charged-current interaction<br/>produces charged lepton ℓβ"]
-    C -. "no mass splitting or no mixing" .-> G["No oscillatory flavor change"]
+    A[產生 Production] --> B[味態 Flavour state]
+    B --> C[質量態傳播 Propagation]
+    C --> D[相位差 Phase difference]
+    D --> E[物質效應 Matter effect]
+    E --> F[探測 Detection]
+    F --> G[味投影 Flavour projection]
+    G --> H[振盪機率 Probability]
 ```
 
-### Diagram 5: Flowchart — SNO Channels Separate Electron and Total Active Flux [2]
+---
+
+## 根本分歧
+
+### 根本分歧 1：質量排序 Normal versus inverted ordering
+
+正常排序 $m_1<m_2<m_3$，反轉排序 $m_3<m_1<m_2$。振盪主要測量質量平方差，對最輕質量與排序符號的敏感度來自物質效應與三味干涉。長基線加速器、大氣中微子與中程反應爐實驗以不同系統誤差逼近此問題。
+
+排序影響 $0\nu\beta\beta$ 的最低預期：反轉排序給 $m_{\beta\beta}$ 約大於 $18$ meV 的下限，正常排序可因相位相消而遠小於此。宇宙學 $\sum m_\nu<0.12$ eV 的限制亦對反轉排序最低總質量約 $0.1$ eV 形成壓力。排序不是標籤之爭，而是決定下一代實驗靈敏度目標的物理量。
+
+### 根本分歧 2：Dirac 還是 Majorana 本質 Nature of neutrino mass
+
+Dirac 圖像保留輕子數，需要極小 Yukawa $y_\nu\sim10^{-12}$；Majorana 圖像破壞輕子數，自然連接 see-saw 與輕子生成。兩者在相對論振盪中幾乎不可區分，差異只在輕子數破壞過程、$0\nu\beta\beta$ 與某些稀有衰變中顯現。
+
+這是少數「哲學問題可由實驗裁決」的例子：粒子是否等於自身反粒子，答案藏在核衰變半衰期是否有限。核矩陣元不確定度使解釋需要多同位素交叉驗證，避免把核理論誤差誤讀為粒子物理。
+
+### 根本分歧 3：惰性中微子是真實粒子還是假象 Sterile neutrinos
+
+LSND 與 MiniBooNE 的 $\nu_e$ 出現過剩、鎵異常與反應爐反中微子約百分之幾虧缺，曾指向 $\Delta m^2\sim1\ {\rm eV^2}$ 的惰性中微子。原文記錄 MiniBooNE 過剩達高顯著度、反應爐異常經通量重算後減弱至約 $3$–$4\%$、BEST 鎵結果維持虧缺。
+
+但 MicroBooNE 未見相應 $\nu_e$ 過剩，宇宙學 $N_{\rm eff}=2.99\pm0.17$ 與標準 $3.046$ 一致，排除完全熱化的第四種。可能出路包括實驗系統誤差、非標準宇宙學、自相互作用惰性中微子，或異常本身來自不同原因。分歧的核心是短基線數據內部不一致，而非單一實驗對理論。
+
+| 分歧 Disagreement | 支持證據 For | 反對或限制 Against |
+|---|---|---|
+| 反轉排序 Inverted | 部分全球擬合偏好 | 宇宙學總質量壓力 |
+| Majorana | see-saw 自然性 | $0\nu\beta\beta$ 未觀測 |
+| 惰性中微子 Sterile | LSND、MiniBooNE、鎵異常 | MicroBooNE、$N_{\rm eff}$、消失道限制 |
+
+```mermaid
+graph TD
+    A[根本分歧 Disagreements] --> B[質量排序 Ordering]
+    A --> C[Dirac 對 Majorana]
+    A --> D[惰性中微子 Sterile]
+    B --> B1[長基線物質效應]
+    B --> B2[反應爐譜形]
+    C --> C1[零中微子雙貝塔]
+    D --> D1[短基線異常]
+    D --> D2[宇宙學 Neff]
+```
+
+---
+
+## 深度理解：10 問
+
+1. 為何標準模型中微子只有左手態？宇稱破壞與手徵投影如何進入拉格朗日量？
+2. 為何標準模型中微子無質量？Dirac 與 Majorana 質量項各缺甚麼成分？
+3. 中微子混合角為何遠大於夸克混合角？味對稱與無政府圖像如何分辨？
+4. 如何由味態疊加推導真空振盪機率與 $1.27$ 相位因子？
+5. MSW 效應如何修改太陽與地球物質中的振盪？共振條件是甚麼？
+6. SNO 如何以 CC、NC、ES 三通道解決太陽中微子問題？
+7. 大氣中微子異常的上下不對稱與 $L/E$ 依賴如何證明振盪？
+8. 大亞灣如何測量 $\theta_{13}$？為何此發現開啟 CP 破壞搜尋？
+9. $0\nu\beta\beta$ 半衰期公式中相空間、核矩陣元與 $m_{\beta\beta}$ 各扮演甚麼角色？
+10. 宇宙學如何以 $N_{\rm eff}$、自由流與總質量限制中微子？與 KATRIN 有何不同？
+
+---
+
+## Deep Dive 1：發現與探測 Discovery and detection
+
+故事始於 $\beta$ 衰變連續譜。Pauli 1930 提出中性弱作用粒子保存能量與角動量，Fermi 1934 建立四費米子理論。Reines 1956 與 Cowan 1956 以反應爐反中微子的逆 $\beta$ 衰變 $\bar\nu_e+p\to e^++n$ 首次探測，正電子湮滅與中子俘獲的延遲符合成為簽名。
+
+探測技術依能量與通道分工：水切倫科夫探測器如 Super-Kamiokande 擅長方向重建與 $\nu_e/\nu_\mu$ 分類；液體閃爍體擅長低閾值與反應爐反中微子；液氬時間投影室提供精細徑跡與 $\nu_e$ 鑑別；冰與水中的切倫科夫陣列如 IceCube 把探測器擴展到立方公里，開啟高能中微子天文學。
+
+歷史節點包括 Lederman 1962 等人發現 $\nu_\mu$、Davis 1968 太陽中微子虧缺、SN1987A 中微子爆發、Fukuda 1998 大氣振盪、Ahmad 2002 SNO 太陽味轉換、An 2012 大亞灣 $\theta_{13}$。每一節點都不是孤立發現，而是基線、靶材與本底控制同時成熟的結果。
+
+```mermaid
+timeline
+    title 中微子發現史 Discovery timeline
+    1930 Pauli 假說 : 保存能量動量
+    1956 Reines 與 Cowan : 首次探測
+    1962 Lederman 等人 : 緲中微子
+    1998 Super-Kamiokande : 大氣振盪
+    2002 SNO : 太陽味轉換
+    2012 Daya Bay : theta13 非零
+```
+
+## Deep Dive 2：質量與 see-saw Mass and see-saw
+
+標準模型只有左手中微子雙重態，無右手單態可寫 Dirac 質量；Majorana 質量又破壞輕子數。因此非零質量是超越標準模型的最乾淨證據之一。電弱對稱破缺後帶電費米子質量 $m_f=y_fv/\sqrt2$，$v=246$ GeV；若中微子走 Dirac 路線，$y_\nu$ 需比電子 Yukawa 再小約六個量級。
+
+Type-I see-saw 的質量矩陣在 $(\nu_L,\nu_R^c)$ 基底為 $\begin{pmatrix}0&m_D\\m_D&M_R\end{pmatrix}$，本徵值約 $M_R$ 與 $-m_D^2/M_R$。重態若在 TeV 尺度且混合夠大，可在對撞機產生並給出同號雙輕子等輕子數破壞信號；若在 $10^{15}$ GeV，則只能以低能效應間接推斷。
+
+輕子生成把 see-saw 與宇宙重子不對稱相連：重中微子 CP 破壞衰變產生輕子不對稱，sphaleron 再部分轉為重子不對稱。此圖像優美但參數難以直接測量，是理論動機而非已證事實。現象學上要分清「可解釋」與「已證明」。
+
+## Deep Dive 3：三味振盪與物質效應 Three-flavour oscillations
+
+完整機率含 CP 奇項：
+
+$$P(\nu_\alpha\to\nu_\beta)=\delta_{\alpha\beta}-4\sum_{i>j}{\rm Re}(U_{\alpha i}U_{\beta i}^*U_{\alpha j}^*U_{\beta j})\sin^2\frac{\Delta m_{ij}^2L}{4E}+2\sum_{i>j}{\rm Im}(\cdots)\sin\frac{\Delta m_{ij}^2L}{2E}$$
+
+虛部項在中微子與反中微子間變號，是 $\delta$ CP 破壞的來源；但物質效應也會造成中微子—反中微子不對稱，長基線實驗必須同時擬合排序、$\theta_{23}$ 象限與 $\delta$。
+
+物質中 $\nu_e$ 感受帶電流勢 $V_{CC}=\sqrt2G_Fn_e$，Wolfenstein 1978、Mikheyev 1985 與 Smirnov 1985 的 MSW 效應使有效混合角在共振密度達最大值。太陽高能 $^8$B 中微子在太陽內絕熱轉換，低能 pp 中微子近真空振盪，能量依賴的存活機率正是 MSW 的指紋。
+
+$\nu_\mu\to\nu_e$ 出現道同時含大氣主項、太陽干涉項與物質修正，是 DUNE 與 Hyper-Kamiokande 測量 CP 與排序的主戰場。設計基線與能量，就是在相位圖上選取簡併最弱的位置。
+
 ```mermaid
 flowchart TD
-    A["Solar ⁸B neutrino flux<br/>νe at production"] --> B["SNO heavy-water target D₂O"]
-    B --> C["CC: νe + d → p + p + e⁻<br/>electron flavor only"]
-    B --> D["NC: νx + d → p + n + νx<br/>all active flavors equally"]
-    B --> E["ES: νx + e⁻ → νx + e⁻<br/>all active flavors; νe more sensitive"]
-    C --> F["Measure Φe"]
-    D --> G["Measure total active flux Φe + Φμτ"]
-    E --> H["Cross-check flavor-sensitive rates"]
-    F --> I{Compare CC with NC}
-    G --> I
-    H --> I
-    I --> J["ΦNC greater than ΦCC<br/>supports νe flavor transformation"]
+    A[真空振盪 Vacuum] --> B[加入電子密度 Matter]
+    B --> C{達到共振 Resonance?}
+    C -->|是 Yes| D[有效混合最大]
+    C -->|否 No| E[近真空行為]
+    D --> F[絕熱味轉換 Adiabatic conversion]
+    E --> G[太陽低能中微子]
+    F --> H[太陽高能中微子]
 ```
 
-[1]: https://ccwww.kek.jp/pdg/2025/reviews/rpp2025-rev-neutrino-mixing.pdf "Particle Data Group 2025 Review: Neutrino Masses, Mixing, and Oscillations"
-[2]: https://arxiv.org/abs/nucl-ex/0204008 "SNO Collaboration 2002: Direct Evidence for Neutrino Flavor Transformation"
+## Deep Dive 4：反應爐與加速器實驗 Reactor and accelerator experiments
+
+反應爐以裂變產物 $\beta$ 衰變產生 $\bar\nu_e$，以逆 $\beta$ 衰變探測，近遠探測器抵消通量不確定度。大亞灣測得 $\sin^22\theta_{13}\approx0.092$，建立 $\theta_{13}\ne0$；RENO 與 Double Chooz 獨立確認。$\theta_{13}$ 非零使 $\nu_\mu\to\nu_e$ 出現機率夠大，CP 搜尋成為現實。
+
+加速器長基線實驗以離軸束流窄化能譜，近探測器約束通量與截面，遠探測器測量出現與消失。T2K、NOvA 已給出 $\delta$ 與排序的初步偏好，DUNE 以 $1300$ km 基線與液氬探測器強化物質效應，Hyper-Kamiokande 以巨大水切倫科夫體積累積統計。
+
+截面不確定度是長基線精度的隱形主角：核效應、共振產生與末態相互作用會扭曲重建能量。近探測器、不同靶核與電子散射數據共同約束模型；中微子振盪物理因此與核物理緊密相連。
+
+| 實驗類型 Type | 主要參數 Parameters | 關鍵系統誤差 Systematics |
+|---|---|---|
+| 反應爐 Reactor | $\theta_{13}$、排序譜形 | 通量、能標 |
+| 長基線 Accelerator | $\delta$、排序、$\theta_{23}$ | 截面、通量 |
+| 大氣 Atmospheric | $\theta_{23}$、$\Delta m_{31}^2$ | 大氣通量、截面 |
+| 太陽 Solar | $\theta_{12}$、$\Delta m_{21}^2$ | 太陽模型、MSW |
+
+## Deep Dive 5：未解問題與未來 Open questions and future
+
+未解清單包括質量排序、$\theta_{23}$ 象限、$\delta$ CP 相位、絕對質量尺度、Dirac 或 Majorana、惰性中微子、以及中微子在宇宙學中的總質量。KATRIN 以氚 $\beta$ 衰變端點測量運動學質量，限制在亞 eV；宇宙學給 $\sum m_\nu<0.12$ eV；$0\nu\beta\beta$ 測量 $m_{\beta\beta}$。三者測量不同組合，合併時不可混為一談。
+
+超新星中微子是下一前沿：銀河系超新星爆發將在數秒內給出上萬事例，編碼核心坍縮、味轉換與可能的非標準相互作用。瀰散超新星中微子背景、地球中微子與太陽 CNO 中微子，則把中微子變成恆星與地球內部的探針。
+
+未來十年是精度與發現並行的十年：DUNE、Hyper-Kamiokande、JUNO、下一代 $0\nu\beta\beta$ 與宇宙學巡天將互相校驗。若結果互相矛盾，矛盾本身可能指向非標準相互作用或新粒子；中微子物理的歷史正是異常推動理論重寫的歷史。
+
+```mermaid
+graph LR
+    A[未來問題 Future] --> B[排序與 CP]
+    A --> C[絕對質量]
+    A --> D[Majorana 性質]
+    A --> E[惰性中微子]
+    B --> F[DUNE 與 Hyper-K]
+    C --> G[KATRIN 與宇宙學]
+    D --> H[零中微子雙貝塔]
+    E --> I[短基線實驗]
+```
+
+---
+
+## 詳解 1：左手耦合
+
+弱帶電流只耦合左手手徵態，投影算符 $P_L=(1-\gamma^5)/2$。Wu 1957 的宇稱破壞實驗與 Lee 1956、Yang 1956 的理論指出弱作用最大破壞宇稱。無質量極限下手徵等於螺旋度，中微子左螺旋、反中微子右螺旋；質量非零時翻轉機率約 $(m_\nu/2E)^2$，可忽略。
+
+## 詳解 2：標準模型無質量
+
+Dirac 項 $m_D\bar\nu_L\nu_R$ 需要不存在的 $\nu_R$；Majorana 項 $\nu_L^TC^{-1}\nu_L$ 破壞輕子數兩單位，標準模型偶然對稱性不允許。希格斯 Yukawa 因此無從寫起。振盪證明質量後，必須擴充場內容或引入高維算符，如 Weinberg 算符。
+
+## 詳解 3：大混合角
+
+CKM 角約 $13^\circ,2.4^\circ,0.2^\circ$，PMNS 角約 $33^\circ,45^\circ,8.6^\circ$。解釋包括夸克—輕子互補、$A_4$ 等味對稱、紋理零點、模形式與無政府隨機混合。$\theta_{13}$ 非零且 $\theta_{23}$ 未必精確最大，已排除最簡單的雙最大混合圖像。
+
+## 詳解 4：真空振盪推導
+
+味態以 $U$ 展開為質量態，各質量態以 $E_j\simeq E+m_j^2/2E$ 傳播，相位差 $\Delta m^2L/4E$ 決定干涉。兩味存活機率 $1-\sin^22\theta\sin^2(\Delta m^2L/4E)$；振幅由混合角、頻率由 $\Delta m^2/E$ 決定。無質量差或無混合，皆無振盪。
+
+## 詳解 5：MSW 效應
+
+物質勢只作用於 $\nu_e$，有效混合 $\sin^22\theta_m=\sin^22\theta/[(\cos2\theta-A)^2+\sin^22\theta]$，其中 $A=2\sqrt2G_Fn_eE/\Delta m^2$。$A=\cos2\theta$ 時共振，$\theta_m=45^\circ$。太陽密度緩變使轉換絕熱，高能太陽中微子存活率約 $1/3$。
+
+## 詳解 6：SNO 解決太陽問題
+
+SNO 以重水三通道分開味：CC 只測 $\nu_e$，NC 測全部活性味，ES 對 $\nu_e$ 更敏感。結果 $\Phi_{CC}\approx1.76\times10^6$、$\Phi_{NC}\approx5.09\times10^6\ {\rm cm^{-2}s^{-1}}$，總通量符合太陽模型，電子味只佔約 $35\%$。結論是太陽模型正確、中微子在途中轉味。
+
+## 詳解 7：大氣異常
+
+大氣 $\nu_\mu/\nu_e$ 初始比約 2。Super-Kamiokande 發現上行 $\mu$ 樣事例虧缺、上下不對稱約 $-0.32$ 至 $-0.65$，且虧缺隨 $L/E$ 變化，符合 $\nu_\mu\to\nu_\tau$ 振盪，$\Delta m^2\sim2.5\times10^{-3}\ {\rm eV^2}$、混合近最大。OPERA 後來直接見到 $\nu_\tau$ 出現。
+
+## 詳解 8：大亞灣 $\theta_{13}$
+
+大亞灣近遠探測器比較反應爐 $\bar\nu_e$ 存活率，在 $L\sim1.6$ km 測得 $\sin^22\theta_{13}\approx0.092$，以超過 $5\sigma$ 建立非零。$\theta_{13}$ 是 $\nu_\mu\to\nu_e$ 出現與 CP 干涉項的門檻參數；若為零，長基線 CP 測量將不可能。
+
+## 詳解 9：$0\nu\beta\beta$ 公式
+
+半衰期倒數由相空間 $G^{0\nu}$、核矩陣元 $|M^{0\nu}|^2$ 與 $|m_{\beta\beta}|^2/m_e^2$ 相乘。$G$ 可精確計算，$M$ 有倍數級理論不確定度，$m_{\beta\beta}$ 含質量、混合與 Majorana 相位。多同位素一致信號才能把核不確定度與粒子物理分開。
+
+## 詳解 10：宇宙學限制
+
+中微子在 MeV 退耦，$N_{\rm eff}=3.046$；Planck 測量與此一致。質量使中微子晚期非相對論，自由流抑制小尺度功率，$\Omega_\nu h^2=\sum m_\nu/93.14\ {\rm eV}$。Planck 加 BAO 給 $\sum m_\nu<0.12$ eV。KATRIN 測端點運動學，宇宙學測總質量與增長，兩者互補。
+
+---
+
+## 總結與自學路線 Summary and study route
+
+中微子物理的五個心智模型可壓縮為一句話：味在產生與探測時定義，質量在傳播時說話，物質改寫相位，see-saw 解釋輕，$0\nu\beta\beta$ 裁決身份。Flavour is measured, mass propagates, matter refracts.
+
+建議閱讀 Particle Data Group 2024 中微子評論、Bahcall 1969 的太陽中微子工作、Wolfenstein 1978 與 Mikheyev 1985 的物質效應、Ahmad 2002 的 SNO 結果、An 2012 的大亞灣發現。練習：計算不同實驗的 $L/E$ 相位、畫 MSW 共振密度隨能量變化、比較正常與反轉排序的 $m_{\beta\beta}$ 區間、估計反應爐探測器事例率。
+
+保留原文事實時須注意全球擬合數值隨年份更新；教材應標明參數來源。真正的理解不是背誦最佳擬合點，而是知道每個參數由哪類實驗、以何種簡併方向測量。
+
+---
+
+## 附錄 A：量級推算工作坊 Order-of-magnitude workshop
+
+以下練習把 $L/E$、截面與事例率連成實驗設計的數字鏈。
+
+### A1 相位估算
+
+相位 $\Delta=1.27\,\Delta m^2L/E$，單位取 eV$^2$、km、GeV。
+大氣尺度 $\Delta m^2=2.5\times10^{-3}$ eV$^2$、$L=1000$ km、$E=1$ GeV，
+得 $\Delta\approx3.2$，接近 $\pi$，振盪效應強。
+反應爐 $E=4$ MeV、$L=1.6$ km 時，
+以 GeV 換算 $E=0.004$ GeV，得 $\Delta\approx1.27$，
+接近第一振盪極大附近，這正是大亞灣基線的設計邏輯。
+
+### A2 太陽中微子通量與事例
+
+地球處太陽中微子總通量約 $6\times10^{10}\ {\rm cm^{-2}s^{-1}}$，
+以 pp 中微子為主；$^8$B 通量約 $5\times10^6\ {\rm cm^{-2}s^{-1}}$。
+截面雖小，通量巨大，千噸探測器仍可累積可觀事例。
+本底放射性與宇宙線產物決定低能太陽中微子的實際閾值。
+
+### A3 反應爐事例率
+
+1 GW 熱功率反應爐每秒產生約 $10^{20}$ 個反中微子量級。
+在公里距離，通量經 $1/(4\pi L^2)$ 稀釋，
+噸級閃爍體每日可記錄數十至數百逆 $\beta$ 衰變事例，
+依功率、距離與效率而定。近遠探測器比值抵消大部分通量不確定度，
+是 $\theta_{13}$ 精密測量的關鍵設計。
+
+### A4 MSW 共振密度
+
+共振條件 $2\sqrt2G_Fn_eE=\Delta m^2\cos2\theta$。
+對太陽尺度與 MeV 能量，共振電子密度落在太陽內部可達範圍；
+能量越高，共振密度越低，轉換位置越靠外。
+此能量依賴使 $^8$B 與 pp 中微子存活率不同，
+成為 MSW 而非單純通量錯誤的證據。
+
+### A5 絕對質量組合比較
+
+振盪給 $\sqrt{\Delta m_{21}^2}\approx8.6$ meV 與
+$\sqrt{|\Delta m_{31}^2|}\approx50$ meV 兩個尺度。
+正常排序最低總質量約 $60$ meV，反轉排序約 $100$ meV。
+宇宙學上限 $120$ meV 因此已逼近反轉排序最低值；
+KATRIN 端點測量與 $0\nu\beta\beta$ 的 $m_{\beta\beta}$ 則測量不同加權組合，
+三者不可直接互換。
+
+## 附錄 B：常見誤解與修正 Common pitfalls
+
+- 誤解：中微子在途中「變成」另一粒子。修正：味態是質量態疊加，
+  相位差改變投影機率，傳播的是質量本徵態。
+- 誤解：振盪測量絕對質量。修正：振盪主要測量質量平方差，
+  絕對尺度需端點、宇宙學或 $0\nu\beta\beta$。
+- 誤解：太陽中微子虧缺表示太陽模型錯誤。修正：SNO 的 NC 通道證明
+  總通量符合模型，虧缺來自味轉換。
+- 誤解：未見 $0\nu\beta\beta$ 證明 Dirac 本質。修正：半衰期可能太長，
+  或 $m_{\beta\beta}$ 因相位相消而小。
+- 誤解：惰性中微子異常已被單一實驗定案。修正：出現與消失道、
+  宇宙學限制之間存在張力，需短基線組合裁決。
+- 誤解：CP 相位可由單一出現率讀出。修正：排序、$\theta_{23}$ 象限與
+  物質效應簡併，必須中微子與反中微子聯合擬合。
+
+## 附錄 C：自學檢查表 Study checklist
+
+1. 能否由 $L/E$ 判斷實驗對哪個 $\Delta m^2$ 敏感？
+2. 能否寫出 PMNS 參數並指出每個參數的主測實驗？
+3. 能否推導兩味振盪機率並推廣到三味 CP 奇項？
+4. 能否解釋 MSW 共振與絕熱轉換的條件？
+5. 能否以 SNO 三通道數字論證太陽味轉換？
+6. 能否比較反應爐、加速器、大氣與太陽實驗的系統誤差？
+7. 能否區分 $\sum m_\nu$、$m_\beta$ 與 $m_{\beta\beta}$？
+8. 能否說明惰性中微子證據與宇宙學限制的張力所在？
+
+完成以上八項後，再以全球擬合圖檢查參數相關性，
+便能把振盪公式轉化為實驗設計與新物理判別能力。
+
+## 附錄 D：原文重要內容恢復 — 參數、實驗與數字表 Restored reference tables
+
+以下各節把原文（736 行）中被壓縮刪去、但對自學不可或缺的參數表、實驗清單與推導細節恢復回來，並以中英對照重新組織。凡原文有誤之處（截面平方標度、大氣振盪波長），一律以修正版為準並註明。
+
+### D1 PMNS 參數化與全球擬合值 PMNS parametrisation
+
+PMNS 矩陣可寫成三個轉動與相位矩陣的乘積：$U_{\rm PMNS}=R_{23}(\theta_{23})\,U_{13}(\theta_{13},\delta)\,R_{12}(\theta_{12})$ 再乘 Majorana 相位對角矩陣 ${\rm diag}(1,e^{i\alpha_{21}/2},e^{i\alpha_{31}/2})$。九個矩陣元由三個混合角、一個 Dirac CP 相位 $\delta$、兩個 Majorana 相位決定，其餘相位可吸收進帶電輕子場的重新定義。振盪實驗只能測量三個角、兩個質量平方差與 $\delta$，Majorana 相位只出現在輕子數破壞過程中，這是參數可測性的基本分工。
+
+NuFIT 6.0 全球擬合（Esteban 2024）給出的代表值為：$\theta_{12}\approx33.4^\circ$、$\theta_{13}\approx8.6^\circ$、$\theta_{23}\approx42^\circ$–$49^\circ$（象限未定）、$\Delta m_{21}^2\approx7.5\times10^{-5}\ {\rm eV^2}$、$|\Delta m_{31}^2|\approx2.5\times10^{-3}\ {\rm eV^2}$。正常排序在全球擬合中以 $\Delta\chi^2\approx1.5$–$3$ 弱偏好領先反轉排序，遠未達發現標準；NOvA 與 T2K 對排序與 $\delta$ 的初步偏好方向並不一致，這正是長基線實驗必須聯合擬合的原因。引用任何最佳擬合點時都應標明擬合版本與年份，因為中心值會隨新數據移動，而物理結論的穩健性取決於似然曲面的形狀而非單一點。
+
+### D2 振盪波長的正確數字 Oscillation length
+
+振盪波長 $\lambda_{\rm osc}=4\pi E/\Delta m^2\approx2.48\ {\rm km}\times E[{\rm GeV}]/\Delta m^2[{\rm eV^2}]$。代入太陽尺度：$E=1$ MeV、$\Delta m_{21}^2=7.5\times10^{-5}\ {\rm eV^2}$，得 $\lambda_{\rm osc}\approx33$ km；代入大氣尺度：$E=1$ GeV、$\Delta m_{31}^2=2.5\times10^{-3}\ {\rm eV^2}$，得 $\lambda_{\rm osc}\approx990$ km，約一千公里（原文誤寫為約一公里，差三個數量級，特此修正）。第一振盪極大出現在 $L=\lambda_{\rm osc}/2$ 附近。由此讀實驗設計：KamLAND 以約 $180$ km 平均基線測太陽尺度，Super-Kamiokande 以地球直徑量級的路徑測大氣尺度，大亞灣以 $1$–$2$ km 測 $\theta_{13}$，JUNO 以 $53$ km 同時感受兩個尺度的干涉細紋。每個基線都不是任意選的，而是 $L/E$ 相位圖上的一個刻度。
+
+### D3 $0\nu\beta\beta$ 實驗現況表 Experimental status
+
+| 實驗 Experiment | 同位素 Isotope | $T_{1/2}^{0\nu}$ 下限 (yr) | $m_{\beta\beta}$ 上限 (meV) | 年份 Year |
+|---|---|---|---|---|
+| GERDA Final | $^{76}$Ge | $>1.8\times10^{26}$ | $<79$–$180$ | 2020 |
+| KamLAND-Zen 800 | $^{136}$Xe | $>2.3\times10^{26}$ | $<36$–$156$ | 2022 |
+| CUORE | $^{130}$Te | $>2.2\times10^{25}$ | $<75$–$220$ | 2022 |
+| EXO-200 | $^{136}$Xe | $>3.5\times10^{25}$ | $<93$–$286$ | 2019 |
+
+表中 $m_{\beta\beta}$ 區間的寬度主要來自核矩陣元的理論不確定度（約兩至三倍），不是實驗誤差。Schechter 與 Valle 1982 的黑箱定理指出：只要觀測到 $0\nu\beta\beta$，無論微觀機制是輕中微子交換還是其他輕子數破壞算符，中微子必然獲得 Majorana 質量項；但半衰期與 $m_{\beta\beta}$ 的換算依賴機制假設，所以多同位素一致性是把發現宣稱做實的必要條件。下一代 LEGEND-1000、nEXO、CUPID 目標靈敏度約 $10$–$20$ meV，覆蓋反轉排序的最低預期區間；若排序為正常且相位相消，則需要噸級以上、背景近乎為零的更雄心實驗。
+
+### D4 惰性中微子證據目錄 Sterile evidence catalogue
+
+短基線異常的完整目錄如下，逐項標明狀態，避免只挑支持自己立場的一項。LSND（Athanassopoulos 1995）以 $L\sim30$ m、$E\sim30$ MeV 觀測 $\bar\nu_\mu\to\bar\nu_e$ 出現過剩，原始顯著度約 $3.8\sigma$，指向 $\Delta m^2\sim0.2$–$10\ {\rm eV^2}$。MiniBooNE（Aguilar-Arevalo 2021）更新後過剩達 $14.6\sigma$，但低能過剩的能量形狀與簡單兩味振盪並不完全吻合。鎵異常源自 GALLEX 與 SAGE 以 $^{51}$Cr、$^{37}$Ar 放射源校準時約百分之六至十的虧缺，BEST 2022 以 $^{51}$Cr 源確認虧缺約 $5\sigma$。反應爐反中微子異常（Mention 2011）原為約百分之六虧缺，經通量模型重算（Huber 2011、Hayes 2014）後減弱至百分之三至四，且能譜形狀另有約 $5$ MeV 的凸起未解。反證方面，MicroBooNE 2022 未見相應 $\nu_e$ 過剩，PROSPECT、STEREO、SoLid 等反應爐短基線實驗結果互不一致，宇宙學 $N_{\rm eff}=2.99\pm0.17$ 排除完全熱化的第四種中微子。結論是異常之間彼此張力，而非單一異常對標準圖像；SBN 計劃（SBND、MicroBooNE、ICARUS）與 JSNS² 的價值正在於以同一束流、多個基線同時檢驗出現與消失道。
+
+### D5 發現時間線 Discovery timeline
+
+| 年份 Year | 事件 Event | 人物或實驗 Who |
+|---|---|---|
+| 1930 | 提出中性弱作用粒子假說 | Pauli 1930 |
+| 1934 | 四費米子 $\beta$ 衰變理論 | Fermi 1934 |
+| 1956 | 首次探測反電子中微子 | Reines 1956、Cowan 1956 |
+| 1962 | 發現緲中微子 $\nu_\mu$ | Lederman 1962 |
+| 1968 | 太陽中微子虧缺 | Davis 1968 |
+| 1987 | SN1987A 中微子爆發 | Kamiokande、IMB |
+| 1998 | 大氣中微子振盪 | Fukuda 1998 |
+| 2000 | 直接探測 $\nu_\tau$ | DONUT |
+| 2002 | SNO 證明太陽味轉換 | Ahmad 2002 |
+| 2010 | $\nu_\tau$ 出現 | OPERA |
+| 2012 | $\theta_{13}\ne0$ | An 2012（大亞灣） |
+| 2017 | 相干彈性散射 CEvNS | Akimov 2017（COHERENT） |
+
+這條時間線的教學意義在於節奏：假說到首次探測用了二十六年，太陽問題從提出到解決用了三十多年，每一步都等探測技術（大質量靶、低背景、延遲符合、重水）成熟。中微子物理的進展速度由儀器決定，這與對撞機物理由能量決定形成對照。
+
+## 附錄 E：理論細節補遺 Theoretical supplements
+
+### E1 Weinberg 算符與維度五物理 The Weinberg operator
+
+在不引入新場的情況下，標準模型有效場論中最低維度的新算符是 Weinberg 1979 提出的維度五算符 $\mathcal L_5=(c_{ij}/\Lambda)(\bar L_i\tilde H)(\tilde H^T L_j^c)+{\rm h.c.}$。電弱對稱破缺後它給出 Majorana 質量 $m_\nu\sim c v^2/(2\Lambda)$；取 $m_\nu\sim0.05$ eV、$c\sim1$，得 $\Lambda\sim10^{15}$ GeV，與大統一尺度巧合。所有 see-saw 變體本質上都是這個算符的不同紫外完成：Type-I 以重費米子單態交換、Type-II 以標量三重態、Type-III 以費米子三重態實現同一低能結構。把問題表述為「哪種紫外完成」而非「質量從何而來」，是現象學討論保持可證偽性的關鍵，因為三種完成預言不同的對撞機信號與味破壞圖案。
+
+### E2 See-saw 變體對照 Variants compared
+
+Type-II（Magg 1980、Lazarides 1981）加入 $SU(2)_L$ 標量三重態 $\Delta_L$，其雙荷電分量 $\Delta^{++}$ 可在對撞機產生並衰變為同號雙輕子，分支比直接映射中微子質量矩陣元，是少數能把質量矩陣逐元讀出的模型。Type-III（Foot 1989）加入費米子三重態 $\Sigma_R$，可在 LHC 以電弱產生。逆 see-saw（Mohapatra 1986）引入近似守恆的輕子數，輕質量正比於小的輕子數破壞參數 $\mu$，重態可在 TeV 尺度且混合較大，利於對撞機與帶電輕子味破壞搜尋。線性 see-saw 則以小的 Dirac 型破壞項達成同樣效果。共同教訓是：重尺度不必是 $10^{15}$ GeV，只要壓制機制中另有小參數，TeV 尺度的 see-saw 完全可行，這也是 LHC 與未來對撞機持續搜尋重中微子的動機。
+
+### E3 絕熱性與 Parke 公式 Adiabaticity
+
+MSW 轉換是否完全，取決於密度變化與振盪長度的比值。絕熱參數 $\gamma=\Delta m^2\sin^22\theta/(2E\cos2\theta\,|d\ln n_e/dr|_R)$ 在共振點取值；$\gamma\gg1$ 時中微子沿瞬時質量本徵態絕熱演化，高能太陽 $^8$B 中微子存活率約 $\sin^2\theta_{12}\approx0.3$。Parke 1986 的跳躍機率公式把非絕熱修正量化，使太陽數據能同時約束 $\Delta m_{21}^2$ 與 $\theta_{12}$。地球物質效應同理：夜間太陽中微子穿越地球再生 $\nu_e$ 的晝夜不對稱，是 MSW 物理在另一個密度剖面上的重演，Super-Kamiokande 與 Borexino 都對此設限。
+
+### E4 遺跡中微子與宇宙學數字 Relic neutrinos
+
+宇宙中微子背景溫度約 $1.95$ K，每種味加反中微子的數密度約 $112\ {\rm cm^{-3}}$，在 $T\sim2$ MeV 退耦。質量約 $0.1$ eV 的中微子在紅移 $z\sim100$ 轉為非相對論，其自由流長度約百 Mpc 量級，抑制小尺度結構增長。$\Omega_\nu h^2=\sum m_\nu/(93.14\ {\rm eV})$ 把總質量與宇宙能量密度直接相連，Planck 加重子聲學振盪給 $\sum m_\nu<0.12$ eV。未來 DESI、Euclid、CMB-S4 目標 $\sigma(\sum m_\nu)\sim0.02$ eV，有望首次以宇宙學方法「測量」而非僅限制總質量；但此推斷依賴 $\Lambda$CDM 框架，暗能量模型改變時上限會移動，引用時必須連同模型假設一併交代。KATRIN 的端點測量 $m_\beta^2=\sum_j|U_{ej}|^2m_j^2$ 與宇宙學的 $\sum m_\nu$、$0\nu\beta\beta$ 的 $m_{\beta\beta}$ 是三個不同加權組合，三者合併才能同時定出最輕質量與相位資訊。
+
+### E5 輕子生成與重子不對稱 Leptogenesis
+
+Fukugita 1986 與 Yanagida 1986 提出：重 Majorana 中微子的 CP 破壞衰變在早期宇宙產生輕子不對稱，電弱 sphaleron 過程再把一部分轉為重子不對稱，解釋觀測到的物質—反物質不對稱。此圖像把中微子質量、CP 相位與宇宙學起源連成一條鏈，優美但難以直接驗證，因為相關 CP 相位屬於重部門而非低能 $\delta$ 本身。教學上應區分三層次：已證事實（振盪、質量非零）、強動機猜想（Majorana 性質、see-saw）、宇宙學外推（輕子生成）。把三層混為一談，是中微子科普最常見的過度宣稱。
+
+## 附錄 F：實驗設計對照表 Experiment design matrix
+
+| 實驗 Experiment | 基線 Baseline | 能量 Energy | 靶材 Target | 主測量 Main observable |
+|---|---|---|---|---|
+| 大亞灣 Daya Bay | $1.6$ km | $4$ MeV | Gd 閃爍體 | $\theta_{13}$ |
+| JUNO | $53$ km | $4$ MeV | $20$ kt 閃爍體 | 排序、$\Delta m^2$ 精度 |
+| KamLAND | $180$ km | $4$ MeV | $1$ kt 閃爍體 | $\Delta m_{21}^2$ |
+| T2K | $295$ km | $0.6$ GeV | 水切倫科夫 | $\delta$、出現道 |
+| NOvA | $810$ km | $2$ GeV | 閃爍體 | 排序、$\theta_{23}$ |
+| DUNE | $1300$ km | $2.5$ GeV | 液氬 TPC | 排序、$\delta$、物質效應 |
+| Hyper-K | $295$ km | $0.6$ GeV | $260$ kt 水 | $\delta$、大氣、質子衰變 |
+| IceCube | 地球直徑 | TeV–PeV | 立方公里冰 | 高能天文、截面 |
+
+讀表的方法是先看 $L/E$ 再看靶材：同一 $L/E$ 可由低能短基線或高能長基線達成，但截面、本底與物質效應完全不同。反應爐實驗截面小但通量可控、近遠抵消系統誤差；加速器實驗能量高、截面大，但通量與核效應不確定度主導；大氣實驗免費獲得全 $L/E$ 範圍，卻受大氣通量模型限制。實驗組合的互補性，正是全球擬合能同時定出六個參數的原因。把本表與附錄 A 的量級推算對照練習：任選一行，估算相位、事例率與主導系統誤差，便是把本課知識轉化為研究能力的完整演練。
+
+## 附錄 G：術語中英對照 Glossary
+
+- 味本徵態 flavour eigenstate；質量本徵態 mass eigenstate；混合角 mixing angle
+- 帶電流 charged current (CC)；中性流 neutral current (NC)；逆 $\beta$ 衰變 inverse beta decay (IBD)
+- 深非彈性散射 deep inelastic scattering (DIS)；準彈性散射 quasi-elastic scattering (QE)
+- 物質效應 matter effect；共振 resonance；絕熱轉換 adiabatic conversion
+- 蹺蹺板機制 see-saw mechanism；輕子數破壞 lepton number violation (LNV)
+- 無中微子雙 $\beta$ 衰變 neutrinoless double beta decay ($0\nu\beta\beta$)
+- 惰性中微子 sterile neutrino；有效中微子數 effective number of species ($N_{\rm eff}$)
+- 平均自由程 mean free path；光學深度 optical depth；基線 baseline
+- 全球擬合 global fit；質量排序 mass ordering；象限 octant
+
+掌握術語對照的目的是閱讀英文文獻時不被名詞卡住：中微子領域的原始論文、NuFIT 擬合與 PDG 評論均以英文發表，本檔案的中英並置正是為銜接原文閱讀而設。建議自學順序為先以中文建立圖像，再以英文術語重讀同一節，最後用附錄 C 檢查表自測，確認每個概念都能在兩種語言中準確表述。

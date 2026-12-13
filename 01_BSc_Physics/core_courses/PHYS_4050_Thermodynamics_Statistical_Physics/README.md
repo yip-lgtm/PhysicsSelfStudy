@@ -1,552 +1,605 @@
-# PHYS 4050 — Thermodynamics & Statistical Physics
-> **Phase 1 BSc Core | HKUST PHYS 4050 | Classical Thermodynamics, Statistical Mechanics**  
-> **Bilingual 深度自學檔案 · 中英對照**
+# PHYS 4050 — Thermodynamics & Statistical Physics 熱力學與統計物理
+
+> Phase 1 BSc Core | HKUST PHYS 4050 | 3 credits | Classical Thermodynamics, Statistical Mechanics
+> 古典熱力學與統計力學 · Bilingual deep-study notes 中英對照深度自學筆記
+
+Thermodynamics tells you what cannot happen and what must balance;
+statistical mechanics tells you why, by counting microscopic arrangements.
+熱力學話你知乜嘢唔可以發生、乜嘢必須平衡；統計力學數微觀排列，話你知點解。
+
+The subject is the bridge between the atomic world and every engine,
+refrigerator, star, and chemical reaction you will ever meet.
+呢門學科係原子世界同你會遇到嘅每部引擎、雪櫃、恆星、化學反應之間嘅橋。
+
+Historical anchors include Carnot 1824 on heat engines, Clausius 1865
+naming entropy, Boltzmann 1877 linking entropy to probability,
+Gibbs 1876 on ensembles and potentials, Planck 1900 on black-body
+radiation, Einstein 1907 on solid specific heat, Debye 1912 refining it,
+Onsager 1944 solving the 2D Ising model, and Wilson 1971 on the
+renormalisation group.
+歷史錨點包括 Carnot 1824 熱機、Clausius 1865 命名熵、
+Boltzmann 1877 連結熵與概率、Gibbs 1876 系綜與勢、
+Planck 1900 黑體輻射、Einstein 1907 固體比熱、Debye 1912 改進之、
+Onsager 1944 解二維 Ising 模型，以及 Wilson 1971 重整化群。
 
 ---
 
-## 📚 Course Information
+## 核心心智模型 Core Mental Models
 
-- **Code:** PHYS 4050
-- **Name:** Thermodynamics and Statistical Physics
-- **University:** HKUST
-- **Department:** Physics
-- **Term:** Spring 2025-2026
-- **Phase:** 1 (BSc Foundation)
-- **Credits:** 3
-- **Difficulty:** ⭐⭐⭐⭐
-- **Format version:** v2.0 (full deep-dive)
+### 核心心智模型 1：能量守恆 Energy Is Conserved
 
----
+The first law is bookkeeping with no exceptions: internal energy changes
+only by heat in and work out (physics sign convention used here).
+第一定律係冇例外嘅記賬：內能只因吸熱同對外做功而改變（此處用物理符號約定）。
 
-## 問題 1：這個領域所有專家共享的 5 個核心心智模型是什麼？
-**What are the 5 core mental models every expert shares?**
+$$dU = \delta Q - \delta W, \qquad \delta W = P\,dV\ \text{(reversible 可逆)}$$
 
-| # | Mental Model | 心智模型 | Engineering Analogy | 工程類比 |
-|---|---|---|---|---|
-| 1 | **Energy is conserved (1st law)** | 能量守恆 (第一定律) | $dU = \delta Q - \delta W$ | $dU = \delta Q - \delta W$ |
-| 2 | **Entropy always increases (2nd law)** | 熵總係增加 (第二定律) | $dS \geq \delta Q/T$ | $dS \geq \delta Q/T$ |
-| 3 | **Temperature = $\partial U/\partial S$** | 溫度 = 能量對熵嘅偏導 | $1/T = \partial S/\partial U$ | 熱力學共軛 |
-| 4 | **Boltzmann: $S = k_B \ln \Omega$** | Boltzmann 熵公式 | Microstate counting | 微觀態計數 |
-| 5 | **Partition function = everything** | 配分函數 = 一切 | $Z = \sum e^{-\beta E_i}$ | 所有熱力學量 |
+Heat and work are path-dependent transfers, not contents; only $U$ is a
+state function, which is why $\delta$ replaces $d$ for them.
+熱同功係路徑依賴嘅傳遞，唔係內容物；只有 $U$ 係態函數，所以佢哋用 $\delta$ 而唔係 $d$。
 
----
+### 核心心智模型 2：熵不減 Entropy Does Not Decrease
 
-## 問題 2：這個領域的專家在哪 3 個地方存在根本分歧？各方最強的論點是什麼？
-**What are the 3 fundamental disagreements + strongest arguments?**
+The second law gives time a direction: total entropy of an isolated
+system never decreases, and equality holds only reversibly.
+第二定律俾時間方向：孤立系統總熵永不減少，等號只喺可逆時成立。
 
-1. **Phenomenological vs statistical**  
-   - Phenomenological (Clausius, Kelvin): $dS \geq \delta Q/T$ as a law.  
-   - Statistical (Boltzmann, Gibbs): $S = k_B \ln \Omega$, derived from microstates.  
-   - 唯象派: $dS \geq \delta Q/T$ 係定律。  
-   - 統計派: $S = k_B \ln \Omega$, 由微觀態推導。
+$$dS \geq \frac{\delta Q}{T}$$
 
-2. **Equilibrium only vs non-equilibrium**  
-   - Equilibrium thermodynamics: Time-independent, well-defined $T, P, V$.  
-   - Non-equilibrium: Time-dependent, fluxes, Onsager relations.  
-   - 平衡熱力: 時間無關, 有明確 $T, P, V$。  
-   - 非平衡: 時間有關, 通量, Onsager 關係。
+Every real process generates entropy; engineering is largely the art of
+generating as little as the task allows.
+每個真實過程都產生熵；工程好大程度上係喺任務容許下盡量少產生熵嘅藝術。
 
-3. **Maxwell-Boltzmann vs Bose-Einstein vs Fermi-Dirac**  
-   - MB: Distinguishable particles, classical limit.  
-   - BE: Indistinguishable bosons, photon, He-4.  
-   - FD: Indistinguishable fermions, electrons, Pauli exclusion.  
-   - MB: 可分辨粒子, 古典極限。  
-   - BE: 不可分辨玻色子, 光子, He-4。  
-   - FD: 不可分辨費米子, 電子, 包利不相容。
+### 核心心智模型 3：溫度係導數 Temperature Is a Derivative
 
----
+Temperature is not average kinetic energy in general; it is defined by
+how entropy responds to energy at fixed volume and particle number.
+溫度一般唔係平均動能；佢由固定體積同粒子數下熵對能量嘅響應定義。
 
-## 問題 3：生成 10 個能區分深度理解與死背知識的問題
-**Generate 10 questions that distinguish deep understanding from memorization**
+$$\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V,N}$$
 
-1. 為什麼 $dS \geq \delta Q/T$ 係 inequality 而 equality? 什麼條件下取 equality?  
-   **Why inequality and when equality?**
-2. 給定 Carnot engine, 為什麼 $\eta_{Carnot} = 1 - T_c/T_h$ 係 upper bound on any heat engine?  
-   **Why is Carnot the upper bound?**
-3. 解釋為什麼 $S = k_B \ln \Omega$ 喺 mixing two gases 嘅 Gibbs paradox 解決中至關重要?  
-   **Why solves Gibbs paradox?**
-4. 給定 partition function $Z$, 解釋為什麼 $\ln Z$ 嘅 Legendre transform 給 thermodynamic potentials。  
-   **Why $\ln Z$ gives everything?**
-5. 為什麼 Maxwell-Boltzmann distribution $f(v) \propto e^{-mv^2/(2k_BT)}$ 係 universal across classical systems?  
-   **Why MB is universal?**
-6. 解釋為什麼 2nd law 唔 conflict with time-reversal invariance of microscopic laws? (Loschmidt paradox)  
-   **How does 2nd law avoid Loschmidt paradox?**
-7. 給定 quantum harmonic oscillator, derive $\langle E \rangle = \frac{\hbar\omega}{2} + \frac{\hbar\omega}{e^{\beta\hbar\omega}-1}$. 點解 zero-point energy contribute?  
-   **Derive quantum oscillator energy.**
-8. 為什麼 Fermi gas 喺 low $T$ 嘅 $C_V \propto T$ 而 classical ideal gas 係 $C_V = $ const?  
-   **Why Fermi gas $C_V \propto T$?**
-9. 解釋為什麼 phase transition 喺 Ehrenfest classification 用連續性 of derivatives of free energy.  
-   **Why Ehrenfest classification?**
-10. 給定 Ising model, 為什麼 1D has no phase transition but 2D does? (Peierls argument)  
-    **Why 1D no PT, 2D yes?**
+Two systems in thermal contact equilibrate when this derivative matches,
+because total entropy is then maximal.
+兩個熱接觸系統喺呢個導數相等時平衡，因為嗰時總熵最大。
+
+Negative absolute temperatures exist for bounded-energy systems such as
+inverted spins, and they are hotter than any positive temperature.
+有界能量系統如反轉自旋可以有負絕對溫度，而且比任何正溫度更熱。
+
+### 核心心智模型 4：熵即計數 Entropy Is Counting
+
+Boltzmann 1877: entropy is the logarithm of the number of microstates
+realising the macrostate.
+Boltzmann 1877：熵係實現該宏觀態嘅微觀態數目嘅對數。
+
+$$S = k_B \ln \Omega$$
+
+The logarithm makes entropy additive while microstate counts multiply,
+and explains why equilibrium dominates: it owns almost all the microstates.
+對數令熵可加而微觀態數相乘，亦解釋平衡點解主導：佢擁有幾乎全部微觀態。
+
+### 核心心智模型 5：配分函數即一切 The Partition Function Is Everything
+
+Gibbs 1876: once the canonical partition function is known, every
+thermodynamic quantity follows by differentiation.
+Gibbs 1876：一旦知正則配分函數，所有熱力學量都可由微分得到。
+
+$$Z = \sum_i e^{-\beta E_i}, \qquad \beta = \frac{1}{k_B T},
+\qquad F = -k_B T \ln Z$$
+
+Computing $Z$ is therefore the whole game; approximations to it are the
+history of the subject.
+所以計算 $Z$ 就係成場遊戲；對佢嘅近似就係呢門學科嘅歷史。
 
 ---
 
-## 深入 1：First & Second Laws
-**Deep Dive I: First & Second Laws of Thermodynamics**
+## 根本分歧 Fundamental Disagreements
 
-### 1.1 Bilingual laws table
+### 根本分歧 1：唯象對統計 Phenomenological versus Statistical
 
-| Law | Form (EN) | 形式 (中) | Mathematical | 工程應用 |
-|---|---|---|---|---|
-| 0th | Thermal equilibrium | 熱平衡 | $T_A = T_B = T_C$ transitive | 溫度計校準 |
-| 1st | Energy conservation | 能量守恆 | $dU = \delta Q - \delta W$ | Engine analysis |
-| 2nd | Entropy non-decrease | 熵非減 | $dS \geq \delta Q/T$ | Refrigerator COP |
-| 3rd | Absolute zero unattainable | 絕對零度不可達 | $S \to k_B \ln g$ as $T \to 0$ | Quantum limits |
+Clausius 1865 and Kelvin built thermodynamics as laws about macroscopic
+quantities, true regardless of atomic hypotheses.
+Clausius 1865 同 Kelvin 將熱力學建成關於宏觀量嘅定律，唔依賴原子假設都成立。
 
-### 1.2 Why $dS \geq \delta Q/T$?
-- $dS_{total} = dS_{system} + dS_{surroundings} \geq 0$ for isolated system
-- For reversible: $dS = \delta Q/T$; for irreversible: $dS > \delta Q/T$
-- Carathéodory: $dS$ is an integrating factor for $\delta Q$ → exact differential
+Boltzmann 1877 and Gibbs 1876 derived the same laws from microstate
+counting, at the price of probabilistic assumptions.
+Boltzmann 1877 同 Gibbs 1876 由微觀態計數推導同一啲定律，代價係概率假設。
 
-### 1.3 Carnot cycle
-4 reversible steps: isothermal expansion (Q_h from hot), adiabatic expansion, isothermal compression (Q_c to cold), adiabatic compression.
-$\eta = W/Q_h = 1 - T_c/T_h$.
-Any other engine: $\eta \leq \eta_{Carnot}$ (Kelvin-Planck statement).
+Strongest phenomenological argument: the laws survived every revolution
+in microscopic physics, from atoms to quantum fields.
+唯象派最強論點：呢啲定律捱過微觀物理每一次革命，由原子到量子場。
 
-### 1.4 Decision flow
+Strongest statistical argument: only counting explains fluctuations,
+specific heats, and why the second law is statistical rather than absolute.
+統計派最強論點：只有計數解釋到漲落、比熱，同第二定律點解係統計性而非絕對。
 
-```mermaid
-graph TD
-    A[Thermo problem] --> B{Equilibrium?}
-    B -->|Yes, single T, P| C[Use equations of state]
-    B -->|Cyclic| D[Apply 2nd law: integral = 0 reversible]
-    B -->|Non-equilibrium| E[Entropy generation: S_gen = S_total]
-    C --> F[Process?}
-    F -->|Isothermal| G[ΔU = 0, Q = W]
-    F -->|Adiabatic| H[Q = 0, ΔU = -W]
-    F -->|Isobaric| I[Q = ΔH, W = P ΔV]
-    F -->|Isochoric| J[Q = ΔU, W = 0]
-    D --> K[Identify reservoirs + work]
-    E --> L[Use flux equations, Onsager]
-```
+### 根本分歧 2：平衡對非平衡 Equilibrium versus Non-Equilibrium
 
-### 1.5 Engineering applications
-- Steam turbine: Rankine cycle (modified Carnot with phase change)
-- Refrigerator: COP = Q_c/W = T_c/(T_h - T_c)
-- Heat pump: COP = Q_h/W
+Equilibrium thermodynamics assumes well-defined $T$, $P$, $\mu$ and
+time-independent states; most of the living world violates all three.
+平衡熱力學假設 $T$、$P$、$\mu$ 有定義且狀態不隨時間變；生命世界大部分三樣都違反。
+
+Non-equilibrium theory studies fluxes driven by gradients, with Onsager
+reciprocity near equilibrium and no general entropy-maximum principle far from it.
+非平衡理論研究梯度驅動嘅通量：近平衡有 Onsager 互易，遠離平衡冇普遍熵最大原理。
+
+The disagreement is about scope: is thermodynamics a theory of endpoints,
+or also of the journey?
+分歧在於範圍：熱力學係終點嘅理論，定係同時係旅程嘅理論？
+
+### 根本分歧 3：三種統計 Three Statistics
+
+Maxwell–Boltzmann statistics treats particles as distinguishable and
+holds in the dilute classical limit $n\lambda^3 \ll 1$.
+Maxwell–Boltzmann 統計視粒子可分辨，喺稀薄古典極限 $n\lambda^3\ll1$ 成立。
+
+Bose–Einstein statistics governs integer-spin bosons, which bunch into
+shared states; Fermi–Dirac governs half-integer fermions, which exclude.
+Bose–Einstein 統計管整數自旋玻色子，佢哋擠入共享態；
+Fermi–Dirac 管半整數費米子，佢哋互相排斥。
+
+The divide is wavefunction symmetry, the deepest classification in the
+subject: lasers and condensates on one side, metals and white dwarfs on the other.
+分野係波函數對稱性，係本學科最深嘅分類：一邊激光同凝聚體，另一邊金屬同白矮星。
 
 ---
 
-## 深入 2：Thermodynamic Potentials
-**Deep Dive II: Thermodynamic Potentials**
+## 深度理解 Deep Understanding: Ten Questions
 
-### 2.1 Bilingual potentials table
+1. Why is $dS \geq \delta Q/T$ an inequality, and when does equality hold?
+   點解 $dS\geq\delta Q/T$ 係不等式，幾時取等號？
+2. Why is Carnot efficiency $1-T_c/T_h$ an upper bound on every heat engine?
+   點解 Carnot 效率 $1-T_c/T_h$ 係所有熱機嘅上界？
+3. How does $S=k_B\ln\Omega$ resolve the Gibbs mixing paradox?
+   $S=k_B\ln\Omega$ 點樣解決 Gibbs 混合悖論？
+4. Why does $\ln Z$ generate all thermodynamic potentials?
+   點解 $\ln Z$ 生成所有熱力學勢？
+5. Why is the Maxwell–Boltzmann velocity distribution universal classically?
+   點解 Maxwell–Boltzmann 速度分佈喺古典世界普適？
+6. How does the second law coexist with time-reversal-invariant microscopic laws?
+   第二定律點樣同時間反演不變嘅微觀定律共存？
+7. Derive the quantum harmonic oscillator mean energy and explain zero-point energy.
+   推導量子諧振子平均能量並解釋零點能。
+8. Why is Fermi-gas $C_V\propto T$ at low temperature, not constant?
+   點解費米氣體低溫 $C_V\propto T$ 而唔係常數？
+9. How are phase transitions classified, and why is the Ehrenfest scheme incomplete?
+   相變點分類，點解 Ehrenfest 方案唔完整？
+10. Why does the 1D Ising model lack a finite-temperature transition while 2D has one?
+    點解一維 Ising 模型冇有限溫相變而二維有？
 
-| Potential | 勢 | Natural variables | Legendre transform of $U$ |
+---
+
+## Deep Dive 1: First and Second Laws 第一定律與第二定律
+
+| Law 定律 | Statement 陳述 | Mathematics 數學 | Use 用途 |
 |---|---|---|---|
-| Internal energy $U$ | 內能 | $S, V, N$ | Base |
-| Enthalpy $H$ | 焓 | $S, P, N$ | $H = U + PV$ |
-| Helmholtz $F$ | Helmholtz 自由能 | $T, V, N$ | $F = U - TS$ |
-| Gibbs $G$ | Gibbs 自由能 | $T, P, N$ | $G = U - TS + PV$ |
-| Grand potential $\Omega$ | 巨勢 | $T, V, \mu$ | $\Omega = U - TS - \mu N$ |
+| Zeroth 第零 | Thermal equilibrium is transitive 熱平衡可傳遞 | $T_A=T_B=T_C$ | Thermometry 測溫 |
+| First 第一 | Energy conserved 能量守恆 | $dU=\delta Q-\delta W$ | Engine analysis 引擎分析 |
+| Second 第二 | Entropy non-decrease 熵不減 | $dS\geq\delta Q/T$ | Efficiency limits 效率極限 |
+| Third 第三 | Absolute zero unattainable 絕對零度不可達 | $S\to k_B\ln g_0$ as $T\to0$ | Low-temperature limits 低溫極限 |
 
-### 2.2 Maxwell relations from Gibbs
-$dG = -S dT + V dP + \mu dN$.
-Mixed partials equal: $\partial^2 G/\partial T \partial P = \partial^2 G/\partial P \partial T$.
-$\implies -(\partial S/\partial P)_T = (\partial V/\partial T)_P$. (Maxwell relation)
+The Carnot cycle — isothermal expansion, adiabatic expansion, isothermal
+compression, adiabatic compression, all reversible — sets the efficiency ceiling.
+Carnot 循環——等溫膨脹、絕熱膨脹、等溫壓縮、絕熱壓縮，全部可逆——定效率天花板。
 
-### 2.3 Why these potentials?
-- $U$ used for isolated system ($\delta S \geq 0$).
-- $F$ used for $T, V$ fixed (e.g., chemistry at constant T).
-- $G$ used for $T, P$ fixed (most chemistry, phase equilibrium).
-- $H$ used for $P$ fixed flow processes.
+$$\eta_{\text{Carnot}} = 1 - \frac{T_c}{T_h}, \qquad
+\mathrm{COP}_{\text{fridge}} = \frac{T_c}{T_h-T_c}$$
 
-### 2.4 Method flow
+Carnot 1824 found the bound before energy conservation was even formulated,
+reasoning only about heat falling through a temperature difference.
+Carnot 1824 喺能量守恆都未成形之前已經搵到呢個界，只靠熱跌過溫差嘅推理。
 
 ```mermaid
 graph TD
-    A[Pick right potential] --> B{BC type?}
-    B -->|Constant T, V| C[Use F = U - TS]
-    B -->|Constant T, P| D[Use G = U - TS + PV]
-    B -->|Constant S, V| E[Use U]
-    B -->|Constant S, P| F[Use H]
-    C --> G[Minimize F: equilibrium at fixed T, V]
-    D --> H[Minimize G: equilibrium at fixed T, P]
-    G --> I[Phase coexistence: F1 = F2]
-    H --> J[Chemical equilibrium: mu_1 = mu_2]
-    I --> K[Clausius-Clapeyron: dP/dT = L/TΔV]
-    J --> L[Law of mass action]
+    A["Thermo problem 熱力學問題"] --> B{"Equilibrium states? 平衡態?"}
+    B -->|Yes 是| C["Use equations of state 用狀態方程"]
+    B -->|Cycle 循環| D["Apply first and second laws 用第一、第二定律"]
+    B -->|Non-equilibrium 非平衡| E["Entropy generation and fluxes 熵產生與通量"]
+    C --> F{"Process type 過程類型"}
+    F -->|Isothermal 等溫| G["dU zero, Q equals W"]
+    F -->|Adiabatic 絕熱| H["Q zero, dU equals minus W"]
+    F -->|Isobaric 等壓| I["Q equals dH"]
+    F -->|Isochoric 等容| J["Q equals dU"]
+    D --> K["Identify reservoirs 識別熱源"]
+    K --> L["Compare with Carnot bound 同 Carnot 界比較"]
 ```
 
-### 2.5 Engineering applications
-- Chemical equilibrium: $\Delta G = -RT \ln K_{eq}$
-- Phase diagrams: Clausius-Clapeyron for vapor pressure
-- Battery voltage: $\Delta G = -nFE$
+Real cycles — Otto, Diesel, Rankine — approach the bound by reducing
+irreversibility: friction, unrestrained expansion, heat transfer across
+finite temperature gaps.
+真實循環——Otto、Diesel、Rankine——靠減少不可逆性接近個界：
+摩擦、自由膨脹、有限溫差傳熱。
 
----
+## Deep Dive 2: Thermodynamic Potentials 熱力學勢
 
-## 深入 3：Statistical Mechanics Foundations
-**Deep Dive III: Statistical Mechanics Foundations**
-
-### 3.1 Bilingual concepts
-
-| Concept | 中英對照 | Math | 物理意義 |
+| Potential 勢 | Definition 定義 | Natural variables 自然變量 | Minimised at fixed 固定時最小化 |
 |---|---|---|---|
-| Microstate | 微觀態 | Specific $(q_i, p_i)$ for all particles | Full phase-space point |
-| Macrostate | 宏觀態 | Specified by $(T, P, V, N)$ | Bulk properties |
-| Ensemble | 系綜 | Distribution over microstates | Statistical ensemble |
-| Microcanonical | 微正則 | Fixed $E, V, N$ | Isolated |
-| Canonical | 正則 | Fixed $T, V, N$ (heat bath) | Heat reservoir |
-| Grand canonical | 巨正則 | Fixed $T, V, \mu$ | Particle reservoir |
+| Internal energy 內能 $U$ | — | $S,V,N$ | $S,V$ |
+| Enthalpy 焓 $H$ | $U+PV$ | $S,P,N$ | $S,P$ |
+| Helmholtz free energy $F$ | $U-TS$ | $T,V,N$ | $T,V$ |
+| Gibbs free energy $G$ | $U-TS+PV$ | $T,P,N$ | $T,P$ |
+| Grand potential 巨勢 $\Omega_G$ | $U-TS-\mu N$ | $T,V,\mu$ | $T,V,\mu$ |
 
-### 3.2 Boltzmann entropy derivation
-For isolated system, all microstates with same $(E, V, N)$ equally likely.  
-Number of microstates $\Omega(E, V, N)$: $S = k_B \ln \Omega$ (fundamental postulate).  
-For two independent systems: $S_{12} = S_1 + S_2 \implies \Omega_{12} = \Omega_1 \Omega_2$ (multiplicative).
+Each potential is a Legendre transform trading a variable for its
+conjugate, so the equilibrium principle matches the laboratory constraint.
+每個勢都係 Legendre 變換，將變量換成其共軛量，令平衡原理配合實驗室約束。
 
-### 3.3 Partition function: $Z = \sum_i e^{-\beta E_i}$
-$\beta = 1/(k_B T)$. From $Z$:  
-$\langle E \rangle = -\partial \ln Z/\partial \beta$  
-$F = -k_B T \ln Z$  
-$S = k_B(\ln Z + \beta \langle E \rangle)$  
-$C_V = k_B \beta^2 \partial^2 \ln Z/\partial \beta^2$
+$$dG = -S\,dT + V\,dP + \mu\,dN
+\;\Rightarrow\;
+-\left(\frac{\partial S}{\partial P}\right)_T
+= \left(\frac{\partial V}{\partial T}\right)_P$$
 
-### 3.4 Ensemble choice flow
+Maxwell relations like this convert unmeasurable entropy derivatives into
+measurable expansion coefficients.
+呢類 Maxwell 關係將不可量嘅熵導數轉成可量嘅膨脹係數。
 
 ```mermaid
 graph TD
-    A[Choose ensemble] --> B{What is fixed?}
-    B -->|E, V, N| C[Microcanonical: S = k ln Omega]
-    B -->|T, V, N| D[Canonical: Z = sum e^-bE]
-    B -->|T, V, mu| E[Grand canonical: Z_g = sum z^N Z_N]
-    B -->|T, P, N| F[Isothermal-isobaric: Z_p = sum e^-bE e^-bPV]
-    C --> G[For isolated, S maximized]
-    D --> H[For bath contact, F minimized]
-    E --> I[For particle bath, Omega minimized]
-    F --> J[For atm pressure, G minimized]
+    A["Laboratory constraint 實驗約束"] --> B{"What is held fixed? 固定乜?"}
+    B -->|T and V| C["Minimise F 最小化 F"]
+    B -->|T and P| D["Minimise G 最小化 G"]
+    B -->|S and V| E["Minimise U 最小化 U"]
+    B -->|S and P| F["Minimise H 最小化 H"]
+    B -->|T, V, mu| G["Minimise grand potential 最小化巨勢"]
+    C --> H["Phase coexistence: equal F 相共存 F 相等"]
+    D --> I["Chemical equilibrium: equal mu 化學平衡 mu 相等"]
+    I --> J["Clausius-Clapeyron slope 克拉珀龍斜率"]
+    I --> K["Mass action law 質量作用定律"]
 ```
 
-### 3.5 Engineering applications
-- Ideal gas: $Z = (V/\lambda^3)^N/N!$, recovers $PV = Nk_BT$
-- Solid: Einstein model → $C_V = 3Nk_B (\theta_E/T)^2 e^{\theta_E/T}/(e^{\theta_E/T}-1)^2$
-- Black body: photon gas, $u \propto T^4$ (Stefan-Boltzmann)
+Applications: $\Delta G=-RT\ln K_{\text{eq}}$ for chemical equilibrium and
+$\Delta G=-nFE$ for battery voltage are the same $G$ at work.
+應用：化學平衡 $\Delta G=-RT\ln K_{\text{eq}}$ 同電池電壓 $\Delta G=-nFE$，
+係同一個 $G$ 喺做嘢。
 
----
+## Deep Dive 3: Statistical Foundations 統計基礎
 
-## 深入 4：Quantum Statistics
-**Deep Dive IV: Quantum Statistics**
+A microstate specifies every particle; a macrostate specifies only
+$E,V,N$ or $T,V,N$; an ensemble is a probability distribution over microstates.
+微觀態指定每個粒子；宏觀態只指定 $E,V,N$ 或 $T,V,N$；系綜係微觀態上嘅概率分佈。
 
-### 4.1 Bilingual distribution table
+| Ensemble 系綜 | Fixed 固定 | Potential 勢 | Setting 場景 |
+|---|---|---|---|
+| Microcanonical 微正則 | $E,V,N$ | $S=k_B\ln\Omega$ | Isolated 孤立 |
+| Canonical 正則 | $T,V,N$ | $F=-k_BT\ln Z$ | Heat bath 熱浴 |
+| Grand canonical 巨正則 | $T,V,\mu$ | $\Omega_G=-k_BT\ln\mathcal{Z}$ | Particle bath 粒子浴 |
+| Isothermal–isobaric 等溫等壓 | $T,P,N$ | $G$ | Atmosphere 大氣壓 |
 
-| Distribution | 分佈 | $n(\epsilon)$ | Pauli | 適用 |
-|---|---|---|---|---|
-| Maxwell-Boltzmann | MB | $e^{-\beta\epsilon}$ / Z₁ | No | Classical distinguishable |
-| Bose-Einstein | BE | $1/(e^{\beta(\epsilon-\mu)} - 1)$ | No | Bosons |
-| Fermi-Dirac | FD | $1/(e^{\beta(\epsilon-\mu)} + 1)$ | Yes (exclusion) | Fermions |
+From $Z$, moments follow: mean energy is a logarithmic derivative,
+fluctuations are the next derivative.
+由 $Z$ 得矩：平均能量係對數導數，漲落係下一個導數。
 
-### 4.2 Derivation: FD from grand canonical
-For single-particle state $i$ with energy $\epsilon_i$: occupation $n_i = 0$ or $1$.  
-$\langle n_i \rangle = \frac{\sum_{n=0}^1 n e^{-\beta n(\epsilon_i - \mu)}}{\sum_{n=0}^1 e^{-\beta n(\epsilon_i - \mu)}} = \frac{e^{-\beta(\epsilon_i-\mu)}}{1 + e^{-\beta(\epsilon_i-\mu)}} = \frac{1}{e^{\beta(\epsilon_i-\mu)}+1}$. ✓
+$$\langle E\rangle = -\frac{\partial \ln Z}{\partial\beta}, \qquad
+C_V = k_B\beta^2\frac{\partial^2\ln Z}{\partial\beta^2}
+= \frac{\langle E^2\rangle-\langle E\rangle^2}{k_BT^2}$$
 
-### 4.3 BE condensation
-For bosons: $\mu < 0$ (no chemical potential constraint). When $\mu \to 0$, macroscopic occupation of ground state at low $T$ (BEC). Critical temp: $T_c = 2\pi\hbar^2/(mk_B) (n/\zeta(3/2))^{2/3}$.
-
-### 4.4 Fermi gas at $T = 0$
-All states below Fermi energy $\epsilon_F$ filled, above empty. $\epsilon_F = \hbar^2 (3\pi^2 n)^{2/3}/(2m)$.  
-Low-$T$ specific heat: $C_V = (\pi^2/2) N k_B (T/T_F)$.
-
-### 4.5 Comparison flow
+The last equality is the fluctuation–response relation in miniature:
+heat capacity measures energy fluctuations.
+最後等式係漲落–響應關係嘅縮影：熱容就係能量漲落嘅量度。
 
 ```mermaid
 graph TD
-    A[Particle type] --> B{Spin?}
-    B -->|Integer 0, 1, 2...| C[Bose-Einstein]
-    B -->|Half-integer 1/2, 3/2...| D[Fermi-Dirac]
-    B -->|Distinguishable| E[Maxwell-Boltzmann]
-    C --> F{State count?}
-    F -->|Single mode, n large| G[BE condensation]
-    F -->|Many modes| H[Black body, phonon]
-    D --> I{Temperature?}
-    I -->|T = 0| J[Fermi sea: n eps < eps_F = 1]
-    I -->|T > 0| K[Thermal smearing ~ kT around eps_F]
-    E --> L[Classical limit, n lambda³ << 1]
+    A["Choose ensemble 揀系綜"] --> B{"What is fixed? 固定乜?"}
+    B -->|E, V, N| C["Microcanonical: count Omega 微正則數 Omega"]
+    B -->|T, V, N| D["Canonical: sum Boltzmann factors 正則求和"]
+    B -->|T, V, mu| E["Grand canonical 巨正則"]
+    B -->|T, P, N| F["Isothermal-isobaric 等溫等壓"]
+    C --> G["Maximise S 最大化 S"]
+    D --> H["Minimise F 最小化 F"]
+    E --> I["Minimise grand potential 最小化巨勢"]
+    F --> J["Minimise G 最小化 G"]
+    H --> K["Ideal gas, Einstein solid 理想氣體、Einstein 固體"]
 ```
 
-### 4.6 Engineering applications
-- Laser: BE statistics + stimulated emission
-- White dwarf: FD pressure supports against gravity
-- Solar cell: BE photon statistics, FD electron statistics
+For the ideal gas, $Z=(V/\lambda^3)^N/N!$ with thermal wavelength
+$\lambda=h/\sqrt{2\pi m k_BT}$ recovers $PV=Nk_BT$ and the Sackur–Tetrode entropy.
+理想氣體 $Z=(V/\lambda^3)^N/N!$，熱波長 $\lambda=h/\sqrt{2\pi m k_BT}$，
+回復 $PV=Nk_BT$ 同 Sackur–Tetrode 熵。
 
----
+## Deep Dive 4: Quantum Statistics 量子統計
 
-## 深入 5：Phase Transitions & Critical Phenomena
-**Deep Dive V: Phase Transitions & Critical Phenomena**
+| Distribution 分佈 | Mean occupation 平均佔據 | Particles 粒子 | Examples 例子 |
+|---|---|---|---|
+| Maxwell–Boltzmann | $e^{-\beta(\epsilon-\mu)}$ | Distinguishable / dilute 可分辨／稀薄 | Hot gas 熱氣體 |
+| Bose–Einstein | $1/(e^{\beta(\epsilon-\mu)}-1)$ | Bosons 玻色子 | Photons, phonons, He-4 光子、聲子、氦-4 |
+| Fermi–Dirac | $1/(e^{\beta(\epsilon-\mu)}+1)$ | Fermions 費米子 | Electrons, neutrons 電子、中子 |
 
-### 5.1 Bilingual Ehrenfest classification
+Both quantum distributions come from the grand-canonical sum over one
+state: fermions allow $n=0,1$; bosons allow $n=0,1,2,\dots$
+兩種量子分佈都嚟自單態巨正則求和：費米子容許 $n=0,1$；玻色子容許 $n=0,1,2,\dots$
 
-| Order | 階 | Discontinuity | Example | 例子 |
-|---|---|---|---|---|
-| 1st | 一階 | $\rho, S, V$ discontinuous (latent heat $L$) | Boiling, melting | 沸騰、熔化 |
-| 2nd | 二階 | $C_P, \kappa_T$ discontinuous | Superconductor, $\lambda$-transition | 超導、$\lambda$ 轉變 |
-| Higher | 高階 | Higher derivatives | — | — |
+$$\langle n\rangle_{\text{FD}} = \frac{1}{e^{\beta(\epsilon-\mu)}+1},
+\qquad
+\langle n\rangle_{\text{BE}} = \frac{1}{e^{\beta(\epsilon-\mu)}-1}$$
 
-### 5.2 Clausius-Clapeyron
-For 1st-order transition: $dP/dT = L/(T \Delta V)$.  
-Derived from $G_1(T,P) = G_2(T,P)$ along coexistence curve.
-Integrate: $P(T) = P_0 \exp(L/(R)(1/T_0 - 1/T))$ (ideal gas).
-
-### 5.3 Critical exponents
-Near $T_c$: $\xi \sim |t|^{-\nu}$, $C \sim |t|^{-\alpha}$, $M \sim |t|^{\beta}$, $\chi \sim |t|^{-\gamma}$ (magnetic), $t = (T-T_c)/T_c$.  
-Universality: depends only on symmetry + dimension (e.g., 2D Ising exact: $\nu = 1$).
-
-### 5.4 Mean-field vs renormalization group
-- Mean-field (Landau, van der Waals): $\phi^4$ theory, exact in $d = 4$ dimensions.
-- RG (Wilson 1971, Nobel 1982): Scale invariance, fixed points, universality classes.
-- 1D Ising: no PT (Peierls); 2D Ising: exact PT (Onsager 1944).
-
-### 5.5 Phase diagram flow
+Planck 1900 found the photon case empirically; Bose and Einstein supplied
+the statistics that explained it.
+Planck 1900 經驗地搵到光子情況；Bose 同 Einstein 提供解釋佢嘅統計。
 
 ```mermaid
 graph TD
-    A[Phase diagram P-T] --> B{First-order line?}
-    B -->|Yes, slope dP/dT finite| C[Clausius-Clapeyron applies]
-    B -->|Critical point| D[2nd order, scaling laws]
-    C --> E[Solid-Liquid-Vapor coexist]
-    D --> F[Critical exponents]
-    F --> G[Mean field: 1/2, 1/3, 1, 0]
-    F --> H[2D Ising: 1/8, 1, 7/4, 0]
-    F --> I[3D Ising: 0.326, ...]
-    G --> J[Universality class: d, n, symmetry]
+    A["Identical particles 全同粒子"] --> B{"Spin  自旋"}
+    B -->|Integer 整數| C["Bose-Einstein 玻色-愛因斯坦"]
+    B -->|Half-integer 半整數| D["Fermi-Dirac 費米-狄拉克"]
+    B -->|Dilute limit 稀薄極限| E["Maxwell-Boltzmann"]
+    C --> F{"Temperature 溫度"}
+    F -->|Low 低| G["Condensation 凝聚"]
+    F -->|Photon gas 光子氣體| H["Black-body law 黑體定律"]
+    D --> I{"Temperature 溫度"}
+    I -->|Zero 零溫| J["Fermi sea 費米海"]
+    I -->|Low 低溫| K["Smearing near Fermi energy 費米能附近塗抹"]
+    J --> L["Metals and white dwarfs 金屬與白矮星"]
+    G --> M["Superfluids and BEC 超流與玻色凝聚"]
+```
+
+At $T=0$ fermions fill every state below the Fermi energy
+$\epsilon_F=\hbar^2(3\pi^2n)^{2/3}/(2m)$, generating degeneracy pressure
+with no thermal motion at all.
+$T=0$ 時費米子填滿費米能 $\epsilon_F=\hbar^2(3\pi^2n)^{2/3}/(2m)$ 以下每態，
+喺完全冇熱運動下產生簡併壓。
+
+## Deep Dive 5: Phase Transitions and Critical Phenomena 相變與臨界現象
+
+First-order transitions have latent heat and discontinuous density or
+entropy; continuous transitions have diverging response functions and
+correlation length.
+一階相變有潛熱、密度或熵不連續；連續相變有發散響應函數同相關長度。
+
+The Ehrenfest scheme classified by which derivative of $G$ jumps, but
+real critical points show power-law singularities, not mere jumps —
+the modern language is critical exponents and universality.
+Ehrenfest 方案以 $G$ 邊階導數跳變分類，但真實臨界點顯示冪律奇異性，
+唔止跳變——現代語言係臨界指數同普適性。
+
+$$\frac{dP}{dT} = \frac{L}{T\,\Delta V}
+\qquad\text{(Clausius–Clapeyron, first-order 一階)}$$
+
+Near a critical point, with reduced temperature $t=(T-T_c)/T_c$:
+$\xi\sim|t|^{-\nu}$, $C\sim|t|^{-\alpha}$, $M\sim|t|^{\beta}$,
+$\chi\sim|t|^{-\gamma}$.
+臨界點附近，約化溫度 $t=(T-T_c)/T_c$：
+$\xi\sim|t|^{-\nu}$、$C\sim|t|^{-\alpha}$、$M\sim|t|^{\beta}$、$\chi\sim|t|^{-\gamma}$。
+
+Wilson 1971 showed exponents depend only on dimension, symmetry, and
+interaction range — magnets and fluids share universality classes.
+Wilson 1971 證明指數只取決於維度、對稱性同相互作用程——磁體同流體共享普適類。
+
+```mermaid
+graph TD
+    A["Phase diagram 相圖"] --> B{"Boundary type 邊界類型"}
+    B -->|First-order line 一階線| C["Clausius-Clapeyron applies 適用克拉珀龍"]
+    B -->|Critical point 臨界點| D["Scaling laws 標度律"]
+    C --> E["Latent heat and coexistence 潛熱與共存"]
+    D --> F["Critical exponents 臨界指數"]
+    F --> G["Mean field: beta one half 平均場 beta 二分一"]
+    F --> H["2D Ising exact: beta one eighth 二維 Ising 精確 beta 八分一"]
+    F --> I["3D Ising: beta about 0.326 三維 Ising beta 約 0.326"]
+    G --> J["Universality class 普適類"]
     H --> J
     I --> J
+    A --> K["Triple point 三相點"]
+    A --> L["Supercritical fluid 超臨界流體"]
 ```
 
-### 5.6 Engineering applications
-- Refrigeration: $L$ at phase change enables high $Q$ per unit mass
-- Material design: Critical point affects processing windows
-- Superconductors: 2nd-order transition, $T_c$ tunable
+Landau 1937 mean-field theory is exact above four dimensions and
+qualitatively right elsewhere; fluctuations supply the corrections.
+Landau 1937 平均場理論喺四維以上精確、其他地方定性正確；漲落提供修正。
 
 ---
 
-## 自測 1：Why Carnot is the upper bound
-**Self-Test 1: Why Carnot is the upper bound**
+## 詳解 Solutions to the Ten Questions
 
-**Answer / 解答:**  
-Suppose engine X more efficient than Carnot. Run X forward (work output), run Carnot refrigerator (work input). Combined: net work from single reservoir, violating Kelvin-Planck statement of 2nd law. Contradiction. ∴ Carnot is upper bound.
+### 詳解 1：熵不等式與等號條件
 
-**Engineering implication:** Real engines (Otto, Diesel, Rankine) all below Carnot. Improvement = reducing irreversibility, not just $T_c/T_h$ ratio.
+Entropy change of the system plus surroundings is non-negative; the
+surroundings lose $\delta Q/T$ when the system gains $\delta Q$.
+系統加環境嘅熵變非負；系統得到 $\delta Q$ 時環境失去 $\delta Q/T$。
 
----
+$$dS_{\text{total}} = dS - \frac{\delta Q}{T} \geq 0
+\;\Rightarrow\; dS \geq \frac{\delta Q}{T}$$
 
-## 自測 2：Gibbs paradox resolution
-**Self-Test 2: Gibbs paradox resolution**
+Equality requires a reversible path: quasi-static, no friction, heat
+transfer across infinitesimal temperature differences only.
+等號要求可逆路徑：準靜態、冇摩擦、只跨無窮小溫差傳熱。
 
-**Answer / 解答:**  
-Two chambers of same gas: $S$ should not change when partition removed. MB gives $\Delta S = Nk_B \ln 2$ (wrong!).  
-Resolution: divide $\Omega$ by $N!$ for indistinguishability → $S = Nk_B [\ln(V/N\lambda^3) + 5/2]$ → no change for same gas.
+The excess $dS-\delta Q/T$ is entropy generated inside the process.
+多出嘅 $dS-\delta Q/T$ 係過程內部產生嘅熵。
 
-**Engineering implication:** $N!$ factor in partition function (Sackur-Tetrode); explains why mixing entropy ≠ 0 for different gases.
+### 詳解 2：Carnot 上界證明
 
----
+Suppose an engine beat Carnot efficiency between the same reservoirs.
+假設有引擎喺同一對熱源之間贏 Carnot 效率。
 
-## 自測 3：Microcanonical → Canonical via heat bath
-**Self-Test 3: Microcanonical → Canonical via heat bath**
+Run it forward to produce work, use part of that work to drive a Carnot
+refrigerator backwards, and the combination moves heat from cold to hot
+with net work left over — a perpetual-motion machine of the second kind.
+將佢正向運行產功，用部分功驅動 Carnot 雪櫃逆行，組合就將熱由冷搬去熱
+仲有淨功剩——第二類永動機。
 
-**Answer / 解答:**  
-System + bath = isolated microcanonical. System has $\Omega_S(E_S)$, bath has $\Omega_B(E - E_S)$.  
-Total $\Omega_{tot} = \Omega_S \Omega_B \propto \Omega_S e^{S_B(E - E_S)/k_B}$.  
-Expand $S_B(E - E_S) \approx S_B(E) - E_S/T$, get Boltzmann: $P(E_S) \propto \Omega_S e^{-E_S/(k_BT)}$.
+That violates the Kelvin–Planck statement, so no engine exceeds Carnot.
+呢個違反 Kelvin–Planck 陳述，所以冇引擎超過 Carnot。
 
-**Engineering implication:** Justifies canonical ensemble; thermal contact = bath = $T$.
+Improvement therefore means reducing irreversibility, not beating the bound.
+所以改進意味減少不可逆性，唔係打敗個界。
 
----
+### 詳解 3：Gibbs 悖論解決
 
-## 自測 4：Why MB → classical, FD/BE → quantum
-**Self-Test 4: Why MB → classical, FD/BE → quantum**
+Mixing two identical gases by removing a partition changes nothing
+macroscopically, yet naive counting gives $\Delta S=Nk_B\ln2$.
+抽走隔板混合兩份相同氣體宏觀上乜都冇變，但朴素計數俾 $\Delta S=Nk_B\ln2$。
 
-**Answer / 解答:**  
-MB requires $n\lambda^3 \ll 1$ (low density, high $T$): $\lambda = h/\sqrt{2\pi m k_B T}$ de Broglie wavelength << interparticle distance.  
-FD/BE: $n\lambda^3 \geq 1$: wavefunctions overlap, indistinguishability matters.
+The error is counting permutations of identical particles as distinct
+microstates; dividing $\Omega$ by $N!$ removes the spurious term.
+錯誤在於將全同粒子排列數成不同微觀態；將 $\Omega$ 除以 $N!$ 移除假項。
 
-**Engineering implication:** He-4 liquid (quantum) vs hot air (classical).
+$$S = Nk_B\left[\ln\!\left(\frac{V}{N\lambda^3}\right)+\frac{5}{2}\right]
+\qquad\text{(Sackur–Tetrode)}$$
 
----
+For genuinely different gases the mixing entropy is real and extractable
+as work through semipermeable membranes.
+對真正不同氣體，混合熵係真實嘅，可以經半透膜提取為功。
 
-## 自測 5：Black-body spectrum from BE
-**Self-Test 5: Black-body spectrum from BE statistics**
+### 詳解 4：$\ln Z$ 點解生成一切
 
-**Answer / 解答:**  
-Photon gas (bosons, $\mu = 0$). Modes in cavity: $g(\omega) d\omega = V\omega^2/(\pi^2 c^3) d\omega$.  
-$\langle n(\omega) \rangle = 1/(e^{\beta\hbar\omega} - 1)$.  
-Energy density $u(\omega) = \hbar\omega \cdot g(\omega) \cdot \langle n\rangle = \frac{\hbar\omega^3}{\pi^2 c^3} \cdot \frac{1}{e^{\beta\hbar\omega}-1}$.
+$F=-k_BT\ln Z$ is the bridge: entropy, energy, pressure, and heat
+capacity are its derivatives with respect to $T$ and $V$.
+$F=-k_BT\ln Z$ 係橋：熵、能量、壓力、熱容都係佢對 $T$ 同 $V$ 嘅導數。
 
-**Engineering implication:** Solar cells (tune bandgap to peak), incandescent bulbs, CMB.
+$$S=-\left(\frac{\partial F}{\partial T}\right)_V, \qquad
+P=-\left(\frac{\partial F}{\partial V}\right)_T, \qquad
+U=F+TS$$
 
----
+Legendre transforms then trade variables to reach $G$, $H$, or the grand
+potential as the constraint demands.
+再用 Legendre 變換按約束需要換變量，得到 $G$、$H$ 或巨勢。
 
-## 自測 6：Specific heat of Fermi gas
-**Self-Test 6: Specific heat of Fermi gas at low T**
+One scalar function of $(T,V,N)$ thus encodes the full equilibrium theory.
+一個 $(T,V,N)$ 嘅純量函數就編碼成個平衡理論。
 
-**Answer / 解答:**  
-Only particles within $\sim k_BT$ of $\epsilon_F$ can be excited. Fraction $\sim T/T_F$.  
-Each gets $\sim k_B T$ energy. $C_V \sim N k_B (T/T_F) \propto T$ (linear).  
-Classical: equipartition → all particles, $C_V = (3/2)Nk_B$ (constant).
+### 詳解 5：Maxwell–Boltzmann 普適性
 
-**Engineering implication:** Why electrons in metals contribute little to $C_V$ (dominated by phonons $\propto T^3$ at low T).
+In the classical canonical ensemble each quadratic momentum term factors
+out of $Z$ as a Gaussian, independent of interactions depending only on positions.
+古典正則系綜入面每個二次動量項都以 Gaussian 形式由 $Z$ 分解出嚟，
+同只依賴位置嘅相互作用無關。
 
----
+$$f(v)\,dv \propto v^2 e^{-mv^2/(2k_BT)}\,dv$$
 
-## 自測 7：Einstein vs Debye model for solids
-**Self-Test 7: Einstein vs Debye model for solids**
+Hence liquids, gases, and plasmas share the speed distribution at given
+$T$; only the positional correlations differ.
+所以液體、氣體、等離子體喺給定 $T$ 共享速度分佈；唔同嘅只係位置關聯。
 
-**Answer / 解答:**  
-Einstein: All atoms oscillate at same $\omega_E$. $C_V = 3Nk_B (\theta_E/T)^2 e^{\theta_E/T}/(e^{\theta_E/T}-1)^2$.  
-At low $T$: $C_V \propto e^{-\theta_E/T}$ (fails — should be $T^3$).  
-Debye: Spectrum of modes up to $\omega_D$. $C_V \propto (T/\theta_D)^3$ at low T. ✓
+Quantum statistics replaces it when $n\lambda^3\gtrsim1$.
+當 $n\lambda^3\gtrsim1$，量子統計取代佢。
 
-**Engineering implication:** Why Debye model is standard for thermal conductivity, specific heat.
+### 詳解 6：第二定律與時間反演
 
----
+Microscopic laws admit reversed trajectories, but reversed macroscopic
+behaviour requires exquisitely correlated microstates — Loschmidt's point.
+微觀定律容許反轉軌跡，但反轉嘅宏觀行為要求極精細關聯嘅微觀態——Loschmidt 嘅要點。
 
-## 自測 8：Why 1D Ising has no PT
-**Self-Test 8: Why 1D Ising has no PT**
+Entropy increase is the overwhelmingly probable evolution from a
+low-entropy past condition, not a dynamical prohibition.
+熵增加係由低熵過去條件出發壓倒性可能嘅演化，唔係動力學禁令。
 
-**Answer / 解答:**  
-Peierls argument: at any $T > 0$, a domain wall has finite energy cost $\sim 2J$, but entropy $k_B \ln N$ (N possible positions). For $T > 0$, $\Delta F = 2J - k_B T \ln N < 0$ for large $N$. Domain walls proliferate, destroying order.
+Fluctuation theorems quantify the rare exceptions in small systems,
+where entropy decrease is observable and measurable.
+漲落定理量化細系統入面罕見例外，嗰度熵減少係可觀測、可量度嘅。
 
-**Engineering implication:** No finite-T order in 1D with short-range interactions (Mermin-Wagner theorem).
+### 詳解 7：量子諧振子平均能量
 
----
+Levels are $E_n=\hbar\omega(n+\tfrac12)$; summing the geometric series
+for $Z$ and differentiating gives the mean energy.
+能級 $E_n=\hbar\omega(n+\tfrac12)$；對 $Z$ 求幾何級數和再微分得平均能量。
 
-## 自測 9：Maxwell construction
-**Self-Test 9: Maxwell construction (van der Waals)**
+$$\langle E\rangle = \frac{\hbar\omega}{2}
++ \frac{\hbar\omega}{e^{\beta\hbar\omega}-1}$$
 
-**Answer / 解答:**  
-vdW equation has unstable region $\partial P/\partial V|_T > 0$. Real system: phase coexistence, flat $P$ vs $V$.  
-Maxwell equal-area rule: $\int_{V_1}^{V_2} (P_{vdW} - P_{coex}) dV = 0$.  
-This sets $T < T_c$ coexistence; $T > T_c$: supercritical fluid, no coexistence.
+The $\hbar\omega/2$ zero-point term persists at $T=0$ because confinement
+forbids simultaneously sharp position and momentum.
+$\hbar\omega/2$ 零點項喺 $T=0$ 仍然存在，因為束縛禁止位置同動量同時確定。
 
-**Engineering implication:** Critical point of CO₂ ($T_c = 304$ K, $P_c = 73$ atm) — supercritical extraction.
+It contributes nothing to heat capacity, which sees only the thermal term.
+佢對熱容冇貢獻，熱容只睇熱項。
 
----
+Einstein 1907 built solid specific heat from this oscillator; Debye 1912
+replaced the single frequency with a spectrum, recovering $C_V\propto T^3$.
+Einstein 1907 用呢個振子建固體比熱；Debye 1912 將單一頻率換成頻譜，回復 $C_V\propto T^3$。
 
-## 自測 10：Bose-Einstein condensate
-**Self-Test 10: Bose-Einstein condensate**
+### 詳解 8：費米氣體比熱點解正比於 $T$
 
-**Answer / 解答:**  
-For bosons, $\mu < 0$ (no exclusion). At $T = T_c$, $\mu \to 0$, ground state gets macroscopic occupation $N_0 \sim N$.  
-Below $T_c$: $N_0/N = 1 - (T/T_c)^{3/2}$.  
-Realized 1995 (Cornell, Wieman, Cornell — Nobel 2001) in dilute Rb-87 at $\sim 100$ nK.
+Only fermions within about $k_BT$ of the Fermi surface can absorb thermal
+energy; deeper states have no empty neighbours to move into.
+只有費米面附近約 $k_BT$ 內嘅費米子可以吸收熱能；更深嘅態冇空鄰居搬入去。
 
-**Engineering implication:** Ultra-cold atom physics, quantum simulators, atom lasers.
+The active fraction is of order $T/T_F$, each gaining order $k_BT$,
+so thermal energy scales as $T^2$ and $C_V$ as $T$.
+活躍比例約 $T/T_F$，每個得到約 $k_BT$，所以熱能以 $T^2$ 縮放、$C_V$ 以 $T$ 縮放。
 
----
+$$C_V = \frac{\pi^2}{2}Nk_B\frac{T}{T_F} \qquad (T\ll T_F)$$
 
-## 📊 Diagram 1: Thermo Concept Tree
-```mermaid
-mindmap
-  root((Thermodynamics & Stat Mech))
-    Laws
-      Zeroth
-      First
-      Second
-      Third
-    Potentials
-      U S V N
-      H S P N
-      F T V N
-      G T P N
-    Ensembles
-      Microcanonical
-      Canonical
-      Grand canonical
-    Statistics
-      MB
-      BE
-      FD
-    Phase transitions
-      First order
-      Second order
-      Critical
-```
+Classical equipartition instead excites every particle, giving constant
+$C_V$ — the discrepancy that exposed quantum statistics in metals.
+古典均分定理就激發每個粒子，俾常數 $C_V$——呢個差距暴露咗金屬入面嘅量子統計。
 
-## 📊 Diagram 2: Ensemble Selection
-```mermaid
-flowchart TD
-    A[Choose ensemble] --> B{What is conserved?}
-    B -->|E| C[Microcanonical: S = k ln Omega]
-    B -->|T via bath| D[Canonical: Z = sum e^-bE]
-    B -->|T, mu via bath| E[Grand canonical: sum z^N Z_N]
-    C --> F[For isolated systems]
-    D --> G[For systems in heat bath, e.g., room T lab]
-    E --> H[For open systems, e.g., gas in contact with reservoir]
-```
+### 詳解 9：相變分類與 Ehrenfest 嘅不足
 
-## 📊 Diagram 3: Maxwell Relations Network
+Ehrenfest classified transitions by the lowest derivative of $G$ that
+jumps: first derivatives for boiling, second for superconductors.
+Ehrenfest 以 $G$ 最低階跳變導數分類：沸騰係一階導數，超導係二階。
+
+Continuous transitions actually show divergent, power-law response
+functions rather than finite jumps, so the scheme misdescribes its own examples.
+連續相變實際顯示發散冪律響應函數而唔係有限跳變，所以方案誤述自己嘅例子。
+
+Modern usage: first-order versus continuous, with critical exponents and
+universality classes for the continuous case.
+現代用法：一階對連續，連續情況用臨界指數同普適類。
+
 ```mermaid
 graph TD
-    U[U: dU = TdS - PdV + mu dN] --> H
-    H[H = U + PV: dH = TdS + VdP + mu dN] --> F
-    H --> G
-    F[F = U - TS: dF = -SdT - PdV + mu dN] --> G
-    G[G = U - TS + PV: dG = -SdT + VdP + mu dN]
-    
-    F --> M1[(dS/dV)T = (dP/dT)V]
-    G --> M2[-(dS/dP)T = (dV/dT)P]
-    H --> M3[(dS/dP)H = -(dV/dT)P]
-    U --> M4[(dT/dV)U = -(dP/dS)V]
+    A["Transition 相變"] --> B{"Latent heat? 有潛熱?"}
+    B -->|Yes 是| C["First-order 一階"]
+    B -->|No 否| D["Continuous 連續"]
+    C --> E["Coexistence and hysteresis 共存與遲滯"]
+    D --> F["Diverging correlation length 相關長度發散"]
+    F --> G["Critical exponents 臨界指數"]
+    G --> H["Universality class 普適類"]
+    E --> I["Clausius-Clapeyron slope 克拉珀龍斜率"]
 ```
 
-## 📊 Diagram 4: Statistics Decision Tree
-```mermaid
-flowchart TD
-    A[Particle system] --> B{Identical?}
-    B -->|Yes, bosons| C[BE: n = 1/(e^b eps-mu -1)]
-    B -->|Yes, fermions| D[FD: n = 1/(e^b eps-mu +1)]
-    B -->|No| E[MB: n propto e^-b eps]
-    C --> F{Confinement}
-    C -->|Low T| G[BEC: macroscopic ground state]
-    C -->|High T| H[Classical limit]
-    D --> I{Density}
-    D -->|Low T, high n| J[Degenerate: Fermi sea]
-    D -->|High T| H
-    G --> K[BEC achieved 1995]
-    J --> L[White dwarf, metal]
-```
+### 詳解 10：一維 Ising 點解冇相變
 
-## 📊 Diagram 5: Phase Diagram & Critical Phenomena
+In 1D a single domain wall costs finite energy $2J$ but can sit in about
+$N$ places, gaining entropy $k_B\ln N$.
+一維入面單個疇壁成本有限能量 $2J$，但可以放喺約 $N$ 個位置，得到熵 $k_B\ln N$。
+
+$$\Delta F = 2J - k_BT\ln N < 0 \quad\text{for large }N,\ \text{any }T>0$$
+
+Walls therefore proliferate at any nonzero temperature and destroy order.
+所以任何非零溫度疇壁都會增殖並摧毀有序。
+
+In 2D a domain boundary is a loop whose energy grows with its length,
+so order survives below the Onsager 1944 critical temperature.
+二維入面疇邊界係迴路，能量隨長度增長，所以有序喺 Onsager 1944 臨界溫度以下存活。
+
 ```mermaid
-graph TD
-    PD[P-T Diagram] --> TP[Triple point]
-    PD --> CP[Critical point]
-    TP --> SL[Solid-Liquid]
-    TP --> LV[Liquid-Vapor]
-    TP --> SV[Solid-Vapor]
-    CP --> SC[Supercritical fluid]
-    SC --> A1[Supercritical CO2 extraction]
-    SC --> A2[Supercritical water oxidation]
-    
-    PD --> RG[Renormalization Group]
-    RG --> UC[Universality classes]
-    UC --> MF[Mean field: n=1, d>4]
-    UC --> IS2D[2D Ising: exact]
-    UC --> IS3D[3D Ising: numerical]
+graph LR
+    A["1D chain 一維鏈"] --> B["Domain wall cost 2J 疇壁成本 2J"]
+    B --> C["Entropy k ln N 熵 k ln N"]
+    C --> D["Walls proliferate 疇壁增殖"]
+    D --> E["No finite-T order 冇有限溫有序"]
+    F["2D lattice 二維晶格"] --> G["Loop boundary cost grows with length 迴路成本隨長度增長"]
+    G --> H["Order below Tc Tc 以下有序"]
+    H --> I["Onsager exact solution 精確解"]
 ```
 
 ---
 
-## 深度總結 Deep Insights Summary
+## 總結與自學建議 Summary and Study Route
 
-1. **Entropy is more fundamental than energy** — while energy is conserved, entropy increases, defining the arrow of time. The 2nd law is what makes the universe a "history" rather than a "state".  
-   **熵比能量更基本** — 能量守恆, 但熵增加, 定義咗時間之箭。第二定律令宇宙係「歷史」而唔係「狀態」。
+1. Entropy outranks energy: conservation constrains, entropy directs.
+   熵排喺能量之前：守恆約束，熵指方向。
+2. The partition function is the mother function of equilibrium theory.
+   配分函數係平衡理論嘅母函數。
+3. $S=k_B\ln\Omega$ bridges micro and macro and explains irreversibility statistically.
+   $S=k_B\ln\Omega$ 連接微觀宏觀，統計地解釋不可逆性。
+4. Phase transitions are non-analyticities of free energy in the thermodynamic limit.
+   相變係熱力學極限下自由能嘅非解析點。
+5. Quantum statistics is wavefunction symmetry with macroscopic consequences.
+   量子統計係有宏觀後果嘅波函數對稱性。
 
-2. **Partition function is the mother of all thermal quantities** — once you have $Z$, all thermodynamic observables follow by differentiation. This unifies the subject.  
-   **配分函數係所有熱力學嘅母函數** — 一旦有 $Z$, 所有熱力學量都通過微分得到。統一咗呢個學科。
+Bose–Einstein condensation, predicted from the statistics above, was
+realised in 1995 in dilute rubidium vapour near 100 nK; the condensate
+fraction below $T_c$ follows $N_0/N=1-(T/T_c)^{3/2}$ for a uniform gas.
+由上述統計預言嘅玻色–愛因斯坦凝聚，1995 年喺約 100 nK 稀薄銣蒸氣實現；
+均勻氣體 $T_c$ 以下凝聚比例 $N_0/N=1-(T/T_c)^{3/2}$。
 
-3. **Boltzmann $S = k_B \ln \Omega$ bridges micro and macro** — the entropy of a macrostate is just the log of how many microstates realize it. This explains why $S$ is extensive, why it increases, why mixing works.  
-   **Boltzmann $S = k_B \ln \Omega$ 連接微觀同宏觀** — 宏觀態嘅熵就係實現佢嘅微觀態數嘅對數。解釋咗 $S$ 為何廣延, 為何增加, 為何 mixing 有效。
+Read Schroeder, *An Introduction to Thermal Physics*, for intuition and
+Pathria and Beale, *Statistical Mechanics*, for depth.
+讀 Schroeder《熱物理導論》攞直覺，讀 Pathria 與 Beale《統計力學》攞深度。
 
-4. **Phase transitions = singularities of $Z$** — in the thermodynamic limit, $Z$ becomes non-analytic at phase transitions. Fluctuations diverge, correlation length $\xi \to \infty$. This is what makes critical phenomena universal.  
-   **相變 = $Z$ 嘅奇異點** — 喺熱力學極限, $Z$ 喺相變點變非解析。漲落發散, 相關長度 $\xi \to \infty$。呢個令臨界現象普適。
-
-5. **Quantum statistics = symmetry of wavefunction** — bosons (symmetric) vs fermions (antisymmetric) is the deepest divide in nature. BEC and Fermi pressure both come from this one fact.  
-   **量子統計 = 波函數嘅對稱性** — 玻色子 (對稱) 同費米子 (反對稱) 係自然界最深嘅分別。BEC 同費米壓力都嚟自呢一個事實。
-
----
-
-**自學建議**  
-- 必讀：Pathria "Statistical Mechanics" 3rd ed. + Schroeder "An Introduction to Thermal Physics"。  
-- 配對：MIT OCW 8.333 (Statistical Mechanics I) by Leonid Mirny。  
-- 工具：NumPy (MB distributions), QuTiP (quantum statistics), Matplotlib (P-V diagrams)。  
-- 產出：寫一個 Monte Carlo Ising 2D 模擬, 觀察 phase transition。
+Practise by simulating the 2D Ising model with Monte Carlo and watching
+magnetisation collapse near $T_c$; pair it with MIT OCW 8.333 lectures.
+練習：用 Monte Carlo 模擬二維 Ising 模型，睇磁化喺 $T_c$ 附近崩塌；
+配合 MIT OCW 8.333 講座。

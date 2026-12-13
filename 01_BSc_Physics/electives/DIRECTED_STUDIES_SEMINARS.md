@@ -1,625 +1,653 @@
 # Directed Studies & Seminars — HKUST Physics
-> **Phase 1 BSc Electives | Self-directed research, seminars, professional development**  
-> **Bilingual 深度自學檔案 · 中英對照**
+# 專題研習與研討會 — 香港科技大學物理學
+
+> Phase 1 BSc Electives | Self-directed research, seminars, professional development
+> 第一階段本科選修 | 自主研究、學術研討、專業發展
+> Bilingual study file · 中英對照深度自學檔案
+
+本檔案把 directed studies（專題研習）同 seminars（研討會）視為一門
+「點樣成為研究者」的隱性課程：課堂教你已知答案，研究教你面對未知。
+This file treats directed studies and seminars as a hidden curriculum in
+becoming a researcher: lectures teach known answers, research teaches you
+to work where no answer key exists.
 
 ---
 
-## 問題 1：5 個核心心智模型
+## 核心心智模型 Core Mental Models
 
-1. **Directed Studies = independent research apprenticeship** — faculty-supervised, 1-on-1 mentorship; you negotiate scope, method, and deliverables; the X-courses (2090X, 3090X, 4090X) build progressively from exploratory to publishable research (Medawar 1979, *Advice to a Young Scientist*)
+### 模型 1：學徒制 Apprenticeship, not another course
 
-2. **Seminars bridge coursework and research** — weekly exposure to frontier research develops scientific taste; attending seminars trains you to evaluate claims critically, not passively absorb (Knorr-Cetina 1999, *Epistemic Cultures*)
+- Directed studies 係 faculty-supervised、近乎一對一的 research apprenticeship。
+- 你同導師共同商議 scope（範圍）、method（方法）同 deliverables（交付物）。
+- HKUST 的 X-courses 循序漸進：PHYS 2090X 探索、3090X 參與、4090X 接近獨立。
+- Medawar 1979 在《Advice to a Young Scientist》指出，研究品味靠跟隨
+  有經驗者做真問題而養成，唔係靠讀完教科書。
+- 英文要點：negotiate the deliverable before you start, not after.
+- 中文要點：開工前講清交付物，係學徒制同普通修課最大分別。
+- 失敗模式：把專題當功課，等導師派題、等標準答案。
+- 成功標誌：你能用一頁紙講清問題、方法、時間表同預期產出。
 
-3. **Credits ≠ learning** — variable credit (1–3 credits) reflects variable workload; 1 credit = ~3 hours/week engagement; negotiate deliverables explicitly with supervisor (HKUST PHYS course guidelines)
+### 模型 2：研討會係品味訓練 Seminars train scientific taste
 
-4. **The seminar ecosystem** — PHYS 2080/4080 are学分-bearing seminars; attending 10+ seminars per semester builds a research network and exposes you to diverse physics subfields (Granovetter 1973, *Am. J. Sociology*)
+- Seminars 連接 coursework 同 frontier research（前沿研究）。
+- 每星期接觸未定案的結果，訓練你判斷邊啲問題重要又可做。
+- Knorr-Cetina 1999《Epistemic Cultures》說明每個學科有自己的
+  證據文化：咩算證據、咩算解釋，各實驗室都不同。
+- PHYS 2080／4080 係有學分的 seminar 課程，要出席並反思。
+- 每學期出席十場以上，累積的不只是知識，仲有研究人脈網絡。
+- Granovetter 1973 的弱連結理論：跨組別的淺交往往帶來新機會。
+- 英文要點：attend to evaluate claims, not to absorb them.
+- 中文要點：聽 seminar 係審稿式聆聽，唔係被動吸收。
 
-5. **Publication is the gold standard of research** — directed studies projects should aim for arXiv preprint + peer-reviewed publication; the path is: directed study → preprint → paper (Lawrence 2008, *Nature*)
+### 模型 3：學分反映工作量 Credits encode workload
 
----
+- X-courses 可選 1–3 學分，反映可變的工作量承諾。
+- 經驗法則：1 學分約等於每星期 3 小時投入。
+- 3 學分即約 9 小時／週，接近一份兼職，必須排入時間表。
+- 學分唔等於學習：同樣 3 學分，有人交文獻綜述，有人交論文初稿。
+- 因此要同導師白紙黑字確認 deliverables 同評分準則。
+- 英文要點：credits are a contract about hours, not a guarantee of learning.
+- 中文要點：學分係工時合約，學習質素要靠交付物定義。
+- 失敗模式：貪學分報 3 分，實際只投入 1 分時間，期末崩潰。
 
+### 模型 4：發表係金標準 Publication is the gold standard
 
-### Key equations (S.I. units)
+- 研究的終點唔係報告交俾導師，而係經同行評審公開發表。
+- 理想路徑：directed study → arXiv preprint → peer-reviewed paper。
+- Lawrence 2008 在《Nature》討論共同作者制，提醒署名即責任。
+- Ginsparg 2011 回顧 arXiv 如何改變物理學的傳播速度。
+- 未能發表的專題仍有價值：數據集、代碼、會議海報都係產出。
+- 英文要點：aim for a public artefact, even if the journal paper comes later.
+- 中文要點：目標係公開可查的成果，唔係私下交差。
+- 失敗模式：結果只存在個人電腦，畢業後無人能接手或引用。
 
-$$F = ma \quad (\text{Newton 2nd law, Newton 1687})$$
+### 模型 5：文件即基礎設施 Documentation is infrastructure
 
-$$E = h\nu \quad (\text{Planck 1901})$$
-
-$$h = \max_i \{i : N_i \geq i\}$$ (Hirsch 2005)
-
-$$h = 6.626 \times 10^{-34}\,\text{J·s} \quad (\text{Planck constant})$$
-
-$$\hbar = h/2\pi = 1.054 \times 10^{-34}\,\text{J·s} \quad (\text{reduced Planck})$$
-
-$$c = 2.998 \times 10^8\,\text{m/s} \quad (\text{speed of light})$$
-
-*Per Ginsparg 2011, Larivière 2013, Eysenbach 2006.*
-
-## 問題 2：3 個根本分歧
-
-1. **Exploratory vs confirmatory directed studies**
-   - Exploratory: survey a field, identify gaps, propose questions; lower risk, no expectation of novel results
-   - Confirmatory: test a specific hypothesis, collect data, analyze; higher stakes, aims for publication
-
-2. **Short-term (1-semester) vs long-term (multi-year) projects**
-   - 1-semester: focused deliverable (literature review, data analysis pipeline, preliminary results)
-   - Multi-year: sustained collaboration, typically leads to co-authorship
-
-3. **Technical depth vs broad exposure**
-   - Technical depth: master one technique (spectroscopy, computation, theory) → expertise
-   - Broad exposure: survey multiple subfields → informed research taste
-
----
-
-## 問題 3：10 個深度問題
-
-1. 給定 faculty supervisor, 點樣 initiate productive collaboration? 討論 email etiquette, meeting preparation, milestone setting.
-
-2. 解釋點樣 write a project proposal for directed studies — structure of aims, methods, timeline, deliverables。
-
-3. 為什麼「向 advisor 請示之前先自己嘗試」係 graduate-level expectation?
-
-4. 給定 negative result (hypothesis not confirmed), 點樣 present to advisor and decide whether to pivot or continue?
-
-5. 解釋文獻綜述（literature review）點樣區分於複製粘貼 — 係 synthesis,唔係 summary。
-
-6. 為什麼 directed studies 嘅最終目標係建立 research portfolio — 而唔只係分數?
-
-7. 給定 research project, 點樣區分 scope creep (dangerous) 同 productive exploration (valuable)?
-
-8. 解釋 academic integrity 喺 directed studies 嘅具體要求 — data ownership, authorship, attribution。
-
-9. 為什麼「向 advisor 展示壞消息」比「只展示好消息」更 professional?
-
-10. 給定 project 完成, 點樣 transfer knowledge 到下一個接手的人 — documentation, code, data management。
+- Wilkinson 2016 提出 FAIR 原則：數據要 Findable、Accessible、
+  Interoperable、Reusable（可尋、可取、可互通、可重用）。
+- 代碼、數據、方法寫得清楚，合作者先能複現同接手。
+- 文件同時係署名證據：邊個做了邊部分，有紀錄可查。
+- Eysenbach 2006 研究顯示，開放取閱的論文引用率顯著較高。
+- Larivière 2013 分析引用分佈，指出少數論文佔多數引用。
+- 英文要點：if it is not documented, it did not happen.
+- 中文要點：無文件等於無做過，係研究界的殘酷共識。
+- 成功標誌：陌生人跟 README 一小時內能重跑你的分析。
 
 ---
 
-## 深入 1：X-Course System Explained
-**Deep Dive I**
+## 形式模型 Formal Models
 
-### The Three Levels
+工作量模型 Workload model（學分換算工時）：
 
-| Course | Year | Supervisor | Deliverable | Credits |
-|--------|------|------------|------------|---------|
-| PHYS 2090X | 1–2 | Faculty | Lit review + project plan | 1–3 |
-| PHYS 3090X | 2–3 | Faculty | Research contribution | 1–3 |
-| PHYS 4090X | 3–4 | Faculty | Near-publishable original work | 1–3 |
+$$H_{\text{week}} \approx 3 \times C$$
 
-### PHYS 2090X vs 3090X vs 4090X
+其中 $C$ 係學分（1–3），$H$ 係每星期小時數。
+3 學分即約 9 小時／週，一學期 13 週約 117 小時。
 
-**2090X (Year 1–2):**
-- Goal: Learn how research works
-- Deliverable: Annotated bibliography + 5-page literature review
-- Supervisor role: Training
-- Typical outcome: Foundation for honours thesis
+h-index（Hirsch 2005）衡量研究者產出與影響：
 
-**3090X (Year 2–3):**
-- Goal: Conduct original research
-- Deliverable: Data collection, analysis, written report
-- Supervisor role: Mentoring
-- Typical outcome: Co-authorship if substantial
+$$h = \max_i \{ i : N_i \geq i \}$$
 
-**4090X (Year 3–4):**
-- Goal: Near-independent research
-- Deliverable: arXiv preprint + paper draft
-- Supervisor role: Collaborating
-- Typical outcome: First-author publication
+$N_i$ 係第 $i$ 多引用論文的引用數。h=10 即有 10 篇論文各被引至少 10 次。
+本科生唔使追 h-index，但要明白它獎勵持續產出而非單篇爆發。
 
-### The Research Cycle
+陰性結果的貝葉斯更新 Bayesian updating for a null result：
+
+$$P(\theta \mid D) = \frac{P(D \mid \theta)\,P(\theta)}{P(D)}$$
+
+數據 $D$ 無見到效應時，後驗分佈收窄，給出上限而非「失敗」。
+例如 95% 置信上限 $X < 10.3$ 本身就係可發表的知識。
+
+靈敏度與樣本量 Sensitivity scaling：
+
+$$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{N}}$$
+
+誤差隨樣本量平方根下降：想精度翻倍，要四倍數據。
+規劃專題時用此式判斷一學期內效應是否可測。
+
+引用增長的經驗模型 Citation growth（近似）：
+
+$$N_{\text{cite}}(t) \approx N_0 \left(1 - e^{-t/\tau}\right)$$
+
+引用隨時間飽和，$\tau$ 約數年；早期 arXiv 曝光縮短有效 $\tau$。
+
+---
+
+## 根本分歧 Fundamental Tensions
+
+### 分歧 1：探索型 vs 驗證型 Exploratory vs confirmatory
+
+- 探索型：綜述領域、找缺口、提出問題，風險低、無新結果壓力。
+- 驗證型：檢驗具體假設、收集數據、目標發表，風險高。
+- 支持探索：本科早期先建地圖，盲目驗證易鑽死胡同。
+- 支持驗證：只有真數據先訓練到分析同寫作的完整鏈條。
+- 折衷：2090X 探索、3090X 起驗證，順 X-course 階梯上升。
+- 中文判準：你能否寫出可被數據推翻的句子？能，就係驗證型。
+- English criterion: a falsifiable sentence marks the confirmatory mode.
+
+### 分歧 2：短期一學期 vs 長期多年 Short vs long projects
+
+- 一學期：交付物聚焦，如文獻綜述、分析管線、初步結果。
+- 多年期：持續合作，通常走向共同作者與畢業論文。
+- 支持短期：可試多個組別，及早發現唔合適的導師文化。
+- 支持長期：深度問題需要累積，換題成本高。
+- 風險：短期易淪為打雜，長期易被單一項目綁死。
+- 中文判準：每學期結束要有可展示的里程碑，唔好等「最後先有」。
+- English criterion: every term must end with a showable milestone.
+
+### 分歧 3：技術深度 vs 廣泛涉獵 Depth vs breadth
+
+- 深度：精通一種技術，如光譜、計算或理論推導，成為專家。
+- 廣度：涉獵多個子領域，建立研究品味同跨界連結。
+- 支持深度：就業與深造都獎勵可驗證的硬技能。
+- 支持廣度：seminar 的價值正在於跨界弱連結與新問題來源。
+- 折衷：專題做深，seminar 做廣，兩者分工。
+- 中文判準：深度決定你能做咩，廣度決定你想做咩。
+- English criterion: depth decides what you can do; breadth, what you choose.
+
+---
+
+## 深度理解 10 問 Ten Deep-Understanding Questions
+
+1. 如何向一位教授提出 productive collaboration？電郵禮儀、會議準備、
+   里程碑設定各要點係咩？
+2. 一頁專題 proposal 的結構係咩？aims、methods、timeline、deliverables
+   如何互相咬合？
+3. 為何「問導師前先自己試」係研究生級期望？它訓練邊種判斷？
+4. 假設不成立（negative result）時，如何向導師匯報並決定轉向或堅持？
+5. 文獻綜述如何區別於複製貼上？synthesis 與 summary 的分界在哪？
+6. 為何專題的最終目標係 research portfolio 而非分數？
+7. 如何區分 scope creep（範圍蔓延）與 productive exploration（有益探索）？
+8. 學術誠信在專題中具體要求咩？數據擁有權、署名、致謝如何劃分？
+9. 為何向導師報告壞消息比只報喜更專業？
+10. 專題結束時如何交接知識俾下一位？文件、代碼、數據管理要做到咩程度？
+
+---
+
+## Deep Dive 1：X-Course 三級階梯 The X-Course Ladder
+
+| Course 課程 | Year 年級 | Supervisor 導師角色 | Deliverable 交付物 | Credits 學分 |
+|---|---|---|---|---|
+| PHYS 2090X | 1–2 | Training 培訓 | 文獻綜述＋計劃 | 1–3 |
+| PHYS 3090X | 2–3 | Mentoring 指導 | 研究貢獻＋報告 | 1–3 |
+| PHYS 4090X | 3–4 | Collaborating 合作 | 近可發表原創工作 | 1–3 |
+
+- 2090X 目標：學識研究如何運作，交 annotated bibliography 同約五頁綜述。
+- 3090X 目標：做原創研究，收集數據、分析、寫報告，貢獻大可共同署名。
+- 4090X 目標：近獨立研究，交 arXiv preprint 同論文初稿，爭取第一作者。
+- 階梯的邏輯係責任轉移：題目由導師給，逐步變成你自己定義。
+- 評估自己位置：能獨立定義問題者，已超越 2090X 的期望。
 
 ```mermaid
 graph LR
-    A[Literature Review] --> B[Identify Gap]
-    B --> C[Form Hypothesis]
-    C --> D[Design Method]
-    D --> E[Collect Data]
-    E --> F[Analyze]
-    F --> G{Publishable?}
-    G -->|Yes| H[Write Paper]
-    G -->|No| I[Revise]
-    H --> J[arXiv + Submission]
+    A[2090X 探索 Explore] --> B[3090X 參與 Contribute]
+    B --> C[4090X 獨立 Independent]
+    C --> D[arXiv preprint 預印本]
+    D --> E[Peer-reviewed paper 同行評審]
+    B --> F[Conference poster 會議海報]
+    F --> C
+```
+
+研究循環 Research cycle：
+
+```mermaid
+graph TD
+    A[Literature review 文獻綜述] --> B[Identify gap 找缺口]
+    B --> C[Form hypothesis 建假設]
+    C --> D[Design method 設計方法]
+    D --> E[Collect data 收集數據]
+    E --> F[Analyze 分析]
+    F --> G{Publishable 可發表?}
+    G -->|Yes 是| H[Write paper 寫論文]
+    G -->|No 否| I[Revise 修訂]
     I --> C
+    H --> J[arXiv + submission 投稿]
     J --> A
 ```
 
 ---
 
-## 深入 2：Finding & Approaching Supervisors
-**Deep Dive II**
+## Deep Dive 2：找導師與冷電郵 Finding and Approaching Supervisors
 
-### Finding Research Groups
+三條路徑 Three paths：
 
-**Path 1: Faculty publications**
-- Read 3 recent papers from each potential supervisor
-- Identify specific research questions that excite you
-- Note: supervisor quality matters more than topic
+- 路徑一：讀教授近作。每位候選導師讀三篇近期論文，找具體興奮點。
+- 路徑二：課程講師。教過你的老師知道你的能力，關係先於請求。
+- 路徑三：師兄師姐。問博士生組內文化、期望、經費、畢業率。
+- 紅旗訊號：多年無發表、成員流動率極高、導師長期缺席。
+- 核心原則：導師質素比題目熱門程度更重要。
 
-**Path 2: Course instructors**
-- Your best course instructors are natural choices
-- They know your abilities from coursework
-- Build relationship before asking for research
+冷電郵原則 Cold-email principles（300 字以內）：
 
-**Path 3: Senior students**
-- Ask PhD students/postdocs about their supervisors
-- Learn culture, expectations, funding, success rate
-- Identify red flags (never publish, high turnover)
+- 主旨寫明具體論文或題目，唔好寫「research inquiry」空話。
+- 第一段證明你讀過其工作：指出某個具體發現。
+- 第二段交代你的相關背景：修過邊科、做過邊個項目。
+- 第三段提出明確請求：20 分鐘會議，而非直接要求收你入組。
+- 附一頁 CV；電郵愈短，回復率愈高。
+- Wager 2009 討論出版倫理，提醒初次接觸亦要誠實交代背景。
+- Harnad 2008 推動開放取閱，讀導師的 arXiv 版本通常免費可得。
 
-### The Cold Email
-
-**Template (300 words max):**
-
-> Subject: Research Inquiry — [Specific Paper/Topic]
->
-> Dear Prof. [Name],
->
-> I am a Year [X] physics major at HKUST. I read your paper on [specific title, journal, year] and was particularly excited by [specific finding]. I am interested in [specific aspect of their work].
->
-> I would like to explore whether I could contribute to this research direction. My relevant background includes [specific course or project]. I have attached my CV.
->
-> Would you have time for a 20-minute meeting to discuss possible directions?
->
-> Best regards,
-> [Your name]
-
-**Key principles:**
-1. Reference a specific paper (shows genuine interest)
-2. State your relevant background (shows preparation)
-3. Be specific about what you want (meeting vs project)
-4. Keep it brief (300 words max)
-
----
-
-## 深入 3：Seminar Participation Framework
-**Deep Dive III**
-
-### Physics Seminars at HKUST
-
-**Typical schedule:**
-- Department seminars: Weekly, Friday 3pm
-- Student seminars: Weekly or biweekly
-- Invited speaker series: Monthly
-
-**Attendance tracking (for PHYS 2080/4080):**
-| Semester | Seminars Attended | Key Learnings |
-|---------|----------------|--------------|
-| Year 1 Fall | ~8 | Frontiers in [field] |
-| Year 1 Spring | ~10 | Emerging techniques |
-| Year 2+ | ~12/year | Breadth + depth |
-
-### Critical Questions for Each Seminar
-
-**Before seminar:**
-1. What is the speaker's main claim?
-2. What is their evidence?
-3. Who else works in this area?
-
-**During seminar:**
-4. Is the method sound?
-5. Are error bars realistic?
-6. What are the limitations?
-
-**After seminar:**
-7. Has my understanding of this topic changed?
-8. Could I apply their methods to my research?
-
----
-
-## 深入 4：Project Management for Directed Studies
-**Deep Dive IV**
-
-### Milestone Framework (for a 3-month project)
-
-| Week | Milestone | Deliverable |
-|------|----------|-------------|
-| 1–2 | Literature survey | 20 papers, Zotero library |
-| 3–4 | Gap identification | 1-page gap statement |
-| 5–6 | Method development | Draft analysis pipeline |
-| 7–8 | Data collection | Dataset with QC report |
-| 9–10 | Analysis | Results + figures |
-| 11–12 | Writeup | Draft report |
-| 13 | Presentation | Group meeting talk |
-
-### Documentation Standards
-
-**For code:**
-```python
-"""
-Module: stellar_mass_estimator.py
-Purpose: Estimate stellar mass from HR diagram position
-Author: [Your Name]
-Date: 2025-01-15
-Input: log_L, log_T (solar units)
-Output: M/M_sun, sigma_M
-Dependencies: numpy>=1.20, astropy>=5.0
-"""
-```
-
-**For data:**
-```
-# Data file: gaia_wd_catalog.csv
-# Description: White dwarf candidates from Gaia DR3
-# Columns: source_id, parallax, parallax_error, phot_g_mean_mag
-# Quality cuts: parallax_over_error > 5
-# Reference: Gentile Fusillo et al. 2021
+```mermaid
+graph TD
+    A[Read 3 papers 讀三篇論文] --> B[Specific question 具體問題]
+    B --> C[Cold email 冷電郵 300字內]
+    C --> D{Reply 回覆?}
+    D -->|Yes 是| E[20-min meeting 二十分鐘會議]
+    D -->|No 否| F[Wait 1 week, polite follow-up 禮貌跟進]
+    F --> D
+    E --> G[Agree scope and deliverable 定範圍與交付]
+    G --> H[Start 2090X or 3090X 開工]
 ```
 
 ---
 
-## 深入 5：Professional Development Through X-Courses
-**Deep Dive V**
-
-### Research Skills Matrix
-
-| Skill | 2090X | 3090X | 4090X |
-|-------|--------|--------|--------|
-| Literature review | ★★ | ★★★ | ★★★ |
-| Experimental design | ★ | ★★ | ★★★ |
-| Data analysis | ★★ | ★★★ | ★★★ |
-| Scientific writing | ★ | ★★ | ★★★ |
-| Presentation | ★★ | ★★★ | ★★★ |
-| Research ethics | ★★ | ★★★ | ★★★ |
-| Project management | ★ | ★★ | ★★★ |
-
-### Career Alignment
-
-**Academic path:**
-2090X → 3090X → Honours thesis → MSc → PhD application
-
-**Industry path:**
-2090X → 3090X (data science focus) → Industry internship → MSc (professional)
-
-**Key metric:** By end of 3090X, you should have at least one of:
-- Co-authorship on a paper
-- arXiv preprint
-- Conference presentation
-- Published dataset
-
----
-
-## 自測 1：Supervisor Meeting
-**Prepare for your first meeting with a potential supervisor.**
-
-**Answer:**
-**Send advance materials (48h before):**
-- 1-page CV (GPA, relevant courses, any research experience)
-- Paragraph explaining your specific interest in their work
-- List of 3 questions you want to discuss
-
-**Come prepared with:**
-- 3 papers you've read from their group
-- 2 potential project directions (yours, not theirs)
-- Your timeline (which semester, how many hours/week)
-- Your career goals (briefly)
-
-**Meeting agenda (20 min):**
-1. Their work (5 min): "I read your paper on X; I found Y interesting..."
-2. Your interests (5 min): "I'm particularly interested in Z..."
-3. Project ideas (5 min): "Could I contribute to..."
-4. Logistics (5 min): "What would be expected of me?"
-
-**After meeting:** Send thank-you email within 24h.
-
----
-
-## 自測 2：Literature Review Assessment
-**Evaluate whether your literature review is analytical or merely descriptive.**
-
-**Answer:**
-**Descriptive (weak):**
-> "Smith et al. (2020) found X = 10.3. Jones et al. (2021) found X = 10.5. Chen et al. (2022) found X = 10.1."
-
-**Analytical (strong):**
-> "Three recent studies have measured parameter X (Smith 2020, Jones 2021, Chen 2022). The 4% spread suggests systematic uncertainty dominates: Jones used method A (spectroscopic), while Chen used method B (photometric). Method A consistently yields higher values, suggesting a calibration offset of $0.3 \pm 0.1$. This systematic difference explains the discrepancy and identifies the need for a joint analysis using both methods."
-
-**Self-test:** Can you identify what each paper contributes to a single argument? If each paragraph just summarizes one paper, it's descriptive.
-
----
-
-## 自測 3：Scope Management
-**Your advisor suggests adding a new analysis to your project scope. How do you respond?**
-
-**Answer:**
-**Step 1: Assess impact:**
-- Is this essential to the main question? → Yes: accept
-- Is this valuable but secondary? → Negotiate timeline
-- Will this derail the project? → Decline politely
-
-**Template response:**
-> "Thank you for suggesting this analysis. I think it could significantly strengthen the paper. However, given our current timeline [deadline], adding this would require [X additional weeks]. Could we: (a) make this a follow-up project, or (b) do a simplified version within the current scope?"
-
-**Key principle:** Protect the core deliverable; treat additions as opportunities for future work.
-
----
-
-## 自測 4：Negative Result Decision
-**Your experiment showed no evidence for your hypothesis. What do you do?**
-
-**Answer:**
-**Step 1: Verify your result:**
-- Check data quality, pipeline, systematics
-- Reproduce with independent method
-- Quantify sensitivity (what effect could you have detected?)
-
-**Step 2: Discuss with advisor:**
-- Present the negative result with full uncertainty analysis
-- Ask: "Does this change our understanding?"
-- Ask: "Should we pivot or extend?"
-
-**Step 3: Decision tree:**
-| Situation | Action |
-|-----------|--------|
-| Real null result + publication-worthy | Write as "Search for X: null result" |
-| Insufficient sensitivity | Improve measurement |
-| Method flawed | Restart with better method |
-| Interesting unexpected result | Pivot to new question |
-
-**Step 4: Publication decision:**
-Negative results are valuable science. Publish with upper limit: $X < 10.3$ at 95% CL.
-
----
-
-## 自測 5：Authorship Ethics
-**Your advisor adds a co-author who did not contribute. What do you do?**
-
-**Answer:**
-**Step 1: Understand authorship criteria (ICMJE):**
-1. Substantial contributions to conception, design, data, analysis
-2. Drafting or revising the work
-3. Final approval of the version to be published
-4. Agreement to accountability
-
-**Step 2: Gentle conversation with advisor:**
-> "I noticed [Name] has been added to the author list. Could you help me understand their specific contribution to the [data/analysis/writing]?"
-
-**Step 3: If unresolved:**
-- Consult departmental guidelines
-- Seek advice from another faculty member
-- Contact ombudsperson
-
-**Key principle:** Authorship must reflect intellectual contribution; "gift authorship" violates research integrity standards.
-
----
-
-## 自測 6：Research Integrity Scenarios
-**Scenario: Your lab partner's data shows an anomaly that you realize is a measurement error. They are on vacation. What do you do?**
-
-**Answer:**
-**Step 1: Document immediately:**
-- Take screenshots of the anomalous data
-- Record exactly what you observed and when
-- Do not modify or delete anything
-
-**Step 2: Replicate:**
-- Can you reproduce the anomaly independently?
-- Is it reproducible or transient?
-
-**Step 3: Consult:**
-- If genuine error: inform advisor immediately (phone/email)
-- If genuine anomaly: discuss with advisor upon return
-- If ambiguous: flag as "needs investigation"
-
-**Step 4: Decision:**
-| Type | Action |
-|------|--------|
-| Measurement error | Correct in dataset, document |
-| Novel physics | Confirm, then publish |
-| Instrument artifact | Report to instrument team |
-
-**Key principle:** Always protect data integrity over personal relationships.
-
----
-
-## 自測 7：Research Proposal Writing
-**Write a 1-page research proposal for PHYS 3090X.**
-
-**Answer:**
-**Structure (1 page):**
-1. **Title:** Specific and informative
-2. **Background (3 paragraphs):** Gap in literature → specific question → why it matters
-3. **Proposed method (1 paragraph):** What will you do, how, with what data?
-4. **Timeline (bullet points):** Milestones with dates
-5. **Expected outcomes (2–3 sentences):** What will you deliver?
-
-**Strong proposal characteristics:**
-- Specific question (not "I want to study X")
-- Realistic scope (1-semester = feasible)
-- Clear deliverables (data, analysis, draft)
-- Evidence of preparation (literature reviewed)
-
----
-
-## 自測 8：Conference Presentation
-**You are selected to present your directed study at a student conference. How do you prepare?**
-
-**Answer:**
-**4 weeks before:**
-1. Draft slides (20 slides max, 15 min)
-2. Practice talk (record yourself)
-3. Get feedback from advisor + peers
-
-**2 weeks before:**
-1. Refine slides based on feedback
-2. Prepare for Q&A (anticipate 5 questions)
-3. Check AV equipment
-
-**Week of:**
-1. Practice full talk 3 times
-2. Prepare backup laptop, USB, clicker
-3. Arrive early to test setup
-
-**During:**
-- Speak slowly (nerves make you fast)
-- Point to key data, not technical details
-- End with one clear takeaway
-
-**Q&A strategy:**
-- Repeat question for everyone to hear
-- "I don't know, but here's my initial thought..." is acceptable
-- Follow up via email with detailed answers
-
----
-
-## 自測 9：Research Portfolio Building
-**What should you include in a physics research portfolio?**
-
-**Answer:**
-**Components:**
-1. **GitHub profile** with research code (MIT license)
-2. **arXiv preprints** (even undergraduate work)
-3. **Conference presentations** (poster or talk)
-4. **Dataset DOIs** (Zenodo, figshare)
-5. **Technical blog posts** (for communicating to non-specialists)
-6. **Letter of recommendation** from supervisors
-7. **Personal website** with research narrative
-
-**Portfolio timeline:**
-| Year | Content |
-|------|--------|
-| Year 1 | GitHub, course projects |
-| Year 2 | Literature review, data analysis |
-| Year 3 | arXiv preprint, conference |
-| Year 4 | Full portfolio, PhD applications |
-
-**Key metric:** Quality > quantity. 3 strong projects > 10 weak ones.
-
----
-
-## 自測 10：Knowledge Transfer
-**Your directed study ends and another student will continue the project. How do you ensure a smooth transition?**
-
-**Answer:**
-**Week before departure:**
-1. Write a transition document (5–10 pages)
-2. Organize all files in clear directory structure
-3. Create a README.md in each project folder
-4. Meet in person to walk through the pipeline
-
-**Transition document should include:**
-- Research motivation and goals
-- Complete methodology (so someone competent can replicate)
-- Data location and quality notes
-- Key findings so far
-- Open questions and suggested next steps
-- Contact info for collaborators
-
-**Code handover checklist:**
-```markdown
-## Project: [Title]
-## Author: [Your name]
-## Supervisor: [Supervisor name]
-## Last updated: [Date]
-
-## Setup
-pip install -r requirements.txt
-
-## Running
-python main.py --input data/raw.csv --output results/
-
-## Key outputs
-- figures/fig1.png: Main result
-- tables/table1.csv: Numerical results
-
-## Open issues
-- [ ] Sensitivity analysis pending
-- [ ] Cross-check with alternative dataset
+## Deep Dive 3：Seminar 參與框架 Seminar Participation Framework
+
+典型安排 Typical schedule：
+
+- 系內 seminar：每星期一次，傳統上星期五下午三時。
+- 學生 seminar：每星期或隔星期，訓練同儕表達。
+- 特邀講者系列：每月一次，接觸國際前沿。
+- PHYS 2080／4080 以出席與反思報告計分。
+
+出席累積 Attendance build-up：
+
+| Stage 階段 | Seminars 講座數 | Gain 收穫 |
+|---|---|---|
+| Year 1 Fall 一年級秋 | 約 8 | 認識各子領域前沿 |
+| Year 1 Spring 一年級春 | 約 10 | 學新技術詞彙 |
+| Year 2+ 二年級起 | 每年約 12 | 廣度加深度 |
+
+每場八問 Eight questions per seminar：
+
+- 會前：講者主張係咩？證據係咩？邊啲人做同一方向？
+- 會中：方法站得住嗎？誤差棒現實嗎？限制條件有無交代？
+- 會後：我的理解改變了嗎？其方法能否用於我的專題？
+- 記錄習慣：每場寫三行——主張、證據、一個質疑。
+- 提問禮儀：先複述理解，再提問；唔識就直講唔識。
+
+```mermaid
+graph LR
+    A[Before 會前讀摘要] --> B[During 會中記證據]
+    B --> C[Question 提一條問題]
+    C --> D[After 會後三行筆記]
+    D --> E[Link to own project 連結專題]
+    E --> A
 ```
 
 ---
 
-## 📊 Diagram 1: Directed Studies Map
+## Deep Dive 4：專題項目管理 Project Management
+
+三個月里程碑 Milestones for a 3-month project：
+
+| Week 週 | Milestone 里程碑 | Deliverable 交付 |
+|---|---|---|
+| 1–2 | Literature survey 文獻調查 | 20 篇論文、Zotero 庫 |
+| 3–4 | Gap identification 缺口定義 | 一頁缺口陳述 |
+| 5–6 | Method development 方法開發 | 分析管線初版 |
+| 7–8 | Data collection 數據收集 | 數據集加質控報告 |
+| 9–10 | Analysis 分析 | 結果加圖表 |
+| 11–12 | Writeup 寫作 | 報告初稿 |
+| 13 | Presentation 匯報 | 組會演講 |
+
+文件標準 Documentation standards：
+
+- 代碼檔頭寫明 purpose、author、date、input、output、dependencies。
+- 數據檔頭寫明來源、欄位、質控條件、參考文獻。
+- 例：Gaia DR3 白矮星候選目錄要註明 parallax_over_error 大於 5 的篩選，
+  並引用 Gentile Fusillo 2021 的目錄論文。
+- 每星期同導師開會，帶一頁進度：做了咩、卡在哪、下步做咩。
+- 壞消息即時講：延誤兩星期先講，係管理失敗唔係運氣問題。
+
+```mermaid
+graph TD
+    A[Weekly meeting 每週會議] --> B[One-page progress 一頁進度]
+    B --> C{On track 進度正常?}
+    C -->|Yes 是| D[Next milestone 下一里程碑]
+    C -->|No 否| E[Name the blocker 講明卡點]
+    E --> F[Re-scope or get help 調範圍或求助]
+    F --> A
+    D --> A
+```
+
+---
+
+## Deep Dive 5：專業發展與生涯對齊 Professional Development
+
+技能矩陣 Skills matrix（星號為期望水平）：
+
+| Skill 技能 | 2090X | 3090X | 4090X |
+|---|---|---|---|
+| Literature review 文獻綜述 | ★★ | ★★★ | ★★★ |
+| Experimental design 實驗設計 | ★ | ★★ | ★★★ |
+| Data analysis 數據分析 | ★★ | ★★★ | ★★★ |
+| Scientific writing 科學寫作 | ★ | ★★ | ★★★ |
+| Presentation 匯報 | ★★ | ★★★ | ★★★ |
+| Research ethics 研究倫理 | ★★ | ★★★ | ★★★ |
+| Project management 項目管理 | ★ | ★★ | ★★★ |
+
+生涯路徑 Career alignment：
+
+- 學術路：2090X → 3090X → 榮譽論文 → MSc → PhD 申請。
+- 工業界：2090X → 3090X（數據科學向）→ 實習 → 專業碩士。
+- 3090X 結束時至少擁有一項：共同署名、arXiv 預印本、
+  會議匯報、或已發表數據集。
+- COSE 2020 等開放科學倡議令數據集同代碼都計入學術信用。
+- 推薦信質素取決於導師見過你處理困難的次數，唔係分數。
+
 ```mermaid
 mindmap
-  root((Directed Studies & Seminars))
-    X-courses
-      PHYS 2090X Year 1-2
-      PHYS 3090X Year 2-3
-      PHYS 4090X Year 3-4
-    Seminars
-      PHYS 2080 Year 1-2
-      PHYS 4080 Year 3-4
-    Outcomes
-      arXiv preprint
-      Conference talk
-      Co-authorship
-    Skills
-      Literature review
-      Research methods
-      Scientific writing
+  root((Directed Studies 專題研習))
+    X-courses 課程
+      2090X 探索
+      3090X 參與
+      4090X 獨立
+    Seminars 研討會
+      2080 基礎
+      4080 進階
+    Outcomes 成果
+      arXiv 預印本
+      Conference 會議
+      Co-authorship 共同署名
+    Skills 技能
+      Writing 寫作
+      Ethics 倫理
+      Documentation 文件
 ```
 
-## 📊 Diagram 2: Research Project Lifecycle
-```mermaid
-graph TD
-    A[Literature review] --> B[Gap identification]
-    B --> C[Supervisor meeting]
-    C --> D[Project proposal]
-    D --> E[Data collection]
-    E --> F[Analysis]
-    F --> G{Results?}
-    G -->|Positive| H[Paper draft]
-    G -->|Null/ambiguous| I[Revise method]
-    I --> E
-    H --> J[Submit]
-    J --> K[arXiv + journal]
-    K --> L[Present]
-```
+---
 
-## 📊 Diagram 3: Supervisor Relationship
+## 詳解 1：第一次見導師 Supervisor Meeting
+
+- 會前 48 小時寄：一頁 CV、一段興趣說明、三條想討論的問題。
+- 帶備：讀過的組內三篇論文、兩個你自己的項目方向、時間預算。
+- 20 分鐘議程：其工作 5 分鐘、你的興趣 5 分鐘、
+  項目想法 5 分鐘、後勤期望 5 分鐘。
+- 問清：每星期見面頻率、期望工時、評分方式、署名慣例。
+- 會後 24 小時內寄感謝電郵，複述共識同下一步。
+- 中文要點：準備程度本身就係面試答案的一部分。
+- English point: preparation is itself part of the interview answer.
+- 忌：空手而來問「有咩題目俾我做」。
+
+## 詳解 2：文獻綜述質素 Literature Review Quality
+
+- 描述型（弱）：逐篇羅列「某人測得 10.3、另一人測得 10.5」。
+- 分析型（強）：指出 4% 分散源於方法差異，估計校準偏移，
+  並提出聯合分析的需要。
+- 自測：每段係咪服務同一論證？逐段總結一篇即係描述型。
+- 結構法：按問題或方法分組，唔好按作者逐個排。
+- 每引一篇要講清它改變了咩結論，唔係只講它做了咩。
+- 中文要點：綜述係論證，唔係書目。
+- English point: a review is an argument, not a bibliography.
+- 工具：Zotero 管理引用，寫作時逐句標來源。
+
+## 詳解 3：範圍管理 Scope Management
+
+- 導師建議加新分析時，先評估：核心必需、次要增值、還是 derail。
+- 必需就接受；增值就談時間；derail 就禮貌推遲。
+- 回應範式：肯定價值、量化額外週數、提出二選一方案。
+- 方案甲：列為後續項目；方案乙：做簡化版納入現範圍。
+- 保護核心交付物，新增項視為未來工作機會。
+- 中文要點：講「要幾耐」比講「做唔到」專業得多。
+- English point: quote the cost in weeks, not a flat refusal.
+- 記錄決定：電郵確認新範圍，避免期末爭議。
+
+## 詳解 4：陰性結果 Negative Results
+
+- 第一步驗證：查數據質素、管線、系統誤差，獨立方法複現。
+- 量化靈敏度：你本來能偵測多大的效應？
+- 第二步同導師討論：結果改變了理解嗎？轉向還是延伸？
+- 真陰性且可發表：寫成「搜尋 X：陰性結果」並給上限。
+- 靈敏度不足：改進量測；方法有誤：換方法重來。
+- 意外有趣結果：轉向新問題，事先同導師確認。
+- 中文要點：陰性結果係知識，唔係失敗，前提係靈敏度交代清楚。
+- English point: a null result with a stated limit is publishable knowledge.
+
+## 詳解 5：署名倫理 Authorship Ethics
+
+- ICMJE 署名準則四項：實質貢獻、撰寫或修訂、
+  最終版本批准、同意承擔責任。
+- 導師加入無貢獻者（gift authorship）違反研究誠信。
+- 先溫和查詢：請導師解釋該作者的具體貢獻。
+- 未解決時查系內指引、諮詢其他教授、或找 ombudsperson。
+- 本科生亦有權利：你的貢獻應反映在作者排序或致謝。
+- 中文要點：署名係責任分配，唔係人情貨幣。
+- English point: authorship allocates accountability, not gratitude.
+- 事前預防：項目開始時就談署名慣例。
+
+## 詳解 6：研究誠信情境 Integrity Scenarios
+
+- 情境：拍檔數據有異常，你懷疑係量測錯誤，對方放假中。
+- 即時記錄：截圖、寫明觀察時間同內容，唔好修改或刪除任何嘢。
+- 嘗試獨立複現：異常可重現還是瞬態？
+- 真錯誤：即時通知導師；真異常：等拍檔回來共同討論。
+- 含糊不清：標記「待調查」，唔好擅自處理。
+- 分類處理：量測錯誤要更正並記錄；新物理要確認後發表；
+  儀器假象要報告儀器團隊。
+- 中文要點：數據誠信優先於人際關係。
+- English point: protect the data first; relationships survive honesty.
+
+## 詳解 7：研究計劃書 Proposal Writing
+
+- 一頁結構：標題、背景三段、方法一段、時間表、預期成果。
+- 背景邏輯：文獻缺口 → 具體問題 → 為何重要。
+- 方法要寫明：做咩、點做、用咩數據、點驗證。
+- 時間表用里程碑加日期，唔好寫「盡快」。
+- 預期成果兩三句：交付數據、分析、初稿邊幾樣。
+- 強計劃特徵：問題具體、範圍一學期可行、證據顯示已做功課。
+- 中文要點：「我想研究 X」唔係問題，「X 是否隨 Y 變化」先係。
+- English point: a topic is not a question; a question can be answered.
+
+## 詳解 8：會議匯報 Conference Presentation
+
+- 四週前：15 分鐘約 20 張投影片，錄影練習，收集意見。
+- 兩週前：修訂投影片，預備五條預期問題，檢查影音設備。
+- 一週內：完整練習三次，備份電腦、USB、簡報筆。
+- 現場：講慢啲，指向關鍵數據而非技術細節，以一句 takeaway 作結。
+- 答問：複述問題俾全場聽；唔識就講唔識加初步想法。
+- 會後電郵跟進未答完的問題，建立學術連結。
+- 中文要點：匯報係邀請合作，唔係考試。
+- English point: a talk is an invitation to collaborate, not an exam.
+
+## 詳解 9：研究作品集 Research Portfolio
+
+- 組成：GitHub 代碼、arXiv 預印本、會議匯報、數據集 DOI、
+  技術博客、推薦信、個人網站。
+- 年級節奏：一年級課程項目，二年級綜述與分析，
+  三年級預印本與會議，四年級完整作品集申請深造。
+- 質重於量：三個強項目勝十個弱項目。
+- 每個項目一頁說明：問題、方法、結果、你的角色。
+- 數據集放 Zenodo 或 figshare 取得 DOI，可被正式引用。
+- 中文要點：作品集係俾陌生人五分鐘判斷你的證據包。
+- English point: a portfolio lets a stranger judge you in five minutes.
+
+## 詳解 10：知識交接 Knowledge Transfer
+
+- 離開前一週寫 5–10 頁交接文件，整理目錄，每資料夾放 README。
+- 內容：動機目標、完整方法、數據位置與質素、已知發現、
+  未解問題、建議下一步、合作者聯絡。
+- 代碼交接要寫安裝指令、運行指令、關鍵輸出、已知問題清單。
+- 當面行一次完整管線，俾接手者親手跑通。
+- 目標： competent 的接手者能獨立複現你的結果。
+- 中文要點：交接質素反映你的專業程度，導師會記得。
+- English point: handover quality is remembered long after results fade.
+- 最後更新日期同作者名寫在文件頭，方便追溯。
+
+---
+
+## 實作推演 Worked Practice：由學分到週計劃
+
+### 時間預算的推導 Deriving a time budget from credits
+
+專題研習最常見的失敗不是題目太難，而是時間預算從未被寫下來。
+用一個保守的規劃假設推導：每學分每週約三小時總投入
+（一小時指導或研討加兩小時自主工作），一學期十三週，
+三學分專題即約一百一十七小時。這個數字不是校方承諾，
+而是自我管理的量尺：若你的計劃表加起來遠超一百一十七小時，
+它在定義上就做不完，必須先砍範圍而不是靠熬夜補。
+
+$$H_{\text{total}} = C \times h_{\text{week}} \times W = 3 \times 3 \times 13 = 117\ \text{hours}$$
+
+把一百一十七小時按研究生命週期分配，一個可辯護的預設比例是：
+文獻與背景兩成、方法建立與試跑兩成半、正式數據或計算三成、
+分析與作圖一成半、寫作與匯報一成。換算成小時分別約為
+二十三、二十九、三十五、十八、十二小時。關鍵洞察在於
+寫作只佔一成看似少，但若前四段全部超支，寫作會被壓縮到零，
+而評分看的是報告與匯報，不是你腦中的進度。因此實務規則是
+「寫作時間先鎖定」：在日曆上預留最後兩週只寫不做新實驗，
+任何新想法一律記入「未來工作」清單。這正是 Brooks 1975
+所說的軟件工程教訓在研究場景的翻版：進度落後時加人或加
+功能只會更落後，因為溝通與整合成本隨規模上升。
+
+| 階段 Phase | 比例 Share | 小時 Hours | 交付物 Deliverable | 超支警號 Overrun signal |
+|---|---|---|---|---|
+| 文獻與背景 Literature | 20% | 23 | 一頁文獻地圖 | 讀了三週仍寫不出研究問題 |
+| 方法與試跑 Methods & pilot | 25% | 29 | 可重現的試跑結果 | 儀器或程式仍未跑通一次 |
+| 正式工作 Main work | 30% | 35 | 完整數據或計算集 | 數據量不到計劃一半 |
+| 分析與作圖 Analysis | 15% | 18 | 主圖與主表定稿 | 圖表仍在換格式而非換結論 |
+| 寫作與匯報 Writing | 10% | 12 | 報告加投影片 | 最後一週才開新文件 |
+
+每週自檢只需三個數字：本週實際小時、累計完成比例、
+與計劃的偏差。若連續兩週實際小時低於計劃的七成，
+問題通常不是意志力，而是任務粒度太粗——「做文獻回顧」
+無法執行，「讀完三篇並各寫五行摘要」才可以。
+把任務切到兩小時內可完成並有明確產出，是專題管理
+最便宜也最有效的介入。English check: if two consecutive
+weeks fall below 70% of planned hours, shrink task granularity
+before blaming motivation; tasks must fit inside two hours with
+a named output.
+
+### 研討會筆記實例 A worked seminar note
+
+以下用一場真實里程碑講座示範筆記格式：Abbott 2016 報告
+LIGO 首次直接探測到重力波事件 GW150914。好的研討會筆記
+不是逐字稿，而是四格結構：宣稱、證據、弱點、可借用之處。
+
+| 格位 Slot | 內容範例 Example entry |
+|---|---|
+| 宣稱 Claim | 兩個約三十倍太陽質量的黑洞合併，訊號與廣義相對論預言吻合 |
+| 證據 Evidence | 雙探測器相隔約三千公里，訊號時間差與波形一致，顯著性約五點一西格瑪 |
+| 弱點 Weakness | 單一事件不能給出族群率；模板庫依賴數值相對論波形完備性 |
+| 可借用 Transfer | 先寫下「若訊號是假的會長什麼樣」，再看數據——預先登記判據 |
+
+這四格迫使聽眾在講者還在場時就完成批判性加工，
+而不是把投影片拍照存檔後永遠不看。學期結束時回看
+十份四格筆記，你會清楚看到自己品味的變化：早期只記
+宣稱，後期開始質疑證據鏈。這正是研討會作為品味訓練
+的可量測產出。Merton 1942 提出科學的規範結構，
+其中「有組織的懷疑主義」要求任何宣稱都要經得起
+同儕檢驗；四格筆記就是把這個規範變成個人習慣的工具。
+
+### 文獻搜尋策略 Literature search strategy
+
+文獻回顧的質素取決於搜尋是否可重現。一個最低標準的
+策略包含四步：先定關鍵詞的同義詞組，再選至少兩個
+資料庫交叉檢索，然後用引文追溯（向前查誰引用了它、
+向後查它引用了誰），最後記錄排除理由。物理學常用的
+資料庫各有定位：arXiv 快但未經同儕審查，適合追蹤前沿；
+INSPIRE-HEP 覆蓋高能物理與天體物理且引文數據乾淨；
+Web of Science 覆蓋面廣但更新較慢；NASA ADS 是天文學
+的標準入口。只用 Google Scholar 的風險是排序不透明、
+結果不可重現，寫進報告的方法部分會站不住腳。
+
+| 資料庫 Database | 強項 Strength | 弱點 Weakness | 適用場景 Use case |
+|---|---|---|---|
+| arXiv | 速度最快、全文免費 | 未審查、版本多 | 追蹤最新進展 |
+| INSPIRE-HEP | 引文準確、分類細 | 限高能與天體物理 | 粒子與宇宙學專題 |
+| NASA ADS | 天文文獻最全 | 界面學習曲線陡 | 天文專題 |
+| Web of Science | 跨學科覆蓋 | 訂閱限制、更新慢 | 跨領域題目 |
+
+引文追溯有一個實用的停止規則：當連續兩輪追溯新增的
+相關文獻少於總數的百分之五，文獻集合大致飽和，
+可以開始寫綜述而不是無限搜尋。這個規則防止兩種極端：
+讀三篇就動手，和讀三個月不動手。English rule of thumb:
+stop searching when two successive citation-chasing rounds each
+add under 5% new relevant papers; then write.
+
+### 風險登記表 Risk register
+
+專題開始第一週就應該寫風險登記表，而不是出事後才想。
+每項風險寫明觸發條件、影響、緩解措施與備案，
+並按「機率乘影響」排序，只認真管理前三名。
+
+| 風險 Risk | 觸發 Trigger | 緩解 Mitigation | 備案 Fallback |
+|---|---|---|---|
+| 儀器排期衝突 | 實驗室共用設備被佔 | 第一週就預約時段 | 改用存檔數據分析 |
+| 程式跑不出結果 | 數值不穩定或發散 | 先用小規模試跑驗證 | 降維或改解析近似 |
+| 導師長期出差 | 會議連續取消兩次 | 約定電郵回覆時限 | 找共同指導或博士生聯絡人 |
+| 範圍蔓延 | 每週新增「順便做」 | 新想法一律入未來清單 | 砍次要目標保主問題 |
+| 數據遺失 | 硬碟或帳號問題 | 三二一備份原則 | 由原始記錄重建 |
+
+三二一備份原則指三份副本、兩種媒介、一份異地。
+對本科專題而言，Git 遠端倉庫加雲端同步已足夠，
+重點是從第一天就做，而不是報告前一週才補。
+風險管理的本質不是消除不確定性——研究若無不確定性
+就不是研究——而是確保單一失敗不會殺死整個專題。
+這與 Taleb 2012 的反脆弱概念相通：設計讓小失敗
+帶來資訊、大失敗不可能發生的結構。
+
+### 評分量尺的逆向工程 Reverse-engineering the rubric
+
+多數專題評分量尺可拆成五個維度：研究問題的清晰度、
+方法的適切性、證據的質素、分析的誠實度、表達的組織。
+把量尺逆向工程成寫作檢查表，每維度問一個可回答的問題：
+問題能否用一句話說清？方法為何選這個而非替代方案？
+主圖是否直接回答研究問題？陰性或意外結果有沒有如實
+報告並討論？讀者能否只看圖表標題就跟上論證？
+五個問題全部答「是」，報告通常已在優良區間；
+答不出來的那一格，就是下一週的工作重點。
+這比「再努力一點」有用得多，因為它把模糊的焦慮
+轉換成具體的修訂任務。Polanyi 1958 論默會知識時指出，
+專家的判斷有許多說不出口的成分；量尺的作用正是把
+一部分默會標準顯性化，讓新手可以對照自檢。
+
 ```mermaid
-graph TD
-    A[First meeting] --> B[Set expectations]
-    B --> C[Weekly meetings]
-    C --> D{Monthly: progress}
-    D -->|On track| E[Continue]
-    D -->|Behind| F[Address issues]
-    E --> G[End of project]
-    F --> C
-    G --> H[Deliverable]
-    H --> I[Letter of rec]
+flowchart TD
+    A[學分換算總小時] --> B[按階段分配預算]
+    B --> C[每週三數字自檢]
+    C --> D{偏差超過三成?}
+    D -->|是| E[切細任務或砍範圍]
+    D -->|否| F[繼續執行]
+    E --> C
+    F --> G[鎖定寫作週]
+    G --> H[報告與匯報]
 ```
 
 ---
 
 ## 深度總結 Deep Insights Summary
 
-1. **Directed studies are apprenticeship** — the X-courses (2090X, 3090X, 4090X) provide progressive research training; by 4090X you should produce near-publishable work. (Medawar 1979)
+1. 專題係學徒制：X-course 階梯逐步把定義問題的責任交俾你。
+   Directed studies are an apprenticeship with rising responsibility.
+2. Seminar 訓練品味：判斷邊啲問題值得做，係研究者核心能力。
+   Seminars train taste: which questions are worth doing.
+3. 發表係金標準：公開成果先計入學術信用同生涯資本。
+   Publication, broadly defined, is the currency of research.
+4. 專業技能同技術同等重要：管理、倫理、交接決定成敗。
+   Professional skills decide outcomes as much as technique.
+5. 文件即基礎設施：FAIR 原則令工作可複現、可接手、可引用。
+   Documentation makes work reproducible, transferable, citable.
 
-2. **Seminars build scientific taste** — weekly exposure to frontier research develops judgment about what questions are important and tractable; the 2080/4080 sequence trains you to evaluate claims critically. (Knorr-Cetina 1999)
+## 參考文獻 References
 
-3. **Publication is the gold standard** — arXiv preprints and peer-reviewed papers are tangible research outputs; every directed study should aim for this outcome. (Lawrence 2008)
+- Medawar 1979, Advice to a Young Scientist, Harper and Row.
+- Knorr-Cetina 1999, Epistemic Cultures, Harvard University Press.
+- Granovetter 1973, The Strength of Weak Ties, American Journal of Sociology.
+- Lawrence 2008, Shared authorship, Nature 451, 244.
+- Hirsch 2005, An index to quantify scientific output, PNAS 102, 16569.
+- Ginsparg 2011, It was twenty years ago today, arXiv retrospective.
+- Wilkinson 2016, The FAIR Guiding Principles, Scientific Data 3, 160018.
+- Eysenbach 2006, Citation advantage of open access articles, PLoS Biology.
+- Larivière 2013, The bibliometric universe, Scientometrics analyses.
+- Wager 2009, Publication ethics guidance, COPE related writings.
+- Harnad 2008, Open access advocacy writings.
 
-4. **Professional skills are as important as technical skills** — project management, knowledge transfer, authorship ethics, and networking distinguish successful researchers. (Granovetter 1973)
+## 自學建議 Study Advice
 
-5. **Documentation is research infrastructure** — well-documented code, data, and methods enable collaboration, reproducibility, and credit attribution. (Wilkinson et al. 2016)
-
----
-
-**自學建議**
-- 必讀: Medawar "Advice to a Young Scientist" (1979); HKUST PHYS department guidelines for X-courses
-- 配對: PHYS 2080 (Seminar I); PHYS 3090X (Directed Studies II); PHYS 4050 (Thermodynamics)
-- 工具: Zotero, Git + GitHub, Overleaf, arXiv, Zenodo
-- 產出: Complete PHYS 2090X or 3090X project; submit to arXiv; present at student conference
-
-**References**
-- Medawar, P.B. (1979). *Advice to a Young Scientist*. Harper & Row.
-- Knorr-Cetina, K. (1999). *Epistemic Cultures*. Harvard University Press.
-- Granovetter, M.S. (1973). "The Strength of Weak Ties." *Am. J. Sociology*, 78(6), 1360–1380.
-- Lawrence, P.A. (2008). "Shared authorship." *Nature*, 451, 244.
-- Wilkinson, M.D. et al. (2016). "FAIR Guiding Principles." *Scientific Data*, 3, 160018.
-
----
-
-
-## Key References (袁騰飛式 Research-Based)
-
-| Citation | Year | Contribution |
-|---|---|---|
-| Ginsparg (2011) | 2011 | Contribution to publication strategy |
-| Larivière (2013) | 2013 | Contribution to publication strategy |
-| Eysenbach (2006) | 2006 | Contribution to publication strategy |
-| Wager (2009) | 2009 | Contribution to publication strategy |
-| Harnad (2008) | 2008 | Contribution to publication strategy |
-| COSE (2020) | 2020 | Contribution to publication strategy |
-
-*(per HKUST Catalog 2025-26; MIT OCW; arXiv)*
+- 必讀：Medawar 1979；HKUST 物理系 X-course 指引。
+- 配對課程：PHYS 2080、PHYS 3090X、PHYS 4050。
+- 工具：Zotero、Git 與 GitHub、Overleaf、arXiv、Zenodo。
+- 產出：完成一個 2090X 或 3090X 項目，投稿 arXiv，
+  並在學生會議匯報一次。
+- 每星期覆盤：本週交付了咩公開可查的成果？

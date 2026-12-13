@@ -1,509 +1,427 @@
-# MSPY 6610 — Particle Physics Phenomenology
-> **MSc Physics Elective | HKUST MSPY 6610 | Standard Model phenomenology, Higgs physics, beyond Standard Model, LHC**  
-> **Bilingual 深度自學檔案 · 中英對照**
+# MSPY 6610 — Particle Physics Phenomenology 粒子物理現象學
+
+> MSc Physics Elective｜HKUST MSPY 6610｜Standard Model phenomenology, Higgs physics, beyond Standard Model, LHC
+> 標準模型現象學、希格斯物理、超越標準模型與大型強子對撞機｜中英對照深度自學檔案
+
+現象學是理論與實驗之間的翻譯層：拉格朗日量給出耦合與對稱性，截面與分支比把它變成事件數，探測器接受度與本底再決定我們實際看見甚麼。Phenomenology is therefore not curve fitting after the fact; it is the disciplined calculation of what a theory would look like inside a real detector.
+
+本課反覆使用一條公式：事件數 $N=\mathcal L\,\sigma\,{\rm BR}\,A\,\epsilon$，其中 $\mathcal L$ 是積分亮度，$A$ 是接受度，$\epsilon$ 是效率。任何「模型被排除」或「異常達 $3\sigma$」的宣稱，都必須能拆回這五個因子，並交代理論、實驗與統計不確定度。
 
 ---
 
-## 問題 1：5 個核心心智模型
-
-1. **Cross sections encode physics** — 截面編碼物理
-   - $d\sigma/dp_T$ reveals dynamics
-   - $\sigma \propto \alpha^2/E^2$ for contact interactions
-   - Parton luminosity dominates LHC cross sections
-
-2. **Parton distribution functions are non-perturbative** — 部分子分佈函數是非微擾的
-   - Must be measured, not calculated
-   - CTEQ, NNPDF, MSHT global fits
-   - Large uncertainties at high $x$, low $Q^2$
-
-3. **Experimental cuts define search space** — 實驗 cuts 定義搜索空間
-   - Trigger: select interesting events
-   - Offline: $p_T > 25$ GeV, $|\eta| < 2.5$
-   - Optimization affects sensitivity
-
-4. **Background rejection is essential** — 本底 rejection 是關鍵
-   - Signal/background ratio determines sensitivity
-   - $S/\sqrt{B}$ for discovery
-   - Multivariate analysis (BDT, NN) enhances rejection
-
-5. **Precision is as important as energy** — 精度和能量同樣重要
-   - Electroweak precision tests: $S, T$ parameters
-   - $g-2$: 4.2σ deviation
-   - B-anomalies: hints of BSM
+## 核心心智模型
 
----
+### 核心心智模型 1：截面編碼動力學 Cross sections encode dynamics
 
-## 問題 2：3 個根本分歧
+微分截面 $d\sigma/dp_T$、角分佈與不變質量譜比總截面攜帶更多資訊：共振峰位置給質量，寬度給耦合，尾部增長給接觸相互作用或新媒介子。對點相互作用，量綱分析給 $\sigma\propto\alpha^2/E^2$ 的標度；偏離標度本身就是新物理線索。
 
-### 分歧 1：Energy vs Intensity Frontier
-| Frontier | Approach | Goal |
-|----------|----------|------|
-| Energy | LHC, FCC | Direct production of new particles |
-| Intensity | Belle II, LHCb | Rare processes, precision |
+在強子對撞機，硬散射只是故事的一半。部分子亮度決定哪些初態真正可用，膠子在 LHC 能量下極為豐富，這解釋了希格斯膠子融合與強產生超對稱搜尋的優勢。Feynman 1969 的部分子圖像經 QCD 演化後，仍是現象學的骨架。
 
-**Strategy:** Both complementary for BSM discovery
+### 核心心智模型 2：PDF 是非微擾邊界條件 PDFs as non-perturbative boundary data
 
-### 分歧 2：SUSY vs Alternatives
-| Theory | Pro | Con |
-|--------|-----|-----|
-| SUSY | Solves hierarchy, DM candidates | No signals at LHC |
-| Composite Higgs | Naturalness | Fine-tuning still |
-| Extra dimensions | Low-scale gravity | Constraints |
-| Little Higgs | Collective breaking | Precision constraints |
+部分子分佈函數 $f_i(x,Q^2)$ 表示在解析尺度 $Q$ 下找到動量分數 $x$ 的夸克或膠子的機率密度。低尺度輸入不可由微擾 QCD 計算，必須由深度非彈性散射、Drell-Yan 與噴注數據全球擬合；尺度演化則由 DGLAP 方程可計算。CT18、NNPDF4.0、MSHT20 的差異，反映數據選擇、參數化與不確定度方法。
 
-### 分歧 3：Simplest vs Natural
-| View | Argument |
-|------|---------|
-| SM works | No compelling evidence for BSM |
-| Naturalness | Why is Higgs so light? Expect TeV new physics |
+中文要點：PDF 不是質子的靜態照片。提高 $Q^2$ 等於用更短波長探針看質子，會解析出更多海夸克與膠子；同一質子在不同尺度有不同部分子內容，這正是因子化定理的核心。
 
----
+### 核心心智模型 3：選擇定義搜尋空間 Selection defines the search
 
-## 問題 3：10 個深度問題
+觸發器先以 $p_T$、$\eta$ 與隔離條件丟棄絕大多數事件，離線分析再以 $p_T>25$ GeV、$|\eta|<2.5$ 等切割定義信號區。切割提高純度卻可能雕刻本底形狀、引入效率系統誤差，甚至把模型依賴性藏進接受度。
 
-1. **Parton Luminosity**: 給定 $\frac{d\mathcal{L}}{d\tau} = \frac{1}{s}\int_\tau^1 \frac{dx}{x}f_a(x,Q^2)f_b(\tau/x,Q^2)$, calculate cross section
-   $$\sigma = \int dx_1 dx_2 f_a(x_1)f_b(x_2)\hat{\sigma}(\hat{s})\delta(\hat{s} - x_1x_2s)$$
+好的現象學研究必須報告切割前後的信號與本底、控制區外推方法，以及結果對噴注能量尺度、輕子效率與 PDF 的敏感度。沒有這些，$S/\sqrt B$ 只是樂觀上限。
 
-2. **PDF Uncertainties**: 為什麼 increase at high $x$ and low $Q^2$
-   - Few data points at high $x$
-   - Non-perturbative evolution at low $Q^2$
-   - Extrapolation dominates
+### 核心心智模型 4：本底拒斥與統計推斷 Backgrounds and inference
 
-3. **Higgs Production**: 為什麼 dominated by gluon fusion at LHC
-   - Top quark loop dominates
-   - Gluon PDF large at LHC energies
-   - $\sigma_{ggH} \approx 48$ pb vs VBF 3.8 pb
+發現靈敏度粗略由 $S/\sqrt B$ 估計，但精確推斷使用剖面似然、系統誤差的 nuisance 參數與 look-elsewhere 效應。多變量分析如 BDT 與神經網絡能利用高維相關性提高拒斥，卻也可能學到模擬缺陷；需要數據驅動本底與盲分析保護。
 
-4. **Drell-Yan K Factor**: 給定 $K = \sigma_{NLO}/\sigma_{LO}$, calculate
-   - $K \approx 1.2-1.3$ from QCD corrections
-   - $K = 1 + \frac{\alpha_s}{2\pi}C_F\Delta$
+Higgs 2012 年的發現之所以可信，不只因單一通道的顯著度，而是 $\gamma\gamma$、$ZZ^*$、$WW^*$、$\tau\tau$ 與 $bb$ 通道在同一質量附近一致出現。現象學的證據標準是跨通道、跨實驗的一致圖案。
 
-5. **Jet Algorithms**: 解釋 anti-$k_T$, C/A, $k_T$
-   - anti-$k_T$: IRC safe, cone-like, widely used
-   - $k_T$: progressive removal, IRC safe
-   - C/A: sensitive to soft radiation
+### 核心心智模型 5：精度與能量互補 Precision complements energy
 
-6. **Golden Channel**: 為什麼 $H \to ZZ^* \to 4\ell$ is golden channel
-   - Clean lepton final state
-   - Good $S/B$ ratio
-   - Full $m_{4\ell}$ reconstruction
+直接搜尋在質量尺度上推進，精度測量以虛粒子圈效應探測更高尺度。電弱斜參數 $S,T$、緲子 $g-2$、B 介子稀有衰變與希格斯耦合，都能對數十 TeV 新物理敏感，前提是標準模型預測與系統誤差受控。
 
-7. **Coupling Extraction**: 給定 $\sigma \cdot BR$, extract Higgs couplings
-   - $\sigma \cdot BR \propto \kappa^2$
-   - Measure each channel, combine
-   - $\kappa \approx 1$ at 5% level
+這解釋了為何 LHC 未發現新粒子不等于新物理不存在：它排除的是特定耦合與衰變假設下的質量區間。自然性論證預期的 TeV 粒子未出現，本身就是需要解釋的數據。
 
-8. **EW Precision**: 為什麼 constrain new physics
-   - Oblique parameters $S, T$ sensitive
-   - Current: $S = 0.05 \pm 0.09$, $T = 0.09 \pm 0.13$
-   - Constrains $\Lambda > 10$ TeV
-
-9. **$g-2$ Deviation**: 給定 $\Delta a_\mu = (2.51 \pm 0.59) \times 10^{-3}$, interpret
-   - $4.2\sigma$ from SM prediction
-   - Could be SUSY with $m_{\tilde{\mu}} \sim 500$ GeV
-   - Needs confirmation from Fermilab
-
-10. **B Anomalies**: 解釋 $R_K$, $R_{D^*}$, $P_5'$
-    - All involve $b \to s\mu^+\mu^-$ transitions
-    - Hint at new physics in $C_9$ Wilson coefficient
-    - $3\sigma$ tension with SM
-
----
-
-## 深入 1：Parton Model & PDFs
-**Deep Dive I**
-
-### Parton Model
-Inelastic scattering at high $Q^2$ as incoherent scattering from point-like constituents.
-
-Kinematics:
-$$x = \frac{Q^2}{2p\cdot q}, \quad y = \frac{p\cdot q}{p\cdot k}, \quad s = (p+k)^2$$
-
-Bjorken-$x$: fraction of nucleon momentum carried by parton.
-
-### Parton Distribution Functions
-$f_i(x, Q^2)$: probability density for parton $i$ carrying momentum fraction $x$ at scale $Q$.
-
-DGLAP evolution:
-$$\frac{d}{d\ln Q^2}f_i(x,Q^2) = \frac{\alpha_s}{2\pi}\sum_j P_{ij}(x)\otimes f_j(x,Q^2)$$
-
-Splitting functions:
-$$P_{qq}(x) = \frac{4}{3}\left[\frac{1+x^2}{(1-x)_+} + \frac{3}{2}\delta(1-x)\right]$$
-
-$$P_{qg}(x) = \frac{1}{2}[x^2 + (1-x)^2]$$
-
-### PDF Fitting
-HERA combined data: $ep$ collisions at DESY.
-
-Global fits: **CT18**, **NNPDF4.0**, **MSHT20**
-
-Uncertainty: Hessian vs Monte Carlo methods.
-
-**PDF Values at $Q = 100$ GeV:**
-| Parton | $x = 0.01$ | $x = 0.1$ | $x = 0.5$ |
-|--------|-------------|------------|------------|
-| $xu_v$ | 0.3 | 0.1 | 0.01 |
-| $xd_v$ | 0.1 | 0.03 | 0.003 |
-| $xg$ | 0.5 | 0.1 | 0.005 |
-
-**Engineering implication:** PDFs from global fits enable precision predictions
-
----
-
-## 深入 2：Higgs Phenomenology
-**Deep Dive II**
-
-### Higgs Production at LHC (13 TeV)
-| Channel | Cross section (fb) | Fraction |
-|---------|-------------------|----------|
-| Gluon fusion (ggH) | 48,700 | 77% |
-| Vector boson fusion (VBF) | 3,760 | 6% |
-| WH | 2,510 | 4% |
-| ZH | 870 | 1.4% |
-| ttH | 510 | 0.8% |
-
-ggH via top loop: $K$ factor ~ 2-3.
-
-### Higgs Decays
-| Channel | BR | Significance |
-|---------|-----|--------------|
-| $H \to bb$ | 58% | $3\sigma$ |
-| $H \to WW^* \to \ell\nu\ell\nu$ | 21% | $5\sigma$ |
-| $H \to \tau\tau$ | 6% | $5\sigma$ |
-| $H \to ZZ^* \to 4\ell$ | 0.012% | $6\sigma$ |
-| $H \to \gamma\gamma$ | 0.23% | $7\sigma$ |
-
-### Coupling Measurements
-Coupling modifier $\kappa$:
-$$\sigma \cdot BR = \frac{\kappa^2}{(\kappa_S)^2}\sigma_{SM} \cdot BR_{SM}$$
-
-Higgs coupling to fermions: $\kappa_F = m_F/v$
-
-Higgs coupling to bosons: $\kappa_V = 2m_V^2/v$
-
-Current world average (2024):
-| Coupling | $\kappa$ | Error |
-|----------|----------|-------|
-| $\kappa_W$ | 1.00 | ±0.05 |
-| $\kappa_Z$ | 1.00 | ±0.05 |
-| $\kappa_t$ | 1.00 | ±0.10 |
-| $\kappa_\tau$ | 1.00 | ±0.06 |
-
-**Engineering implication:** Higgs discovered 2012, precision era begins
-
----
-
-## 深入 3：Searches for New Physics
-**Deep Dive III**
-
-### SUSY Searches
-Supersymmetric partners:
-- Squarks $\tilde{q}$, gluinos $\tilde{g}$ (strong production)
-- Charginos $\tilde{\chi}^\pm$, neutralinos $\tilde{\chi}^0$ (EW production)
-
-Missing transverse energy $E_T^{miss}$ signature from LSP.
-
-**Current LHC Limits (2024):**
-| Particle | Mass Limit |
-|----------|-----------|
-| Gluino | $> 2.2$ TeV |
-| Squark (light) | $> 1.8$ TeV |
-| Chargino/Neutralino | $> 1.2$ TeV |
-
-No evidence yet → naturalness tension increases.
-
-### Dark Matter Searches
-WIMP miracle: thermal freeze-out gives correct relic density.
-
-Direct detection: XenonnT, PandaX-4T, LZ.
-- Current limit: $\sigma_{SI} < 10^{-48}$ cm² at $m_\chi \sim 30$ GeV
-
-Indirect detection: IceCube, Fermi-LAT, AMS-02.
-- No confirmed signals
-
-### Heavy Resonances
-$D$-parity even: $Z'$, graviton $G^*$
-
-$D$-parity odd: $W_R$ (LR model)
-
-Current limits: $M_{Z'} > 4.5$ TeV (CMS dijet)
-
-**Engineering implication:** LHC searches for BSM physics most constraining
-
----
-
-## 深入 4：Heavy Flavor Physics
-**Deep Dive IV**
-
-### B-Meson Decays
-Tree-level $b \to c\ell\nu$ transitions.
-
-$R_{D^*} = \frac{BR(B \to D^*\tau\nu)}{BR(B \to D^*\ell\nu)}$
-
-SM prediction: $0.298 \pm 0.004$
-
-Experimental (Belle II): $0.339 \pm 0.026 \pm 0.014$
-
-$3.1\sigma$ tension with SM.
-
-### $B \to K^*\mu^+\mu^-$
-Angular analysis: $P_5'$ observable sensitive to new physics.
-
-LHCb (2022): $4-6$ GeV² tension at $3\sigma$ level.
-
-Possible new physics in $C_9$ Wilson coefficient:
-$$\mathcal{H}_{eff} \supset \frac{G_F\alpha}{2\sqrt{2}\pi}V_{ts}^*V_{tb}C_9 \bar{s}\gamma^\mu P_L b \bar{\mu}\gamma_\mu\mu$$
-
-### CKM Matrix
-Unitarity triangle:
-$$\sum_{d'} V_{ud}^*V_{ub'} + \sum_{s'} V_{cs}^*V_{cb'} = 0$$
-
-Current status: all measurements consistent with SM, no CP violation beyond SM.
-
-**Engineering implication:** Flavor anomalies hint at BSM physics
-
----
-
-## 深入 5：Precision Tests
-**Deep Dive V**
-
-### Electroweak Fit
-LEP + SLD precision data:
-- $M_Z = 91.1876 \pm 0.0021$ GeV
-- $\sin^2\theta_W = 0.23122 \pm 0.00003$
-
-Oblique parameters:
-$$S = \frac{1}{\pi}(Q_W - Q_Y), \quad T = \frac{\rho - 1}{\alpha}$$
-
-Current world averages:
-$$S = 0.05 \pm 0.09, \quad T = 0.09 \pm 0.13$$
-
-Consistent with SM; constrains new physics to $\Lambda > 10$ TeV.
-
-### Muon $g-2$
-Anomalous magnetic moment:
-$$a_\mu = \frac{g-2}{2}$$
-
-SM prediction (2024): $a_\mu^{SM} = 0.00116591810 \pm 0.00000000053$
-
-Experimental (BNL): $a_\mu^{exp} = 0.00116592061 \pm 0.00000000041$
-
-Deviation: $\Delta a_\mu = (2.51 \pm 0.59) \times 10^{-9}$
-
-**$4.2\sigma$ tension → hints of new physics?**
-
-New experiment at Fermilab + J-PARC will clarify.
-
-**Engineering implication:** Precision tests probe energies beyond direct reach
-
----
-
-## 自測 1：Parton Luminosity
-**Answer:** $\sigma = \int dx_1 dx_2 f_a(x_1)f_b(x_2)\hat{\sigma}(\hat{s})\delta(\hat{s} - x_1x_2s)$. Gluon luminosity dominates at LHC.
-
-**Engineering implication:** Gluon PDF dominates Higgs production
-
----
-
-## 自測 2：PDF Uncertainties
-**Answer:** High $x$: few data points extrapolate; low $Q^2$: non-perturbative physics. Affects heavy particle production predictions.
-
-**Engineering implication:** PDF uncertainties limit precision
-
----
-
-## 自測 3：Higgs Production
-**Answer:** Top quark loop dominates; $\sigma \sim \alpha_s^2 m_t^2/m_H^2$; ggH ~100x larger than other channels.
-
-**Engineering implication:** ggH is main discovery channel
-
----
-
-## 自測 4：Drell-Yan K Factor
-**Answer:** $K = \sigma_{NLO}/\sigma_{LO} \approx 1.2-1.3$ from QCD corrections. Must include for precision measurements.
-
-**Engineering implication:** NLO corrections substantial
-
----
-
-## 自測 5：Jet Algorithms
-**Answer:** anti-$k_T$: IRC safe, cone-like, most used. $k_T$: progressive removal, IRC safe. C/A: sensitive to soft radiation.
-
-**Engineering implication:** Jet definition affects results
-
----
-
-## 自測 6：Golden Channel
-**Answer:** $H \to ZZ^* \to 4\ell$: clean lepton final state, good $S/B$, full $m_{4\ell}$ reconstruction, precise momentum measurement.
-
-**Engineering implication:** Best for Higgs mass measurement
-
----
-
-## 自測 7：Coupling Extraction
-**Answer:** $\sigma \cdot BR \propto \kappa^2$; measure each channel, combine via profile likelihood.
-
-**Engineering implication:** Couplings measured to 5-10% precision
-
----
-
-## 自測 8：EW Precision
-**Answer:** Oblique parameters $S, T$ sensitive to new physics; current data constrains $\Lambda > 10$ TeV.
-
-**Engineering implication:** Complementary to direct searches
-
----
-
-## 自測 9：$g-2$ Deviation
-**Answer:** $\Delta a_\mu = 2.5 \times 10^{-9}$ can be explained by SUSY with $m_{\tilde{\mu}} \sim 500$ GeV, $\tan\beta \sim 50$.
-
-**Engineering implication:** Could be first hint of BSM
-
----
-
-## 自測 10：B Anomalies
-**Answer:** $R_K$, $R_{D^*}$, $P_5'$ all hint at $b \to s\mu^+\mu^-$ new physics, preferably in $C_9$ sector.
-
-**Engineering implication:** Global fit prefers new physics interpretation
-
----
-
-## 📊 Diagram 1: Particle Phenomenology Map
 ```mermaid
-mindmap
-  root((Phenomenology))
-    QCD
-      PDFs
-      Jets
-      Fragmentation
-    EWK
-      Gauge couplings
-      Higgs
-      Precision tests
-    Flavor
-      CKM
-      B physics
-      Kaon
-    BSM
-      SUSY
-      Dark matter
-      Heavy flavors
-    Experiments
-      LHC
-      Flavor factories
-      Intensity
+flowchart LR
+    A[拉格朗日量 Lagrangian] --> B[矩陣元 Matrix element]
+    B --> C[部分子卷積 PDF convolution]
+    C --> D[截面與分支比 Cross section and BR]
+    D --> E[簇射與強子化 Shower]
+    E --> F[探測器模擬 Detector]
+    F --> G[選擇與本底 Selection]
+    G --> H[似然推斷 Likelihood]
+    H --> I[排除或發現 Exclusion or discovery]
 ```
 
-## 📊 Diagram 2: LHC Processes
+---
+
+## 根本分歧
+
+### 根本分歧 1：能量前沿與強度前沿 Energy versus intensity frontier
+
+能量前沿以 LHC 與未來 FCC 直接產生重粒子，優點是模型假設少、質量可重建；缺點是本底龐大、對弱耦合或壓縮譜不敏感。強度前沿以 Belle II、LHCb 與緲子實驗測量稀有過程，透過圈圖與味結構探測高尺度；缺點是解釋依賴有效場論與強子矩陣元。
+
+兩者不是競爭關係。B 異常若由 TeV 級 $Z'$ 或輕夸克引起，能量前沿應在相應通道看到共振或缺失能量；若直接搜尋排除，味模型必須調整耦合結構。互補性是現象學設計實驗組合的原則。
+
+### 根本分歧 2：超對稱與其他自然性方案 SUSY versus alternatives
+
+超對稱由 Wess 1974 與 Zumino 1974 系統發展，曾同時提供等級問題解、規範耦合統一與暗物質候選者。LHC 對膠微子與輕味夸克微子的限制已達約 $2.2$ TeV 與 $1.8$ TeV（依衰變假設），電弱產生粒子限制約 $1.2$ TeV，自然性張力上升。
+
+複合希格斯把希格斯視為束縛態，以集體對稱性保護質量；額外維度降低引力尺度；小希格斯以集體破缺抵消二次發散。每種方案都在精度數據、味限制與直接搜尋之間付出不同代價。分歧的裁決不是美學，而是哪種方案先給出可重複的信號。
+
+### 根本分歧 3：標準模型足夠，還是自然性要求新物理 Simplicity versus naturalness
+
+一派認為標準模型加暗物質與中微子質量已能描述數據，異常可能來自強子不確定度或統計漲落。另一派指出希格斯質量對普朗克尺度修正極敏感，$m_H^2$ 的自然大小應接近截斷尺度，除非有保護機制；真空穩定性與暗物質亦指向新部門。
+
+現象學的成熟立場是把自然性當作先驗而非定理：它指導搜尋優先級，但不能代替證據。$g-2$ 與 B 異常的歷史提醒我們，強子真空極化與味系統誤差足以移動顯著度。
+
+| 立場 Position | 核心論據 Argument | 可證偽預測 Test |
+|---|---|---|
+| 能量前沿 Energy | 直接產生、少假設 | 共振、缺失橫能 |
+| 強度前沿 Intensity | 圈圖探高尺度 | 稀有衰變偏離 |
+| 自然性 Naturalness | 希格斯質量保護 | TeV 伙伴粒子 |
+| 最小模型 Minimal | 無確鑿偏離 | 異常隨精度消退 |
+
 ```mermaid
 graph TD
-    A[pp collisions] --> B[Strong production]
-    A --> C[EW production]
-    B --> D[Gluinos]
-    B --> E[Squarks]
-    B --> F[Jets]
-    C --> G[W/Z/H]
-    C --> H[Diboson]
-    G --> I[Cross sections]
-    H --> J[Anomalous couplings]
+    A[根本分歧 Disagreements] --> B[能量對強度 Frontier]
+    A --> C[SUSY 對替代方案 Models]
+    A --> D[簡單對自然 Simplicity]
+    B --> B1[LHC 與 FCC]
+    B --> B2[Belle II 與 LHCb]
+    C --> C1[複合希格斯]
+    C --> C2[額外維度]
+    D --> D1[g-2]
+    D --> D2[B 異常]
 ```
 
-## 📊 Diagram 3: Higgs Decay Channels
+---
+
+## 深度理解：10 問
+
+1. 如何由部分子亮度計算強子對撞截面？膠子亮度為何在 LHC 主導？
+2. PDF 不確定度為何在大 $x$ 與低 $Q^2$ 增長？Hessian 與蒙特卡洛方法有何不同？
+3. 希格斯產生為何以膠子融合為主？頂夸克圈與 K 因子如何進入？
+4. Drell-Yan 的 NLO K 因子約 $1.2$–$1.3$ 從何而來？尺度不確定度如何估計？
+5. anti-$k_T$、$k_T$ 與 Cambridge-Aachen 噴注算法的紅外與共線安全性有何差別？
+6. $H\to ZZ^*\to4\ell$ 為何稱黃金通道？低分支比如何被純度補償？
+7. 如何由 $\sigma\cdot{\rm BR}$ 抽取 $\kappa$ 耦合？總寬度簡併如何處理？
+8. 斜參數 $S,T$ 為何能限制 $\Lambda>10$ TeV 的新物理？
+9. 緲子 $g-2$ 偏差應如何解讀？強子貢獻的不確定度扮演甚麼角色？
+10. $R_K$、$R_{D^*}$ 與 $P_5'$ 異常指向哪類 Wilson 係數？如何與直接搜尋對照？
+
+---
+
+## Deep Dive 1：部分子模型與 PDF Parton model and PDFs
+
+深度非彈性散射運動學以 $x=Q^2/(2p\cdot q)$、$y=(p\cdot q)/(p\cdot k)$ 描述。Bjorken 標度近似成立說明核子內有點狀成分；QCD 預測標度破壞由膠子輻射造成，並由 DGLAP 方程定量：
+
+$$\frac{d}{d\ln Q^2}f_i(x,Q^2)=\frac{\alpha_s}{2\pi}\sum_j P_{ij}(x)\otimes f_j(x,Q^2)$$
+
+分裂函數 $P_{qq}$ 與 $P_{qg}$ 描述夸克輻射膠子、膠子分裂為夸克對的機率。因子化把短距離係數函數與長距離 PDF 分開，因子化尺度 $\mu_F$ 的依賴在固定階計算中殘留，成為理論不確定度的一部分。
+
+強子截面寫成：
+
+$$\sigma=\int dx_1dx_2\sum_{a,b}f_a(x_1,\mu_F^2)f_b(x_2,\mu_F^2)\,\hat\sigma_{ab}(\hat s=x_1x_2s)$$
+
+在 $Q=100$ GeV，原文表格顯示小 $x$ 膠子 $xg$ 大於價夸克，大 $x$ 則價夸克主導。搜尋 TeV 共振需要大 $x$ PDF，那裏數據稀少、不確定度大；搜尋希格斯需要中 $x$ 膠子，精度較佳。理解 $x$ 區間，是判斷任何 LHC 預測可信度的第一步。
+
+```mermaid
+flowchart TD
+    A[質子 Proton] --> B[價夸克 Valence]
+    A --> C[海夸克 Sea]
+    A --> D[膠子 Gluon]
+    B --> E[大 x 區間]
+    C --> F[小 x 區間]
+    D --> F
+    E --> G[重共振搜尋]
+    F --> H[希格斯與低質量產生]
+```
+
+## Deep Dive 2：希格斯現象學 Higgs phenomenology
+
+13 TeV LHC 希格斯產生以膠子融合約 $48.7$ pb 佔 $77\%$，向量玻色子融合約 $3.76$ pb，$WH$ 約 $2.51$ pb，$ZH$ 約 $0.87$ pb，$t\bar tH$ 約 $0.51$ pb。膠子融合經頂夸克圈，QCD 修正大，K 因子可達 $2$–$3$；精確預測需要高階計算與頂質量方案的仔細處理。
+
+衰變方面 $H\to b\bar b$ 分支比約 $58\%$ 卻被 QCD 本底淹沒；$H\to WW^*$ 約 $21\%$，$H\to\tau\tau$ 約 $6\%$，$H\to\gamma\gamma$ 僅 $0.23\%$ 卻因質量峰窄而靈敏，$H\to ZZ^*\to4\ell$ 分支比約 $0.012\%$ 卻最乾淨。現象學的教訓是分支比不等於發現能力，質量解析度與本底形狀同等重要。
+
+$\kappa$ 框架以 $\kappa_i$ 縮放標準模型耦合，$\sigma\cdot{\rm BR}\propto\kappa_{\rm prod}^2\kappa_{\rm dec}^2/\kappa_H^2$。目前 $\kappa_W,\kappa_Z$ 精度約 $5\%$，$\kappa_t$ 約 $10\%$，$\kappa_\tau$ 約 $6\%$，均與 1 一致。未來希格斯工廠的目標是把耦合精度推進到百分之一以下，探測複合性尺度。
+
+希格斯自耦合由雙希格斯產生測量，截面小且干涉敏感；它直接檢驗勢的形狀與電弱相變。單希格斯耦合像檢查勢的曲率，自耦合像檢查勢的三次項，兩者合起來才描繪真空結構。
+
+## Deep Dive 3：新物理搜尋 Searches for new physics
+
+超對稱搜尋依產生方式分強與電弱兩類。膠微子、夸克微子強產生截面大，衰變鏈末端常有最輕超對稱粒子帶走缺失橫能 $E_T^{\rm miss}$；電弱微子截面小，卻是自然性最關心的希格斯微子所在。壓縮譜中可見產物太軟，標準切割失效，需要 ISR 噴注或軟輕子策略。
+
+暗物質對撞機搜尋以單噴注加缺失能、單光子加缺失能限制媒介子模型；直接探測 XENONnT、PandaX-4T、LZ 把自旋無關截面壓至約 $10^{-48}\ {\rm cm^2}$（$m_\chi\sim30$ GeV 附近）；間接探測以 Fermi-LAT、IceCube、AMS-02 尋找湮滅產物。三條路線測量不同耦合組合，合併解釋必須聲明模型。
+
+重共振搜尋覆蓋 $Z'$、$W_R$ 與引力子，雙噴注道給出 $M_{Z'}>4.5$ TeV 量級限制（依耦合）。寬共振、非共振尾部與有效場論算符搜尋互補：新物理未必以窄峰出現，也可能只扭曲高 $p_T$ 尾部。Peskin 1990 與 Wells 1991 的斜參數語言，正是把這種尾部效應系統化。
+
 ```mermaid
 graph LR
-    A[Higgs] --> B[bb 58%]
-    A --> C[WW* 21%]
-    A --> D[gg 8%]
-    A --> E[ττ 6%]
-    A --> F[ZZ* 2.6%]
-    A --> G[γγ 0.2%]
-    B --> H[Hadronic]
-    C --> I[Leptonic]
+    A[新物理搜尋 Searches] --> B[直接產生 Direct]
+    A --> C[缺失能 Missing energy]
+    A --> D[共振 Resonance]
+    A --> E[精度偏離 Precision]
+    B --> F[SUSY 伙伴]
+    C --> G[暗物質]
+    D --> H[Z prime]
+    E --> I[有效場論 SMEFT]
 ```
 
-## 📊 Diagram 4: Flavor Anomalies
+## Deep Dive 4：重味物理 Heavy flavour physics
+
+味物理的威力來自標準模型壓制：圈圖、CKM 小元與 GIM 機制使稀有衰變對新粒子虛效應敏感。$b\to c\tau\nu$ 的 $R_{D^*}$ 標準模型預測約 $0.298\pm0.004$，實驗約 $0.339$，原文記錄約 $3.1\sigma$ 張力；$b\to s\mu^+\mu^-$ 的角觀測量 $P_5'$ 與輕子普適性比 $R_K$ 曾指向 Wilson 係數 $C_9$ 的新物理。
+
+有效哈密頓量把短距離物理壓縮為 Wilson 係數，長距離強子矩陣元由格點 QCD 與光錐求和規則計算：
+
+$$\mathcal H_{\rm eff}\supset\frac{G_F\alpha}{2\sqrt2\pi}V_{ts}^*V_{tb}C_9\,\bar s\gamma^\mu P_Lb\,\bar\mu\gamma_\mu\mu$$
+
+異常解釋必須同時通過 $B_s$ 混合、$b\to s\gamma$、輕子味破壞與對撞機限制。Cabibbo 1963、Kobayashi 1973 與 Maskawa 1973 的 CKM 圖像至今仍通過單位三角檢驗，說明味新物理若存在，結構必須相當精巧。
+
+中文提醒：味異常的顯著度常隨強子不確定度處理而變。把 $C_9$ 擬合當作發現證據前，要檢查粲夸克圈的非局域貢獻是否被低估。
+
+## Deep Dive 5：精度檢驗 Precision tests
+
+電弱精度擬合以 $M_Z=91.1876\pm0.0021$ GeV、$\sin^2\theta_W=0.23122\pm0.00003$ 等 LEP 與 SLD 數據為錨。斜參數現值約 $S=0.05\pm0.09$、$T=0.09\pm0.13$，與標準模型一致，限制許多新部門的質量分裂與耦合。$W$ 質量測量的近期爭議說明系統誤差與 PDF 建模可主導結論。
+
+緲子反常磁矩 $a_\mu=(g-2)/2$。原文記錄偏差 $\Delta a_\mu=(2.51\pm0.59)\times10^{-9}$，約 $4.2\sigma$；注意單位是 $10^{-9}$ 而非深度問題中誤寫的 $10^{-3}$。超對稱緲微子約 $500$ GeV、大 $\tan\beta$ 可解釋此量級，但強子真空極化的色散與格點計算若收斂到不同中心值，異常大小會改變。Fermilab 與 J-PARC 實驗把實驗誤差壓低後，理論誤差成為瓶頸。
+
+精度現象學的未來是 SMEFT 全球擬合：把希格斯、電弱、味與噴注數據寫成同一組維度六算符係數，檢查偏離圖案是否指向特定紫外模型。Georgi 1984 的有效場論思想在此成為組織數據的語言。
+
 ```mermaid
-graph TD
-    A[B mesons] --> B[b→cℓν]
-    A --> C[b→sℓℓ]
-    B --> D[R_D* anomaly]
-    C --> E[R_K anomaly]
-    C --> F[P5' anomaly]
-    D -.->|3.1σ| G[BSM?]
-    E -.->|2.6σ| G
-    F -.->|3σ| G
-```
-
-## 📊 Diagram 5: BSM Sensitivity
-```mermaid
-graph TD
-    A[Mass scale] --> B[Direct]
-    A --> C[Indirect]
-    B --> D[LHC reach]
-    C --> E[Precision]
-    C --> F[Flavor]
-    D --> G[Energy frontier]
-    E --> H[EW fit]
-    F --> I[B anomalies]
-    H -.->|S,T| J[>10 TeV]
+flowchart TD
+    A[精度數據 Precision data] --> B[電弱擬合 EW fit]
+    A --> C[g-2]
+    A --> D[味觀測量 Flavour]
+    A --> E[希格斯耦合 Higgs]
+    B --> F[SMEFT 係數]
+    C --> F
+    D --> F
+    E --> F
+    F --> G[紫外模型判別 UV discrimination]
 ```
 
 ---
 
-## 深度總結 Deep Insights
+## 詳解 1：部分子亮度
 
-1. **Cross sections measure couplings** — differential distributions reveal interactions
-   **截面測量耦合** — 微分分佈揭示相互作用
-   - $\sigma \propto \alpha^2$ for contact interactions
-   - Resonance: Breit-Wigner
+部分子亮度 $d\mathcal L/d\tau=(1/s)\int_\tau^1(dx/x)f_a(x)f_b(\tau/x)$，其中 $\tau=\hat s/s$。截面是亮度與子過程截面的卷積。LHC 質子能量高，希格斯產生所需 $x\sim m_H/\sqrt s\sim0.01$，膠子 PDF 在此區間大，故膠子融合主導；TeV 共振需大 $x$，亮度陡降。
 
-2. **Background is as important as signal** — discovery requires understanding suppression
-   **本底與信號同樣重要** — 發現需要理解抑制
-   - $S/\sqrt{B}$ for sensitivity
-   - Multivariate analysis
+## 詳解 2：PDF 不確定度
 
-3. **Precision tests probe high scales** — indirect sensitivity complements direct searches
-   **精度測試探測高尺度** — 間接靈敏度補充直接搜索
-   - $g-2$, EW fit
-   - $S, T$ parameters
+大 $x$ 數據點少且受核修正與高扭度效應污染；低 $Q^2$ 非微擾效應與 $\alpha_s$ 不確定度耦合。Hessian 方法以本徵向量傳播 $\chi^2$ 容忍度，蒙特卡洛方法以副本系綜表示機率分佈。兩者給出的不確定帶應互相校驗，而非只挑較小者。
 
-4. **Anomalies drive the field** — hints of BSM guide future experiments
-   **異常推動領域** — BSM提示指導未來實驗
-   - $R_K$, $R_{D^*}$, $P_5'$
-   - $g-2$
+## 詳解 3：希格斯膠子融合
 
-5. **Systematics dominate statistics** — in precision era, reducing systematics is key
-   **系統論主導統計** — 精度時代，減少系統論是關鍵
-   - PDF uncertainties
-   - Luminosity measurement
+希格斯不直接耦合膠子，經頂夸克三角圈產生；頂 Yukawa 大使圈效應可觀。低能定理把振幅與 $\beta$ 函數聯繫。膠子 PDF 大、$\alpha_s$ 修正大，故 ggH 約 $48$ pb，遠超 VBF 的 $3.8$ pb。有限頂質量效應在高 $p_T$ 區不可忽略。
 
----
+## 詳解 4：Drell-Yan K 因子
 
-**自學建議**
+$K=\sigma_{\rm NLO}/\sigma_{\rm LO}\approx1.2$–$1.3$，來自實膠子輻射與虛修正的部分抵消。K 因子依賴切割、尺度與 PDF 階數，不是普適常數；正確做法是在一致階數下計算，並以重整化與因子化尺度變化估計缺失高階項。
 
-**必讀:**
-- Halzen & Martin "Quarks and Leptons"
-- PDB Review (Annual)
-- Baer & Tata "Weak Scale Supersymmetry"
+## 詳解 5：噴注算法
 
-**配對:**
-- PDG particle physics review
-- LHC Higgs cross section working group
-- LHCb/SUSY searches
+anti-$k_T$ 以硬粒子為種子形成近圓錐噴注，紅外與共線安全，是 LHC 標準。$k_T$ 先合併軟粒子，對底層事件敏感，適合子結構研究。Cambridge-Aachen 依角度合併，保留輻射歷史。算法選擇影響噴注質量、味標記與本底估計，必須在分析中固定並報告。
 
-**工具:**
-- MadGraph5_aMC@NLO (event generation)
-- Pythia (shower, hadronization)
-- Rivet (validation)
-- CheckMATE (recasting)
+## 詳解 6：黃金通道
 
-**產出:**
-- Calculate Higgs production cross section at NLO
-- Recast SUSY search for new model
-- Fit flavor anomalies to Wilson coefficients
+$H\to ZZ^*\to4\ell$ 末態全可見，$m_{4\ell}$ 可完全重建，質量峰窄、本底平滑且可由邊帶測量。分支比雖只有約 $0.012\%$，純度與解析度補償統計量，故稱黃金通道。它同時測量質量、自旋宇稱與耦合。
+
+## 詳解 7：耦合抽取
+
+每個產生—衰變組合測量 $\sigma\cdot{\rm BR}\propto\kappa_i^2\kappa_f^2/\kappa_H^2$。多通道聯合擬合可分開各 $\kappa$，但總寬度 $\kappa_H$ 與不可見衰變簡併；需假設無未測衰變或以離殼希格斯測量寬度。結果精度約 $5$–$10\%$，與標準模型一致。
+
+## 詳解 8：電弱精度
+
+$S,T$ 參數化新物理對 $W,Z$ 自能的斜修正。現值與零一致，意味新部門或重、或近簡併、或耦合弱，典型限制 $\Lambda>10$ TeV。精度限制與直接搜尋互補：直接搜尋看產生截面，斜參數看真空極化。
+
+## 詳解 9：緲子 $g-2$
+
+偏差 $\Delta a_\mu\approx2.5\times10^{-9}$ 若屬實，尺度估計 $\Delta a_\mu\sim(m_\mu/\Lambda)^2$ 指向百 GeV 至 TeV 新物理，超對稱為候選解釋。但強子真空極化是標準模型預測最大不確定來源；格點與色散方法的收斂程度決定異常是否成立。結論應寫成條件式。
+
+## 詳解 10：B 異常
+
+$R_K$ 檢驗輕子普適性，$P_5'$ 檢驗角分佈，$R_{D^*}$ 檢驗帶電流 $\tau$ 增強。三者若同源，需要同時影響 $b\to s\ell\ell$ 與 $b\to c\tau\nu$ 的模型，如輕夸克或 $Z'$；此類模型又受 $B_s$ 混合與 LHC 直接搜尋約束。全球擬合的價值在於暴露這種張力。
 
 ---
 
-**最後更新:** 2024-03-15
-**自學狀態:** 📚 繼續深入學習
-**下一步:** 完成LHC數據分析 + 學習flavor physics
+## 總結與自學路線 Summary and study route
+
+現象學的核心技能是量級估計加不確定度記帳：先以 $N=\mathcal L\sigma{\rm BR}A\epsilon$ 判斷通道是否可行，再以 PDF、尺度、本底與系統誤差判斷結論是否穩健。Order-of-magnitude first, precision second, claim last.
+
+建議閱讀 Halzen and Martin 1984《Quarks and Leptons》、Peskin 1990 的斜參數文獻、Particle Data Group 2024 評論；工具練習包括以 MadGraph5 產生 $pp\to ZH$、以 Pythia 做簇射、以 Rivet 重現公開分析、以 CheckMATE 重鑄超對稱限制。產出目標：獨立計算 NLO 希格斯截面量級、把一組味異常擬合到 $C_9$、並寫清每個假設如何影響結論。
+
+保留原文事實時要注意年份：截面、限制與異常顯著度都隨數據更新。現象學教材的價值不在記住某年的 $3\sigma$，而在學會當數字改變時，推理鏈哪一環需要重算。
+
+---
+
+## 附錄 A：量級推算工作坊 Order-of-magnitude workshop
+
+以下練習把截面、亮度與靈敏度連成可檢查的數字鏈。
+
+### A1 希格斯事例數
+
+LHC 積分亮度取 $140\ {\rm fb^{-1}}$，ggH 截面約 $48.7$ pb，
+產生事例約 $48.7\times140\times1000\approx6.8\times10^6$ 個希格斯。
+$H\to\gamma\gamma$ 分支比 $0.23\%$，衰變事例約 $1.6\times10^4$，
+再乘接受度與效率後仍有數千事例，足以在連續本底上擬合窄峰。
+中文檢查：pb 與 fb$^{-1}$ 相乘時注意 $1\ {\rm pb}=1000\ {\rm fb}$。
+
+### A2 黃金通道統計
+
+$H\to ZZ^*\to4\ell$ 分支比約 $0.012\%$，
+同樣亮度下產生衰變事例約 $8\times10^2$，
+接受度後約數百事例。統計雖少，本底極低且質量可完全重建，
+故每事例資訊量遠高於 $H\to b\bar b$ 通道。
+現象學比較通道時應比較 $S/\sqrt B$ 與質量解析度，而非只比分支比。
+
+### A3 共振寬度與耦合
+
+窄共振峰高約 $\sigma_{\rm peak}\propto\Gamma_i\Gamma_f/(M^2\Gamma_{\rm tot}^2)$。
+若總寬度由不可見衰變主導，可見峰高被壓低，
+直接搜尋限制隨之放寬。報告 $Z'$ 質量限制時必須同時報告耦合與寬度假設，
+否則數字不可移植到其他模型。
+
+### A4 自然性量級
+
+頂夸克圈對希格斯質量平方的修正量級
+$\delta m_H^2\sim-(3y_t^2/8\pi^2)\Lambda^2$。
+若截斷 $\Lambda=10$ TeV，修正遠大於 $(125\ {\rm GeV})^2$，
+需要抵消或新對稱性。此估算說明自然性論證的來源，
+也說明它依賴截斷與紫外完成假設，不是實驗定理。
+
+### A5 精度探測尺度
+
+維度六算符效應約 $(E/\Lambda)^2$ 或 $(v/\Lambda)^2$。
+若希格斯耦合測量精度達 $1\%$，對應 $\Lambda$ 可達數 TeV 至十 TeV 量級，
+依算符係數而定。精度前沿的價值正在於以低能量高統計探測高尺度，
+但解釋時必須處理算符混合與強子不確定度。
+
+## 附錄 B：常見誤解與修正 Common pitfalls
+
+- 誤解：未發現等於不存在。修正：排除只覆蓋聲明的質量、耦合與衰變假設。
+- 誤解：$3\sigma$ 等於發現。修正：需計入 look-elsewhere 效應、
+  系統誤差與跨通道一致性，發現標準通常為 $5\sigma$。
+- 誤解：PDF 是質子內粒子數的固定清單。修正：PDF 依解析尺度 $Q^2$ 演化。
+- 誤解：K 因子可隨意乘到任何切割。修正：K 因子依賴切割、尺度與階數一致性。
+- 誤解：多變量分析自動更可信。修正：它可能學習模擬缺陷，
+  需要控制區與數據驅動本底驗證。
+- 誤解：異常顯著度是模型證據的全部。修正：全球擬合須同時通過
+  味、電弱、對撞機與暗物質限制。
+
+## 附錄 C：自學檢查表 Study checklist
+
+1. 能否由 $N=\mathcal L\sigma{\rm BR}A\epsilon$ 估計任一通道事例數？
+2. 能否判斷給定過程所需的 PDF $x$ 區間與主導初態？
+3. 能否解釋 DGLAP 演化與因子化尺度的物理意義？
+4. 能否比較 ggH、VBF、VH、ttH 的標籤與本底？
+5. 能否由 $\kappa$ 擬合結果推斷複合性或混合模型限制？
+6. 能否為超對稱壓縮譜設計不同於標準缺失能搜尋的策略？
+7. 能否把 B 異常寫成 Wilson 係數並列出伴隨限制？
+8. 能否說明 $g-2$ 結論對強子真空極化輸入的依賴？
+
+完成以上八項後，再練習以 MadGraph5、Pythia 與 Rivet 重現一個公開分析，
+把理論預測一路追蹤到探測器層級的選擇效率。
+
+## 附錄 D：分析設計一頁紙 One-page analysis design
+
+設計任何現象學分析前，先在一頁內寫清五件事：
+目標模型與參數、信號拓撲與切割、本底來源與控制區、
+主導系統誤差與約束方法、統計推斷與盲分析規則。
+若五項中有任何一項只能以「模擬會處理」回答，
+分析尚未準備好進入數據。現象學的專業性，
+正體現在把假設寫在結果之前，而非在結果之後補寫理由。
+
+## 附錄 E：原文重要內容恢復 — 數字表與公式 Restored reference tables
+
+以下把原文（509 行）中被壓縮刪去的數字表、公式與工具清單恢復回來，並修正原文三處錯誤：耦合修飾子的定義、CKM 么正關係的寫法、以及「所有 B 異常都屬 $b\to s\mu^+\mu^-$」的歸類。現象學的數字有保質期，引用時應標明年份與數據集。
+
+### E1 分裂函數與 PDF 數值 Splitting functions and PDF values
+
+DGLAP 演化的領頭階分裂函數為：
+
+$$P_{qq}(x)=\frac{4}{3}\left[\frac{1+x^2}{(1-x)_+}+\frac{3}{2}\delta(1-x)\right],\qquad P_{qg}(x)=\frac{1}{2}\left[x^2+(1-x)^2\right]$$
+
+其中 $(1-x)_+$ 是 plus 處方，保證夸克數守恆；$P_{gq}$ 與 $P_{gg}$ 描述夸克輻射膠子與膠子自耦合，後者含三膠子頂點，是小 $x$ 膠子快速增長的來源。原文在 $Q=100$ GeV 的 PDF 量級表恢復如下（示意值，精確值依擬合組而異）：
+
+| 部分子 Parton | $x=0.01$ | $x=0.1$ | $x=0.5$ |
+|---|---|---|---|
+| $xu_v$ | $0.3$ | $0.1$ | $0.01$ |
+| $xd_v$ | $0.1$ | $0.03$ | $0.003$ |
+| $xg$ | $0.5$ | $0.1$ | $0.005$ |
+
+讀表要點：小 $x$ 膠子主導、大 $x$ 價夸克主導，交叉點約在 $x\sim0.1$。希格斯產生所需 $x\sim m_H/\sqrt s\approx0.01$，正落在膠子最豐富處；搜尋 $3$ TeV 共振需 $x\sim0.23$，部分子亮度已陡降一至兩個數量級，且大 $x$ PDF 不確定度可達百分之十以上。CT18、NNPDF4.0、MSHT20 三組全球擬合的差異，來自數據選擇（是否納入 LHC 噴注與頂夸克數據）、參數化靈活性與不確定度方法（Hessian 本徵向量對蒙特卡洛副本系綜）；嚴肅的預測應至少比較兩組 PDF，把組間差異計入理論誤差，而不是只報一組的誤差帶。
+
+### E2 希格斯產生與衰變數字表 Higgs production and decay
+
+$13$ TeV 質子—質子對撞的希格斯產生截面（原文表恢復）：膠子融合 ggH 約 $48{,}700$ fb（佔約 $77\%$），向量玻色子融合 VBF 約 $3{,}760$ fb，$WH$ 約 $2{,}510$ fb，$ZH$ 約 $870$ fb，$t\bar tH$ 約 $510$ fb。衰變分支比與發現顯著度的對照更能說明現象學：$H\to b\bar b$ 分支比約 $58\%$ 卻因 QCD 本底只能在 VH 伴隨產生中測量；$H\to WW^*$ 約 $21\%$；$H\to\tau\tau$ 約 $6\%$；$H\to ZZ^*$ 約 $2.6\%$，其中四輕子末態僅約 $0.012\%$ 卻是最乾淨的黃金通道；$H\to\gamma\gamma$ 約 $0.23\%$，靠窄質量峰在連續本底上被擬合出來。分支比排序與靈敏度排序幾乎相反，這是本課最值得內化的一課：可見度等於信號乘接受度除以本底波動，而非分支比本身。
+
+耦合修飾子的正確定義是無量綱比值 $\kappa_i=g_i/g_i^{\rm SM}$，例如 $\kappa_F=y_F/y_F^{\rm SM}$、$\kappa_V=g_{HVV}/g_{HVV}^{\rm SM}$；原文寫成 $\kappa_F=m_F/v$、$\kappa_V=2m_V^2/v$ 是把標準模型耦合本身誤寫成修飾子，量綱亦不對，特此修正。現行測量精度約 $\kappa_W$ 與 $\kappa_Z$ 百分之五、$\kappa_t$ 百分之十、$\kappa_\tau$ 百分之六，中心值均與一一致。詮釋上，複合希格斯預言 $\kappa_V=\sqrt{1-v^2/f^2}$ 的普適壓低，雙希格斯二重態模型預言費米子耦合的味依賴偏離；$\kappa$ 圖案而非單一 $\kappa$ 值，才是判別模型的指紋。
+
+### E3 超對稱與暗物質限制表 SUSY and dark matter limits
+
+原文的 LHC 限制表（2024 年量級，依衰變假設而變）恢復如下：膠微子質量下限約 $2.2$ TeV，輕味夸克微子約 $1.8$ TeV，電弱產生帶電微子與中性微子約 $1.2$ TeV。必須強調這些數字的前提：最輕超對稱粒子穩定、衰變鏈分支比取簡化模型假設、譜不壓縮。壓縮譜、長壽命粒子或 $R$ 宇稱破壞都會大幅放寬限制，所以「超對稱被排除到 $2.2$ TeV」是不合格的表述，合格表述要連同簡化模型一起交代。暗物質直接探測方面，XENONnT、PandaX-4T、LZ 把自旋無關核子截面壓至約 $10^{-48}\ {\rm cm^2}$（暗物質質量約 $30$ GeV 附近），已逼近中微子霧（neutrino fog）邊界；間接探測以 Fermi-LAT、IceCube、AMS-02 尋找湮滅產物，未見確認信號；對撞機單噴注加缺失能搜尋限制媒介子模型。三條路線測量耦合的不同組合，任何「暗物質已被排除」的宣稱都必須指明模型空間。
+
+### E4 味物理與 CKM 么正性 Flavour and CKM unitarity
+
+CKM 么正三角的正確關係來自么正條件 $\sum_k V_{ki}^*V_{kj}=\delta_{ij}$，最常用的一條是 $V_{ud}V_{ub}^*+V_{cd}V_{cb}^*+V_{td}V_{tb}^*=0$，三項在複平面構成三角形，面積正比於 CP 破壞的 Jarlskog 不變量；原文的求和寫法指標錯誤，特此修正。B 異常的正確歸類亦須分清：$R_{D^*}$ 屬帶電流 $b\to c\tau\nu$，檢驗 $\tau$ 增強；$R_K$ 與 $P_5'$ 屬中性流 $b\to s\ell^+\ell^-$，指向 Wilson 係數 $C_9$ 或 $C_{10}$；原文稱三者皆屬 $b\to s\mu^+\mu^-$ 並不正確。能同時解釋帶電流與中性流異常的模型（如 $R_2$ 型輕夸克）通常預言可觀的 $B_s$ 混合與輕子味破壞效應，全球擬合的張力正源於此。Cabibbo 1963、Kobayashi 1973 與 Maskawa 1973 的三代 CKM 圖像至今通過么正三角的過約束檢驗，味新物理若存在，其耦合結構必須避開已精密測量的通道，只在標準模型壓制的稀有過程中露面。
+
+### E5 精度數字與 $g-2$ Precision numbers
+
+電弱擬合的錨點數字恢復如下：$M_Z=91.1876\pm0.0021$ GeV、$\sin^2\theta_W^{\rm eff}=0.23122\pm0.00003$、斜參數 $S=0.05\pm0.09$、$T=0.09\pm0.13$（Peskin 1990 與 Wells 1991 的參數化）。緲子反常磁矩的原文數字為標準模型預測 $a_\mu^{\rm SM}=0.00116591810\pm0.00000000053$、實驗值 $a_\mu^{\rm exp}=0.00116592061\pm0.00000000041$，差值 $\Delta a_\mu=(2.51\pm0.59)\times10^{-9}$，約 $4.2\sigma$；注意指數是 $10^{-9}$，原文深度問題中誤寫為 $10^{-3}$，差六個數量級，已在正文標明。此偏差若屬實，超對稱緲微子約 $500$ GeV、大 $\tan\beta$ 可給出相應量級；但強子真空極化的色散方法與格點 QCD 計算中心值尚未完全收斂，異常大小隨理論輸入而變，結論必須寫成條件式。Fermilab 緲子 $g-2$ 實驗與 J-PARC 計劃把實驗誤差壓低後，瓶頸已轉移到理論一側，這是精度現象學的典型局面：實驗先行、理論追趕、顯著度在兩者之間浮動。
+
+## 附錄 F：統計推斷與分析方法 Statistics and analysis methods
+
+### F1 從 $S/\sqrt B$ 到剖面似然 From counting to likelihood
+
+$S/\sqrt B$ 只是高斯近似下的樂觀估計。正式的發現與排除使用剖面似然比檢定統計量，系統誤差以 nuisance 參數進入似然並被剖面化；排除上限常用 $CL_s$ 方法以避免在靈敏度不足時排除真模型。Look-elsewhere 效應把局域顯著度換算為全域顯著度：掃描質量譜找峰時，試驗次數越多，偶然漲落冒充信號的機會越大，$5\sigma$ 發現標準正是在此背景下訂立。盲分析（blinding）在信號區揭盲前凍結選擇與本底模型，防止分析者無意中調參迎合漲落；控制區與驗證區則以本底主導的樣本校準外推因子。把這套程序寫進分析設計，是現象學預測能被實驗採用的前提。
+
+### F2 多變量分析的收益與風險 Multivariate methods
+
+提升決策樹與神經網絡能利用高維相關性，把 $S/\sqrt B$ 提高數成，在 $H\to\tau\tau$、$t\bar tH$ 等本底複雜的通道已成標準工具。風險在於分類器可能學習蒙特卡洛模擬的缺陷而非真物理，導致數據與模擬的輸出分佈不一致；對策包括以數據驅動本底訓練、在控制區驗證分類器輸出形狀、以及保留一條切割型分析作交叉檢查。參數化神經網絡把質量等假設參數作為輸入，實現一次訓練掃描整個參數空間；異常探測則以無監督方法尋找未預期的末態，代價是解釋與顯著度校準更困難。工具選擇本身就是現象學判斷的一部分，沒有免費的靈敏度。
+
+### F3 SMEFT 全球擬合 SMEFT global fits
+
+標準模型有效場論（SMEFT）把新物理壓縮為維度六算符係數 $c_i/\Lambda^2$，Georgi 1984 的有效場論思想在此成為組織數據的共同語言。希格斯耦合、電弱精度、味觀測量與高 $p_T$ 噴注尾部可寫成同一組係數的線性組合，全球擬合由此檢查偏離圖案是否指向特定紫外模型。實務困難包括算符基底選擇、維度八項的截斷誤差、以及強子不確定度在味部門的傳播。詮釋原則是：單一係數偏離可能只是擬合吸收了系統誤差，多個相關係數呈現模型預言的圖案，才構成新物理證據的雛形。
+
+## 附錄 G：工具鏈與自學產出 Tools and deliverables
+
+原文的工具清單恢復如下，並補上每項工具在推理鏈中的位置。MadGraph5_aMC@NLO 負責矩陣元與部分子級事件產生，輸入是拉格朗日量與 PDF，輸出是加權事件；Pythia 負責部分子簇射、強子化與底層事件，把部分子變成探測器可見的粒子；Delphes 做快速探測器參數化模擬，適合現象學掃描而非最終分析；Rivet 以標準化例程重現已發表分析的選擇與直方圖，是把新模型對照舊數據的橋樑；CheckMATE 與 SModelS 把超對稱等模型的模擬結果對照 LHC 搜尋限制，實現限制重鑄（recasting）。建議產出三件作品作為本課結業標準：第一，獨立估算一個希格斯通道的事例數與 $S/\sqrt B$，並列明 PDF、尺度與效率假設；第二，把一組味異常數據擬合到 $C_9$ 並檢查伴隨限制；第三，選一個簡化模型做限制重鑄，寫清限制對衰變假設的依賴。能完成這三件，便具備把理論預言一路追蹤到探測器層級的完整能力。
+
+## 附錄 H：術語中英對照 Glossary
+
+- 截面 cross section；分支比 branching ratio；積分亮度 integrated luminosity
+- 部分子分佈函數 parton distribution function (PDF)；因子化 factorisation
+- 接受度 acceptance；效率 efficiency；觸發器 trigger；離線選擇 offline selection
+- 本底 background；控制區 control region；盲分析 blind analysis
+- 缺失橫能 missing transverse energy ($E_T^{\rm miss}$)；噴注 jet；味標記 flavour tagging
+- 斜參數 oblique parameters；有效場論 effective field theory (EFT)
+- 耦合修飾子 coupling modifier ($\kappa$)；自然性 naturalness；等級問題 hierarchy problem
+- 限制重鑄 recasting；簡化模型 simplified model；剖面似然 profile likelihood
+
+現象學文獻以英文為主，ATLAS 與 CMS 的分析論文、PDG 評論、PDF 擬合組的發布均如此。本檔案的中英對照旨在讓讀者在建立中文圖像後，能無縫轉入英文原文；建議每讀完一節，便以英文術語複述該節的推理鏈，確認概念不依賴語言而成立。數字會過期，推理鏈不會：截面、限制與異常顯著度每年更新，但從拉格朗日量到似然推斷的整條鏈，正是本課要帶走的東西。
+
+## 附錄 I：綜合演練 — 從模型到結論的完整走查 Worked walkthrough
+
+以下以一個假想的 $Z'$ 模型走完現象學全鏈，示範每一步要交代甚麼。
+假設 $Z'$ 質量 $3$ TeV、耦合 $g'=0.3$、主要衰變為雙輕子與雙噴注。
+第一步算部分子亮度：$\tau=M^2/s=(3/13)^2\approx0.053$，
+所需 $x$ 約 $0.23$，價夸克亮度主導，膠子貢獻小。
+第二步算子過程截面與總寬度：寬度約 $\Gamma/M\sim g'^2/(12\pi)$ 量級，
+屬窄共振，可用窄寬度近似，峰高由初末態分支比乘積決定。
+第三步乘接受度與效率：雙輕子道 $p_T$ 與 $\eta$ 切割後接受度約六成，
+本底為 Drell-Yan 連續譜，由邊帶擬合外推。
+第四步估顯著度：先以 $S/\sqrt B$ 快速判斷通道排序，
+雙輕子道雖分支比較小，純度遠勝雙噴注道，通常先給出限制。
+第五步列系統誤差：大 $x$ PDF、輕子效率、亮度與本底形狀，
+逐項估計對上限的移動幅度，確認結論不被單一誤差主導。
+第六步對照既有限制：以 Rivet 或公開似然把模型對照 ATLAS 與 CMS 搜尋，
+報告排除的是哪個耦合—質量組合，而非籠統宣稱模型被排除。
+第七步檢查伴隨約束：同一 $Z'$ 若耦合味非普適，
+須同時通過 $B_s$ 混合、稀有衰變與電弱精度檢驗。
+走完七步，結論才從「截面夠大」升級為「在所列假設下可發現或可排除」。
+這正是現象學與單純量級估計的分野：
+數字鏈的每一環都可被追問、被重算、被推翻，
+而結論的強度等於最弱一環的強度。
+自學者應以同樣格式重做正文任一通道，
+把每一步的輸入來源與不確定度寫在結果之前。
