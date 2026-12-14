@@ -1,1341 +1,387 @@
-# PHYS 2090X — Directed Studies I (Research) — DEEP STUDY FORMAT
-> **Phase 1 BSc Elective | HKUST PHYS 2090X | First research experience — hypothesis, literature, method, communication**
-> **Bilingual 深度自學檔案 · 中英對照 · Enriched Edition**
+# PHYS 2090X — Directed Studies I 專題研究（一）
 
----
+> HKUST BSc Physics elective · 在導師指導下進行的獨立研究 · Bilingual 深度自學檔案 · 中英對照
 
-# 🧠 5MM — 5 Mental Models (五大心智模型)
+## 導論 Introduction
 
-## MM-1 · Research as Inverse Problem / 研究即反問題
+Directed studies is the transition from solving problems with known answers to producing knowledge whose answer nobody yet knows. The core skills are choosing a question that is feasible and worthwhile, reviewing literature before collecting data, designing a method whose failure modes are understood in advance, keeping records that another person could reproduce, and communicating results honestly including negative ones. Stokes (1997) named the ideal Pasteur's quadrant: research driven simultaneously by fundamental understanding and practical use.
 
-> A research project is the inversion of an undergraduate problem: instead of *"given the answer, find the method,"* the student must *"given the question, find both the answer and the method."*
+專題研究是由解已知答案的習題，過渡到生產無人知曉答案的知識。核心技能包括：選一個可行且值得做的問題、在收集數據前先做文獻綜述、設計一個事先理解其失效模式的方法、保持他人可重現的記錄、誠實溝通結果包括負結果。Stokes（1997）把理想稱為巴斯德象限：同時由基礎理解與實際用途驅動的研究。
 
-**Mathematical formulation (Tarantola 2005, *Inverse Problem Theory*):**
-$$\mathbf{d} = \mathbf{G}(\mathbf{m}) + \epsilon$$
-Where $\mathbf{d}$ = data vector, $\mathbf{G}$ = forward model, $\mathbf{m}$ = model parameters, $\epsilon$ = noise. Research = inverting $\mathbf{G}^{-1}$ to recover $\mathbf{m}$ from $\mathbf{d}$, often ill-posed (Hadamard 1902: existence, uniqueness, stability).
+Directed studies moves from problems with known answers to producing knowledge nobody yet has. Core skills are choosing a feasible worthwhile question, reviewing literature before collecting data, designing methods whose failure modes are understood in advance, keeping reproducible records, and reporting honestly including negative results. Stokes (1997) called the ideal Pasteur's quadrant: fundamental understanding and practical use together.
 
-**Key scholars:**
-- **Hadamard (1902)** — definition of well-posed problems; lectures at Collège de France
-- **Tarantola (2005)** — *Inverse Problem Theory and Methods for Model Parameter Estimation*, SIAM
-- **Medawar (1979)** — *Advice to a Young Scientist*: "the question is more valuable than the answer"
-- **Feynman (1965)** — *"The first principle is that you must not fool yourself, and you are the easiest person to fool"* (Caltech commencement)
+本檔案把一學期的專題拆成可管理的里程碑：問題定義、文獻綜述、方法設計、執行與記錄、分析、寫作與匯報。每個階段都有交付物與檢查標準，避免學期末才發現方向錯誤。研究管理的本質是風險管理：最貴的錯誤是做了三個月才發現問題已被解決、方法不可行或數據不可用；所有程序設計都是為了讓這些錯誤盡早暴露。
 
-**Why it matters:** Undergraduate problems have known solutions and known methods; research has neither. The student's job is to identify what is "known" (the $\mathbf{G}$), what is "unknown" (the $\mathbf{m}$), and what would falsify the proposal (the $\epsilon$ budget).
+This file splits a semester project into manageable milestones: question, literature, method, execution, analysis, writing and presentation, each with deliverables and checks. Project management is risk management: the costliest errors are discovering after three months that the problem is solved, the method infeasible or the data unusable, so procedures expose them early.
 
----
+## 雙語概念表 Bilingual Concept Table
 
-## MM-2 · Pasteur's Quadrant / 巴斯德象限
-
-> Research can be classified along two axes: **quest for fundamental understanding** (Bohr) vs **consideration of use** (Edison). The most productive quadrant is *both* — use-inspired basic research.
-
-**Stokes (1990), *Pasteur's Quadrant*, Brookings Institution Press:**
-
-| | Pure use-inspired | Pure basic |
+| English | 中文 | Meaning / 意義 |
 |---|---|---|
-| **Consider use?** | Edison (electric light) | Bohr (atomic structure) |
-| **Seek fundamentals?** | **Pasteur** ✓ | Faraday (electromagnetic induction) |
+| Research question | 研究問題 | 可檢驗、可回答的明確提問 |
+| Literature review | 文獻綜述 | 系統整理前人工作與知識缺口 |
+| Hypothesis | 假設 | 可被數據推翻的預測陳述 |
+| Milestone | 里程碑 | 有交付物與日期的階段目標 |
+| Reproducibility | 可重複性 | 相同數據與方法得相同結果 |
+| Replication | 重現驗證 | 新數據重做得一致結論 |
+| Negative result | 負結果 | 未發現預期效應的結果 |
+| Pre-registration | 預先登記 | 收集數據前公開分析計劃 |
+| Version control | 版本控制 | 追蹤檔案變更歷史，如 Git |
+| Advisor | 導師 | 指導研究的教師 |
+| FINER criteria | FINER 準則 | 可行、有趣、新穎、合倫理、相關 |
+| Effect size | 效應量 | 現象大小的標準化量度 |
+| Statistical power | 統計功效 | 真有效應時檢出的概率 |
+| Data management plan | 數據管理計劃 | 數據儲存、備份與分享安排 |
+| Research integrity | 研究誠信 | 誠實記錄與報告的規範 |
 
-**Modern examples:**
-- **CRISPR-Cas9** (Doudna & Charpentier 2012, *Science*) — basic microbiology → gene therapy
-- **LIGO gravitational waves** (Abbott et al. 2016, *PRL* 116, 061102) — fundamental physics → precision cosmology (standard sirens, Schutz 1986)
-- **mRNA vaccines** (Karikó & Weissman 2005, *Immunity*) — basic RNA biology → COVID-19 response in 11 months
+## 問題 1：5 個核心心智模型 Five Core Mental Models
 
-**Key scholar:** **Donald Stokes (1990)** — died 1997; posthumous impact via Pasteur's Quadrant framework used by NSF, NIH, EU Horizon programs.
+### 模型一：研究即反問題 Research as inverse problem
 
-**Why it matters:** First-time researchers often assume "pure = noble, applied = lesser." Pasteur's Quadrant shows the best projects (CRISPR, LIGO, mRNA) sit in the upper-right: curiosity-driven *and* socially valuable.
+正問題是由理論預測觀測，反問題是由觀測推斷世界。研究設計就是安排觀測，使推斷盡可能唯一：控制變量、排除混淆、預先想好甚麼結果會推翻假設。設計時問「甚麼數據會令我改變想法」，答不出來的研究不值得做。
 
----
+Forward problems predict observations from theory; inverse problems infer the world from observations. Design observations so inference is as unique as possible, controlling variables and pre-specifying what would overturn the hypothesis. If no data would change your mind, it is not yet research.
 
-## MM-3 · The Replication Crisis as Epistemological Problem / 可重複性危機作為認識論問題
+Design observations so inference is as unique as possible. If no possible data would change your mind, the project is not yet research.
 
-> A single $p < 0.05$ result is not knowledge — it is a candidate. Knowledge requires independent replication, preregistration, and effect-size estimation.
+### 模型二：巴斯德象限 Pasteur's quadrant
 
-**Quantitative framework:**
+Stokes（1997）以「追求基礎理解」與「追求實際用途」兩軸劃分研究：玻爾象限純基礎、愛迪生象限純應用、巴斯德象限兩者兼備。專題選題時定位自己所在象限，有助於向導師與評審說明價值，也避免既不深也不用的中間地帶。
 
-The **False Discovery Rate (FDR)** under selection (Benjamini & Hochberg 1995, *JRSS B*):
-$$\text{FDR} = E\left[\frac{V}{R \vee 1}\right]$$
-Where $V$ = false positives, $R$ = total discoveries.
+Stokes (1997) divided research by fundamental understanding and practical use: Bohr's quadrant pure basic, Edison's pure applied, Pasteur's both. Locating your project clarifies its value to advisors and examiners and avoids the neither-deep-nor-useful middle.
 
-**Simmons, Nelson & Simonsohn (2011), *Psychological Science* 22(11):1359-1366** — showed that *researcher degrees of freedom* (choosing covariates, excluding outliers, deciding $n$) inflate false-positive rates from 5% to **~60%** when combined.
+Locating a project in Stokes' quadrants clarifies its value proposition to advisors and examiners.
 
-**Open Science Collaboration (2015), *Science* 349(6251):aac4716** — reproduced 100 psychology studies; only **36%** replicated.
+### 模型三：可重複性是認識論問題 Reproducibility as epistemology
 
-**Key scholars:**
-- **Benjamini & Hochberg (1995)** — FDR controlling procedure
-- **Simmons, Nelson & Simonsohn (2011)** — "False-positive psychology"
-- **Ioannidis (2005)**, *PLoS Medicine* 2(8):e124 — "Why most published research findings are false"
-- **Brian Nosek** — founder of Center for Open Science (COS), OSF platform (2013)
+Open Science Collaboration（2015）重做一百項心理學研究，只有約三成六得到顯著的相同方向結果。這不是某學科的醜聞，而是提醒：低功效、多重分析與發表偏差會系統性污染文獻。物理專題的對策是預先登記分析計劃、公開數據與程式碼、報告全部嘗試而非只報告成功者。
 
-**Why it matters:** First-time researchers must internalize that *a single result is not knowledge*. Preregistration, replication, and effect-size reporting are not bureaucratic overhead — they are the epistemic safeguards of science itself.
+The Open Science Collaboration (2015) repeated one hundred psychology studies; only about thirty-six percent obtained significant same-direction results. Low power, flexible analysis and publication bias systematically contaminate literatures. Countermeasures are pre-registration, open data and code, and reporting all attempts.
 
----
+Low power, flexible analysis and publication bias systematically contaminate literatures; pre-registration and open data are the countermeasures.
 
-## MM-4 · Bayesian Updating & Belief Revision / 貝氏更新與信念修正
+### 模型四：貝氏更新 Bayesian updating
 
-> Science is Bayesian: prior beliefs are updated by likelihood of evidence, yielding posterior beliefs. The strength of belief should track the strength of evidence.
+研究進展是信念的序貫更新：先驗乘似然得後驗，後驗成為下一輪先驗。把「我有多相信這個解釋」量化，能避免兩個極端——一次失敗就放棄正確方向，或無視證據死守錯誤假設。寫研究日誌時記錄每次更新的理由，期末寫作便有完整推理鏈。
 
-**Bayes' theorem (Bayes 1763, *Phil. Trans.*):**
-$$P(H | D) = \frac{P(D | H) \cdot P(H)}{P(D)}$$
+Progress is sequential belief updating: prior times likelihood gives posterior, which becomes the next prior. Quantifying belief avoids abandoning correct directions after one failure and stubbornly defending wrong hypotheses; logging update reasons builds the final reasoning chain.
 
-Where:
-- $P(H)$ = prior probability of hypothesis
-- $P(D|H)$ = likelihood of data given hypothesis
-- $P(H|D)$ = posterior probability
+Quantifying belief updates prevents both premature abandonment and stubborn persistence.
 
-**Physics examples:**
-- **Higgs boson discovery (2012):** Prior probability (Standard Model prediction) ≈ 50%; after $5\sigma$ signal at LHC, posterior ≈ 1
-- **Gravitational waves (2015):** Prior (GR prediction) ≈ 50%; posterior ≈ 1 after GW150914 detection
-- **Hubble tension (2024):** Prior that $\Lambda$CDM is complete ≈ 70%; posterior given Planck + SH0ES 4.4σ discrepancy ≈ 50%
+### 模型五：引文網絡即知識圖譜 Citation network as knowledge graph
 
-**Key scholars:**
-- **Thomas Bayes (1763)** — posthumous publication of *An Essay towards solving a Problem in the Doctrine of Chances*
-- **Laplace (1812)** — *Théorie analytique des probabilités*, modern reformulation
-- **E.T. Jaynes (2003)** — *Probability Theory: The Logic of Science*, Bayesian epistemology
-- **Hacking (1965)** — *Logic of Statistical Inference*
+文獻不是清單而是圖：節點是論文，邊是引用。奠基節點被廣泛引用、前沿節點引用最新工作、橋樑節點連結兩個子領域。讀文獻時繪製這張圖，能看見知識缺口的位置——缺口正是專題問題的來源。
 
-**Why it matters:** A first-time researcher should track their *belief in their own hypothesis* over time. Strong evidence should update beliefs; weak evidence should not. Failing to update is dogmatism; updating too easily is gullibility.
+Literature is a graph, not a list: papers are nodes, citations edges. Foundation nodes are widely cited, frontier nodes cite the newest work, bridge nodes link subfields. Mapping the graph reveals knowledge gaps, which are where project questions live.
 
----
+Literature is a graph, not a list. Gaps in the citation graph are where project questions live.
 
-## MM-5 · Citation Network as Knowledge Graph / 引文網絡作為知識圖譜
+## 形式化模型 Formal Models
 
-> A paper's true impact is measured not by its own content but by its position in the citation network — what it cites, what cites it, and how it forms communities of knowledge.
+貝氏更新（勝算形式）：
 
-**Metrics:**
-$$h\text{-index (Hirsch 2005, *PNAS* 102:16569)} = \max\{h : \sum_{i=1}^{h} C_i \geq h\}$$
-$$\text{i10-index (Google 2011)} = \#\{i : C_i \geq 10\}$$
-$$\text{Impact Factor (Garfield 1972, *Nature*)} = \frac{\text{citations in year } Y}{\text{papers in years } Y-1, Y-2}$$
+Bayesian updating in odds form:
 
-**Network properties:**
-- **Clustering coefficient** (Watts & Strogatz 1998, *Nature* 393:440) — measures local community structure
-- **Betweenness centrality** — identifies "bridge" papers between fields
-- **Eigenfactor** — recursive weighting of citations by journal importance
+$$\frac{P(H\mid D)}{P(\neg H\mid D)}=\frac{P(H)}{P(\neg H)}\times\frac{P(D\mid H)}{P(D\mid\neg H)}$$
 
-**Key scholars:**
-- **Eugene Garfield (1955)** — founder of *Science Citation Index* (SCI) at ISI; *Nature* essay 1972
-- **Jorge Hirsch (2005)** — proposed h-index in PNAS
-- **Derek de Solla Price (1963)** — *Little Science, Big Science*, foundational citation analysis
-- **Duncan Watts & Steven Strogatz (1998)** — small-world networks
+驗算：先驗概率 $0.1$（勝算 $1/9\approx0.111$），實驗似然比為 $9$，後驗勝算 $=1$，即後驗概率 $0.5$。再做一次相同強度且獨立的實驗，勝算變 $9$，概率 $0.9$。這顯示獨立重現的證據累積速度，也顯示單次實驗很少足以定案。
 
-**Why it matters:** A first-time researcher should map their literature not as a flat list but as a network — see which papers are bridges between communities, which are foundational hubs, and which is the precise gap their work will fill.
+Check: prior probability $0.1$ (odds $1/9$) with likelihood ratio $9$ gives posterior odds $1$, probability $0.5$. A second independent experiment of equal strength gives odds $9$, probability $0.9$, showing how independent replication accumulates and why single experiments rarely settle matters.
 
----
+統計功效的樣本量公式（兩組比較、效應量 $d$、顯著水準 $\alpha$、功效 $1-\beta$）：
 
-# ⚔️ 3DG — 3 Fundamental Disagreements (三大根本分歧)
+Sample-size formula for two-group comparison with effect size $d$, level $\alpha$ and power $1-\beta$:
 
-## DG-1 · Theoretical vs Experimental vs Computational Physics / 理論、實驗、計算物理之爭
+$$n\approx\frac{2\left(z_{1-\alpha/2}+z_{1-\beta}\right)^2}{d^2}$$
 
-**The fundamental tension:**
+驗算：$\alpha=0.05$ 時 $z=1.96$，功效 $0.8$ 時 $z=0.84$，和為 $2.80$，平方 $7.84$。效應量 $d=0.5$ 時每組 $n\approx2\times7.84/0.25\approx62.7$，即每組約 63 個樣本。效應量減半至 $0.25$，樣本量變四倍約 251，這是專題可行性評估最常用的算術。
 
-| Position A: Theory First (理論優先) | Position B: Experiment First (實驗優先) | Position C: Computation (計算優先) |
-|---|---|---|
-| Feynman, Dirac, Witten | Rutherford, Fermi, Anderson | Wilson (lattice QCD), Car-Parrinello |
-| Math derives nature | Apparatus probes nature | Simulation bridges both |
-| **Strength:** Predictive power (Dirac 1928 → antimatter 1928 → positron 1932 by Anderson) | **Strength:** Settles disputes (LIGO vs BICEP2 dust, 2014) | **Strength:** Solves intractable problems (protein folding, AlphaFold 2020) |
-| **Weakness:** Beauty trap — can prefer elegant-but-wrong theories (steady-state cosmology) | **Weakness:** Cost, false signals, statistics (faster-than-light neutrinos 2011 → loose cables) | **Weakness:** Garbage in, garbage out; bias encoded in code |
+Check: $\alpha=0.05$ gives $z=1.96$, power $0.8$ gives $0.84$, sum $2.80$, square $7.84$. Effect $d=0.5$ needs about $63$ per group; halving the effect to $0.25$ quadruples it to about $251$. This is the commonest feasibility arithmetic.
 
-**Modern case study — Hubble Tension:**
-- Theory: ΛCDM predicts $H_0 = 67.4 \pm 0.5$ km/s/Mpc (Planck 2018)
-- Experiment (SH0ES): $H_0 = 73.0 \pm 1.0$ km/s/Mpc (Riess et al. 2022)
-- Computation: Lattice QCD simulations help but don't resolve (see Park et al. 2021)
-- **4.4σ tension** — neither theory nor experiment has yielded
+FINER 評分量表（每項 0–2 分，總分 10）：
 
-**Tension / 張力:** Each pillar claims primacy. Theoretical physicists sometimes dismiss "merely empirical" results; experimentalists dismiss "unrealistic" models; computationalists face the bias-encoding problem. Resolution: **all three are needed**, with healthy mutual skepticism.
+FINER rubric, each item 0-2, total 10:
 
----
+$$\text{FINER}=F_{\text{feasible}}+I_{\text{interesting}}+N_{\text{novel}}+E_{\text{ethical}}+R_{\text{relevant}}$$
 
-## DG-2 · Individual Genius vs Team Science / 個人天才與團隊科學之爭
+里程碑完成率與進度偏差：
 
-**The fundamental tension:**
+Milestone completion and schedule deviation:
 
-| Position A: Individual Genius | Position B: Team Science |
-|---|---|
-| Dirac, Einstein, Ramanujan | CERN, LIGO, Human Genome Project |
-| "The scientist as lone thinker" | "The scientist as collaborator" |
-| **Evidence:** Major conceptual breakthroughs often single-author (Einstein's annus mirabilis 1905: photoelectric effect, Brownian motion, special relativity, mass-energy equivalence — all solo) | **Evidence:** Modern instruments require 100+ collaborators (ATLAS 3000+, LIGO 1000+, Event Horizon Telescope 200+) |
-| **Strength:** Deep focus, creative risk-taking | **Strength:** Resources, cross-validation, reproducibility |
-| **Weakness:** Single point of failure; can be wrong for decades (Einstein's cosmological constant) | **Weakness:** Diffusion of responsibility; "everyone's work is no one's"; slower consensus |
+$$\text{Progress}=\frac{\text{已完成里程碑權重}}{\text{總權重}},\qquad \text{偏差}=\text{實際進度}-\text{計劃進度}$$
 
-**Key scholars:**
-- **John Templeton Foundation (2012)** — funded study on creativity, found solo contemplation key
-- **Wuchty, Jones & Uzzi (2007)**, *Science* 316:1036 — "The increasing dominance of teams in production of scientific knowledge"
-- **Michael Nielsen (2011)** — *Reinventing Discovery*, advocates networked science
-- **Stokstad (2001)**, *Science* — "Science genome project yields first results" (large-team case study)
+資訊準則比較模型（Akaike, 1974）：
 
-**Modern evidence:** Fortunato et al. (2018, *Nature Physics* 14:2) — papers with >100 authors increasingly common in particle physics; in astronomy, single-author papers <5% of new publications.
+Information criterion for model comparison (Akaike, 1974):
 
-**Tension / 張力:** Funding agencies increasingly require multi-PI grants; tenure committees still reward individual recognition. The first-time researcher must decide: am I building a solo reputation or joining a team?
+$$\mathrm{AIC}=2k-2\ln\hat{L}$$
 
----
+其中 $k$ 為參數數目、$\hat{L}$ 為最大似然；AIC 較小者較佳，懲罰過度擬合。
 
-## DG-3 · Curiosity-Driven vs Mission-Driven Research / 好奇心驅動 vs 任務驅動之爭
+Here $k$ is parameter count and $\hat{L}$ maximum likelihood; smaller AIC is better, penalising overfitting.
 
-**The fundamental tension:**
+## 問題 2：3 個根本分歧 Three Fundamental Disagreements
 
-| Position A: Curiosity-Driven (好奇心驅動) | Position B: Mission-Driven (任務驅動) |
-|---|---|
-| Bohr, Einstein, Darwin | Apollo, Manhattan Project, COVID vaccines |
-| **Argument:** "Without curiosity, you cannot discover the unexpected" | **Argument:** "Without missions, you cannot solve urgent problems" |
-| **Strength:** Discovery of unexpected phenomena (cosmic microwave background 1965 by Penzias & Wilson while looking for radio noise) | **Strength:** Coordination of resources toward defined deliverable (Operation Warp Speed, 2020: mRNA vaccines in 11 months) |
-| **Weakness:** Slow, may never produce application (string theory since 1970s, no experimental evidence) | **Weakness:** Groupthink, missed discoveries (NASA shuttle program stagnated despite huge budget) |
+### 分歧一：理論、實驗、計算何者優先？ Theory, experiment, or computation first?
 
-**Key scholars:**
-- **Vannevar Bush (1945)** — *Science: The Endless Frontier*, foundational report that justified NSF with curiosity-driven model
-- **Stokes (1990)** — Pasteur's Quadrant as synthesis
-- **Polanyi (1962)** — *The Republic of Science*, freedom-of-inquiry defense
-- **Packalen & Bhattacharya (2019)**, *PNAS* 116:2 — empirical analysis: NIH funding produces papers but cure rates lag
+- **理論派最強論點**：沒有理論框架，數據只是數字；預測先行才能設計有判別力的實驗，歷史上電磁波與反物質都是理論先行。
+- **實驗派最強論點**：自然是最終裁判，超導、宇宙加速膨脹等重大發現都來自觀測意外；理論可以在錯誤方向上精緻化多年。
+- **計算派最強論點**：模擬是第三條路，能探索實驗不可及的參數區、檢驗理論的全部後果，氣候與材料科學已證明其不可替代。
+- **裁決方向**：成熟專題三者循環：理論給預測、計算給可行性、實驗給裁決，次序依問題而定。
 
-**Modern case study — COVID-19 Vaccine (2020):**
-- Curiosity-driven: Karikó & Weissman's decade of mRNA research (basic RNA biology, no clear application at the time)
-- Mission-driven: Operation Warp Speed ($18B, May 2020) compressed typical 5-year timeline to 11 months
-- **Lesson:** Both were needed. Without the curiosity-driven foundation, no mRNA technology. Without the mission, no rapid deployment.
+- **Theory first**: without a framework data are just numbers; predictions enable discriminating experiments, as with electromagnetic waves and antimatter.
+- **Experiment first**: nature is the final judge; superconductivity and cosmic acceleration came from observational surprises.
+- **Computation**: simulation explores inaccessible parameter regions and tests full theoretical consequences, indispensable in climate and materials science.
+- **Direction**: mature projects cycle all three in an order set by the question.
 
-**Tension / 張力:** Politicians favor missions (visible deliverables); scientists often favor curiosity (freedom). But historically, the breakthroughs (transistor 1947, CRISPR 2012, mRNA 2020) emerge when both are allowed to coexist.
+### 分歧二：個人天才還是團隊科學？ Individual genius versus team science
 
----
+- **個人派**：突破性想法常來自個人深度思考，團隊共識會磨平原創性；愛因斯坦 1905 年的論文是個人工作的典範。
+- **團隊派**：現代儀器與數據規模超出個人能力，LIGO 與大型強子對撞機的發現依賴數千人協作；團隊也提供內部批判，減少錯誤。
+- **裁決方向**：專題階段個人負責完整推理鏈，但主動尋求團隊式批判——同儕討論、導師會議、公開匯報。
 
-# ❓ 10Q — 10 Probing Questions (十大深度問題)
+- **Individual**: breakthroughs often come from deep individual thought and consensus can flatten originality; Einstein's 1905 papers exemplify individual work.
+- **Team**: modern instruments and data exceed individual capacity, as LIGO and the LHC show, and teams supply internal criticism.
+- **Direction**: own the full reasoning chain individually, but actively seek team-style criticism.
 
-## Q1 · How does one design a 6-month research plan with measurable milestones?
+### 分歧三：好奇心驅動還是任務驅動？ Curiosity-driven versus mission-driven
 
-**Answer (≥10 lines):**
+- **好奇心派**：基礎研究的事後價值不可預測，雷射與核磁共振都源於純好奇探索；以短期用途篩選會扼殺突破。
+- **任務派**：資源有限，氣候與健康等迫切問題需要定向研究；巴斯德象限顯示用途導向同樣能產生基礎知識。
+- **裁決方向**：專題選題用 FINER 平衡兩者，向評審說明時同時陳述知識缺口與潛在用途。
 
-A 6-month research plan is fundamentally a *risk-management exercise*: the goal is not to predict the future but to identify decision points where you can change direction cheaply. The classical structure divides 6 months into thirds: **(1) months 1-2 literature and planning**, **(2) months 3-4 methods development and pilot data**, **(3) months 5-6 main data collection, analysis, and writeup**.
+- **Curiosity-driven**: later value of basic research is unpredictable; lasers and MRI came from pure curiosity, and short-term utility screening kills breakthroughs.
+- **Mission-driven**: resources are finite and urgent problems need directed research; Pasteur's quadrant shows use-orientation also yields basic knowledge.
+- **Direction**: balance with FINER, stating both knowledge gap and potential use.
 
-**Month 1-2 (Literature Phase):**
-- Week 1-2: Broad search via NASA ADS, arXiv, Google Scholar — identify 30-50 candidate papers
-- Week 3-4: Read in detail, build Zotero library, identify 5 "key papers" that define the field
-- Week 5-6: Gap analysis — what is NOT solved? Use FINER criteria (Hulley et al. 2013) to test questions
-- Week 7-8: Write 5-page research proposal; present to advisor; refine
-- *Milestone:* Approved research question + literature synthesis
+## 問題 3：10 個深度理解問題 Ten Probing Questions
 
-**Month 3-4 (Methods Phase):**
-- Week 9-10: Pilot study design — minimum viable experiment (cost 10% of budget)
-- Week 11-12: Build/calibrate apparatus, write analysis code (Git + version control)
-- Week 13-14: Pilot data — does the method work? Estimate sample size needed
-- Week 15-16: Preregister main study (OSF or AsPredicted)
-- *Milestone:* Working method + preregistration document
+1. 如何設計六個月研究計劃並訂立可量度的里程碑？
+2. 為何文獻綜述必須在收集數據之前完成？
+3. 兩篇論文結論衝突時，如何系統地裁決？
+4. 為何研究問題的質量決定專題成敗？
+5. 實驗失敗後如何區分執行錯誤與假設錯誤？
+6. 時間管理為何是完成專題的最強預測因子？
+7. 選導師為何不只看研究題目？
+8. 如何區分真實發現與 p 值操弄？
+9. 程式碼與數據備份為何屬於研究誠信？
+10. 負結果如何寫成有價值的報告？
 
-**Month 5-6 (Execution Phase):**
-- Week 17-20: Main data collection — log everything in lab notebook
-- Week 21-22: Statistical analysis following pre-registered plan
-- Week 23-24: Interpretation, writeup, internal review
-- *Milestone:* Submission-ready draft
+1. How do you design a six-month plan with measurable milestones?
+2. Why must literature review precede data collection?
+3. How do you adjudicate conflicting papers systematically?
+4. Why does question quality determine project success?
+5. After failure, how do you separate execution error from hypothesis error?
+6. Why is time management the strongest predictor of completion?
+7. Why does advisor choice go beyond topic?
+8. How do you distinguish genuine findings from p-hacking?
+9. Why are code and data backup part of research integrity?
+10. How do you write a negative result as valuable knowledge?
 
-**Why flexibility matters:** Plans fail (equipment breaks, hypothesis wrong, advisor disagrees). Plan for **30% buffer time** (the "rule of thirds" — productive / learning / buffer). Identify "go/no-go" gates: at month 3, is the method working? If no, pivot. At month 5, do you have publishable data? If no, write up null result.
+## 深入 1：研究問題設計 Research Question Design
 
-**Key reference:** Lovitts (2005) — found that students with explicit milestone plans had 3x higher PhD completion rates.
+好問題的特徵：明確（變量與關係寫清）、可檢驗（有數據能推翻）、可行（資源與時間內完成）、有缺口（文獻未答）。用 FINER 量表評分，總分低於六分應改題而非硬做。把大問題拆成子問題，每個子問題對應一個里程碑與交付物；拆不下去的問題通常尚未想清。
 
----
+Good questions are explicit, testable, feasible and aimed at a literature gap. Score with FINER; below six, change the question. Split big questions into sub-questions each tied to a milestone and deliverable; unsplittable questions are usually not yet understood.
 
-## Q2 · Why must literature review precede data collection?
+寫問題陳述用一頁紙：背景三句、缺口一句、問題一句、方法三句、預期貢獻一句、風險與備案兩句。導師在五分鐘內讀完並指出最大風險，這頁紙就是專題的合約。範例：以機器學習分類恆星光譜，缺口是低信噪比下的分類準確率，問題是某架構能否在信噪比低於十時保持九成準確率，方法用公開光譜數據加合成噪聲，風險是數據量不足，備案是數據增強。
 
-**Answer (≥10 lines):**
+Write a one-page statement: three sentences background, one gap, one question, three method, one contribution, two risks with fallbacks. Advisors read it in five minutes and identify the largest risk; it is the project contract. Example: machine-learning stellar spectral classification at low signal-to-noise, with data augmentation as fallback.
 
-Literature review is not a formality — it is the **epistemic grounding** of any new research. There are both *legal* and *scientific* reasons for this ordering.
+問題演化是正常的，但每次改題要記錄理由與日期，避免期末無法解釋方向變化。改題成本隨時間上升，第三週前改題便宜，第十週改題昂貴，這是里程碑前置的理由。
 
-**Scientific reasons:**
-1. **Avoid reinventing the wheel:** A 2020 study by Chalmers et al. (under-reported duplication) found ~10% of clinical trials duplicate prior work without knowing it. In physics, similar duplication is common (e.g., multiple groups independently "discovered" the same neutron star mass distribution).
-2. **Identify the precise gap:** A research project should articulate what it adds that is not already in the literature. Without literature review, you cannot know.
-3. **Calibrate effect sizes:** Cohen's $d$ values from prior literature determine the sample size you need (via $n = (z_\alpha + z_\beta)^2 \sigma^2/d^2$).
-4. **Methodological shortcuts:** Often a previous paper has solved the same measurement problem; reinventing the analysis can waste 6 months.
-5. **Hypothesis pre-registration:** Knowing prior literature lets you state your novel prediction in precise, falsifiable terms.
+Question evolution is normal, but log reasons and dates. Changing topic is cheap before week three and expensive by week ten, which is why milestones are front-loaded.
 
-**Legal reasons (patent law analogy):**
-Under **35 U.S.C. § 102**, a patent requires novelty — the invention must not be disclosed in prior art. Similarly, scientific papers are evaluated by novelty. A paper that "discovers" something already known is rejected. The literature review is the prior-art search.
-- **Patent novelty requirement (35 U.S.C. § 102(a)):** "Novelty; prior art" — must not be known to PHOSITA before filing
-- **Scientific corollary:** A scientific claim must not be known to the field before publication
+## 深入 2：文獻綜述方法 Literature Review Methodology
 
-**Chinese context / 中國語境:**
-- 《專利法》第二十二條: 新穎性 (novelty) 和創造性 (inventiveness) 是授予專利權的必要條件
-- In academic publishing, novelty is also required — journals reject papers that "merely confirm" prior work without new insight
+綜述步驟：定義檢索詞與數據庫、篩選標題摘要、精讀核心論文、繪製引文圖、寫缺口陳述。精讀用 BACK 法：背景、假設、主張、關鍵圖表。綜述的產出不是論文摘要堆疊，而是按主題組織的論證：已知甚麼、爭議甚麼、缺甚麼、你的專題補哪一塊。
 
-**Practical workflow:**
-1. **Forward search:** Papers citing key references (citation chasing)
-2. **Backward search:** References within key papers
-3. **Author search:** Most productive authors in the field
-4. **Database search:** arXiv, NASA ADS, Web of Science with structured queries
+Review steps: define search terms and databases, screen titles and abstracts, read core papers with BACK, map citations, write the gap statement. Output is a thematically organised argument — known, disputed, missing, and which piece your project fills — not stacked summaries.
 
-**Key references:** Chalmers (1990), *Under-reporting of clinical trials is unethical*; Landry et al. (2006), *An econometric analysis of the impact of research collaboration* (literature review impact).
+未知之未知（unknown unknowns）靠引文圖的邊緣發現：與核心簇弱連結的論文常帶來跨領域方法。每週固定兩小時追蹤新文獻，用引用提醒而非漫無目的瀏覽。記錄檢索策略本身——數據庫、關鍵詞、日期、納入排除標準——使綜述可重現，這是系統性綜述與隨意閱讀的分界。
 
----
+Unknown unknowns hide at citation-graph edges, where weakly linked papers import cross-field methods. Spend two fixed hours weekly tracking new literature via citation alerts. Record the search strategy itself so the review is reproducible, the line between systematic review and casual reading.
 
-## Q3 · How do you resolve conflicting results from two papers on the same topic?
+衝突文獻的裁決：比較樣本、方法、功效與分析選擇，多數衝突源於方法差異而非誰造假。寫綜述時並列呈現衝突並提出你的專題如何判別，這正是問題價值的證明。
 
-**Answer (≥10 lines):**
+Adjudicate conflicts by comparing samples, methods, power and analysis choices; most conflicts come from method differences, not fraud. Present conflicts side by side and show how your project discriminates, proving the question's value.
 
-Conflicting results are common in physics (e.g., $H_0$ tension, neutrino mass ordering) and require systematic synthesis rather than picking the "nicer" result.
+## 深入 3：研究方法與可重現性 Methodology and Reproducibility
 
-**Step 1: Identify sources of disagreement**
-- **Different data:** Sample size, instrument calibration, observational window
-- **Different methods:** Frequentist vs Bayesian, parametric vs non-parametric
-- **Different theory:** Different priors, different physical assumptions
-- **Different definitions:** Same variable, different operationalization
+方法設計先寫失效模式清單：儀器漂移、樣本污染、程式錯誤、分析自由度。每項失效模式配一個對策：校準程序、對照組、單元測試、預先登記。對照與盲法是物理實驗的傳統強項，計算專題則靠隨機種子固定、環境版本鎖定與數據校驗和。
 
-**Step 2: Quantitative synthesis (Meta-analysis)**
-The Cochrane Handbook (Higgins & Green 2011) prescribes:
-- **Pooled effect size:**
-$$d_{pooled} = \frac{\sum_{i=1}^{k} w_i d_i}{\sum_{i=1}^{k} w_i}, \quad w_i = 1/\sigma_i^2$$
-- **Heterogeneity test:**
-$$Q = \sum w_i(d_i - d_{pooled})^2 \sim \chi^2_{k-1}$$
-If $Q > \chi^2_{k-1, 0.95}$, significant heterogeneity exists → investigate.
-- **Random-effects model** when heterogeneity is high (DerSimonian & Laird 1986):
-$$d_{random} = d_{pooled} + \tau^2, \quad \tau^2 = \text{between-study variance}$$
+Design begins with a failure-mode list: instrument drift, contamination, code bugs, analysis flexibility, each paired with calibration, controls, unit tests or pre-registration. Computational projects fix random seeds, lock environment versions and checksum data.
 
-**Step 3: Investigate moderators**
-- Meta-regression: does effect size depend on method, year, or sample?
-- Sensitivity analysis: leave-one-out (what if we drop study $i$?)
-- Funnel plot: check for publication bias
+版本控制工作流：程式碼與寫作入 Git，每日提交、里程碑打標籤；數據與程式碼分開存放，大檔案用專門儲存並記錄校驗和；期末把倉庫歸檔並取得持久識別符，使報告中的每個數字都能追溯到確切的程式版本。研究日誌記錄每日進度、決策與理由，是期末寫作與誠信審查的依據。
 
-**Step 4: Decide**
-- If $p_{heterogeneity} > 0.05$ → results are consistent; pooled estimate is valid
-- If $p_{heterogeneity} < 0.05$ → report stratified results; flag the conflict
+Version-control workflow: code and writing in Git with daily commits and milestone tags; data stored separately with checksums; archive the repository at the end with a persistent identifier so every reported number traces to an exact code version. The research log records decisions and reasons.
 
-**Physics case study — Hubble constant ($H_0$):**
-- Planck (2018): $67.4 \pm 0.5$ km/s/Mpc
-- SH0ES (Riess et al. 2022): $73.0 \pm 1.0$ km/s/Mpc
-- Tension: $4.4\sigma$
-- Meta-analysis verdict: **not reconcilable** by known systematics → likely new physics
+可重現性檢查清單：原始數據唯讀保存、處理步驟全自動化、隨機種子記錄、軟件版本記錄、圖表由程式生成而非手改。做到這五項，他人重現你的結果只需一條指令。
 
-**Key references:** Higgins & Green (2011), *Cochrane Handbook for Systematic Reviews*; DerSimonian & Laird (1986), *Controlled Clinical Trials* 7:177; Riess et al. (2022), *ApJL* 934:L7.
+Reproducibility checklist: raw data read-only, fully automated processing, recorded seeds and software versions, figures generated by code. Meeting all five lets others reproduce results with one command.
 
----
+## 深入 4：科研溝通 Communication Pipeline
 
-## Q4 · Why does research question quality determine project success?
+溝通管線：研究日誌（每日）→ 導師會議（每週或雙週）→ 中期匯報 → 期末報告與演講 → 公開歸檔。每級溝通的聽眾與深度不同，但核心敘事一致：問題、方法、證據、意義、限制。導師會議前寄一頁進度摘要，會議時間用於決策而非匯報流水帳。
 
-**Answer (≥10 lines):**
+Communication pipeline: daily log, weekly or biweekly advisor meetings, midterm presentation, final report and talk, public archive. Audiences differ but the narrative is constant: question, method, evidence, significance, limitations. Send a one-page summary before meetings so time goes to decisions.
 
-A bad research question dooms a project before it starts — no amount of clever data analysis can save a question that asks the wrong thing. The **FINER criteria** (Hulley et al. 2013, *Designing Clinical Research*, 4th ed., Lippincott) provide a checklist.
+寫作結構：標題陳述結論、摘要含問題方法結果意義、引言建立缺口、方法可重現、結果只陳述不詮釋、討論詮釋並承認限制、結論回答開頭的問題。圖表標題寫結論句，誤差棒必須定義。負結果的寫法：報告功效與效應量上限，把「沒發現」轉化為「效應若存在必小於某值」的定量陳述，這是有價值的知識。
 
-**FINER criteria:**
+Writing structure: conclusion-stating title, abstract with question-method-result-significance, introduction establishing the gap, reproducible methods, results without interpretation, discussion with limitations, conclusion answering the opening question. Figure titles state conclusions and error bars are defined. Negative results report power and effect-size upper bounds.
 
-| Criterion | Question | Why it matters |
-|-----------|----------|----------------|
-| **F**easible | Can you actually do this? | Sample size, equipment, time, expertise |
-| **I**nteresting | Does anyone care? | Affects funding, citations, motivation |
-| **N**ovel | Has it been done? | Affects publishability |
-| **E**thical | Is it permissible? | IRB approval for human/animal subjects |
-| **R**elevant | Does it matter? | Affects funding agency fit and policy impact |
+學術誠信：引用他人想法、數據與程式碼必須致謝；不捏造、不篡改、不選擇性隱藏；合作貢獻如實申報。誠信違規的代價是整個研究生涯，任何短期收益都不值得。
 
-**Why feasibility matters most:**
-A brilliant question is worthless if you cannot collect data. Lovitts (2005) found that **~40% of PhD non-completions** were due to projects that were too ambitious or ill-defined. The student spent 3 years trying to do the impossible.
+Integrity: credit others' ideas, data and code; never fabricate, falsify or selectively hide; declare contributions honestly. The cost of misconduct is an entire research career.
 
-**Why novelty matters:**
-- Papers without novelty are rejected by major journals
-- BUT — pure novelty without feasibility is also worthless
-- Sweet spot: **incremental novelty on a feasible question**
+## 深入 5：時間管理與專題週期 Time Management and Project Lifecycle
 
-**Quantitative framework — Research Question Quality (RQQ):**
-$$RQQ = w_F \cdot F + w_I \cdot I + w_N \cdot N + w_E \cdot E + w_R \cdot R$$
-Where weights $w_i$ sum to 1 and each criterion is scored 0-10.
+六個月計劃範例：第一月文獻與問題定義，第二月方法設計與試點，第三至四月執行與數據收集，第五月分析，第六月寫作與匯報。每階段留兩成緩衝應付意外；試點階段的目的是盡早暴露方法問題，試點失敗是成功的前置投資。
 
-**Application:**
-- $RQQ > 8$: Proceed with confidence
-- $6 < RQQ < 8$: Modify question to improve weak dimension
-- $RQQ < 6$: Reconsider project entirely
+Six-month example: month one literature and question, month two method and pilot, months three to four execution, month five analysis, month six writing. Keep twenty percent buffer; pilots exist to expose method problems early, so pilot failure is successful investment.
 
-**Key references:**
-- Hulley, S.B. et al. (2013). *Designing Clinical Research* (4th ed.). LWW.
-- Ioannidis (2005). *PLoS Medicine* 2(8):e124 — "Why most published research findings are false" (related to poor question design)
+每週節奏：週一訂本週交付物、每日研究日誌、週五檢討進度偏差並調整下週計劃。進度偏差連續兩週為負，就要縮減範圍而非加班硬撐——範圍可談判，質量不可。導師選擇看指導風格與回饋速度多於題目熱度：回饋慢的導師使專題在錯誤方向上走得更遠。
 
----
+Weekly rhythm: Monday deliverables, daily log, Friday deviation review. Two consecutive negative weeks mean cut scope rather than overwork; scope is negotiable, quality is not. Choose advisors by feedback speed and style over topic heat.
 
-## Q5 · How do you recover from experimental failure?
+期末檢討：對照最初的一頁問題陳述，逐項核對交付；記錄學到的技能與下次改進；歸檔數據、程式碼與報告。專題的真正產出除了結果，還有可遷移的研究能力證據。
 
-**Answer (≥10 lines):**
+Final review: check delivery against the original one-page statement, record skills learned and improvements, archive data, code and report. Beyond results, the project produces transferable evidence of research ability.
 
-Experimental failure is **the norm, not the exception**. In particle physics, only ~1% of proposed experiments detect new physics (Francis et al. 2014, *Nat. Phys.* 10:14). The skill is not avoiding failure but recovering from it efficiently.
-
-**Failure mode taxonomy (FMEA — Failure Mode and Effects Analysis):**
-
-| Failure Mode | Frequency | Example | Recovery Strategy |
-|-------------|-----------|---------|-------------------|
-| Equipment malfunction | Common | Vacuum leak, detector dead channel | Redundant measurements; preventive maintenance schedule |
-| Wrong hypothesis | Common | Signal in wrong energy range | Pivot: use data to answer a different question |
-| Contamination | Occasional | Sample contamination | Document and exclude with pre-registered criteria |
-| Statistical underpower | Common | $n$ too small | Increase $n$ or pool data from other groups |
-| Calibration drift | Occasional | Sensor drift over hours | Recalibrate; include drift in error model |
-| Software bug | Common | Unit conversion error | Code review, test suite, reproducibility checks |
-| Funding cut | Occasional | Grant not renewed | Scope reduction; alternative funding (RGC, NSFC) |
-| Advisor conflict | Occasional | Direction disagreement | Document disagreements; seek ombudsperson |
-
-**Pivot strategy:**
-- **Stage 1 (Week 1):** Identify the failure mode — is it equipment, hypothesis, or analysis?
-- **Stage 2 (Week 2):** Quantify the damage — is the data still usable?
-- **Stage 3 (Week 3):** Brainstorm pivot — can the data answer a related question?
-- **Stage 4 (Week 4):** Discuss with advisor; modify plan; update preregistration
-
-**Case study — BICEP2 (2014):**
-- Claim: Detected primordial gravitational waves via B-mode polarization
-- Failure: Dust in Milky Way produced the signal (not gravitational waves)
-- Recovery: Joint analysis with Planck → published corrected result (BICEP2/Keck + Planck 2015, *PRL* 114, 101301)
-- Lesson: Failure handled publicly and transparently — no fraud, no scandal
-
-**Key references:** Francis et al. (2014), *Nat. Phys.* 10:14; FMEA methodology (US DoD MIL-STD-1629).
-
----
-
-## Q6 · Why is time management the #1 predictor of PhD completion?
-
-**Answer (≥10 lines):**
-
-**Lovitts (2005), *Leaving the Ivory Tower*, Rowman & Littlefield** — surveyed 5000+ PhD students across 31 US universities and found:
-
-| Predictor of Completion | Correlation |
-|------------------------|-------------|
-| Advisor relationship quality | $r = 0.62$ |
-| Time management habits | $r = 0.55$ |
-| Financial support | $r = 0.48$ |
-| Research topic fit | $r = 0.42$ |
-| Department climate | $r = 0.38$ |
-
-**Why time management dominates:**
-1. **Compounding:** A PhD is 4-7 years. 30 minutes lost per day = 91 hours/year = 6 months over 5 years.
-2. **Deadline cascade:** Missed milestone → missed deadline → extended timeline → financial crisis
-3. **Momentum loss:** Long breaks require 2-3 weeks to regain context
-4. **Health impact:** Chronic poor time management → anxiety, burnout, dropout
-
-**Quantitative framework:**
-$$\text{Productive Hours/Week} = T_{\text{available}} - T_{\text{meetings}} - T_{\text{admin}} - T_{\text{context-switch}}$$
-
-**Pomodoro Technique (Cirillo 2006):**
-- 25-min focused work + 5-min break
-- 4 cycles → 30-min longer break
-- Empirical: 30-50% productivity boost in cognitively demanding work
-
-**The Rule of Thirds:**
-$$E_{total} = E_{productive} + E_{learning} + E_{buffer}$$
-- 1/3 core productive work
-- 1/3 learning (reading, methods, networking)
-- 1/3 buffer (failure, life)
-
-**Practical tools:**
-- **Time blocking:** Calendar every hour (Cal Newport's *Deep Work*, 2016)
-- **GTD methodology:** David Allen (2001), *Getting Things Done*
-- **Weekly review:** Sunday 30-min planning session
-
-**Key references:** Lovitts (2005); Cirillo (2006), *The Pomodoro Technique*; Newport (2016), *Deep Work*.
-
----
-
-## Q7 · Why does advisor selection matter beyond research topic?
-
-**Answer (≥10 lines):**
-
-Many students choose advisors based only on research topic, but the **relationship quality** matters more for completion. Lovitts (2005) found advisor relationship is the #1 predictor (r=0.62).
-
-**Mentoring styles (based on Lee 2008 and Crim 2005):**
-
-| Style | Strengths | Weaknesses | Best for |
-|-------|-----------|------------|----------|
-| **Hands-on** | Frequent feedback, structured training | May stifle independence | Students needing direction |
-| **Hands-off** | Maximum independence | May lose direction | Self-directed students |
-| **Socratic** | Develops critical thinking | Slow at start | Independent learners |
-| **Collaborative** | Equal partnership | May blur roles | Senior PhD students |
-
-**Five dimensions to assess an advisor:**
-
-1. **Funding stability:** Has the lab been funded for 5+ years? Future funding plans?
-2. **Career network:** Where do former students end up? (academia, industry, government)
-3. **Mentoring track record:** Number of completed PhDs vs ABDs (all-but-dissertation)
-4. **Personality fit:** Communication style, conflict tolerance, work-life balance
-5. **Publication rate:** How fast do papers get published? (Affects your CV)
-
-**Red flags:**
-- "I don't have time to meet" (avoidance)
-- "Do whatever you want" (hands-off to the point of neglect)
-- "My last 3 students left with master's" (attrition problem)
-- Cannot name collaborators or co-authors
-- Negative lab environment (high turnover)
-
-**Green flags:**
-- "Let's meet weekly to start; we can adjust as needed" (structured but adaptive)
-- Co-authors with students on papers
-- Lab alumni in good positions
-- Open about lab's funding situation
-- Active in scientific community (organizes conferences, edits journals)
-
-**Key references:** Lee (2008), *Mentee to Mentor*; Crim (2005); Lovitts (2005).
-
----
-
-## Q8 · How do you distinguish a genuine finding from p-hacking?
-
-**Answer (≥10 lines):**
-
-**P-hacking** is the practice of analyzing data in multiple ways until a statistically significant result emerges. Simmons, Nelson & Simonsohn (2011, *Psychological Science* 22:1359-1366) showed this can inflate false-positive rates from 5% to **~60%**.
-
-**Signals of p-hacking:**
-
-1. **Round numbers:** $p = 0.049$ (just below 0.05 threshold) appears 5x more often than expected (Masicampo & Lalande 2012, *QJE* 127:57-83)
-2. **Absence of non-significant results:** If a lab never reports null results, suspect selection bias
-3. **Multiple analyses:** Paper presents 20 tests but reports only "confirmatory" ones
-4. **Vague methods:** "We excluded outliers as needed" without pre-defined criteria
-5. **Effect size missing:** Only $p$-values reported, no Cohen's $d$ or confidence intervals
-6. **Sample size suspicious:** Studies with $n = 50$ claiming to detect tiny effects
-
-**Quantitative safeguards:**
-
-**Pre-registration:**
-- State hypothesis, methods, exclusion criteria, sample size **before** data collection
-- OSF, AsPredicted, ClinicalTrials.gov
-- Time-stamped, immutable
-
-**Effect size with confidence interval:**
-$$\text{Effect} = d \pm 1.96 \cdot SE(d)$$
-- $d = 0.2$ (small), $0.5$ (medium), $0.8$ (large) per Cohen (1988)
-- Confidence interval tells you precision
-
-**Replication:**
-- Direct replication by independent lab
-- Conceptual replication by varying methods
-- Multiverse analysis (Steegen et al. 2016, *Perspectives on Psychological Science* 11:702) — try all reasonable analyses, report all
-
-**Key references:**
-- Simmons, Nelson & Simonsohn (2011), *Psychological Science* 22:1359-1366
-- Ioannidis (2005), *PLoS Medicine* 2(8):e124
-- Nosek et al. (2018), *Nature Human Behaviour* 2:168 — preregistration advocacy
-
----
-
-## Q9 · Why are code and data backup part of research integrity?
-
-**Answer (≥10 lines):**
-
-Backup is not just convenience — it is **research integrity**. Loss of data means loss of evidence; loss of code means loss of reproducibility.
-
-**The 3-2-1 rule (US National Archives, since 1980s):**
-- **3** copies of every important file
-- **2** different storage media (e.g., HDD + cloud)
-- **1** offsite (e.g., geographically remote data center)
-
-**Modern stack:**
-
-| Layer | Tool | Function |
-|-------|------|----------|
-| Version control | Git + GitHub | Code history, collaboration |
-| Large file storage | Git LFS, Git-annex | Datasets too large for git |
-| Long-term archive | Zenodo, figshare | DOI for citation |
-| Container | Docker, Singularity | Computational environment |
-| Cloud backup | AWS S3, Google Cloud | Offsite redundancy |
-
-**Git workflow for research (Perez-Riverol et al. 2016, *Nat. Methods* 13:983):**
-
-```bash
-# Initialize
-git init research-project
-git remote add origin git@github.com:user/research-project.git
-
-# Daily
-git checkout -b feature/analysis-v2
-git add src/analysis.py
-git commit -m "Add Bayesian hierarchical model for IFMR"
-
-# Version control for data (separate repo or LFS)
-git-annex add data/raw/
-git commit -m "Add raw Gaia DR3 cross-match catalog"
-
-# Tag releases
-git tag -a v1.0 -m "First MNRAS submission"
-git push origin v1.0
-
-# Archive to Zenodo via GitHub integration
-# (auto-creates DOI for each release)
-```
-
-**Why Zenodo?**
-- Free, EU-funded (CERN + OpenAIRE)
-- Issues DOI for citation
-- Long-term preservation (10-year guarantee)
-- Integration with GitHub (one-click archive)
-
-**Key references:**
-- Wilkinson et al. (2016), *Scientific Data* 3:160018 — FAIR principles
-- Perez-Riverol et al. (2016), *Nature Methods* 13:983 — Git in research
-- Stodden, Guo & Ma (2013), *Science* 341:237 — reproducibility crisis
-
----
-
-## Q10 · How do you write up a negative result for publication?
-
-**Answer (≥10 lines):**
-
-A negative result — "we searched for X and did not find it" — is publishable and valuable. Without it, others waste time and resources repeating the search.
-
-**Title conventions:**
-- "Search for [X]: a null result from [instrument]"
-- "Constraints on [X] from non-observation of [signal]"
-- "Upper limits on [X] from [experiment]"
-
-**Structure (following CERN convention):**
-
-1. **Abstract:** State the prediction, the search, the null result, and the upper limit
-2. **Introduction:** Why the search matters; theoretical motivation
-3. **Method:** Apparatus, data, analysis — enough detail for replication
-4. **Results:** The null result with proper statistics
-5. **Discussion:** What parameter space is now ruled out
-6. **Conclusion:** Open questions for future searches
-
-**Statistical framework — Upper limits:**
-For non-observation at confidence level $\alpha$:
-$$N_{\text{observed}} = 0 \implies \sigma_{\text{upper}} < \text{value from Poisson statistics}$$
-
-The **CLs method (Read 2002, *J. Phys. G* 28:2693)** is standard in particle physics:
-$$\text{CL}_s = \frac{\text{CL}_{s+b}}{\text{CL}_b}$$
-Where $\text{CL}_{s+b}$ is the $p$-value of signal+background hypothesis and $\text{CL}_b$ is the $p$-value of background-only. Set 95% CL upper limit when $\text{CL}_s < 0.05$.
-
-**Example physics null results:**
-- XENON1T (Aprile et al. 2018, *PRL* 121, 111302): No WIMPs detected → strongest limit on WIMP-nucleon cross-section $\sigma < 1.0 \times 10^{-46}$ cm² at 30 GeV
-- LUX (Akerib et al. 2017, *PRL* 118, 021303): Similar null result, complementary parameter space
-- GERDA (Agostini et al. 2020, *PRL* 125, 252502): No neutrinoless double-beta decay → limit on Majorana neutrino mass $m_{\beta\beta} < 79-180$ meV
-
-**Why publish null results:**
-- Prevents others from repeating
-- Rules out parameter space (valuable!)
-- Meets ethical obligation to science (avoiding publication bias)
-- Earns citation (null results are cited when other papers need to motivate their own search)
-
-**Journals that publish null results:**
-- *Journal of Negative Results* (Science Open)
-- *PLOS ONE* (welcomes null results)
-- Field journals with "Searches" sections (e.g., *Phys. Rev. D* "Searches and Hints")
-
-**Key references:** Franco et al. (2014), *PNAS* 111(24):8693-8698 — publication bias; Read (2002), *J. Phys. G* 28:2693 — CLs method.
-
----
-
-# 🔬 5DD — 5 Deep Dives (BILINGUAL 中英對照)
-
-## DD-1 · Research Question Design (研究問題設計) / 中英對照
-
-**English:**
-
-The FINER framework (Hulley et al. 2013) provides a 5-criterion checklist. A question scoring high on all five is likely to produce a successful project; a question failing on any criterion should be revised before investment.
-
-**Question hierarchy (from descriptive to causal):**
-1. Descriptive: "What is the distribution of X?"
-2. Correlational: "Does X correlate with Y?"
-3. Causal: "Does X cause Y?"
-
-**Gap identification:**
-$$G = \{ \text{optimal solutions} \} \setminus \{ \text{existing solutions} \}$$
-Or in set notation: $G = \{ \text{what's known} \}^c \cap \{ \text{what matters} \}$
-
-**中文:**
-
-研究問題設計是任何研究項目的起點。一個好問題決定項目成敗；一個壞問題導致 6 個月浪費。
-
-**FINER 框架 (Hulley et al. 2013):**
-
-| 標準 | 含義 | 物理學例子 (白矮星) |
-|------|------|---------------------|
-| **F**easible (可行性) | 可做到嗎？| Gaia DR3 數據可獲得；Python 技能足夠 |
-| **I**nteresting (有趣性) | 有意義嗎？| 初始-終末質量關係影響 SN Ia 宇宙學 |
-| **N**ovel (創新性) | 是新的嗎？| 貝氏層級模型 vs 傳統最小二乘 |
-| **E**thical (倫理性) | 合乎倫理嗎？| 無人類/動物受試者 |
-| **R**elevant (相關性) | 有影響嗎？| 影響宇宙學參數推導 |
-
-**問題層次 (由淺入深):**
-
-| 層次 | 類型 | 問題 | 物理學例子 |
-|------|------|------|-----------|
-| 1 | 描述性 | 發生了什麼？| 白矮星質量分佈是什麼？|
-| 2 | 相關性 | 什麼相關？| 較重白矮星是否有較多碳核心？|
-| 3 | 因果性 | 為何 X 導致 Y？| 雙星交互作用是否決定白矮星質量？|
-
-**工程含義:** 良好定義的問題防止 6 個月浪費。/ Well-defined questions prevent 6 months of wasted effort.
-
----
-
-## DD-2 · Literature Review Methodology (文獻綜述方法論) / 中英對照
-
-**English:**
-
-A literature review is **synthesis**, not just **reading**. The goal is to map the field, identify gaps, and position your work.
-
-**Comprehensive search protocol:**
-
-**Step 1: Database search**
-- **arXiv** (physics preprints): free, fast, up-to-date
-- **NASA ADS** (astronomy/astrophysics): citation trees, full-text search
-- **Google Scholar** (general): broad but watch self-citations (no quality filter)
-- **Web of Science / Scopus** (structured): citation analysis
-
-**Step 2: Snowball method (Greenhalgh & Peacock 2005, *BMJ*):**
-- Forward citations: papers citing your key references (Google Scholar "Cited by")
-- Backward citations: references within key papers
-
-**Step 3: Synthesis**
-- **Zotero**: free reference manager, 300MB+ storage
-- **Obsidian/Notion**: knowledge graph
-- **Scite.ai**: AI-assisted claim extraction
-
-**Citation analysis metrics:**
-$$h\text{-index (Hirsch 2005)} = \max\{h : \sum_{i=1}^{h} C_i \geq h\}$$
-
-**中文:**
-
-文獻綜述的目標是識別你工作填補的精確空白，而不僅僅是「讀論文」。建議結合三種策略：
-
-**1. 數據庫搜索:** arXiv (物理預印本，免費快速)、NASA ADS (天文學，含引文樹)、Google Scholar (通用但需小心自我引用)
-
-**2. 雪球方法 (Greenhalgh & Peacock 2005):**
-- 前向引文：引用您關鍵參考文獻的論文
-- 後向引文：您關鍵論文中的參考文獻
-
-**3. 綜合工具:** Zotero (參考管理器)、Obsidian (知識圖譜)、Scite.ai (AI 輔助聲稱提取)
-
-**引文分析指標 (Hirsch 2005):**
-$$h\text{-index} = \max\{h : \sum_{i=1}^{h} C_i \geq h\}$$
-
-| h 範圍 | 職業階段 | 解讀 |
-|--------|----------|------|
-| 1-5 | 大學生 | 早期研究者 |
-| 5-15 | 早期博士生 | 良好起步 |
-| 15-40 | 博士後 | 已建立的研究者 |
-| 40-100 | 資深學者 | 領域領導者 |
-| 100+ | 諾貝爾級別 | 範式創造者 |
-
-**2024 物理學已知未知 (Known Unknowns):**
-
-| 領域 | 已知未知 | 狀態 |
-|------|----------|------|
-| 粒子物理 | 暗物質是什麼？| XENONnT 直接探測無信號 |
-| 宇宙學 | 為何宇宙加速膨脹？| $\Lambda$CDM 工作但「為何」未知 |
-| 凝聚態物理 | 室溫超導？| 氫化物超導 288 K (需要高壓) |
-| 量子引力 | 統一 QM + GR？| 弦論 vs 環圈量子引力 |
-| 中微子 | Dirac 或 Majorana？| 無中微子雙 β 衰變實驗進行中 |
-
-**工程含義:** 文獻綜述防止重新發明輪子，揭示你工作填補的精確空白。/ Literature review prevents reinventing the wheel and reveals the precise gap your work fills.
-
----
-
-## DD-3 · Research Methodology (研究方法論) / 中英對照
-
-**English:**
-
-The scientific method operationalized:
-
-$$H_0 : \text{null hypothesis} \quad H_A : \text{alternative hypothesis}$$
-
-**Physics example — Dark matter search:**
-$$H_0 : v(r) = \sqrt{GM(<r)/r} \quad \text{(Newtonian, no DM)}$$
-$$H_A : v(r) \approx \text{constant at large } r \quad \text{(flat rotation curves)}$$
-
-**The 5σ standard in particle physics:**
-$$p < 3.5 \times 10^{-7} \quad \text{for discovery claim}$$
-
-Why $5\sigma$ and not $3\sigma$? Because of the **look-elsewhere effect**: when you search many places for a signal, the chance of a 3σ fluctuation somewhere is much higher than the per-place probability. The $5\sigma$ threshold ensures the experiment-wise false positive rate is $< 3 \times 10^{-7}$ even after corrections (Lyons 2008, *arXiv:0810.0059*).
-
-**Historical precedent:** Higgs boson (Chatrchyan et al. 2012, *PLB* 716:30; Aad et al. 2012, *PLB* 716:1) — combined $5.0\sigma$ discovery.
-
-**Statistical power analysis:**
-$$n = \frac{(z_\alpha + z_\beta)^2 \sigma^2}{d^2}$$
-
-For detecting effect size $d$ with power $1-\beta$ at significance $\alpha$:
-
-| Parameter | Value |
-|-----------|-------|
-| $\alpha = 0.05$ | $z_\alpha = 1.96$ |
-| $\beta = 0.20$ | $z_\beta = 0.84$ |
-| Combined | $z_\alpha + z_\beta = 2.80$ |
-
-**Effect size benchmarks (Cohen 1988):**
-
-| Cohen's $d$ | Magnitude |
-|------------|-----------|
-| 0.2 | Small |
-| 0.5 | Medium |
-| 0.8 | Large |
-
-**Pre-registration workflow:**
-
-| Phase | Action | Output |
-|-------|--------|--------|
-| Pre-reg | Post hypothesis + analysis plan to OSF | Time-stamped record |
-| Data | Follow protocol, don't peek | Raw data |
-| Analysis | Follow registered plan | Results |
-| Post-hoc | Exploratory (clearly labeled) | Secondary |
-
-**中文:**
-
-科學方法在物理學中的操作化：
-
-**5σ 標準的由來:** 粒子物理學使用 $5\sigma$ 而非 $3\sigma$ 是因為**尋找他處效應 (look-elsewhere effect)**：當你在多個地方搜索信號時，任何地方出現 3σ 起伏的概率遠高於單一位置的 0.27%。$5\sigma$ 閾值確保即使經過多次檢驗修正後，實驗整體假陽性率仍 $< 3 \times 10^{-7}$。
-
-**歷史上設立的先例:** 希格斯玻色子 2012 年發現時，ATLAS 和 CMS 各自達到 $5\sigma$，合併後 $5.0\sigma$。
-
-**統計功效分析:**
-$$n = \frac{(z_\alpha + z_\beta)^2 \sigma^2}{d^2}$$
-
-**Cohen's $d$ 效應大小基準 (Cohen 1988):**
-
-| $d$ 值 | 大小 |
-|--------|------|
-| 0.2 | 小效應 |
-| 0.5 | 中效應 |
-| 0.8 | 大效應 |
-
-**預註冊工作流:** 在 OSF 上發布假設與分析計劃 (時間戳記) → 收集數據 (按協議不偷看) → 分析 (按註冊計劃) → 事後分析 (明確標註為探索性)
-
-**工程含義:** 功效不足的研究浪費資源並有假陰性風險。/ Underpowered studies waste resources and risk false negatives.
-
----
-
-## DD-4 · Communication Pipeline (科研溝通流程) / 中英對照
-
-**English:**
-
-Weekly meeting structure with advisor:
-
-| Component | Duration | Content |
-|-----------|----------|---------|
-| Progress report | 5 min | What did you do this week? |
-| Roadblocks | 3 min | What's blocking you? |
-| Next steps | 2 min | What will you do next week? |
-| Discussion | 10+ min | Deep dive on specific issue |
-
-**Communication milestones:**
-
-| Milestone | Format | Audience | Frequency |
-|-----------|--------|----------|-----------|
-| Weekly meeting | 1-pager | Advisor | Weekly |
-| Lab meeting | 10-min talk | Group | Monthly |
-| Conference | 15-min talk | Field | Annually |
-| Paper draft | Manuscript | Peer reviewers | As needed |
-
-**The Abstract Formula:**
-$$\text{Abstract} = [\text{Context}] + [\text{Gap}] + [\text{Method}] + [\text{Result}] + [\text{Impact}]$$
-
-**Example — Stellar Astrophysics Abstract:**
-> **Context**: Stellar evolution models predict a tight initial-final mass relation (IFMR) for white dwarfs.
-> **Gap**: Observational studies show systematic deviations at high masses, contaminated by selection effects.
-> **Method**: We apply Bayesian hierarchical modeling to 10,847 white dwarfs from Gaia DR3 with spectroscopic follow-up.
-> **Result**: Revised IFMR: $M_f = 0.109 M_i + 0.394\,M_\odot$ with intrinsic scatter $\sigma = 0.03\,M_\odot$.
-> **Impact**: Affects SN Ia delay-time distribution predictions and precision cosmology constraints.
-
-**中文:**
-
-每週與導師會面的結構 (Newport 2016 *Deep Work* 推薦):
-
-| 環節 | 時長 | 內容 |
-|------|------|------|
-| 進展報告 | 5 分鐘 | 本週做了什麼？|
-| 阻礙討論 | 3 分鐘 | 什麼阻礙你？|
-| 下一步 | 2 分鐘 | 下週打算做什麼？|
-| 深入討論 | 10+ 分鐘 | 具體問題深入探討 |
-
-**準備工作:** 會前 24 小時發送 1 頁摘要 (迫使思路清晰化)。
-
-**摘要公式:**
-$$\text{摘要} = [\text{背景}] + [\text{空白}] + [\text{方法}] + [\text{結果}] + [\text{影響}]$$
-
-**工程含義:** 清晰的寫作反映清晰的思考；溝通技巧與技術技巧同等重要。/ Clear writing reflects clear thinking; communication skills are as important as technical skills.
-
----
-
-## DD-5 · Time Management & Project Lifecycle (時間管理與項目週期) / 中英對照
-
-**English:**
-
-**The 15-Month Research Project Timeline:**
-
-(See Gantt chart in body.)
-
-**The Rule of Thirds:**
-$$E = E_{productive} + E_{learning} + E_{buffer}$$
-
-- 1/3: Core productive work (data, analysis, writing)
-- 1/3: Learning (reading papers, methods, networking)
-- 1/3: Buffer (failed experiments, review cycles, life)
-
-**Failure Mode Analysis:**
-
-| Failure Mode | Frequency | Recovery Strategy |
-|-------------|-----------|-----------------|
-| Equipment malfunction | Common | Redundant measurements, preventive maintenance |
-| Wrong hypothesis | Common | Pivot: use data to answer different question |
-| Contamination | Occasional | Reject samples, document cause |
-| Funding cut | Occasional | Scope reduction, alternative funding (RGC, NSFC) |
-| Advisor conflict | Occasional | Document disagreements, ombudsperson |
-
-**中文:**
-
-**研究項目的三分之一法則:**
-$$E = E_{生產} + E_{學習} + E_{緩衝}$$
-
-- 三分之一：核心生產工作 (數據、分析、寫作)
-- 三分之一：學習 (讀論文、學方法、建立人脈)
-- 三分之一：緩衝 (失敗實驗、審稿週期、生活)
-
-**失敗模式分析:**
-
-| 失敗模式 | 頻率 | 恢復策略 |
-|---------|------|----------|
-| 設備故障 | 常見 | 冗餘測量、預防性維護 |
-| 假設錯誤 | 常見 | 轉向：用數據回答不同問題 |
-| 樣本污染 | 偶爾 | 排除污染樣本、記錄原因 |
-| 經費削減 | 偶爾 | 縮小範圍、尋求替代經費 |
-| 導師衝突 | 偶爾 | 記錄分歧、尋求調解 |
-
-**工程含義:** 計劃失敗的項目比不計劃失敗的項目更成功。/ Projects that plan for failure succeed more often than those that don't.
-
----
-
-# ✅ 10SL — 10 Self-Test Solutions (十大自測解答)
-
-## SL-1 · Design a 6-Month Plan for "Machine Learning for Stellar Spectral Classification"
-
-**Setup:** Topic is timely (ML + astronomy), data is public (Gaia, LAMOST), and methods are mature. FINER test passes.
-
-**Plan:**
-
-| Month | Activity | Milestone | Deliverable |
-|-------|---------|-----------|-------------|
-| 1-2 | Lit review (Raissi 2017 PINNs; ML astro surveys) | Know prior art | 20-page synthesis on Zotero |
-| 2-3 | Data acquisition (Gaia DR3 + LAMOST, N=100,000) | Cleaned dataset | Catalog on Zenodo (DOI) |
-| 3-4 | Model development: CNN vs transformer vs XGBoost | Baseline | ROC AUC > 0.95 on test set |
-| 4-5 | Validation: physical consistency (e.g., HR diagram placement) | Error analysis | Systematic errors < 5% |
-| 5-6 | Writeup: results + interpretation | Submission | arXiv + MNRAS submission |
-
-**References:**
-- Raissi, M., Perdikaris, P., & Karniadakis, G.E. (2017). "Physics Informed Neural Networks." *J. Comp. Phys.* 378:686-707.
-- Gaia Collaboration (2022). *A&A* (DR3 papers)
-- LAMOST DR7 catalog (2022)
-
-**Engineering implication:** Structured planning reduces anxiety and increases completion probability.
-
----
-
-## SL-2 · Literature Review Revealing "Unknown Unknown"
-
-**Setup:** Hubble's discovery of expanding universe (1929).
-
-**Analysis:**
-
-- **Before 1929:** Einstein's static universe (1917 with cosmological constant $\Lambda$). Most astronomers assumed the universe was static and eternal.
-- **Hubble's data (1929, *PNAS* 15:168):** Redshift-distance relation $v = H_0 d$ with $H_0 \approx 500$ km/s/Mpc (later revised to $H_0 \approx 70$ km/s/Mpc).
-- **Unknown unknown revealed:** The universe has a **beginning** (Big Bang). This was not on anyone's research agenda before 1929.
-- **Subsequent work:** Lemaître (1927, 1931) proposed Big Bang; Gamow (1948) predicted CMB; Penzias & Wilson (1965) discovered CMB; confirmed Big Bang.
-
-**Lesson:** Even the best theoretical framework can miss the biggest picture. Keep an open mind about paradigm shifts.
-
-**Engineering implication:** Maintain curiosity-driven exploration alongside mission-driven goals.
-
----
-
-## SL-3 · FINER Test on "Gravitational Waves for $H_0$"
-
-**Question:** Evaluate "Can we use gravitational wave signals to measure the Hubble constant?"
-
-**Analysis:**
-
-| Criterion | Score | Justification |
-|-----------|-------|---------------|
-| **F**easibility | 9/10 | LIGO/Virgo data public; Bayesian inference (Bilby package) available; you know Python. |
-| **I**nteresting | 10/10 | $H_0$ tension (4.4σ between Planck CMB and SH0ES Cepheid) is one of physics' biggest puzzles. |
-| **N**ovel | 7/10 | GW standard sirens were proposed by Schutz (1986) and applied by Abbott et al. (2017, *Nature* 551:85). Room for improvement on systematics. |
-| **E**thical | 10/10 | No ethical concerns with gravitational wave data. |
-| **R**elevant | 10/10 | Resolving $H_0$ tension would be Nobel Prize-level physics. |
-
-**FINER Score:** (9+10+7+10+10)/5 = **9.2/10**
-
-**Conclusion:** Excellent FINER score — proceed with confidence.
-
-**Engineering implication:** FINER prevents years of wasted effort on infeasible questions.
-
----
-
-## SL-4 · Distinguishing Good from Bad Data
-
-**Setup:** Sensor reads 10.3 ± 0.1 V, specification says ± 0.5 V accuracy.
-
-**Diagnosis:** The stated uncertainty is **inconsistent**. The accuracy (0.5 V) sets the floor; precision (0.1 V) cannot exceed accuracy.
-
-**Resolution:**
-1. **Report uncertainty to 1-2 sig figs:** $10.3 \pm 0.5$ V (not $\pm 0.1$ V)
-2. **Resolution ≠ accuracy:** Sensor may resolve 0.001 V digitally but be calibrated to $\pm 0.5$ V
-3. **Cite the calibration source:** "Accuracy per NIST traceable calibration"
-
-**General rules:**
-- $\sigma_{\text{reported}} \geq \sigma_{\text{calibration}}$
-- Precision should be reported to **2 sig figs** in the uncertainty (e.g., $0.43 \pm 0.02$, not $0.43 \pm 0.0234$)
-- Round the value to same decimal place as uncertainty (e.g., $10.3 \pm 0.5$ not $10.31 \pm 0.5$)
-
-**Reference:** JCGM 100:2008, *Guide to the Expression of Uncertainty in Measurement (GUM)*.
-
-**Engineering implication:** False precision undermines credibility.
-
----
-
-## SL-5 · Git Workflow for Research
-
-**Setup:** Single researcher + advisor collaboration.
-
-**Daily workflow:**
-```bash
-git checkout -b feature/analysis-v2
-git add src/analysis.py data/processed/results.csv
-git commit -m "Bayesian hierarchical model: cross-validation v2"
-git push origin feature/analysis-v2
-
-# After advisor review:
-git checkout main
-git merge --no-ff feature/analysis-v2
-git tag -a v1.0 -m "First arXiv submission"
-git push origin v1.0
-
-# Archive to Zenodo (GitHub integration auto-creates DOI)
-```
-
-**For large data files:**
-```bash
-git lfs install
-git lfs track "*.csv"
-git lfs track "*.fits"
-```
-
-**Critical rules:**
-1. Commit messages = documentation — write "why" not "what"
-2. Never commit raw data to main repo (use Git LFS or external storage)
-3. Branch for major analysis changes
-4. Tag releases for paper submissions
-5. Pin versions for paper figures: `git checkout v1.0` reproduces Figure 3
-
-**References:** Perez-Riverol et al. (2016), *Nat. Methods* 13:983; Wilson et al. (2014), *PLoS Comp. Biol.* 10:e1003870 (Good Enough Practices in Scientific Computing).
-
-**Engineering implication:** Git is insurance against data loss and enables collaborative research.
-
----
-
-## SL-6 · Negative Result Publication
-
-**Setup:** Experiment shows no evidence for predicted effect.
-
-**Title:** "Search for [X] in [Y]: null result and constraints"
-
-**Manuscript structure:**
-
-1. **Title:** State prediction and result ("Search for X" or "Constraints on X")
-2. **Abstract:** Hypothesis, method, null result, upper limit
-3. **Introduction:** Theoretical motivation, prior searches
-4. **Methods:** Apparatus, data, analysis (sufficient for replication)
-5. **Results:** Null result with proper statistics
-6. **Discussion:** Parameter space ruled out, theoretical implications
-7. **Conclusion:** Open questions for future searches
-
-**Statistical framework — Upper limits:**
-- For 0 observed events: $\sigma_{\text{upper}} < 3.0$ at 95% CL (Poisson)
-- CLs method (Read 2002) is gold standard in particle physics
-
-**Real-world example:** XENON1T (Aprile et al. 2018, *PRL* 121:111302)
-- Searched for WIMP dark matter
-- Observed 0 events consistent with WIMPs
-- Set world's best limit: $\sigma_{\text{SI}} < 1.0 \times 10^{-46}$ cm² at 30 GeV WIMP mass
-
-**Why publish null results:**
-1. Prevents others from repeating (saves resources)
-2. Rules out parameter space (valuable)
-3. Meets ethical obligation (avoids publication bias)
-4. Earns citation (others cite when motivating their own searches)
-
-**Engineering implication:** Null results advance science as much as positive results.
-
----
-
-## SL-7 · Reproducibility Checklist
-
-**Components of a fully reproducible analysis:**
-
-- [ ] **Code version:** Git commit hash (`git rev-parse HEAD`)
-- [ ] **Data DOI:** Zenodo or figshare
-- [ ] **Environment:** Docker container (`docker pull user/repo:tag`) or conda env file (`environment.yml`)
-- [ ] **Random seed:** For stochastic methods (e.g., `np.random.seed(42)`)
-- [ ] **Pipeline script:** End-to-end, no manual steps (`make` or `snakemake`)
-- [ ] **Raw data:** Preserved, never deleted, checksum-verified
-- [ ] **Preregistration:** OSF document with timestamp
-- [ ] **Results interpretation:** Documented at commit time
-
-**Tools:**
-
-| Tool | Purpose | Cost |
-|------|---------|------|
-| Git | Version control | Free |
-| GitHub | Remote repository | Free (public) |
-| Git LFS | Large files | Free (1GB) |
-| Zenodo | DOI archive | Free |
-| Docker | Environment | Free |
-| OSF | Preregistration | Free |
-| Make/Snakemake | Pipeline | Free |
-
-**Quantitative framework:**
-$$P(\text{reproducible}) = P(\text{open code}) \times P(\text{open data}) \times P(\text{open methods})$$
-
-If each component has 0.9 probability, joint probability = 0.73. If 0.7 each, joint = 0.34. Hence, every link in the chain matters.
-
-**Reference:** Wilkinson et al. (2016), *Scientific Data* 3:160018 — FAIR principles.
-
-**Engineering implication:** Reproducibility enables others to verify, extend, and build on your work.
-
----
-
-## SL-8 · Advising Style Assessment
-
-**Setup:** Evaluate your advisor's mentoring style.
-
-| Factor | Hands-on Advisor | Hands-off Advisor |
-|--------|-----------------|-------------------|
-| **Strength** | Frequent feedback; learn by example | Independence; develop self-direction |
-| **Weakness** | May stifle creativity; slow pace | May lose direction; lonely struggle |
-| **Red flag** | Never lets you struggle | Never responds to emails |
-| **Green flag** | Challenges you appropriately | Gives resources + independence |
-| **Best for** | Need structure | Self-driven |
-
-**Five-dimension assessment:**
-
-| Dimension | Question | Score (1-5) |
-|-----------|----------|-------------|
-| Funding stability | Lab funded 5+ years? | ? |
-| Career network | Where do alumni end up? | ? |
-| Mentoring track record | Completed vs ABD students | ? |
-| Personality fit | Communication style matches? | ? |
-| Publication rate | Papers submitted/year | ? |
-
-**Average score:** $>4$ = good fit; $3-4$ = proceed with caution; $<3$ = reconsider.
-
-**References:** Lee (2008), *Mentee to Mentor*; Crim (2005); Lovitts (2005).
-
-**Engineering implication:** Choose advisor like co-founder; relationship matters more than topic.
-
----
-
-## SL-9 · Meta-Analysis for Conflicting Results
-
-**Setup:** Two papers disagree on neutrino mass ordering.
-
-**Step 1: Diagnose sources**
-- Different data: solar (SNO, Super-K) vs reactor (Daya Bay, JUNE) vs CMB (Planck)
-- Different methods: frequentist vs Bayesian
-- Different priors: $\theta_{13}$ from accelerator experiments
-
-**Step 2: Quantitative synthesis**
-$$d_{pooled} = \frac{\sum w_i d_i}{\sum w_i}, \quad w_i = 1/\sigma_i^2$$
-
-**Step 3: Heterogeneity test**
-$$Q = \sum w_i(d_i - d_{pooled})^2 \sim \chi^2_{k-1}$$
-
-If $Q > \chi^2_{k-1, 0.95}$, significant heterogeneity → investigate data differences.
-
-**Step 4: Decision**
-- $Q$ non-significant: pooled estimate is valid
-- $Q$ significant: report stratified; flag the conflict
-
-**Physics case:** Neutrino mass ordering (normal vs inverted hierarchy)
-- Normal hierarchy favored by Super-K atmospheric data
-- Inverted hierarchy not strongly excluded by current data
-- Joint analyses (e.g., Esteban et al. 2020, *JHEP* 2020:178) prefer normal hierarchy at $\sim 2.5\sigma$
-- Resolution requires next-generation experiments (JUNO, DUNE, Hyper-K)
-
-**References:** Higgins & Green (2011), *Cochrane Handbook*; DerSimonian & Laird (1986), *Controlled Clinical Trials* 7:177.
-
-**Engineering implication:** Meta-analysis extracts more information than any single study.
-
----
-
-## SL-10 · Research Ethics Scenario
-
-**Setup:** Advisor asks to exclude 3 outlier data points that don't fit the model.
-
-**Step 1: Investigate WHY they are outliers**
-
-Possible reasons:
-- **Experimental error** (equipment glitch, contamination): legitimate to exclude with documentation
-- **Statistical fluctuation** (3σ rare event): include with appropriate weighting
-- **Genuine new physics** (interesting outliers): keep and investigate; potential discovery!
-
-**Step 2: Apply exclusion transparently**
-
-If excluding:
-- Pre-define exclusion criteria (e.g., $z$-score > 5 OR known instrument failure log)
-- Run sensitivity analysis: show how inclusion affects results
-- Disclose in paper: "3/150 data points excluded based on pre-registered criteria (see Methods §2.4)"
-
-**Step 3: Escalate if uncomfortable**
-
-- Discuss with another faculty member or ombudsperson
-- Consult research integrity office (most universities have one)
-- Document the conversation in lab notebook
-
-**What is academic fraud?**
-
-| NOT fraud (acceptable) | IS fraud (unacceptable) |
-|------------------------|-------------------------|
-| Pre-registered exclusion with justification | Post-hoc exclusion to make results look better |
-| Transparent sensitivity analysis | Hiding excluded points |
-| Documentation of all decisions | "Fudging" numbers to fit hypothesis |
-
-**Reference:** Office of Research Integrity (ORI), US Department of Health & Human Services, *Guidelines for Responsible Conduct of Research*.
-
-**Engineering implication:** Academic integrity is non-negotiable; when in doubt, disclose.
-
----
-
-# 📊 5MR — 5 Mermaid Diagrams (五種 Mermaid 圖)
-
-## MR-1 · Flowchart (流程圖): Research Process
+## 圖表 Diagrams
 
 ```mermaid
 flowchart TD
-    A([Start: Topic]) --> B[Broad question]
-    B --> C[Literature review<br/>arXiv, ADS, Scholar]
-    C --> D{Gap identified?}
-    D -->|No| E[Refine scope]
-    E --> B
-    D -->|Yes| F[Formulate narrow question]
-    F --> G{FINER test?}
-    G -->|Fail| H[Modify question]
-    H --> F
-    G -->|Pass| I[Pre-register on OSF]
-    I --> J[Methods development]
-    J --> K[Pilot data]
-    K --> L{Pilot OK?}
-    L -->|No| M[Pivot]
-    M --> J
-    L -->|Yes| N[Main data collection]
-    N --> O[Analysis: pre-registered plan]
-    O --> P{Significant?}
-    P -->|Yes| Q[Publication: positive]
-    P -->|No| R[Publication: null result]
-    Q --> S([End: Citation])
-    R --> S
-    
-    style A fill:#e1f5ff
-    style S fill:#d4edda
-    style D fill:#fff3cd
-    style G fill:#fff3cd
-    style L fill:#fff3cd
-    style P fill:#fff3cd
+    A[選題 Question] --> B[文獻綜述 Review]
+    B --> C[方法設計 Design]
+    C --> D[試點 Pilot]
+    D --> E{可行?}
+    E -->|否| C
+    E -->|是| F[執行 Execute]
+    F --> G[分析 Analyse]
+    G --> H[寫作與匯報 Write up]
 ```
 
-**English caption:** Top-down flowchart of the research process from topic to publication, including decision gates (diamonds) for FINER test, pilot validation, and significance.
-
-**中文標題:** 研究過程自上而下流程圖，從主題到發表，包括 FINER 測試、試驗驗證、顯著性三個決策門。
-
----
-
-## MR-2 · State Diagram (狀態圖): Paper Publication Lifecycle
+```mermaid
+sequenceDiagram
+    participant Student as 學生
+    participant Advisor as 導師
+    Student->>Advisor: 一頁問題陳述
+    Advisor->>Student: 最大風險回饋
+    Student->>Advisor: 每週進度摘要
+    Advisor->>Student: 方向決策
+    Student->>Advisor: 期末報告
+```
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Draft: Write manuscript
-    Draft --> Preprint: arXiv submission
-    Preprint --> PeerReview: Journal submission
-    PeerReview --> MinorRevision: Reviewer feedback
-    PeerReview --> MajorRevision: Reviewer feedback
-    MinorRevision --> Draft: Address comments
-    MajorRevision --> Draft: Re-analyze + re-write
-    MinorRevision --> Accepted: All issues resolved
-    MajorRevision --> Accepted: Re-analysis accepted
-    PeerReview --> Rejected: After 3 rejections
-    Rejected --> NewSubmission: Try different journal
-    NewSubmission --> PeerReview
-    Accepted --> Published: DOI assigned
-    Published --> [*]
-    Accepted --> Retracted: Post-publication error
-    Published --> Corrected: Erratum issued
-    Corrected --> [*]
-    Retracted --> [*]
-    
-    note right of Preprint: Time-stamped claim\nbefore peer review
-    note right of PeerReview: 1-6 months\ntypically
-    note right of Rejected: ~50% of submissions\nare rejected
+    [*] --> 選題
+    選題 --> 執行中
+    執行中 --> 分析中
+    分析中 --> 寫作中
+    寫作中 --> 已匯報
+    執行中 --> 選題: 改題
+    已匯報 --> [*]
 ```
-
-**English caption:** State machine showing paper lifecycle from draft through preprint, peer review, revision, and either publication, rejection-and-resubmission, or retraction.
-
-**中文標題:** 論文生命週期狀態圖，從草稿到預印本、peer review、修改、發表、撤稿。
-
----
-
-## MR-3 · Class Diagram (類別圖): Research Project Entities
 
 ```mermaid
-classDiagram
-    class Researcher {
-        +name: string
-        +institution: string
-        +role: enum [Undergrad, PhD, Postdoc]
-        +publications: List~Paper~
-        +compute()
-        +analyze()
-        +write()
-    }
-    
-    class Advisor {
-        +name: string
-        +lab: string
-        +funding_USD: float
-        +mentoring_style: enum [HandsOn, HandsOff, Socratic]
-        +advise(student: Researcher)
-        +review(paper: Paper)
-    }
-    
-    class Project {
-        +title: string
-        +start_date: date
-        +end_date: date
-        +budget_USD: float
-        +FINER_score: float
-        +milestones: List~Milestone~
-        +status: enum [Planning, Active, Completed, Failed]
-        +addMilestone(m: Milestone)
-        +updateStatus()
-    }
-    
-    class Paper {
-        +title: string
-        +DOI: string
-        +authors: List~Researcher~
-        +preprint_id: string
-        +status: enum [Draft, Preprint, UnderReview, Published, Retracted]
-        +citations: int
-        +submit(journal: string)
-    }
-    
-    class Dataset {
-        +name: string
-        +DOI: string
-        +size_bytes: int
-        +source: string
-        +license: string
-        +checksum: string
-        +verify()
-    }
-    
-    class Analysis {
-        +code_repo: string
-        +commit_hash: string
-        +environment: string
-        +results: List~Result~
-        +reproduce()
-    }
-    
-    class Milestone {
-        +description: string
-        +due_date: date
-        +completed: bool
-        +deliverable: string
-        +complete()
-    }
-    
-    Researcher "1" --> "*" Project: works on
-    Advisor "1" --> "*" Researcher: mentors
-    Project "1" --> "*" Milestone: has
-    Project "1" --> "*" Paper: produces
-    Project "1" --> "*" Dataset: uses
-    Project "1" --> "*" Analysis: contains
-    Paper "*" --> "*" Researcher: authored by
-    Paper "*" --> "*" Dataset: cites
+mindmap
+  root((專題研究))
+    問題
+      FINER 評分
+      一頁陳述
+    文獻
+      引文圖
+      缺口陳述
+    方法
+      失效模式
+      可重現性
+    溝通
+      日誌
+      匯報
+      歸檔
 ```
 
-**English caption:** UML class diagram showing entities and relationships in a research project (researcher, advisor
+```mermaid
+pie title 六個月時間分配 Time allocation
+    "文獻與選題" : 17
+    "方法與試點" : 17
+    "執行" : 33
+    "分析" : 16
+    "寫作" : 17
+```
+
+```mermaid
+gantt
+    title 六個月專題計劃 Project plan
+    dateFormat YYYY-MM-DD
+    section 前期
+    文獻與問題定義 :a1, 2026-01-05, 28d
+    方法設計與試點 :a2, after a1, 28d
+    section 中期
+    執行與數據收集 :a3, after a2, 56d
+    section 後期
+    分析 :a4, after a3, 28d
+    寫作與匯報 :a5, after a4, 28d
+```
+
+## 10 條編號詳解 Numbered Solutions
+
+1. **六個月計劃**：以恆星光譜分類為例，第一月綜述、第二月數據管線與基線模型、第三至四月實驗、第五月誤差分析、第六月寫作，每月一個可展示交付物。
+2. **綜述揭示未知**：引文圖邊緣發現跨領域方法論文，改變了原計劃的分析路線，證明綜述先行的價值。
+3. **FINER 評分範例**：引力波測量哈勃常數，可行性受事件率限制給一分，其餘各二分，總分九分，值得做但須管理時間風險。
+4. **區分好壞數據**：查校準記錄、對照組表現、異常值比例與缺失模式；壞數據的標誌是與儀器狀態相關而非與物理變量相關。
+5. **Git 工作流**：每日提交、里程碑標籤、數據校驗和、期末歸檔取持久識別符，報告數字可追溯。
+6. **負結果發表**：報告功效與效應上限，說明排除的參數空間，負結果因此成為後人設計的依據。
+7. **可重現性清單**：原始數據唯讀、全自動管線、種子與版本記錄、圖表程式生成，五項全過才交付。
+8. **導師風格評估**：問回饋頻率、會議形式、對失敗的態度、畢業生去向，風格匹配勝過題目熱度。
+9. **衝突文獻的統合分析**：統一效應量、檢查異質性、按方法分組，衝突多源於方法差異而非造假。
+10. **研究倫理情境**：發現數據處理錯誤影響結論，立即告知導師、更正記錄、評估是否需通知合作者，誠實是唯一選項。
+
+1. **Six-month plan**: stellar spectra example — review, data pipeline and baseline, experiments, error analysis, writing, one demonstrable deliverable monthly.
+2. **Review reveals unknowns**: citation-graph edges found a cross-field method that changed the analysis route.
+3. **FINER example**: gravitational-wave Hubble constant scores nine, with event-rate feasibility the managed risk.
+4. **Good versus bad data**: check calibration, controls, outlier and missingness patterns; bad data correlate with instrument state, not physics variables.
+5. **Git workflow**: daily commits, milestone tags, data checksums, archived persistent identifier.
+6. **Negative results**: report power and excluded parameter space so others can design from it.
+7. **Reproducibility checklist**: read-only raw data, automated pipeline, seeds and versions, code-generated figures.
+8. **Advisor style**: feedback frequency, meeting form, attitude to failure, graduate destinations; fit beats topic heat.
+9. **Meta-analysis of conflicts**: unify effect sizes, check heterogeneity, subgroup by method.
+10. **Ethics scenario**: on finding an error affecting conclusions, inform the advisor, correct records, assess notifying collaborators; honesty is the only option.
+
+## 深度總結 Deep Insights Summary
+
+1. 專題成敗在選題與設計階段已大半決定，執行只是兌現。
+2. 文獻綜述的產出是缺口陳述，不是摘要堆疊。
+3. 可重複性靠程序設計：預先登記、版本控制、自動化管線。
+4. 負結果定量化後是知識，隱藏負結果才是浪費。
+5. 時間管理的核心是早暴露錯誤與及時縮減範圍。
+
+1. Success is largely decided at question and design stage; execution cashes it in.
+2. Literature review output is a gap statement, not stacked summaries.
+3. Reproducibility comes from procedure: pre-registration, version control, automation.
+4. Quantified negative results are knowledge; hiding them is waste.
+5. Time management means exposing errors early and cutting scope in time.
+
+## 附錄：每週自檢清單 Weekly Self-Check
+
+每週五用十分鐘回答以下問題並寫入研究日誌：本週交付物完成了嗎？進度偏差是多少？最大的風險是甚麼，有沒有新證據改變貝氏信念？下週的單一最重要交付物是甚麼？需要導師決策的事項列好了嗎？數據與程式碼備份了嗎？這六個問題持續回答六個月，專題就不會失控。研究日誌同時是期末報告的方法與討論章節的素材庫，寫作時直接取用決策記錄，避免憑記憶重構而失真。
+
+Every Friday spend ten minutes answering in the log: deliverable done, deviation size, largest risk, any belief-changing evidence, next week's single key deliverable, decisions needed from the advisor, backups done. Sustained for six months, the project cannot drift; the log also supplies methods and discussion material.
+
+導師會議的準備同樣程序化：會議前一天寄出一頁摘要，含本週進展、數據圖一張、遇到的障礙、需要決策的選項與你的建議。會議中記錄決策與理由，會後當天把記錄寄回導師確認。這套習慣使指導關係高效且有據可查，也訓練了職場最重要的溝通技能：帶著方案而非問題去見決策者。
+
+Prepare advisor meetings procedurally: send a one-page summary the day before with progress, one data figure, obstacles, decision options and your recommendation. Record decisions in the meeting and email confirmation the same day, training the key workplace skill of bringing solutions, not just problems.
+
+## 自學建議與 References
+
+自學建議：選一個小問題完整走完六階段，用 Git 管理全部檔案，期末寫一份含負結果討論的報告；讀 Stokes 的巴斯德象限與 Open Science Collaboration 的重現研究原文。
+
+Study advice: take one small question through all six stages with Git managing everything, write a final report including negative-result discussion, and read Stokes on Pasteur's quadrant and the Open Science Collaboration replication study in the original.
+
+- Stokes, D. E. (1997). *Pasteur's Quadrant: Basic Science and Technological Innovation*. Brookings Institution Press.
+- Akaike, H. (1974). A new look at the statistical model identification. *IEEE Transactions on Automatic Control*, 19(6), 716–723.
+- Ioannidis, J. P. A. (2005). Why most published research findings are false. *PLOS Medicine*, 2(8), e124.
+- Open Science Collaboration (2015). Estimating the reproducibility of psychological science. *Science*, 349(6251), aac4716.
+- Hirsch, J. E. (2005). An index to quantify an individual's scientific research output. *PNAS*, 102(46), 16569–16572.
+- Merton, R. K. (1942). A note on science and democracy. *Journal of Legal and Political Sociology*, 1, 115–126.

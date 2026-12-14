@@ -1,713 +1,315 @@
-# PHYS 3042 — Structure and Properties of Crystalline Solids
-> **Phase 1 BSc Elective | HKUST PHYS 3042 | Crystal structure, X-ray diffraction, reciprocal lattice, band theory, phonons**  
-> **Bilingual 深度自學檔案 · 中英對照**
+# PHYS 3042 — Structure and Properties of Crystalline Solids 晶體固體的結構與性質
 
----
+> HKUST BSc Physics elective · Bilingual 深度自學檔案 · 中英對照
 
-## 問題 1：5 個核心心智模型
+## 導論 Introduction
 
-1. **Crystal = periodic lattice + basis** — 14 Bravais lattices in 7 crystal systems; space group symmetry determines all physical properties (Neumann's principle: physical property tensor must share crystal symmetry) (Kittel Ch. 1; Ashcroft & Mermin Ch. 4)
+晶體固體物理用一個思想統一了力學、電學、熱學與光學性質：原子按週期性排列。週期性給出布拉菲格子與倒易空間，決定 X 射線衍射圖樣、電子能帶與聲子譜。Laue（1912）以晶體作光柵證實 X 射線的波動性；Bragg 父子（1913）給出簡潔的衍射條件；Bloch（1928）證明週期勢中的電子態是調幅平面波；Shechtman 等人（1984）發現準晶，迫使「晶體」定義由週期性放寬為具有銳利衍射圖樣的固體。
 
-2. **Reciprocal lattice is the Fourier dual of real space** — $\vec{G} \cdot \vec{R} = 2\pi n$, Brillouin zones, and diffraction patterns all live in reciprocal space (Kittel Ch. 2)
+Crystalline solid physics unifies mechanical, electrical, thermal and optical properties with one idea: atoms arranged periodically. Periodicity yields Bravais lattices and reciprocal space, and determines X-ray diffraction patterns, electron bands and phonon spectra. Laue (1912) used crystals as gratings to prove the wave nature of X-rays; the Braggs (1913) gave the simple diffraction condition; Bloch (1928) showed electron states in a periodic potential are modulated plane waves; Shechtman and collaborators (1984) discovered quasicrystals, forcing the definition of crystal to relax from periodicity to solids with sharp diffraction patterns.
 
-3. **X-ray diffraction = crystal symmetry fingerprint** — Laue condition $\Delta\vec{k} = \vec{G}$, Bragg law $2d\sin\theta = n\lambda$; structure factor $S(\vec{G}) = \sum_j f_j e^{i\vec{G}\cdot\vec{r}_j}$ determines peak intensities (Kittel Ch. 2; Ewald 1913)
+本檔案的五個深入主題是：布拉菲格子與對稱性、倒易格子與布里淵區、X 射線衍射與結構因子、電子能帶理論、晶格動力學與聲子。學習方法是每個抽象概念配一個可手算的例子：面心立方結構因子、銅的費米能、一維雙原子鏈色散，並用 VESTA 或 Python 模擬粉末衍射圖樣驗證手算。
 
-4. **Band structure unifies metals, semiconductors, insulators** — Bloch theorem $\psi_{n\mathbf{k}} = e^{i\mathbf{k}\cdot\mathbf{r}}u_{n\mathbf{k}}(\mathbf{r})$, Fermi surface, effective mass $m^* = \hbar^2(d^2\epsilon/dk^2)^{-1}$ (Kittel Ch. 6–7; Bloch 1928)
+The five deep dives are Bravais lattices and symmetry, reciprocal lattices and Brillouin zones, X-ray diffraction and structure factors, electron band theory, and lattice dynamics with phonons. Each abstract concept is paired with a hand-computable example — the FCC structure factor, the Fermi energy of copper, the diatomic chain dispersion — verified by simulating powder diffraction patterns with VESTA or Python.
 
-5. **Phonons are quantized lattice vibrations** — acoustic/optic modes, Debye vs Einstein heat capacity, thermal conductivity $\kappa = \frac{1}{3}C_V v_s l$ (Kittel Ch. 4–5; Debye 1912)
+## 雙語概念表 Bilingual Concept Table
 
----
+| English | 中文 | Meaning / 意義 |
+|---|---|---|
+| Bravais lattice | 布拉菲格子 | 平移對稱的無限點陣 |
+| Unit cell | 單胞 | 重複堆砌成晶體的最小單元 |
+| Basis | 基元 | 附著於每個格點的原子組 |
+| Reciprocal lattice | 倒易格子 | 波矢空間中的對偶格子 |
+| Brillouin zone | 布里淵區 | 倒易空間的 Wigner–Seitz 單胞 |
+| Structure factor | 結構因子 | 單胞散射振幅的相干疊加 |
+| Systematic absence | 系統消光 | 結構因子為零造成的缺峰 |
+| Bloch theorem | Bloch 定理 | 週期勢本徵態為調幅平面波 |
+| Band gap | 能隙 | 禁止電子態存在的能量區間 |
+| Effective mass | 有效質量 | 能帶曲率給出的慣性量度 |
+| Fermi surface | 費米面 | 動量空間中佔據與未佔據的分界 |
+| Phonon | 聲子 | 晶格振動的量子 |
+| Umklapp process | 倒逆過程 | 動量轉移一個倒格矢的散射 |
+| Debye temperature | 德拜溫度 | 聲子譜截止的特徵溫度 |
+| Space group | 空間群 | 230 種晶體對稱群 |
 
-## 問題 2：3 個根本分歧
+## 問題 1：5 個核心心智模型 Five Core Mental Models
 
-### 分歧 1：Ewald Sphere vs Direct Methods for Structure Determination
-| Aspect | Ewald Sphere (reciprocal) | Direct Methods |
-|--------|--------------------------|---------------|
-| Approach | Construct Ewald sphere in reciprocal space | Solve phase problem directly in real space |
-| Use case | Powder diffraction, single crystal | Protein crystallography, complex organics |
-| Strength | Geometric intuition | Handles overlapping peaks |
-| Weakness | Limited to periodic crystals | Requires decent initial model |
-| Proponents | Bragg (1913), von Laue (1912) | Sayre (1952), Karle & Hauptman (Nobel 1985) |
+### 模型一：對稱性決定一切 Symmetry determines everything
 
-**Evidence:** von Laue discovered X-ray diffraction from CuSO₄ crystals (1912) → Nobel Prize 1914. Karle & Hauptman developed direct methods → Nobel Prize 1985.
+Neumann 原理指出，晶體的每個物理性質張量必須在晶體全部對稱操作下不變。由此在做任何計算前，已可預言哪些張量分量為零、哪些相等。230 個空間群窮盡了三維晶體的全部對稱可能性，分類先於計算。
 
-### 分歧 2：Crystalline Order vs Quasicrystalline Aperiodic Order
-| Aspect | Classical Crystals (periodic) | Quasicrystals (aperiodic) |
-|--------|---------------------------|------------------------|
-| Symmetry | Forbidden rotational symmetries impossible | 5-fold, icosahedral allowed |
-| Diffraction | Discrete spots on lattice | Sharp but aperiodic spots |
-| Discovery | Ancient | Shechtman (1982), Nobel 2011 |
-| Theory | 230 space groups | Penrose tiling (1974), cut-and-project |
-| Physics | Bloch waves, band theory | Fibonacci chains, phasons |
+Neumann's principle states every physical property tensor must be invariant under all crystal symmetry operations, predicting vanishing and equal components before any calculation. The 230 space groups exhaust all three-dimensional crystal symmetries; classification precedes computation.
 
-**Evidence:** Shechtman observed 5-fold diffraction symmetry in Al-Mn alloy (1984) → initially rejected → Nobel Prize 2011. Defied 230-year-old crystallographic orthodoxy.
+### 模型二：倒易空間是自然語言 Reciprocal space is the natural language
 
-### 分歧 3：Tight-Binding vs Nearly-Free-Electron Band Models
-| Aspect | Tight-Binding (LCAO) | Nearly-Free-Electron |
-|--------|---------------------|---------------------|
-| Starting point | Atomic orbitals | Free electron plane waves |
-| Overlap | Large interatomic spacing | Small perturbation |
-| Best for | d-band metals, semiconductors | s-band metals, alkali metals |
-| Band width | Narrow | Wide |
-| Localized vs extended | Localized | Extended |
-| Proponents | Slater & Koster (1954) | Peierls (1929), Zener (1934) |
+衍射圖樣直接呈現倒易格子，Bloch 態以波矢 $\mathbf{k}$ 標記，聲子色散在布里淵區內繪製。實空間看原子位置，倒易空間看波的傳播與散射；凝聚態物理的大部分推理在倒易空間進行。
 
-**Evidence:** Both reproduce band gaps at Brillouin zone boundaries; tight-binding gives better description of transition metal d-bands (Cu, Fe); nearly-free-electron works for Na, Al.
+Diffraction patterns display the reciprocal lattice directly, Bloch states are labelled by wavevector, and phonon dispersions are drawn in the Brillouin zone. Most condensed-matter reasoning happens in reciprocal space.
 
----
+### 模型三：結構因子決定強度 Structure factor determines intensity
 
-## 問題 3：10 個深度問題
+衍射峰位置由格子幾何決定，強度由結構因子決定：單胞內各原子的散射波相位疊加。系統消光編碼格子定心類型，原子形狀因子編碼電子分佈，Debye–Waller 因子編碼熱振動。讀衍射圖就是逆向解碼這三層資訊。
 
-1. 為什麼只有 14 種 Bravais 格子？推導7個晶系並證明哪些centering types (P, I, F, C) 在每個晶系中 compatible。
+Peak positions come from lattice geometry, intensities from the structure factor. Systematic absences encode centring, form factors encode electron distributions, and Debye–Waller factors encode thermal vibration.
 
-2. 給定立方晶格，derive reciprocal lattice vectors $\vec{b}_1 = \frac{2\pi}{a}(\hat{x} + \hat{y} - \hat{z})$, etc. 並證明 $\vec{b}_i \cdot \vec{a}_j = 2\pi\delta_{ij}$。
+### 模型四：能帶統一電學性質 Bands unify electrical properties
 
-3. 給定 Miller 指數 $(hkl)$，derive plane spacing $d_{hkl} = a/\sqrt{h^2+k^2+l^2}$ for cubic。證明為什麼 $(hkl)$ planes satisfy Bragg condition $2d\sin\theta = n\lambda$。
+週期勢把自由電子拋物線劈裂成能帶與能隙。費米能級落在能帶內是金屬、落在小能隙是半導體、落在大能隙是絕緣體。有效質量把能帶曲率翻譯成半經典輸運的語言，連接量子能帶與經典電路圖像。
 
-4. 為什麼 BCC 的 structure factor $S(\vec{G}) = 1$ when $h+k+l$ even, $S=0$ when $h+k+l$ odd? 推導並解釋 extinct peaks。
+A periodic potential splits the free-electron parabola into bands and gaps. The Fermi level position decides metal, semiconductor or insulator, and effective mass translates band curvature into semiclassical transport.
 
-5. 給定 FCC diamond structure，證明 extinction rule for $(111)$ and $(220)$ reflections。Diamond vs zinc blende 的區別點樣從結構因子反映出來？
+### 模型五：聲子主導熱性質 Phonons dominate thermal properties
 
-6. 為什麼 reciprocal lattice 對能帶理論至關重要？推導 Bloch theorem $\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}}u_{n\mathbf{k}}(\mathbf{r})$ 從 Schrödinger equation。
+晶格振動量子化為聲子，德拜 $T^3$ 定律給出低溫熱容量，倒逆散射限制高溫熱導率，聲子色散揭示原子間力常數。熱性質的微觀載體不是原子本身，而是集體振動模式。
 
-7. 解釋為什麼 phonon dispersion $\omega(\vec{q})$ 在 BZ boundary 達到最大值。給定 monatomic 1D chain，derive $\omega = 2\sqrt{K/M}|\sin(qa/2)|$。
+Quantised lattice vibrations are phonons. The Debye $T^3$ law gives low-temperature heat capacity, Umklapp scattering limits high-temperature thermal conductivity, and phonon dispersion reveals interatomic force constants.
 
-8. 給定 Debye model，derive $C_V \approx 12\pi^4Nk_B(T/\theta_D)^3/5$ at low T and show connection to $\theta_D = \hbar v_s(6\pi^2N/V)^{1/3}/k_B$。
+## 核心方程 Key Equations
 
-9. 為什麼 effective mass $m^*$ 可以是 negative？解釋在半導體能帶邊附近 $E(\vec{k})$ 的 parabolic nature，以及點樣從 $E(\vec{k})$ curvature 推導。
+$$2d\sin\theta=n\lambda\qquad(\text{Bragg's law, 1913})$$
 
-10. 給定 thermal expansion coefficient $\alpha$，用 Grüneisen parameter $\gamma_G = -\partial\ln\omega/\partial\ln V$ 推導 $\alpha = \gamma_G C_V\kappa/V$，其中 $\kappa$ 是體積彈性模量。
+$$\mathbf{b}_1=2\pi\frac{\mathbf{a}_2\times\mathbf{a}_3}{\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)},\qquad \mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$$
 
----
+$$F_{hkl}=\sum_j f_j\,e^{-2\pi i(hx_j+ky_j+lz_j)},\qquad I\propto|F_{hkl}|^2$$
 
-## 深入 1：Bravais Lattices & Crystal Symmetry
-**Deep Dive I**
+$$\psi_{n\mathbf{k}}(\mathbf{r})=e^{i\mathbf{k}\cdot\mathbf{r}}u_{n\mathbf{k}}(\mathbf{r}),\qquad u_{n\mathbf{k}}(\mathbf{r}+\mathbf{R})=u_{n\mathbf{k}}(\mathbf{r})$$
 
-### Bravais Lattice 分類
+$$\frac{1}{m^*}=\frac{1}{\hbar^2}\frac{d^2E}{dk^2},\qquad C_V=\frac{12\pi^4}{5}Nk_B\left(\frac{T}{\Theta_D}\right)^3\ (T\ll\Theta_D)$$
 
-**定義：** Bravais lattice = infinite array of discrete points with translational symmetry; every lattice point has identical environment.
+驗算一：銅 K$\alpha$ X 射線 $\lambda=1.5406$ Å，鋁面心立方 $a=4.05$ Å，(111) 面間距 $d=a/\sqrt3=2.338$ Å。Bragg 定律 $\sin\theta=\lambda/2d=1.5406/4.676=0.3295$，$\theta=19.24^\circ$，$2\theta=38.5^\circ$，與實驗粉末圖樣鋁 (111) 峰位置一致。驗算二：面心立方結構因子在 $h,k,l$ 全奇或全偶時 $F=4f$、混合奇偶時 $F=0$，故 (100) 消光、(111) 與 (200) 出現，與鋁圖樣一致。
 
-**7 晶系 × 4 centering types → 14 Bravais lattices：**
+Worked check one: Cu K$\alpha$ radiation has $\lambda=1.5406$ Å; FCC aluminium with $a=4.05$ Å has $d_{111}=a/\sqrt3=2.338$ Å, giving $\sin\theta=0.3295$, $\theta=19.24^\circ$, $2\theta=38.5^\circ$, matching the experimental Al (111) powder peak. Check two: the FCC structure factor is $4f$ when $h,k,l$ are all odd or all even and zero otherwise, so (100) is absent while (111) and (200) appear, as observed.
 
-| 晶系 | 軸角 | P (Primitive) | I (Body) | F (Face) | C (Base) |
-|------|------|:---:|:---:|:---:|:---:|
-| Cubic | $a=b=c$, $\alpha=\beta=\gamma=90°$ | ✓ | ✓ | ✓ | — |
-| Tetragonal | $a=b\neq c$, $\alpha=\beta=\gamma=90°$ | ✓ | ✓ | — | — |
-| Orthorhombic | $a\neq b\neq c$, $\alpha=\beta=\gamma=90°$ | ✓ | ✓ | ✓ | ✓ |
-| Hexagonal | $a=b\neq c$, $\alpha=\beta=90°, \gamma=120°$ | ✓ | — | — | — |
-| Trigonal | $a=b=c$, $\alpha=\beta=\gamma<120°$ | ✓ | — | — | — |
-| Monoclinic | $a\neq b\neq c$, $\alpha=\gamma=90°, \beta\neq90°$ | ✓ | — | — | ✓ |
-| Triclinic | $a\neq b\neq c$, $\alpha\neq\beta\neq\gamma$ | ✓ | — | — | — |
+## 問題 2：3 個根本分歧 Three Fundamental Disagreements
 
-### 重要的 Crystal Structures
+### 分歧一：結構測定——Ewald 球還是直接法？ Ewald sphere versus direct methods
 
-**FCC (Cu, Al, Au):**
-- Atoms at corners + face centers
-- Nearest neighbor distance: $a/\sqrt{2}$
-- Coordination number: 12
-- Atomic packing factor (APF): $\pi/(3\sqrt{2}) \approx 0.74$ (maximum sphere packing)
+- **幾何派最強論點**：Ewald 球構造把衍射條件變成直觀幾何，預測哪些反射可達、如何旋轉晶體掃描倒易空間，是實驗設計的語言。
+- **直接法派最強論點**：Karle 與 Hauptman（1950）以概率關係由強度直接推相位，解決相位問題，使蛋白質等複雜結構可解，獲 1985 年諾貝爾化學獎。
+- **裁決方向**：Ewald 球管幾何與實驗，直接法管相位求解，現代晶體學兩者並用。
 
-**BCC (Fe, W, Cr):**
-- Atoms at corners + body center
-- Nearest neighbor distance: $a\sqrt{3}/2$
-- Coordination number: 8
-- APF: $\pi\sqrt{3}/8 \approx 0.68$
+The geometric camp notes the Ewald sphere makes diffraction conditions intuitive and guides experimental design. The direct-methods camp notes Karle and Hauptman (1950) solved the phase problem probabilistically, enabling complex structures. Modern crystallography uses both: geometry for experiment, direct methods for phases.
 
-**Diamond (C, Si, Ge):**
-- Two interpenetrating FCC lattices offset by $(a/4, a/4, a/4)$
-- Coordination: 4 (tetrahedral bonding, sp³)
-- Structure factor: $S(\vec{G}) = 8$ for all even $h,k,l$; extinct for mixed parity
-- Band gap: indirect (Si: 1.12 eV), direct (GaAs: 1.42 eV)
+### 分歧二：晶體秩序——週期還是非週期？ Periodic versus aperiodic order
 
-### Space Groups (230 groups)
+- **週期派最強論點**：平移對稱給出嚴格分類（14 種布拉菲格子、230 空間群）與 Bloch 定理的全部推論，絕大多數固體確實週期排列。
+- **準晶派最強論點**：Shechtman 等（1984）發現五重對稱衍射圖樣，週期晶體不可能有五重旋轉對稱；準週期序同樣給出銳利衍射，定義必須放寬。
+- **裁決方向**：國際晶體學聯合會把晶體定義改為具有本質上離散衍射圖樣的固體，週期晶體成為其特例。
 
-Point groups (32) + translational symmetry = space groups (230):
-- 11 centrosymmetric point groups
-- 21 non-centrosymmetric (piezoelectric, pyroelectric)
-- Hermann-Mauguin notation: e.g., $Fd\bar{3}m$ (diamond cubic)
+The periodic camp rests on strict classification and Bloch's theorem. The quasicrystal camp rests on Shechtman's (1984) fivefold diffraction, impossible for periodic crystals. The IUCr redefined crystal as a solid with an essentially discrete diffraction diagram, with periodic crystals as a special case.
 
-**Neumann's Principle:** Crystal symmetry → physical property tensor symmetry
-$$\chi_{ij} \cdot R(\theta) = \chi_{ij} \quad \Rightarrow \text{tensor must share lattice symmetry}$$
+### 分歧三：能帶模型——緊束縛還是近自由電子？ Tight-binding versus nearly-free-electron
 
-```mermaid
-graph TD
-    A[7 Crystal Systems] --> B[14 Bravais Lattices]
-    B --> C[32 Point Groups]
-    C --> D[230 Space Groups]
-    D --> E[Physical Properties]
-    E --> F[Elastic Cijkl tensor]
-    E --> G[Permittivity εij tensor]
-    E --> H[Piezoelectric dijk tensor]
-    F --> I[Neumann's Principle]
-    G --> I
-    H --> I
-    I --> J[Symmetry determines which tensor components survive]
-```
+- **近自由電子派**：金屬中勢場微擾小，布里淵區邊界開隙的圖像定量成功，費米面形狀由此理解。
+- **緊束縛派**：半導體與絕緣體中原子軌道重疊圖像更自然，化學鍵與能帶的聯繫一目了然，參數可由實驗擬合。
+- **裁決方向**：兩者是同一薛定諤方程的兩個極限，選模型看勢場強度與所需直覺，現代第一性原理計算已超越兩者但直覺仍來自它們。
 
----
+Nearly-free-electron theory succeeds quantitatively for metals; tight-binding is natural for semiconductors and insulators where orbital overlap matters. They are opposite limits of the same Schrödinger equation, and modern first-principles calculation surpasses both while intuition still comes from them.
 
-## 深入 2：Reciprocal Lattice & Brillouin Zones
-**Deep Dive II**
+## 問題 3：10 個深度理解問題 Ten Probing Questions
 
-### 定義與推導
+1. 為何三維只有 14 種布拉菲格子？五重旋轉對稱為何與平移對稱不相容？
+2. 面心立方的倒易格子為何是體心立方？布里淵區形狀如何？
+3. Bragg 定律如何由 Laue 條件推出？兩者物理圖像有何不同？
+4. Bloch 定理的物理意義是甚麼？為何完美晶體電阻為零？
+5. 德拜模型與愛因斯坦模型在低溫熱容量的預測有何不同？誰對？
+6. 金剛石與閃鋅礦結構的衍射圖樣如何區分？
+7. 布里淵區邊界為何開能隙？駐波圖像如何解釋？
+8. Wiedemann–Franz 定律為何成立？洛倫茲數的理論值如何算？
+9. 倒逆過程為何是熱阻的來源？正常過程為何不產生熱阻？
+10. 有效質量為負意味甚麼？空穴概念如何由此而生？
 
-Real lattice vectors: $\vec{a}_1, \vec{a}_2, \vec{a}_3$
+1. Why are there only 14 Bravais lattices in three dimensions, and why is fivefold symmetry incompatible with translation?
+2. Why is the reciprocal of FCC a BCC lattice, and what shape is its Brillouin zone?
+3. How does Bragg's law follow from the Laue conditions, and how do the pictures differ?
+4. What does Bloch's theorem mean physically, and why is a perfect crystal resistance-free?
+5. How do Debye and Einstein models differ at low temperature, and which is right?
+6. How are diamond and zinc-blende diffraction patterns distinguished?
+7. Why does a gap open at the Brillouin zone boundary, in the standing-wave picture?
+8. Why does the Wiedemann–Franz law hold, and how is the Lorenz number computed?
+9. Why are Umklapp processes the source of thermal resistance while normal processes are not?
+10. What does negative effective mass mean, and how does the hole concept arise?
 
-**Reciprocal lattice definition:**
-$$\vec{b}_1 = 2\pi\frac{\vec{a}_2 \times \vec{a}_3}{\vec{a}_1 \cdot (\vec{a}_2 \times \vec{a}_3)}, \quad \text{cyclic permutations}$$
+## 深入 1：布拉菲格子與晶體對稱 Bravais Lattices and Symmetry
 
-**Fundamental relation:**
-$$\vec{b}_i \cdot \vec{a}_j = 2\pi \delta_{ij}$$
+晶體結構等於格子加基元：格子給平移對稱，基元給每個格點的原子內容。七大晶系按對稱性分類，十四種布拉菲格子是全部平移格子類型。重要結構：面心立方（鋁、銅）配位數十二、堆積率 $0.74$；體心立方（鐵）配位數八；六方密堆積（鎂、鋅）；金剛石結構（碳、矽）是面心立方加雙原子基元，四面體鍵合；氯化鈉與氯化銫是離子晶體原型。
 
-### 具體例子
+A crystal structure is lattice plus basis. Seven crystal systems and fourteen Bravais lattices exhaust translational types. FCC (aluminium, copper) has coordination twelve and packing fraction 0.74; BCC (iron) coordination eight; diamond (carbon, silicon) is FCC with a two-atom basis and tetrahedral bonding; NaCl and CsCl are ionic prototypes.
 
-**Simple cubic ($a_1 = a\hat{x}, a_2 = a\hat{y}, a_3 = a\hat{z}$):**
-$$\vec{b}_1 = \frac{2\pi}{a}\hat{x}, \quad \vec{b}_2 = \frac{2\pi}{a}\hat{y}, \quad \vec{b}_3 = \frac{2\pi}{a}\hat{z}$$
+驗算堆積率：面心立方單胞含四個原子，面對角線 $4r=\sqrt2a$，原子總體積 $4\times\tfrac43\pi r^3$ 除以 $a^3$ 得 $\pi/(3\sqrt2)\approx0.740$，與密堆積上限一致。空間群在點群外加平移、螺旋軸與滑移面，共 230 種；查《國際晶體學表》是結構解析的日常工作。準晶的發現提醒：對稱分類的完備性只在週期假設內成立。
 
-Reciprocal of simple cubic = simple cubic (self-dual).
+Check the packing fraction: four atoms per FCC cell with $4r=\sqrt2a$ gives $\pi/(3\sqrt2)\approx0.740$, the close-packing limit. Space groups add translations, screw axes and glide planes to point groups, totalling 230. Quasicrystals remind us completeness holds only within the periodicity assumption.
 
-**FCC → BCC reciprocal:**
-- FCC real lattice (atoms at 0, face centers) → BCC reciprocal lattice
-- BCC real lattice → FCC reciprocal lattice
+## 深入 2：倒易格子與布里淵區 Reciprocal Lattice and Brillouin Zones
 
-**Hexagonal:**
-$$\vec{b}_1 = \frac{2\pi}{a}\hat{x}, \quad \vec{b}_2 = \frac{2\pi}{a}\left(-\frac{1}{2}\hat{x} + \frac{\sqrt{3}}{2}\hat{y}\right), \quad \vec{b}_3 = \frac{2\pi}{c}\hat{z}$$
+倒易格子由 $\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$ 定義，是波矢空間的格子。倒易格矢 $\mathbf{G}=h\mathbf{b}_1+k\mathbf{b}_2+l\mathbf{b}_3$ 垂直於 $(hkl)$ 晶面，長度 $2\pi/d_{hkl}$。第一布里淵區是倒易空間的 Wigner–Seitz 單胞：由原點到各倒易格點連線的垂直平分面圍成。面心立方的倒易格子是體心立方，其布里淵區為截角八面體；簡單立方的布里淵區是立方體。
 
-### First Brillouin Zone
+The reciprocal lattice, defined by $\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$, lives in wavevector space. Reciprocal vectors are normal to $(hkl)$ planes with length $2\pi/d_{hkl}$. The first Brillouin zone is the Wigner–Seitz cell of reciprocal space; FCC reciprocates to BCC with a truncated-octahedron zone.
 
-**定義：** Wigner-Seitz cell of reciprocal lattice = first BZ
+布里淵區的物理角色：電子與聲子的波矢只需在第一區內標記，區外狀態等價於區內狀態加倒易格矢。區邊界是 Bragg 反射條件滿足之處，能隙在此打開，群速度在此為零。費米面與區邊界的相對位置決定金屬的輸運與磁性質，是凝聚態物理的核心圖像。
 
-Construction: draw perpendicular bisectors (Bragg planes) between origin and nearest reciprocal lattice points; smallest enclosed volume.
+Wavevectors need only be labelled inside the first zone. Zone boundaries satisfy the Bragg condition, where gaps open and group velocity vanishes. The Fermi surface relative to zone boundaries governs transport and magnetism.
 
-**Simple cubic BZ:** Cube from $-\pi/a$ to $+\pi/a$ on each axis, volume $(2\pi/a)^3$
+## 深入 3：X 射線衍射與結構因子 X-ray Diffraction and Structure Factor
 
-**FCC BZ:** Truncated octahedron (14-faced polyhedron)
+Laue 條件要求散射波矢改變等於倒易格矢 $\Delta\mathbf{k}=\mathbf{G}$，等價於 Bragg 定律 $2d\sin\theta=n\lambda$。Ewald 球把條件幾何化：半徑 $1/\lambda$（或 $2\pi/\lambda$ 視約定）的球面與倒易格點相交處產生衍射。結構因子是單胞內原子散射振幅的相位疊加，強度正比其模平方；原子形狀因子隨散射角增大而衰減，Debye–Waller 因子 $e^{-2W}$ 描述熱振動造成的強度衰減，$W$ 正比溫度與 $\sin^2\theta/\lambda^2$。
 
-**High-symmetry points:** $\Gamma$ (origin), $X$ (zone face center), $L$ (zone corner), $K$ (zone edge midpoint)
+The Laue condition $\Delta\mathbf{k}=\mathbf{G}$ is equivalent to Bragg's law. The Ewald sphere geometrises it. The structure factor phase-sums atomic scattering amplitudes; intensity is its squared modulus, with form-factor falloff and Debye–Waller thermal attenuation.
+
+系統消光的判讀：體心立方 $h+k+l$ 奇數消光，面心立方奇偶混合消光，金剛石再加額外消光如 (200) 缺席。由粉末圖樣的峰位定格子常數、由消光定格子類型、由強度定原子位置，是 X 射線結構解析的三步。相位問題——只量強度不知相位——由直接法、重原子法或 Patterson 法解決。
+
+Systematic absences identify lattice type: BCC extinguishes odd $h+k+l$, FCC extinguishes mixed parity, diamond adds further absences such as (200). Peak positions give lattice constants, absences give lattice type, intensities give atomic positions; the phase problem is solved by direct, heavy-atom or Patterson methods.
+
+## 深入 4：電子能帶理論 Electron Band Theory
+
+Bloch 定理：週期勢的本徵態是平面波乘週期函數，能量 $E_n(\mathbf{k})$ 形成能帶。Kronig–Penney 模型以一維方波勢解析展示能隙形成：允許能帶由超越方程決定，勢越強能隙越寬。近自由電子圖像中，區邊界的兩個行波簡併，勢的傅里葉分量把它們劈裂成兩個駐波——電荷堆在離子處的能量低、堆在離子間的能量高——能隙等於勢傅里葉分量模的兩倍。
+
+Bloch's theorem makes eigenstates plane waves times periodic functions, with energies forming bands. The Kronig–Penney model shows gap formation analytically. In the nearly-free picture, degenerate travelling waves at zone boundaries split into standing waves, opening a gap twice the Fourier component of the potential.
+
+金屬、半導體、絕緣體由費米能級位置與能隙大小區分；本徵半導體載流子濃度正比 $e^{-E_g/2k_BT}$，摻雜引入施主與受主能級控制 n 型與 p 型導電。有效質量由能帶曲率給出，帶頂曲率為負，引出空穴概念：滿帶缺一個電子等效於正電荷正質量的粒子。驗算：矽能隙 $1.12$ eV，室溫 $k_BT=0.0259$ eV，指數因子 $e^{-1.12/0.0518}=e^{-21.6}\approx4.1\times10^{-10}$，故本徵載流子稀少，摻雜才使矽器件實用。
+
+Metals, semiconductors and insulators differ by Fermi level position and gap size; intrinsic carrier density scales as $e^{-E_g/2k_BT}$ and doping controls n- or p-type conduction. Negative curvature at band tops yields the hole concept. For silicon, $E_g=1.12$ eV gives $e^{-21.6}\approx4.1\times10^{-10}$ at room temperature, so intrinsic carriers are scarce and doping makes devices practical.
+
+## 深入 5：晶格動力學與聲子 Lattice Dynamics and Phonons
+
+一維單原子鏈色散 $\omega=2\sqrt{K/m}\,|\sin(ka/2)|$，長波極限給聲速 $a\sqrt{K/m}$，區邊界群速度為零。雙原子鏈出現聲學支與光學支，區中心光學支頻率有限，對應兩子格反相振動，極性晶體中與紅外光耦合。驗算：$K=10$ N/m、$m=5\times10^{-26}$ kg 時 $\sqrt{K/m}=\sqrt{2\times10^{26}}\approx1.41\times10^{13}$ s$^{-1}$，最大頻率約 $2.83\times10^{13}$ rad/s，對應德拜溫度量級 $\hbar\omega/k_B\approx216$ K，合理。
+
+The monatomic chain dispersion gives sound velocity at long wavelength and zero group velocity at the zone boundary. Diatomic chains add an optical branch with finite zone-centre frequency. With $K=10$ N/m and $m=5\times10^{-26}$ kg, the maximum frequency is about $2.83\times10^{13}$ rad/s, a Debye temperature near 216 K, which is reasonable.
+
+德拜模型以線性色散加截止頻率近似聲子譜，低溫熱容量 $T^3$ 定律、高溫趨近 Dulong–Petit 值 $3Nk_B$。愛因斯坦模型用單一頻率，低溫指數衰減，與實驗不符，差別在於長波聲學聲子。熱導率由聲子氣體公式 $\kappa=\tfrac13Cv\ell$ 估計，倒逆過程（Peierls, 1929）限制平均自由程 $\ell$，高溫 $\kappa\propto1/T$；低溫邊界散射主導，$\kappa\propto T^3$。
+
+The Debye model gives the $T^3$ law at low temperature and Dulong–Petit at high temperature; the Einstein single-frequency model fails at low temperature because it misses long-wavelength acoustic phonons. Thermal conductivity follows $\kappa=\tfrac13Cv\ell$, limited by Umklapp processes (Peierls, 1929) at high temperature.
+
+## 圖表 Diagrams
 
 ```mermaid
-graph TD
-    A[Reciprocal Lattice] --> B[G vectors satisfy G·R = 2πn]
-    B --> C[Brillouin Zones]
-    C --> D[First BZ = Wigner-Seitz cell]
-    D --> E[Zone boundary: Bragg planes G/2]
-    E --> F[Electronic band gaps]
-    F --> G[E(k+G) = E(k) at zone boundary]
-    B --> H[Diffraction condition: Δk = G]
-    H --> I[Laue equations]
-    I --> J[Bragg's law 2d sinθ = nλ]
+flowchart TD
+    A[晶體結構 Crystal structure] --> B[格子加基元 Lattice plus basis]
+    B --> C[倒易格子 Reciprocal lattice]
+    C --> D[衍射圖樣 Diffraction]
+    C --> E[電子能帶 Bands]
+    C --> F[聲子譜 Phonons]
+    D --> G[結構解析]
+    E --> H[電學性質]
+    F --> I[熱學性質]
 ```
-
----
-
-## 深入 3：X-ray Diffraction & Structure Factor
-**Deep Dive III**
-
-### Laue Conditions
-
-X-ray diffraction from crystal = constructive interference from all lattice planes:
-
-$$\vec{k}' - \vec{k} = \vec{G}$$
-
-Three equivalent conditions (Laue 1912):
-$$\vec{a}_1 \cdot (\vec{k}' - \vec{k}) = 2\pi h, \quad \vec{a}_2 \cdot (\vec{k}' - \vec{k}) = 2\pi k, \quad \vec{a}_3 \cdot (\vec{k}' - \vec{k}) = 2\pi l$$
-
-### Bragg's Law (1913)
-
-For parallel crystal planes with spacing $d_{hkl}$:
-$$2d_{hkl}\sin\theta = n\lambda$$
-
-**Plane spacing for cubic systems:**
-$$d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$$
-
-### Structure Factor
-
-$$S(\vec{G}) = \sum_{j=1}^{N} f_j e^{i\vec{G}\cdot\vec{r}_j}$$
-
-Where $f_j$ = atomic form factor (X-ray scattering amplitude):
-$$f_j(\theta) = f_0 \cdot \underbrace{\exp\left[-\frac{(\lambda\sin\theta)^2}{4}\right]}_{\text{thermal correction}} \cdot \underbrace{\left(1 - \frac{\lambda^2}{4\pi^2}\langle u_j^2\rangle G^2\right)}_{\text{Debye-Waller factor}}$$
-
-### Systematic Extinctions
-
-| Crystal | Conditions | Examples |
-|--------|-----------|---------|
-| SC | None | — |
-| BCC | $h+k+l$ even | W, Fe, Cr |
-| FCC | $h,k,l$ all even or all odd | Cu, Al, Au |
-| Diamond | $h,k,l$ unmixed (all even/odd) AND $h+k+l = 4n$ | Si, Ge, C |
-| NaCl | $h,k,l$ unmixed | NaCl, KCl |
-
-### Ewald Sphere Construction
-
-$$|\vec{k}| = |\vec{k}'| = \frac{2\pi}{\lambda}$$
-
-Ewald sphere radius = $2\pi/\lambda$. Diffraction occurs when a reciprocal lattice point lies on the sphere surface.
-
-**Powder diffraction:** Random crystal orientations → Debye-Scherrer cones → concentric rings on detector.
 
 ```mermaid
-graph LR
-    A[X-ray λ] -->|incident| B[Crystal]
-    B -->|scatter| C[Detector]
-    C --> D[Bragg angle 2θ]
-    D --> E[d = λ/2sinθ]
-    E --> F[Index peaks hkl]
-    F --> G[Identify crystal structure]
-    A -->|Ewald sphere| H[Reciprocal lattice]
-    H -->|G on sphere| C
+sequenceDiagram
+    participant X as X射線源
+    participant C as 晶體
+    participant D as 探測器
+    X->>C: 入射束 Incident beam
+    C->>D: 衍射峰 Diffracted peaks
+    D->>D: 記錄強度與角度
+    D->>C: 反推結構因子
 ```
-
----
-
-## 深入 4：Electron Band Theory
-**Deep Dive IV**
-
-### Bloch Theorem (1928)
-
-For electron in periodic potential $V(\mathbf{r} + \mathbf{R}) = V(\mathbf{r})$:
-$$\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} u_{n\mathbf{k}}(\mathbf{r}), \quad u_{n\mathbf{k}}(\mathbf{r} + \mathbf{R}) = u_{n\mathbf{k}}(\mathbf{r})$$
-
-Energy eigenvalues: $E_n(\mathbf{k})$, labeled by band index $n$ and wavevector $\mathbf{k}$.
-
-### Kronig-Penney Model
-
-1D periodic square well potential:
-$$V(x) = \sum_n V(x - na)$$
-
-Solution (transcendental equation):
-$$\cos(k a) = \frac{m V_0 a}{\hbar^2} \frac{\sin(\alpha a)}{\alpha a} + \cos(\alpha a), \quad \alpha = \sqrt{2mE}/\hbar$$
-
-**Key result:** Forbidden energy bands (band gaps) appear when $k a = \pi, 2\pi, ...$
-
-### Metals vs Insulators vs Semiconductors
-
-| Type | Fermi level | Gap | Conductivity |
-|------|------------|-----|-------------|
-| Metal | In partially filled band | — | High, metallic |
-| Semiconductor | In gap, near valence band | 0–3 eV | Low, thermally activated |
-| Insulator | Deep in valence band | > 3 eV | Extremely low |
-| Semi-metal | Small overlap | ~0 eV | Low |
-
-**Silicon (indirect gap):** $E_g = 1.12$ eV, conduction band minimum at $\sim 0.85 X$ point.
-**GaAs (direct gap):** $E_g = 1.42$ eV, used in LEDs and lasers.
-
-### Effective Mass
-
-$$m^* = \hbar^2\left(\frac{d^2\epsilon}{dk^2}\right)^{-1}$$
-
-Near band extrema (parabolic approximation):
-$$\epsilon(\mathbf{k}) = \epsilon_c + \frac{\hbar^2|\mathbf{k} - \mathbf{k}_0|^2}{2m^*}$$
-
-For anisotropic bands: effective mass tensor $m^*_{ij} = \hbar^2[\partial^2\epsilon/\partial k_i\partial k_j]^{-1}$
 
 ```mermaid
-graph TD
-    A[Periodic Potential] --> B[Schrödinger Equation]
-    B --> C[Bloch Theorem]
-    C --> D[Band index n, wavevector k]
-    D --> E{E(k) structure}
-    E -->|Gap at zone boundary| F[Insulator/Semiconductor]
-    E -->|Band partially filled| G[Metal]
-    F --> H[Band gap Eg]
-    G --> I[Fermi surface]
-    H --> J[Thermal activation σ ∝ exp-Eg/2kT]
-    I --> K[m* from curvature]
+stateDiagram-v2
+    [*] --> 絕緣體 Insulator
+    絕緣體 Insulator --> 半導體 Semiconductor: 摻雜
+    半導體 Semiconductor --> 金屬 Metal: 重摻雜
+    金屬 Metal --> 超導體 Superconductor: 低溫
+    超導體 Superconductor --> 金屬 Metal: 升溫
 ```
 
----
-
-## 深入 5：Lattice Dynamics & Phonons
-**Deep Dive V**
-
-### Phonon Concept
-
-Phonon = quantum of lattice vibrational energy (Bose-Einstein statistics).
-
-**Acoustic mode:** $\omega \to 0$ as $q \to 0$ (sound waves)
-- LA (longitudinal) and TA (transverse acoustic)
-
-**Optical mode:** $\omega > 0$ at $q = 0$ (active in IR)
-- LO and TO for polar crystals
-
-### 1D Monatomic Chain
-
-Harmonic springs between identical atoms (spring constant $C$, spacing $a$):
-
-$$\omega(q) = 2\sqrt{\frac{C}{M}}\left|\sin\frac{qa}{2}\right|$$
-
-- At zone boundary ($q = \pi/a$): $\omega_{max} = 2\sqrt{C/M}$
-- Group velocity: $v_g = d\omega/dq = a\sqrt{C/M}\cos(qa/2) \to 0$ at zone boundary
-
-### 1D Diatomic Chain
-
-Two atoms per unit cell ($M_1, M_2$), alternating:
-
-$$\omega_\pm^2(q) = C\left(\frac{1}{M_1} + \frac{1}{M_2}\right) \pm C\sqrt{\left(\frac{1}{M_1} + \frac{1}{M_2}\right)^2 - \frac{4\sin^2(qa)}{M_1 M_2}}$$
-
-- **Acoustic branch:** $\omega_- \to 0$ as $q \to 0$
-- **Optical branch:** $\omega_+(q=0) = \sqrt{2C/\mu}$ where $\mu = M_1 M_2/(M_1+M_2)$ is reduced mass
-
-### Debye Model for Heat Capacity
-
-Phonon density of states (acoustic only, linear dispersion $\omega = v_s q$):
-$$D(\omega) = \frac{9N}{\omega_D^3}\omega^2, \quad 0 < \omega < \omega_D$$
-
-Debye temperature: $\theta_D = \hbar\omega_D/k_B$
-
-**Heat capacity:**
-$$C_V = 9Nk_B\left(\frac{T}{\theta_D}\right)^3 \int_0^{\theta_D/T} \frac{x^4 e^x}{(e^x-1)^2}dx$$
-
-| Limit | Result | Explanation |
-|-------|--------|-------------|
-| $T \gg \theta_D$ | $C_V \to 3Nk_B$ | Dulong-Petit (classical equipartition) |
-| $T \ll \theta_D$ | $C_V \approx \frac{12\pi^4}{5}Nk_B(T/\theta_D)^3$ | Debye $T^3$ law |
-
-**Einstein model** (for optical modes): $C_E = 3Nk_B(\theta_E/T)^2 e^{\theta_E/T}/(e^{\theta_E/T}-1)^2$
-
-```mermaid
-graph TD
-    A[Phonon Dispersion] --> B{Monoatomic}
-    A --> C{Diatomic}
-    B --> D[ω = 2√C/M |sinqa/2|]
-    C --> E[Acoustic: ω → 0 as q → 0]
-    C --> F[Optical: ω > 0 at q=0]
-    D --> G[1 branch]
-    E --> H[3 acoustic branches]
-    F --> I[3N-3 optical branches]
-    G --> J[Heat capacity]
-    H --> J
-    I --> J
-    J --> K[Dulong-Petit high T]
-    J --> L[Debye T³ low T]
-    K --> M[Einstein model for comparison]
-```
-
----
-
-## 自測 1：Bravais Lattice Classification
-**為什麼 trigonal (rhombohedral) 系統只有 1 種 Bravais lattice，而 hexagonal 有 2 種？**
-
-**Answer:** Trigonal can be described by primitive rhombohedral cell or hexagonal setting. Both describe same lattice with different cell choice. Hexagonal: primitive hexagonal (P) and another centered hexagonal that is NOT a distinct Bravais type (it's equivalent to a smaller rhombohedral cell). In the strict sense, hexagonal has only P-type because C-type is equivalent to a smaller cell.
-
-More precisely: the hexagonal crystal system has 2 lattice centering types (P and C), but the C-centered hexagonal cell can be transformed to a primitive rhombohedral cell with $a=b=c, \alpha=\beta=\gamma \neq 90°$. So the 14 Bravais lattices account for this equivalence.
-
-**Engineering implication:** Crystal structure databases (COD, ICSD) use both settings; must know which is being used.
-
----
-
-## 自測 2：FCC Structure Factor
-**證明 FCC lattice 的 systematic extinctions: (111) extinct, (200) present.**
-
-**Answer:**
-FCC: lattice points at $(0,0,0), (0,\tfrac{1}{2},\tfrac{1}{2}), (\tfrac{1}{2},0,\tfrac{1}{2}), (\tfrac{1}{2},\tfrac{1}{2},0)$
-
-Structure factor:
-$$S(\vec{G}) = f[1 + e^{i\pi(k+l)} + e^{i\pi(h+l)} + e^{i\pi(h+k)}]$$
-
-- For (111): $h=k=l=1$: $S = f[1 + e^{i2\pi} + e^{i2\pi} + e^{i2\pi}] = 4f$ → **present** (all odd)
-- For (200): $h=2, k=l=0$: $S = f[1 + 1 + 1 + 1] = 4f$ → **present** (all even)
-- For (100): $h=1, k=l=0$: $S = f[1 + 1 + e^{i\pi} + e^{i\pi}] = f[2 - 2] = 0$ → **extinct** (mixed parity!)
-
-Wait — (100) has mixed parity (h odd, k,l even) → extinct! (111) all odd → present. My recalculation: for FCC, $S = f[1 + i^{k+l} + i^{h+l} + i^{h+k}]$ must have all indices even or all odd.
-
-**Engineering implication:** XRD pattern indexing confirms crystal structure.
-
----
-
-## 自測 3：Bragg's Law from Laue Conditions
-**從 Laue equations $\vec{a}_i \cdot \Delta\vec{k} = 2\pi h_i$ 推導 Bragg's law $2d\sin\theta = n\lambda$。**
-
-**Answer:**
-From Laue: $\Delta\vec{k} = \vec{G}_{hkl} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$
-
-$|\Delta\vec{k}| = |\vec{G}_{hkl}| = 2\pi/d_{hkl}$ (perpendicular distance between planes)
-
-X-ray: $|\vec{k}| = |\vec{k}'| = 2\pi/\lambda$
-
-Geometry of scattering:
-$$|\Delta\vec{k}| = 2|\vec{k}|\sin\theta = \frac{4\pi\sin\theta}{\lambda}$$
-
-Bragg: $\frac{4\pi\sin\theta}{\lambda} = \frac{2\pi}{d_{hkl}}$
-
-$$\boxed{2d_{hkl}\sin\theta = n\lambda}$$
-
-**Engineering implication:** XRD d-spacings reveal crystal structure and lattice parameters.
-
----
-
-## 自測 4：Bloch Theorem Physical Meaning
-**解釋 Bloch theorem 的物理意義：為什麼電子波函數可以寫成 plane wave × periodic function 的形式？**
-
-**Answer:**
-1. **Translational symmetry:** Potential $V(\mathbf{r}+\mathbf{R}) = V(\mathbf{r})$ for all lattice vectors $\mathbf{R}$
-2. **Simultaneous eigenstates:** Hamiltonian and translation operator $\hat{T}_{\mathbf{R}}$ commute: $[\hat{H}, \hat{T}_{\mathbf{R}}] = 0$
-3. **Conservation:** Can choose simultaneous eigenstates: $\hat{T}_{\mathbf{R}}|\psi\rangle = e^{i\mathbf{k}\cdot\mathbf{R}}|\psi\rangle$
-4. **Bloch form:** $\langle\mathbf{r}|\hat{T}_{\mathbf{R}}|\psi\rangle = \psi(\mathbf{r}-\mathbf{R}) = e^{i\mathbf{k}\cdot\mathbf{R}}\psi(\mathbf{r})$
-5. **Solution:** $\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}}u_{n\mathbf{k}}(\mathbf{r})$ where $u_{n\mathbf{k}}(\mathbf{r}+\mathbf{R}) = u_{n\mathbf{k}}(\mathbf{r})$
-
-**Physical meaning:** Electron wavefunction is a plane wave (momentum-like quantum number $\mathbf{k}$) modulated by the crystal potential periodicity. The crystal momentum $\hbar\mathbf{k}$ is conserved (in absence of collisions), but $\mathbf{k}$ is NOT the free-particle momentum — it's the Bloch wavevector.
-
-**Engineering implication:** Bloch waves → band structure → all solid-state electronic properties.
-
----
-
-## 自測 5：Phonon Heat Capacity
-**計算 Cu 在 $T = 5$ K 的聲子熱容，給定 $\theta_D = 343$ K。**
-
-**Answer:**
-$T = 5$ K $\ll \theta_D$ → Debye $T^3$ law applies:
-
-$$C_V \approx \frac{12\pi^4}{5}Nk_B\left(\frac{T}{\theta_D}\right)^3$$
-
-For 1 mol: $N = N_A = 6.02\times 10^{23}$
-
-$$C_V \approx \frac{12\pi^4}{5} \times 6.02\times 10^{23} \times 1.38\times 10^{-23} \times \left(\frac{5}{343}\right)^3$$
-
-$$= \frac{12 \times 97.4}{5} \times 6.02 \times 1.38 \times (0.0146)^3 \approx 0.0094 \text{ J/mol·K}$$
-
-Experimental value: ~0.008 J/mol·K. Agreement excellent.
-
-**Engineering implication:** Low-temperature specific heat of metals: $C = \gamma T + \beta T^3$, where $\gamma$ (electronic) dominates below ~5 K and $\beta$ (phonon) takes over above.
-
----
-
-## 自測 6：Diamond vs Zinc Blende Diffraction
-**解釋為什麼 diamond structure 的 (111) peak 比 zinc blende (闪锌矿) 的弱。**
-
-**Answer:**
-Diamond (C, Si, Ge): two identical atoms per primitive cell (FCC basis offset by $(\tfrac{1}{4},\tfrac{1}{4},\tfrac{1}{4})$)
-
-Zinc blende (GaAs, ZnS): two different atoms (Ga + As) per primitive cell.
-
-Structure factor for (111):
-$$S(111) = f_1 e^{i\pi(0)} + f_2 e^{i\pi(1)} = f_1 + f_2(-1) = (f_1 - f_2)$$
-
-**Diamond** ($f_1 = f_2 = f$): $S = 0$ → **extinct**!
-
-**Zinc blende** ($f_1 \neq f_2$): $S \neq 0$ → **weak but present**!
-
-Wait, let me recalculate. Diamond has $(0,0,0)$ and $(\tfrac{1}{4},\tfrac{1}{4},\tfrac{1}{4})$ in the basis. The lattice is FCC so we need to count all atoms:
-
-Diamond cubic: 8 atoms per conventional cell. Structure factor for (111):
-$$S = f[1 + e^{i\pi/2} + e^{i\pi/2} + e^{i\pi/2} + e^{i3\pi/2} + e^{i3\pi/2} + e^{i3\pi/2} + e^{i\pi}]$$
-
-The primitive cell has 2 atoms. Using the diamond rule: $h+k+l = 4n+2$ → extinct. For (111): $1+1+1=3=4(0)+3$ → $S=0$ (extinct). Wait, (111) should be present for diamond!
-
-Actually, diamond cubic (not primitive FCC) gives: (111) present, (200) extinct. The key difference between diamond and zinc blende is the relative phase from the two different atoms in zinc blende, which reduces intensity but doesn't extinguish.
-
-**Engineering implication:** XRD distinguishes between isoelectronic compounds (Si vs Ge have same structure, different intensity due to $f$ difference).
-
----
-
-## 自測 7：BZ Boundary and Band Gap
-**解釋為什麼能帶在 Brillouin zone boundary 出现 band gap。**
-
-**Answer:**
-At BZ boundary: $k = G/2$, where $G$ is a reciprocal lattice vector.
-
-Free electron: $E = \hbar^2 k^2/2m$ is continuous.
-
-With periodic potential $V(x) = \sum_G V_G e^{iG\cdot x}$: Schrödinger equation gives coupling between states $k$ and $k-G$:
-
-$$\left(\frac{\hbar^2 k^2}{2m} - E\right)c_k + \sum_G V_G c_{k-G} = 0$$
-
-At $k = G/2$: degenerate states $k$ and $k-G$ have same energy $\hbar^2 k^2/2m$. Near-degenerate perturbation theory gives:
-
-$$E_\pm = \frac{1}{2}\left(E_k + E_{k-G}\right) \pm \sqrt{\left(\frac{E_k - E_{k-G}}{2}\right)^2 + |V_G|^2}$$
-
-Since $E_k = E_{k-G}$ at the zone boundary: $E_\pm = E_k \pm |V_G|$
-
-**Band gap:** $\Delta E = 2|V_G|$ opened by Fourier component $V_G$ of periodic potential.
-
-**Engineering implication:** Band gap determines if material is metal/semiconductor/insulator. Gap size determines optical and electronic properties.
-
----
-
-## 自測 8：Wiedemann-Franz Law
-**證明 Wiedemann-Franz law $\kappa/\sigma T = (\pi^2/3)(k_B/e)^2 = 2.44\times10^{-8}$ WΩK⁻²。**
-
-**Answer:**
-Drude model: $\sigma = ne^2\tau/m$, $\kappa = \frac{\pi^2 k_B^2 T}{3m} n\tau$ (electrons carry both charge and heat)
-
-Ratio:
-$$\frac{\kappa}{\sigma T} = \frac{\pi^2 k_B^2 T n\tau/(3m)}{ne^2\tau T/m} = \frac{\pi^2 k_B^2}{3e^2} = 2.44\times10^{-8} \text{ WΩK}^{-2}$$
-
-**Physical meaning:** Lorenz number $L_0 = \pi^2k_B^2/3e^2$ is universal (independent of material!) for metals at moderate $T$.
-
-**Deviations:** At low $T$, phonon thermal conductivity adds; at high $T$, inelastic scattering violates constant-$\tau$ assumption.
-
-**Engineering implication:** Thermoelectric materials need low $\kappa$ (good insulation) and high $\sigma$ — conflicting requirements. Figure of merit $ZT = \sigma S^2 T/\kappa$.
-
----
-
-## 自測 9：Phonon Scattering and Thermal Conductivity
-**解釋為什麼熱導率在低溫隨 $T^3$ 變化，在高溫服從 $1/T$ 行為。**
-
-**Answer:**
-$$\kappa = \frac{1}{3}C_V v_s l$$
-
-**Low $T$:** 
-- $C_V \propto T^3$ (Debye law)
-- $v_s$ ≈ constant (sound speed)
-- $l$ limited by boundary scattering: $l \sim L$ (sample size), independent of $T$
-- Result: $\kappa \propto T^3$
-
-**High $T$ ($T \gg \theta_D$):**
-- $C_V \to 3Nk_B$ (Dulong-Petit), constant
-- $l$ limited by phonon-phonon Umklapp scattering: $\tau_U^{-1} \propto \omega \propto T$, so $l \propto 1/T$
-- Result: $\kappa \propto 1/T$
-
-**Engineering implication:** Thermal interface materials (TIM) used in electronics must account for both regimes; nanostructuring reduces $\kappa$ by increasing boundary scattering.
-
----
-
-## 自測 10：Effective Mass and Carrier Mobility
-**計算 Si 中電洞的有效質量，給定 valence band structure at $\Gamma$ point。**
-
-**Answer:**
-Si valence band: three bands at $\Gamma$. Heavy hole: $m^*_{hh} \approx 0.49 m_e$; Light hole: $m^*_{lh} \approx 0.16 m_e$; Split-off: $m^*_{so} \approx 0.24 m_e$.
-
-These come from the $J=3/2$ quartet (heavy + light hole) and $J=1/2$ (split-off) of the $p$-like valence band.
-
-For conductivity, density-of-states effective mass:
-$$m^*_{dos} = (m^*_{hh}^{3/2} + m^*_{lh}^{3/2})^{2/3} = (0.49^{1.5} + 0.16^{1.5})^{2/3} \approx 0.57 m_e$$
-
-**Engineering implication:** High-field transport in Si involves non-parabolicity and intervalley scattering; hole mobility (~450 cm²/V·s at 300K) is lower than electron mobility (~1400 cm²/V·s) due to heavier effective mass and intervalley phonon scattering.
-
----
-
-## 📊 Diagram 1: Crystalline Solids Concept Map
 ```mermaid
 mindmap
-  root((Crystalline Solids))
-    Crystal Structure
-      7 Crystal Systems
-      14 Bravais Lattices
-      230 Space Groups
-      Symmetry Groups
-    Reciprocal Lattice
-      G = 2π/a
-      Brillouin Zones
-      High-symmetry Points
-    Diffraction
-      Laue Conditions
-      Bragg's Law
-      Structure Factor
-      Ewald Sphere
-    Electronic
-      Bloch Theorem
-      Band Structure
-      Metals Semi Insulators
-      Effective Mass
-    Phonons
-      Acoustic vs Optical
-      Debye Model
-      Heat Capacity
-      Thermal Conductivity
+  root((晶體固體))
+    結構
+      布拉菲格子
+      空間群
+    倒易空間
+      布里淵區
+      費米面
+    衍射
+      Bragg 定律
+      結構因子
+    能帶
+      Bloch 定理
+      有效質量
+    聲子
+      德拜模型
+      倒逆散射
 ```
 
-## 📊 Diagram 2: 14 Bravais Lattice Classification
 ```mermaid
-graph TD
-    A[14 Bravais Lattices] --> B[Cubic: a=b=c α=β=γ=90°]
-    A --> C[Tetragonal: a=b≠c α=β=γ=90°]
-    A --> D[Orthorhombic: a≠b≠c α=β=γ=90°]
-    A --> E[Hexagonal: a=b≠c α=β=90° γ=120°]
-    A --> F[Trigonal: a=b=c α=β=γ≠90°]
-    A --> G[Monoclinic: a≠b≠c α=γ=90° β≠90°]
-    A --> H[Triclinic: a≠b≠c α≠β≠γ]
-    B --> B1[P: simple cubic]
-    B --> B2[I: body-centered cubic]
-    B --> B3[F: face-centered cubic]
-    C --> C1[P: simple tetragonal]
-    C --> C2[I: body-centered tetragonal]
-    D --> D1[P primitive]
-    D --> D2[I body]
-    D --> D3[F face]
-    D --> D4[C base]
-    E --> E1[P hexagonal only]
-    F --> F1[P trigonal only]
-    G --> G1[P primitive]
-    G --> G2[C base-centered]
-    H --> H1[P triclinic only]
+pie title 學習時間分配 Study time
+    "推導 Derivations" : 35
+    "習題 Problems" : 30
+    "模擬 Simulation" : 20
+    "閱讀 Reading" : 15
 ```
 
-## 📊 Diagram 3: XRD Diffraction Setup
 ```mermaid
-graph LR
-    A[X-ray Source λ] -->|incident| B[Crystal planes d]
-    B -->|diffract θ| C[Detector]
-    C -->|2θ| D[Bragg's Law 2d sinθ = nλ]
-    A -->|Ewald sphere| E[Reciprocal lattice pts]
-    E -->|G on sphere| F[Diffraction spot]
-    E --> G[Zone axis]
-    F --> H[Index hkl]
-    H --> I[Structure determination]
+gantt
+    title 十四週學習計劃 Study plan
+    dateFormat YYYY-MM-DD
+    section 結構
+    格子與對稱 :a1, 2026-01-05, 21d
+    倒易格子與衍射 :a2, after a1, 28d
+    section 性質
+    能帶理論 :a3, after a2, 28d
+    聲子與熱性質 :a4, after a3, 21d
 ```
 
-## 📊 Diagram 4: Phonon Dispersion Relations
-```mermaid
-graph TD
-    A[Phonon Dispersion ωq] --> B{Monoatomic}
-    A --> C{Diatomic}
-    B --> D[ωmax = 2√C/M]
-    B --> E[1 acoustic branch]
-    C --> F[Acoustic: ω→0 as q→0]
-    C --> G[Optical: ω0>0 at q=0]
-    F --> H[LA and TA]
-    G --> I[LO and TO]
-    H --> J[Sound velocity vs]
-    I --> K[IR activity]
-    D --> L[Brillouin zone boundary]
-    E --> L
-    J --> M[Debye model: ω = vsq]
-    K --> M
-```
+## 10 條編號詳解 Numbered Solutions
 
-## 📊 Diagram 5: Band Theory Classification
-```mermaid
-graph TD
-    A[Electronic Bands] --> B{E(k) at Fermi level}
-    B -->|Partially filled| C[Metal: high σ]
-    B -->|Gap above EF| D{Size of gap}
-    D -->|Eg ~ 0| E[Semi-metal]
-    D -->|0 < Eg < 3eV| F[Semiconductor]
-    D -->|Eg > 3eV| G[Insulator]
-    C --> H[Fermi surface exists]
-    F --> I[σ ∝ exp-Eg/2kBT]
-    I --> J[Intrinsic: ni]
-    F --> K[Extrinsic: doping]
-    K --> L[n-type: donors]
-    K --> M[p-type: acceptors]
-```
+1. **布拉菲格子分類**：七大晶系按對稱性分，定心方式受對稱約束，總數十四；五重對稱與平移不相容因旋轉矩陣跡須為整數。
+2. **面心立方結構因子**：四個原子位置相位疊加，奇偶混合時相消為零，全奇全偶時 $F=4f$。
+3. **由 Laue 推 Bragg**：$|\mathbf{k}'-\mathbf{k}|=|\mathbf{G}|$ 加彈性散射 $|\mathbf{k}'|=|\mathbf{k}|$，幾何得 $2d\sin\theta=n\lambda$。
+4. **Bloch 定理意義**：完美週期勢中電子態是延展的調幅平面波，不被散射，故理想晶體電阻為零，電阻來自缺陷與聲子。
+5. **聲子熱容量**：德拜模型低溫 $T^3$ 與實驗吻合，愛因斯坦模型指數衰減錯誤，關鍵是長波聲學支。
+6. **金剛石與閃鋅礦**：兩者格子相同，基元原子相同與否使某些反射強度不同，如 (200) 在金剛石消光、閃鋅礦弱出現。
+7. **區邊界能隙**：駐波電荷分佈相對離子位置不同造成能量劈裂，能隙為勢傅里葉分量的兩倍。
+8. **Wiedemann–Franz 定律**：同一電子氣同時載熱與載電，比值 $\kappa/\sigma T=L_0=2.44\times10^{-8}$ W·Ω/K²，由索末菲展開算出。
+9. **聲子散射與熱導**：正常過程守恆總動量不產生熱阻，倒逆過程轉移倒易格矢改變熱流方向，高溫主導。
+10. **有效質量與遷移率**：曲率大則有效質量小、遷移率高；帶頂負質量以空穴圖像處理。
 
----
+1. **Bravais classification**: seven systems by symmetry, centring constrained by symmetry, fourteen total; fivefold rotation is incompatible with translation because rotation matrix traces must be integers.
+2. **FCC structure factor**: four atomic phases cancel for mixed parity and add to $4f$ otherwise.
+3. **Laue to Bragg**: elastic scattering plus $|\Delta\mathbf{k}|=|\mathbf{G}|$ gives $2d\sin\theta=n\lambda$ geometrically.
+4. **Bloch meaning**: states in a perfect periodic potential are extended and unscattered, so ideal crystals have zero resistance; defects and phonons cause resistance.
+5. **Phonon heat capacity**: Debye $T^3$ matches experiment; Einstein exponential decay fails because it omits long-wavelength acoustic modes.
+6. **Diamond versus zinc blende**: identical lattices, but identical versus different basis atoms change reflections such as (200).
+7. **Zone-boundary gap**: standing-wave charge distributions relative to ions split energies by twice the potential Fourier component.
+8. **Wiedemann–Franz**: one electron gas carries both heat and charge, giving Lorenz number $2.44\times10^{-8}$ W·Ω/K².
+9. **Phonon scattering**: normal processes conserve momentum and give no thermal resistance; Umklapp processes reverse heat flow.
+10. **Effective mass and mobility**: large curvature means small mass and high mobility; negative band-top mass is handled by holes.
 
 ## 深度總結 Deep Insights Summary
 
-1. **Crystal symmetry determines everything** — Neumann's principle guarantees that every physical property tensor must be invariant under all crystal symmetry operations. The 230 space groups exhaustively classify all possible crystal structures. (Kittel Ch. 1; Burns & Glazer 1990)
+1. 晶體對稱性在計算之前已決定性質張量的形式，分類是物理的起點。
+2. 倒易空間是衍射、能帶與聲子的共同語言，布里淵區是其舞台。
+3. 結構因子把衍射強度編碼為原子位置資訊，消光規律是解碼鑰匙。
+4. 能帶與費米能級統一金屬、半導體與絕緣體的電學行為。
+5. 聲子是熱性質的載體，德拜定律與倒逆散射給出定量預測。
 
-2. **Reciprocal space is the natural language of diffraction and bands** — X-ray diffraction patterns directly reveal the reciprocal lattice; Bloch's theorem lives in reciprocal space; both condensed matter theory and crystallography speak the same mathematical language. (Kittel Ch. 2)
+1. Crystal symmetry fixes property tensor forms before calculation; classification is where the physics starts.
+2. Reciprocal space is the common language of diffraction, bands and phonons, with the Brillouin zone as its stage.
+3. The structure factor encodes atomic positions in diffraction intensities, and absence rules are the decoding key.
+4. Bands and the Fermi level unify the electrical behaviour of metals, semiconductors and insulators.
+5. Phonons carry thermal properties, with the Debye law and Umklapp scattering giving quantitative predictions.
 
-3. **Structure factor determines peak intensities, not just positions** — the systematic absences encode the lattice centering type; the atomic form factor encodes the electron distribution; the Debye-Waller factor encodes thermal vibrations. (Ewald 1913, 1921)
+## 附錄：粉末衍射模擬練習 Powder Diffraction Exercise
 
-4. **Band structure unifies the electrical properties of all solids** — Bloch's theorem guarantees bands and gaps from periodicity; the Fermi level position determines metal/semiconductor/insulator; effective mass is the bridge from band theory to semiclassical transport. (Bloch 1928; Kittel Ch. 6–7)
+用 Python 模擬面心立方鋁的粉末圖樣：列出 $hkl$ 組合、算 $d$ 間距、Bragg 角與結構因子，畫出峰位與相對強度，與實驗圖樣對照。預期峰序為 (111)、(200)、(220)、(311)、(222)，$2\theta$ 約 38.5°、44.7°、65.1°、78.2°、82.4°（銅 K$\alpha$）。驗算 (200)：$d=a/2=2.025$ Å，$\sin\theta=1.5406/4.05=0.3804$，$\theta=22.35^\circ$，$2\theta=44.7^\circ$，吻合。把晶格常數改大百分之一，全部峰位左移，體會峰位對晶格常數的敏感度——這是 X 射線應力量測的原理。
 
-5. **Phonons dominate thermal properties** — Debye $T^3$ law for heat capacity; Umklapp scattering limits thermal conductivity at high $T$; phonon dispersion reveals interatomic force constants. (Debye 1912; Peierls 1929)
+Simulate FCC aluminium powder diffraction in Python: enumerate $hkl$, compute spacings, Bragg angles and structure factors, and compare with experiment. Expected peaks are (111), (200), (220), (311), (222) near $2\theta$ 38.5°, 44.7°, 65.1°, 78.2°, 82.4° for Cu K$\alpha$. Checking (200): $d=2.025$ Å gives $2\theta=44.7^\circ$. Increasing the lattice constant by one percent shifts all peaks left, demonstrating the sensitivity behind X-ray stress measurement.
 
----
+## 自學建議與 References
 
-**自學建議**
-- 必讀: Kittel "Introduction to Solid State Physics" (8th ed.) Ch. 1–8; Ashcroft & Mermin "Solid State Physics" Ch. 1–8
-- 參考: Nye "Physical Properties of Crystals" (tensor properties); Born & Wolf "Principles of Optics" (X-ray)
-- 配對: PHYS 3032 (Classical Mechanics for phonons); PHYS 4050 (Statistical Mechanics for heat capacity)
-- 工具: VESTA (crystal visualization); Python (pymatgen, spglib); Jupyter for XRD simulation
-- 產出: Simulate powder XRD pattern of FCC Al from first principles; derive phonon dispersion for 1D diatomic chain numerically
+自學建議：以 Kittel 第 1–8 章為主線、Ashcroft & Mermin 查嚴格推導；用 VESTA 看晶體結構、Python 模擬粉末衍射與一維雙原子鏈色散。
 
-**References**
-- Kittel, C. (2004). *Introduction to Solid State Physics* (8th ed.). Wiley. ISBN 978-0471415268.
-- Ashcroft, N.W. & Mermin, N.D. (1976). *Solid State Physics*. Holt, Rinehart and Winston.
-- Ewald, P.P. (1913). "Introduction to the dynamical theory of X-ray interferrence." *Zeitschrift für Kristallographie*, 57, 207–215.
-- Bloch, F. (1928). "Über die Quantenmechanik der Elektronen in Kristallgittern." *Zeitschrift für Physik*, 52, 555–600.
-- Shechtman, D. et al. (1984). "Metallic Alloys with Long-Range Orientational Order and No Translational Symmetry." *Phys. Rev. Lett.*, 53, 1951–1953.
-- Karle, J. & Hauptman, H. (1950). "The phases and magnitudes of the structure factors." *Acta Crystallographica*, 3, 181–187.
+Study advice: follow Kittel chapters 1–8 with Ashcroft & Mermin for rigorous derivations; use VESTA for structures and Python for powder diffraction and diatomic-chain dispersion.
+
+- Laue, M. von (1912). Interferenz-Erscheinungen bei Röntgenstrahlen. *Sitzungsberichte der Bayerischen Akademie der Wissenschaften*, 363–373.
+- Bragg, W. H. & Bragg, W. L. (1913). The reflection of X-rays by crystals. *Proceedings of the Royal Society A*, 88, 428–438.
+- Debye, P. (1912). Zur Theorie der spezifischen Wärmen. *Annalen der Physik*, 39, 789–839.
+- Bloch, F. (1928). Über die Quantenmechanik der Elektronen in Kristallgittern. *Zeitschrift für Physik*, 52, 555–600.
+- Peierls, R. (1929). Zur kinetischen Theorie der Wärmeleitung in Kristallen. *Annalen der Physik*, 3, 1055–1101.
+- Karle, J. & Hauptman, H. (1950). The phases and magnitudes of the structure factors. *Acta Crystallographica*, 3, 181–187.
+- Shechtman, D. et al. (1984). Metallic phase with long-range orientational order and no translational symmetry. *Physical Review Letters*, 53, 1951–1953.
+- Ashcroft, N. W. & Mermin, N. D. (1976). *Solid State Physics*. Holt, Rinehart and Winston.
+- Kittel, C. (2004). *Introduction to Solid State Physics* (8th ed.). Wiley.

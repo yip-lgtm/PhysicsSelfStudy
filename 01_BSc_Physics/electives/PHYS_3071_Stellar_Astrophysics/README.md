@@ -1,769 +1,310 @@
-# PHYS 3071 — Stellar Astrophysics
-> **Phase 1 BSc Elective | HKUST PHYS 3071 | Stellar structure, evolution, atmospheres, compact remnants**  
-> **Bilingual 深度自學檔案 · 中英對照**
+# PHYS 3071 — Stellar Astrophysics 恆星天體物理
+
+> HKUST PHYS 3071：恆星結構、演化、大氣與緻密殘骸。Stellar structure, evolution, atmospheres and compact remnants.
+> 一句話主線：恆星是自引力束縛的熱核反應爐，其一生由「引力壓縮、壓力抵抗、核能補給、輻射／對流搬運」四者的平衡與失衡寫成。
+
+HKUST PHYS 3071: stellar structure, evolution, atmospheres and compact remnants. One-line thread: a star is a self-gravitating thermonuclear reactor whose life is written by balance and imbalance among gravitational compression, pressure resistance, nuclear supply, and radiative or convective transport.
 
 ---
 
-## 問題 1：5 個核心心智模型
+## 0. 雙語概念表 Bilingual Concept Table
 
-1. **Hydrostatic equilibrium** — stars resist gravity by pressure gradient: $\frac{dP}{dr} = -\frac{GM(r)\rho(r)}{r^2}$; this single equation explains why stars are spheres (Chandrasekhar 1939, *Introduction to the Study of Stellar Structure*)
-
-2. **Energy transport determines structure** — radiative gradient $\nabla_{rad} = \frac{3\kappa LP}{64\pi r^2GMT^4}$ vs adiabatic gradient $\nabla_{ad}$; where $\nabla_{rad} > \nabla_{ad}$, stars become convective (Kippenhahn & Weigert 1990, *Stellar Structure and Evolution*)
-
-3. **Nuclear fusion powers stars** — proton-proton chain ($T < 1.5\times 10^7$ K): $4p \to {}^4He + 2e^+ + 2\nu_e + 26.7$ MeV; CNO cycle dominates at $T > 2\times 10^7$ K (Salpeter 1952, *Ann. Rev. Nucl. Sci.*)
-
-4. **Stellar timescales define evolution** — dynamical ($t_{dyn} \sim \sqrt{R^3/GM} \sim$ hours), thermal ($t_{KH} \sim GM^2/RL \sim 10^7$ yr), nuclear ($t_{nuc} \sim 0.1Mc^2/L \sim 10^{10}$ yr) (Cox & Giuli 1968)
-
-5. **H-R diagram is the stellar evolution map** — $L$ vs $T_{eff}$ tracks mass and age; main sequence = hydrogen burning; ~90% of stellar lifetimes (Hertzsprung 1911, Russell 1914)
-
----
-
-## 問題 2：3 個根本分歧
-
-1. **Standard stellar evolution vs rapid rotators** — rotation drives meridional circulation, mixing, chemical transport; critical for Be stars, massive star evolution
-   - Classical: spherically symmetric, no rotation
-   - Rotating: $\Omega$-effect, shear instability, meridional flow → MS lifetime changes by 10–30%
-
-2. **Mixing length theory (MLT) vs 3D convection simulations** — MLT: parameterizes convection with single length scale $\alpha$; 3D: resolves turbulent cascades; discrepancy in predicting envelope structure of red giants
-   - MLT: tractable, matches bulk stellar properties (Eddington 1926)
-   - 3D: more accurate, computationally expensive (Miesch 2005, *Space Sci. Rev.*)
-
-3. **Steady mass loss vs eruptive mass loss** — line-driven winds (Castor-Axelrot 1975) vs super-Eddington phases (LBV eruptions); both determine stellar evolution endpoints
-
----
-
-## 問題 3：10 個深度問題
-
-1. 為什麼 star mass range ~0.08–150 $M_\odot$? Lower limit: $T_{core}$ never reaches nuclear ignition; Upper limit: radiation pressure $\beta = P_{rad}/P$ dominates, instability
-
-2. 給定 star mass, derive main-sequence lifetime $t \propto M^{-2.5}$ from homology relations.
-
-3. 解釋為什麼 Hayashi track is vertical on H-R diagram — fully convective stars have $T_{eff} \approx$ constant, luminosity decreases as star contracts
-
-4. 為什麼 solar luminosity stable over $10^9$ yr? Negative feedback via partial ionization zones (Eddington 1920); opacity-regulated thermostat
-
-5. 給定 $L = 4\pi R^2\sigma T_{eff}^4$, derive $L \propto M^3$ for main sequence using homology relations.
-
-6. 為什麼 convection zone exists when Schwarzschild criterion $\nabla_{rad} > \nabla_{ad}$? Explain physical mechanism: photon diffusion too slow to carry energy
-
-7. 給定 stellar core, derive nuclear burning rate $\epsilon = \epsilon_0 \rho X^2 T^n$ and explain temperature sensitivity.
-
-8. 為什麼 stars end as WD, NS, or BH? Core mass at death determines equation of state; Chandrasekhar limit $M_{Ch} = 1.46 M_\odot$ for WD
-
-9. 解釋為什麼 Type Ia supernovae are standardizable candles — Phillips relation $M_B = -21.726 + 2.698\Delta m_{15}(B)$ (Phillips 1993, *ApJ*)
-
-10. 給定 stellar spectrum, derive $T_{eff}$, $\log g$, $[Fe/H]$ from spectral lines and spectral energy distribution.
+| English | 中文 | Meaning 意義 |
+|---|---|---|
+| Hydrostatic equilibrium | 流體靜力平衡 | 壓力梯度恰抵引力，恆星不塌縮亦不膨脹 |
+| Equation of state | 物態方程 | 壓力如何依賴密度、溫度與成分 |
+| Opacity | 不透明度 | 物質阻礙輻射傳輸的程度，符號 \(\kappa\) |
+| Radiative gradient | 輻射溫度梯度 | 若能量全靠輻射搬運所需的溫度梯度 |
+| Adiabatic gradient | 絕熱溫度梯度 | 氣團絕熱升降時的溫度梯度 |
+| Schwarzschild criterion | 史瓦西判據 | 輻射梯度大於絕熱梯度則對流不穩定 |
+| Mixing length theory | 混合長度理論 | 以單一長度參數近似對流的參數化模型 |
+| Main sequence | 主序 | 核心氫燃燒階段，約佔恆星壽命九成 |
+| Hertzsprung–Russell diagram | 赫羅圖 | 光度對有效溫度的圖，恆星演化地圖 |
+| Effective temperature | 有效溫度 | 由總輻射通量定義的黑體溫度 \(T_{\rm eff}\) |
+| Metallicity | 金屬豐度 | 氫氦以外元素質量分數，天文學稱之為「金屬」 |
+| Proton–proton chain | 質子—質子鏈 | 低溫恆星核心氫燃燒的主要路徑 |
+| CNO cycle | 碳氮氧循環 | 高溫核心以 C、N、O 為催化劑的氫燃燒 |
+| Kelvin–Helmholtz time | 開爾文—亥姆霍茲時標 | 恆星靠輻射自身引力能的熱時標 |
+| Hayashi track | 林忠四郎軌跡 | 完全對流原恆星在赫羅圖上的近垂直軌跡 |
+| Chandrasekhar limit | 錢德拉塞卡極限 | 白矮星電子簡併壓可支撐的最大質量 |
+| Electron degeneracy | 電子簡併 | 泡利不相容原理產生的量子壓力 |
+| Eddington luminosity | 愛丁頓光度 | 輻射壓與引力平衡的光度上限 |
+| Mass loss | 質量損失 | 星風或爆發帶走恆星物質 |
+| Compact remnant | 緻密殘骸 | 白矮星、中子星或黑洞 |
+| Asteroseismology | 星震學 | 以恆星振盪頻率探測內部結構 |
+| Homology relations | 同系關係 | 同物理、同成分恆星之間的標度律 |
 
 ---
 
-## 深入 1：Stellar Structure Equations
-**Deep Dive I**
+## 1. 五個核心心智模型 Five Core Mental Models
 
-### The Four Fundamental Equations
+### 模型一：流體靜力平衡決定形狀與中心條件 Hydrostatic equilibrium
+恆星近球形不是巧合：自引力把物質拉向中心，壓力梯度向外推，兩者在每層平衡。由此一式可估中心壓力量級，並理解為何質量越大、核心越熱。Chandrasekhar（1939）的經典著作把恆星結構建立為嚴格的數學物理問題。
 
-For a spherically symmetric star in hydrostatic equilibrium (Kippenhahn Ch. 3):
+Stars are nearly spherical because self-gravity pulls matter inward while the pressure gradient pushes outward, balancing in every layer. This one equation estimates central pressure and explains why greater mass means a hotter core. Chandrasekhar (1939) established stellar structure as rigorous mathematical physics.
 
-**1. Mass conservation:**
-$$\frac{dM(r)}{dr} = 4\pi r^2 \rho(r)$$
+$$\frac{dP}{dr}=-\frac{G M(r)\rho(r)}{r^2}$$
 
-**2. Hydrostatic equilibrium:**
-$$\frac{dP(r)}{dr} = -\frac{GM(r)\rho(r)}{r^2}$$
+### 模型二：能量搬運方式決定內部結構 Energy transport shapes structure
+核心產生的能量須穿過包層。光子在輻射區以隨機行走擴散；在對流區，熱氣團上升、冷氣團下沉。當輻射所需溫度梯度陡於絕熱梯度，氣團上升後仍比周圍熱而繼續上升，對流開始（Schwarzschild 判據）。太陽外層對流、核心輻射；大質量恆星則核心對流、外層輻射，恰好相反。
 
-**3. Energy transport:**
-$$\frac{dL(r)}{dr} = 4\pi r^2 \rho(r)\epsilon(r)$$
+Core energy must cross the envelope. Photons random-walk through radiative zones; in convective zones hot parcels rise and cool ones sink. When the radiative gradient exceeds the adiabatic gradient, a rising parcel stays hotter than its surroundings and keeps rising — the Schwarzschild criterion. The Sun convects outside and radiates inside; massive stars do the opposite.
 
-where $\epsilon$ = nuclear energy generation rate (erg g$^{-1}$ s$^{-1}$)
+### 模型三：核燃燒是恆星的恆溫器 Nuclear burning as thermostat
+質子—質子鏈在太陽型核心主導，碳氮氧循環因溫度敏感度高而在較熱核心主導。核心收縮升溫使反應加速、壓力上升使核心膨脹降溫，形成負反饋，恆星因此穩定燃燒數十億年。恆溫器失效之時——燃料耗盡或簡併使壓力與溫度脫鉤——便是演化劇變之時。
 
-**4. Energy transport:**
-$$\frac{dT(r)}{dr} = \begin{cases} -\frac{3\kappa(r)L(r)}{64\pi r^2\sigma T^3} & \text{radiative} \\ \nabla_{ad}\frac{T}{P}\frac{dP}{dr} & \text{convective} \end{cases}$$
+The proton–proton chain dominates Sun-like cores; the CNO cycle, with its steep temperature sensitivity, dominates hotter cores. Contraction heats the core, reactions accelerate, pressure expands and cools it: negative feedback lets stars burn steadily for billions of years. When fuel ends or degeneracy decouples pressure from temperature, the thermostat fails and evolution turns dramatic.
 
-### Complete Stellar Structure Equations (Kippenhahn Eq. 3.14–3.17)
+$$4p\rightarrow {}^{4}{\rm He}+2e^{+}+2\nu_e,\qquad Q\approx26.7\ {\rm MeV}$$
 
-| Equation | Form | Physical Meaning |
-|----------|------|----------------|
-| Mass | $\frac{dM}{dr} = 4\pi r^2\rho$ | Cumulative mass within radius |
-| Hydrostatic | $\frac{dP}{dr} = -\frac{GM\rho}{r^2}$ | Pressure balances gravity |
-| Energy | $\frac{dL}{dr} = 4\pi r^2\rho\epsilon$ | Energy generated per shell |
-| Temperature | $\frac{dT}{dr} = -\frac{3\kappa L}{64\pi\sigma r^2 T^3}$ | Radiative diffusion |
+上式總能量含正電子湮滅；中微子帶走約 0.6 MeV（pp 鏈平均），其餘以光子形式慢慢擴散到表面。
 
-### Boundary Conditions
+The total includes positron annihilation; neutrinos carry away about 0.6 MeV on average in the pp chain, the rest diffusing out as photons.
 
-**At center ($r = 0$):**
-$$M(0) = 0, \quad L(0) = L_{center}, \quad \rho(0) = \rho_c, \quad T(0) = T_c$$
+### 模型四：三個時標分開物理 Timescale separation
+動力學時標（自由落體）以分鐘至小時計，熱時標（開爾文—亥姆霍茲）以千萬年計，核時標以十億年計。時標分離使恆星大部分時間處於準靜態平衡，演化是緩慢穿越一系列平衡態；超新星等事件則是平衡崩潰、動力學時標接管的時刻。
 
-**At surface ($r = R$):**
-$$M(R) = M, \quad L(R) = L, \quad P(R) = 0, \quad T(R) = T_{eff}$$
+The dynamical (free-fall) timescale is minutes to hours, the thermal Kelvin–Helmholtz timescale tens of millions of years, the nuclear timescale billions of years. Separation lets stars spend most of life in quasi-static equilibrium, evolving through a sequence of balanced states; supernovae mark equilibrium collapse, when the dynamical timescale takes over.
 
-### Homology Relations
+### 模型五：赫羅圖是演化地圖，質量是命運 Mass is destiny
+光度對有效溫度作圖，主序帶、紅巨星支、白矮星冷卻序列各據一方。初始質量決定核心溫度、燃燒路徑、壽命與最終殘骸；金屬豐度與自轉、雙星作用是重要修正。讀赫羅圖即讀一群恆星的年齡與歷史（Hertzsprung, 1911；Russell, 1914）。
 
-For similar stars (same chemical composition, same physics scaled):
-$$\frac{\rho}{\rho_c} = f\left(\frac{r}{R}\right), \quad \frac{T}{T_c} = g\left(\frac{r}{R}\right)$$
+Plotting luminosity against effective temperature separates the main sequence, red-giant branch and white-dwarf cooling sequence. Initial mass sets core temperature, burning path, lifetime and remnant; metallicity, rotation and binarity are important corrections. Reading an H–R diagram reads a population's age and history (Hertzsprung, 1911; Russell, 1914).
 
-**Mass-luminosity-radius relations (Eddington 1924):**
-$$L \propto M^{3.5} \quad (M < 10M_\odot)$$
-$$L \propto M^{2} \quad (10M_\odot < M < 100M_\odot)$$
+---
 
-**Derivation sketch (homologeous models):**
-- Luminosity from center: $L_c \propto M_c R_c T_c^4$
-- Hydrostatic: $P_c \propto GM_c^2/R_c^4$
-- Equation of state (ideal gas + radiation): $P_c \propto \rho_c T_c + aT_c^4/3$
-- Solving yields: $L \propto M^{3.5}$
+## 2. 三個根本分歧 Three Fundamental Tensions
 
-**Engineering implication:** Homology relations enable rapid stellar modeling without full ODE integration.
+### 分歧一：球對稱標準模型 vs 自轉恆星
+**標準模型最強論點：** 球對稱使結構方程成為常微分方程組，可精確求解並大量擬合星團；對慢自轉恆星，自轉效應確實次要。**自轉模型最強論點：** 大質量恆星與 Be 星自轉接近臨界，子午環流與剪切混合把新鮮燃料帶入核心、把核產物帶到表面，主序壽命與表面豐度可改變一至三成，球對稱模型系統性偏差。**現況：** 現代演化碼多以一維加入自轉混合參數化，二維／三維模型用於校準；分歧已由「要不要」轉為「如何參數化」。
+
+**Standard case:** spherical symmetry reduces structure to ordinary differential equations, solvable precisely and fitted to clusters in bulk; for slow rotators rotation is genuinely secondary. **Rotating case:** massive and Be stars spin near critical; meridional circulation and shear mixing feed fresh fuel to cores and carry products to surfaces, changing main-sequence lifetimes and abundances by ten to thirty percent. **Status:** modern codes add rotation mixing in one dimension, calibrated by two- and three-dimensional models; the question is now how to parameterise, not whether.
+
+### 分歧二：混合長度理論 vs 三維對流模擬
+**MLT 最強論點：** Böhm-Vitense（1958）的混合長度理論以單一參數 \(\alpha=\ell/H_P\) 描述對流，計算便宜，能擬合太陽半徑與星團等時線，是演化碼的實用骨幹。**三維模擬最強論點：** 對流是湍流，MLT 無法預測 \(\alpha\) 本身，亦處理不了過沖、湍流壓力與表面顆粒結構；三維輻射流體模擬能由第一原理給出這些量。**現況：** 三維模擬用來校準 \(\alpha\) 隨 \(T_{\rm eff}\)、\(\log g\)、金屬豐度的變化，MLT 繼續承擔全演化計算。
+
+**MLT case:** Böhm-Vitense's (1958) mixing-length theory describes convection with one parameter \(\alpha=\ell/H_P\), cheaply fitting the solar radius and cluster isochrones — the practical backbone of evolution codes. **3D case:** convection is turbulence; MLT cannot predict \(\alpha\), overshoot, turbulent pressure or granulation, while 3D radiation-hydrodynamic simulations derive them from first principles. **Status:** 3D models calibrate \(\alpha\) against temperature, gravity and metallicity; MLT still carries full evolution.
+
+### 分歧三：穩態星風 vs 爆發性質量損失
+**穩態星風最強論點：** Castor、Abbott 與 Klein（1975）的譜線驅動風理論成功解釋大質量恆星紫外譜線與質量損失率的量級。**爆發論點：** 亮藍變星（LBV）大爆發與紅超巨星塵埃驅動風可在短時間拋出數個太陽質量，穩態公式低估其演化影響。**現況：** 兩者並存；爭議在各質量、金屬豐度區間的相對權重，及其對超新星前身星與黑洞質量分布的影響。
+
+**Steady-wind case:** Castor, Abbott and Klein (1975) line-driven wind theory explains ultraviolet line profiles and mass-loss rates of massive stars. **Eruptive case:** luminous blue variable outbursts and dusty red-supergiant winds eject solar masses quickly; steady formulas underestimate their evolutionary impact. **Status:** both operate; debate concerns their relative weight by mass and metallicity, and effects on supernova progenitors and black-hole masses.
+
+---
+
+## 3. 十條深度問題 Ten Deep Questions
+
+1. 為何恆星質量約在 \(0.08\) 至逾 \(100\,M_\odot\) 之間？上下限各由甚麼物理決定？
+2. 由同系關係推導主序壽命 \(t\propto M^{-2.5}\) 的近似標度。
+3. 為何林忠四郎軌跡在赫羅圖上近乎垂直？
+4. 太陽光度為何能在十億年尺度保持相對穩定？恆溫器機制是甚麼？
+5. 由 \(L=4\pi R^2\sigma T_{\rm eff}^4\) 與同系關係說明質量—光度關係。
+6. 史瓦西判據 \(\nabla_{\rm rad}>\nabla_{\rm ad}\) 的物理圖像為何？
+7. 核能產生率 \(\epsilon\propto\rho X^2 T^n\) 中指數 \(n\) 為何 pp 鏈約 4、CNO 約 16–20？
+8. 白矮星、中子星、黑洞的分野由甚麼決定？錢德拉塞卡極限如何得出？
+9. Ia 型超新星為何可作標準化燭光？Phillips 關係說甚麼？
+10. 如何由恆星光譜定出 \(T_{\rm eff}\)、\(\log g\) 與 [Fe/H]？
+
+---
+
+## 4. 五個 Deep Dive
+
+### Deep Dive 1：四條結構方程 The four structure equations
+球對稱、準靜態恆星由四條一階常微分方程描述（Kippenhahn、Weigert 與 Weiss, 2012）：
+
+A spherically symmetric, quasi-static star obeys four first-order equations (Kippenhahn, Weigert & Weiss, 2012):
+
+$$\frac{dM}{dr}=4\pi r^2\rho,\qquad \frac{dP}{dr}=-\frac{GM\rho}{r^2}$$
+
+$$\frac{dL}{dr}=4\pi r^2\rho\epsilon,\qquad \frac{dT}{dr}=-\frac{3\kappa\rho L}{64\pi\sigma r^2 T^3}\quad(\text{輻射區})$$
+
+The note on the radiative gradient: the denominator contains the Stefan–Boltzmann constant \(\sigma\) (via \(a=4\sigma/c\)); the source omitted it and this version corrects that. Convective zones use the adiabatic gradient \(dT/dr=\nabla_{\rm ad}(T/P)dP/dr\). Boundary conditions: \(M=L=0\) at the centre, \(P\approx0\), \(T=T_{\rm eff}\) at the surface. With an equation of state, opacity and nuclear rates, the system closes and numerical integration yields a stellar model.
+
+注意溫度梯度式分母含 Stefan–Boltzmann 常數 \(\sigma\)（由輻射常數 \(a=4\sigma/c\) 換算）；原文漏寫 \(\sigma\)，本版已修正。對流區改用絕熱梯度 \(dT/dr=\nabla_{\rm ad}(T/P)dP/dr\)。邊界條件：中心 \(M=L=0\)，表面 \(P\approx0\)、\(T=T_{\rm eff}\)。再加物態方程 \(P(\rho,T,\text{成分})\)、不透明度 \(\kappa(\rho,T,\text{成分})\) 與核能率 \(\epsilon\)，系統封閉，數值積分即得恆星模型。
+
+Note the temperature-gradient denominator contains \(\sigma\); see the correction above. (This paragraph in the Chinese text gives boundary conditions and closure of the system.)
 
 ```mermaid
-graph TD
-    A[Stellar Structure ODEs] --> B[Mass: dM/dr]
-    A --> C[Hydrostatic: dP/dr]
-    A --> D[Energy: dL/dr]
-    A --> E[Temperature: dT/dr]
-    B --> F[Integrate from center]
-    C --> F
-    D --> G[Boundary conditions]
-    E --> G
-    F --> H[Shoot to surface]
-    G --> H
-    H --> I[Stellar model]
+flowchart TD
+    A[質量守恆 dM/dr] --> E[恆星模型]
+    B[流體靜力平衡 dP/dr] --> E
+    C[能量產生 dL/dr] --> E
+    D[能量搬運 dT/dr] --> E
+    F[物態方程與不透明度] --> E
+    E --> G[與觀測比較: L, Teff, 半徑, 振盪頻率]
 ```
 
----
+### Deep Dive 2：太陽的量級估算 Order-of-magnitude Sun
+中心壓力估計 \(P_c\sim GM^2/R^4\)：代入 \(M_\odot=1.99\times10^{30}\) kg、\(R_\odot=6.96\times10^8\) m，得 \(P_c\sim1.1\times10^{16}\) Pa，與詳細模型約 \(2.5\times10^{16}\) Pa 同量級。動力學時標 \(\sqrt{R^3/GM}\approx1.6\times10^3\) s，約 27 分鐘。開爾文—亥姆霍茲時標 \(GM^2/(RL)\approx1.0\times10^{15}\) s，約三千萬年——遠短於地球年齡，故太陽不能只靠引力收縮供能，歷史上正是此矛盾推動核能源的發現。核時標：約一成氫可燃、質能轉換效率 0.7%，\(t_{\rm nuc}\sim0.007\times0.1M_\odot c^2/L_\odot\approx1.0\times10^{10}\) 年。
 
-## 深入 2：Nuclear Energy Generation
-**Deep Dive II**
-
-### Proton-Proton Chain (pp-chain)
-
-Dominates for $T < 1.5\times 10^7$ K (Sun: 99%):
-
-**Step I (ppI):**
-$$p + p \to {}^2H + e^+ + \nu_e \quad (Q = 0.42\ \text{MeV}, \tau_{1/2} = 10^{10}\ \text{yr})$$
-$${}^2H + p \to {}^3He + \gamma \quad (Q = 5.49\ \text{MeV})$$
-
-**Step II (ppI completion):**
-$${}^3He + {}^3He \to {}^4He + 2p \quad (Q = 12.86\ \text{MeV})$$
-
-**Net ppI reaction:**
-$$4p \to {}^4He + 2e^+ + 2\nu_e + 26.7\ \text{MeV}$$
-
-Energy released: $Q = 26.7$ MeV per ${}^4He$ = $4.3\times 10^{-12}$ J per reaction.
-
-### Energy Generation Rate
-
-$$\epsilon_{pp} = \epsilon_0 \rho X^2 T_8^4 \quad \text{(for } T_8 < 2)}$$
-
-where $X$ = hydrogen mass fraction, $T_8 = T/10^8$ K, $\epsilon_0 = 2.5\times 10^6$ erg g$^{-1}$ s$^{-1}$
-
-### CNO Cycle
-
-Dominates for $T > 2\times 10^7$ K (massive stars, > $1.5M_\odot$):
-
-$${}^{12}C + p \to {}^{13}N + \gamma \to {}^{13}C + p \to {}^{14}N + p \to {}^{15}O + \gamma \to {}^{15}N + p \to {}^{12}C + {}^4He$$
-
-**Net:** Same as pp-chain: $4p \to {}^4He + 2e^+ + 2\nu_e + 26.7$ MeV
-
-**Temperature sensitivity:**
-$$\epsilon_{CNO} \propto \rho X_Z T^{17} \quad \text{(strong!)}$$
-
-For the Sun ($T_c = 1.5\times 10^7$ K): $\epsilon_{pp} = 0.2\epsilon_0$, $\epsilon_{CNO} = 0.004\epsilon_0$
-
-### Nuclear Timescale
-
-$$\tau_{nuc} \approx 0.007\frac{Mc^2}{L}$$
-
-For the Sun: $\tau_{nuc} \approx 10^{10}$ yr (consistent with age of the universe!)
-
-**Engineering implication:** Nuclear fusion enables stars to shine for billions of years.
+Central pressure \(P_c\sim GM^2/R^4\) with solar values gives \(\sim1.1\times10^{16}\) Pa, the same order as detailed models near \(2.5\times10^{16}\) Pa. Dynamical time \(\sqrt{R^3/GM}\approx1.6\times10^3\) s, about 27 minutes. Kelvin–Helmholtz time \(GM^2/(RL)\approx1.0\times10^{15}\) s, some thirty million years — far below Earth's age, so gravitational contraction alone cannot power the Sun; this contradiction historically drove the discovery of nuclear energy. Nuclear time, burning a tenth of the hydrogen at 0.7% mass-energy efficiency, is \(\sim1.0\times10^{10}\) years.
 
 ```mermaid
-graph TD
-    A[4 protons] --> B{Temperature}
-    B -->|T < 1.5e7 K| C[pp-chain: ε ∝ T^4]
-    B -->|T > 2e7 K| D[CNO cycle: ε ∝ T^17]
-    C --> E[4He + 26.7 MeV]
-    D --> E
-    E --> F[Energy generation ε erg/g/s]
-    F --> G[Luminosity L = ∫ ε dm]
+timeline
+    title 太陽型恆星一生
+    原恆星收縮 : 林忠四郎軌跡下降
+    主序 : 核心氫燃燒約100億年
+    紅巨星 : 殼層燃燒與包層膨脹
+    氦閃與水平支 : 核心氦燃燒
+    漸近巨星支 : 雙殼層燃燒與脈動
+    行星狀星雲與白矮星 : 冷卻數十億年
 ```
 
----
-
-## 深入 3：Stellar Evolution on the H-R Diagram
-**Deep Dive III**
-
-### The H-R Diagram
-
-$$\log L/L_\odot \text{ vs } \log T_{eff}$$
-
-| Region | Stars | Physics |
-|--------|-------|---------|
-| Main sequence | H-burning | $L \propto M^\alpha$, $\alpha = 2$–$4$ |
-| Red giants | H-shell burning | $\nabla_{rad} > \nabla_{ad}$, convective envelope |
-| Horizontal branch | He-burning | Core He flash, $L \approx 50L_\odot$ |
-| Asymptotic giant branch | He + H shell | Double shell source |
-| White dwarfs | Degenerate cooling | $L \propto t^{-5/7}$ |
-
-### Pre-Main Sequence: Hayashi Track
-
-For fully convective stars (proto-stars):
-$$L \propto M^{1/3} T_{eff}^{11/2} \quad \text{(Hayashi 1961)}$$
-
-This gives $T_{eff} \approx$ constant on the H-R diagram — the vertical Hayashi track!
-
-**Evolutionary track (low-mass, $M < 0.5M_\odot$):**
-- Hayashi track: vertical, $T_{eff} \approx 3000$ K (opacity-dominated)
-- Cools at constant $L$ until $T_c$ reaches fusion threshold
-- Then: rapid contraction → joins main sequence
-
-### Main Sequence Evolution
-
-For $M = M_\odot$:
-$$L = L_\odot = 3.846\times 10^{26}\ \text{W}, \quad R = R_\odot = 6.96\times 10^8\ \text{m}, \quad T_{eff} = 5772\ \text{K}$$
-
-**Main sequence lifetime:**
-$$t_{MS} \approx 10^{10}\left(\frac{M}{M_\odot}\right)^{-2.5}\ \text{yr}$$
-
-- $0.5M_\odot$: $\approx 80$ Gyr (longer than universe age!)
-- $1M_\odot$: $\approx 10$ Gyr
-- $5M_\odot$: $\approx 100$ Myr
-- $20M_\odot$: $\approx 10$ Myr
-
-### Post-Main Sequence: Red Giant Branch
-
-After H exhaustion in core:
-1. Core contracts, heats up
-2. H-burning shell ignites
-3. Envelope expands, cools → red giant
-4. Helium flash at $M_c = 0.46M_\odot$ (degenerate core)
-
-**Helium flash:**
-$$L_{He} \approx 10^2 L_\odot, \quad \epsilon_{He} \propto T_c^{40}$$
-
-For $M_{He} = 0.46M_\odot$: sudden ignition $\Rightarrow$ $L$ spikes $\Rightarrow$ star moves left on H-R.
-
-**Engineering implication:** H-R diagram traces the entire life story of stars.
-
----
-
-## 深入 4：Stellar Atmospheres & Spectroscopy
-**Deep Dive IV**
-
-### Radiative Transfer
-
-Specific intensity: $I_\nu(\theta, \phi)$
-$$I_\nu = \frac{dE_\nu}{d\Omega\, d\nu\, dt\, dA\cos\theta}$$
-
-Transfer equation (1D, plane parallel):
-$$\mu\frac{dI_\nu}{dz} = -\kappa_\nu \rho I_\nu + j_\nu$$
-
-For LTE: $j_\nu = \kappa_\nu B_\nu(T)$
-
-**Solution:**
-$$I_\nu(\tau_\nu) = \int_0^{\tau_\nu} e^{-(\tau_\nu - \tau'_\nu)} B_\nu(T(\tau'))\, d\tau'$$
-
-### Spectral Classification
-
-| Type | $T_{eff}$ | Spectral Lines |
-|------|-----------|-------------|
-| O | >30,000 K | He II, N III |
-| B | 10,000–30,000 K | He I, H |
-| A | 7,500–10,000 K | H strong |
-| F | 6,000–7,500 K | Ca II H&K |
-| G | 5,200–6,000 K | Ca II, Fe I |
-| K | 3,700–5,200 K | Fe I, TiO |
-| M | 2,400–3,700 K | TiO, VO |
-
-### Determining Stellar Parameters
-
-**Effective temperature** ($T_{eff}$):
-$$F = \sigma T_{eff}^4 \quad \text{(Stefan-Boltzmann)}$$
-$$T_{eff} = \left(\frac{L}{4\pi\sigma R^2}\right)^{1/4}$$
-
-**Surface gravity** ($\log g$):
-$$\log g = \log\left(\frac{GM}{R^2}\right) + 4.44 \quad [g\ \text{in cm/s}^2]$$
-
-From spectral lines: stronger Stark broadening in denser (higher $\log g$) atmospheres.
-
-**Metallicity** ($[Fe/H]$):
-$$[Fe/H] = \log\left(\frac{N_{Fe}}{N_H}\right)_\star - \log\left(\frac{N_{Fe}}{N_H}\right)_\odot$$
-
-The Sun: $[Fe/H]_\odot = 0$ by definition.
-
-### Spectrum Synthesis
-
-**Line formation depth:**
-$$\tau_\nu = \int_0^z \kappa_\nu \rho\, dz$$
-
-Weak lines: formed deep (high $\tau$); strong lines: formed shallow (low $\tau$).
-
-**Equivalent width:**
-$$W_\lambda = \int (1 - e^{-\tau_\lambda})\, d\lambda \propto \frac{N_{elem}}{g}$$
-
-**Engineering implication:** Stellar spectra reveal $T_{eff}$, $\log g$, $[Fe/H]$, $v\sin i$, and more.
-
----
-
-## 深入 5：Compact Remnants
-**Deep Dive V**
-
-### White Dwarfs
-
-**Electron degeneracy pressure** (Chandrasekhar 1935):
-$$P_{deg} = \frac{2}{3}\int_0^{p_F} \frac{p^2}{V}\, dp = \frac{(3\pi^2)^{2/3}}{5}\frac{\hbar^2}{m_e}\frac{n_e^{5/3}}$$
-
-**Polytropic EOS:**
-$$P = K\rho^{1+1/n}, \quad n = 3/2 \text{ (non-relativistic)}$$
-
-**Chandrasekhar mass limit:**
-$$M_{Ch} = \frac{3\sqrt{2\pi}}{8}\frac{\hbar c}{G^{3/2}m_p^{5/3}\mu_e^{5/3}} \approx 1.46M_\odot \cdot \mu_e^{-2}$$
-
-where $\mu_e$ = mean molecular weight per electron ($=2$ for C/O WD).
-
-**Cooling:**
-$$L(t) = L_0\left(1 + \frac{t}{t_{cool}}\right)^{-5/7}$$
-
-$Core crystallization$ releases latent heat at $T \approx 10^7$ K, extending cooling — explains WD age discrepancy.
-
-### Neutron Stars
-
-**Neutron degeneracy + nuclear force:**
-$$P_{NS} \propto n^{4/3} \quad (\text{relativistic degeneracy})$$
-$$M_{Tolman-Oppenheimer-Volkoff} \approx 2-3M_\odot \quad (\text{theoretical upper limit})$$
-
-**Observed NS masses:** $1.1$–$2.0M_\odot$ (PSR J0740+6620: $2.08M_\odot$, NICER 2023)
-
-**Moment of inertia:** $I = \frac{2}{5}MR^2 \approx 10^{38}$ kg m$^2$
-
-### Black Holes
-
-**Schwarzschild radius:**
-$$R_S = \frac{2GM}{c^2} = 3\ \text{km}\left(\frac{M}{M_\odot}\right)$$
-
-**Hawking radiation (quantum effect):**
-$$T_H = \frac{\hbar c^3}{8\pi GMk_B} \approx 10^{-7}\left(\frac{M_\odot}{M}\right)\ \text{K}$$
-
-For stellar-mass BHs: $T_H \ll 10^{-7}$ K — negligible.
-
-**Engineering implication:** Compact remnants probe extreme physics inaccessible on Earth.
-
----
-
-## 自測 1：Mass Range Derivation
-**Why are stellar masses limited to ~0.08–150 $M_\odot$?**
-
-**Answer:**
-
-**Lower limit ($M_{min} \approx 0.08M_\odot$):**
-The Jeans mass for molecular cloud fragmentation:
-$$M_J = \frac{3}{2}\left(\frac{1}{2\pi}\right)^{1/2}\frac{k^{3/2}T^{3/2}}{\mu m_p G^{3/2}\rho^{1/2}}$$
-
-At $T \sim 10$ K, $n \sim 10^4$ cm$^{-3}$: $M_J \approx 0.05M_\odot$.
-
-Below this, internal temperature never reaches $T_c \sim 10^6$ K for D burning. No sustained fusion.
-
-**Upper limit ($M_{max} \approx 150M_\odot$):**
-Radiation pressure fraction: $\beta = P_{rad}/P_{total}$
-
-For $L \propto M^{3.5}$ and $L_{Edd} = 4\pi cGM/\kappa$:
-$$\beta \approx 1 - \frac{M}{M_{crit}}, \quad M_{crit} \approx \frac{50M_\odot}{1 + \frac{\kappa}{\kappa_{Thomson}}}$$
-
-Stars with $M > 150M_\odot$: $L > L_{Edd}$ → radiation-driven mass loss exceeds fusion rate → unstable.
-
-**Direct confirmation:** R136a1 = $315M_\odot$ (Crowther et al. 2010) — challenges upper limit, but is likely a merger product.
-
-**Engineering implication:** Stellar initial mass function (IMF) reflects this mass range.
-
----
-
-## 自測 2：Main Sequence Lifetime
-**Derive $t_{MS} \propto M^{-2.5}$ for main sequence stars.**
-
-**Answer:**
-Main sequence: stars in hydrostatic + thermal equilibrium.
-
-**Step 1: Luminosity vs mass (homology relations)**
-From stellar structure ODEs (homologeous models):
-$$L \propto M^{3.5} \quad \text{for } 0.5 < M/M_\odot < 10$$
-
-Empirical: $L \propto M^{3.5}$ (confirmed by star clusters)
-
-**Step 2: Nuclear fuel available**
-Fusion energy per unit mass: $E_{nuc} \approx 0.007c^2 \approx 6\times 10^{14}$ J/kg
-
-Total nuclear fuel: $E_{total} \approx 0.1Mc^2 \times 0.007 = 7\times 10^{12} M/M_\odot$ J
-
-**Step 3: Luminosity determines burn rate**
-$$L = \frac{\text{available energy}}{\text{timescale}} \implies \text{timescale} \propto \frac{\text{energy}}{L}$$
-
-$$t_{nuc} \propto \frac{M}{L} \propto \frac{M}{M^{3.5}} = M^{-2.5}$$
-
-**Numerical:** $t_\odot \approx 10^{10}$ yr at $L_\odot$, $M_\odot$
-
-**Validation:** Star clusters (e.g., M67, age 4 Gyr) show main sequence turnoff at $\approx 1.1M_\odot$ (consistent with $4\text{Gyr} \times (1.1)^{-2.5} \approx 10\text{Gyr}$).
-
-**Engineering implication:** MS lifetime sets habitable zone duration for planets.
-
----
-
-## 自測 3：Solar Stability — Negative Feedback
-**Explain why the Sun's luminosity is stable to ~0.1% over 10$^9$ yr.**
-
-**Answer:**
-The Sun's thermostat mechanism (Eddington 1920):
-
-**Partial ionization zones** in the outer envelope:
-- He II ionization at $T \approx 50,000$ K
-- Increases opacity $\kappa$ sharply
-- More opacity → reduces radiative flux → star cools slightly
-- Cooling → ionization decreases → opacity drops → flux recovers
-
-**Mathematical form:**
-$$\delta L/L \sim \delta T/T \sim -\frac{\partial\ln\kappa}{\partial\ln T}\bigg|_{V} \cdot \frac{\delta T}{T}$$
-
-For partially ionized H/He: $|\partial\ln\kappa/\partial\ln T| \approx 1$–$3$.
-
-**Effect:** For 1% change in core temperature:
-- Opacity increases by ~3%
-- Radiative gradient $\nabla_{rad} \propto \kappa L$ changes
-- Convection zone adjusts
-- Luminosity change < 0.1% → negative feedback stabilizes
-
-**Long-term:** The Sun's $L(t) = L_\odot[1 + 0.4(1 - t/t_\odot)]$ — increases 40% over main sequence lifetime (Gough 1981, *Solar Phys.*).
-
-**Engineering implication:** Negative feedback in stars is analogous to homeostasis in biological systems.
-
----
-
-## 自測 4：H-R Diagram Interpretation
-**Draw and interpret the H-R diagram. Where are the following: Sun, Sirius, Betelgeuse, Proxima Centauri?**
-
-**Answer:**
-```
-log L/L☉
-   ^
- 10^6 |                     *
-   |                  *           *
- 10^3 |            *                    *
-   |       *      (Supergiants)  Betelgeuse  (R136a1)
- 10^0 |  *                                          ← Sun (1 L☉)
-   |Proxima                          Sirius
- 10^-3|  (Red dwarfs)         *
-   |
- 10^-6 |
-   +------------------------------------------------→ log Teff
-   40000   10000    5000    3000
-   O        B        G       M
+### Deep Dive 3：對流與包層 Convection and envelopes
+輻射梯度 \(\nabla_{\rm rad}=3\kappa LP/(16\pi a c G M T^4)\)（\(a\) 為輻射常數）與絕熱梯度比較：理想單原子氣體 \(\nabla_{\rm ad}=0.4\)，電離區因能量用於電離而降至約 0.1，故氫、氦電離區易對流。太陽對流包層底約在 \(0.71R_\odot\)，星震學可精確定位。對流同時搬運能量、混合成分、產生磁場（發電機效應）與表面顆粒組織，是恆星物理最活躍的前沿之一。
+
+The radiative gradient \(\nabla_{\rm rad}=3\kappa LP/(16\pi a c G M T^4)\) is compared with the adiabatic gradient: 0.4 for ideal monatomic gas, falling to about 0.1 in ionisation zones where energy goes into ionising, so hydrogen and helium zones convect readily. The solar convective envelope base lies near \(0.71R_\odot\), precisely located by helioseismology. Convection also mixes composition, drives magnetic dynamos and granulation — an active frontier.
+
+```mermaid
+sequenceDiagram
+    participant C as 核心 Core
+    participant R as 輻射區 Radiative zone
+    participant V as 對流區 Convective zone
+    participant S as 表面 Surface
+    C->>R: 核能以伽馬光子釋放
+    R->>V: 光子隨機行走擴散
+    V->>S: 熱氣團上升搬運
+    S->>S: 以 Teff 輻射至太空
 ```
 
-**Sun:** $L = 1L_\odot$, $T_{eff} = 5772$ K → G2V (middle of MS)
+### Deep Dive 4：演化終點與緻密殘骸 Endpoints and remnants
+低中質量恆星拋出包層，留下碳氧白矮星，靠電子簡併壓支撐；質量上限即錢德拉塞卡極限，對 \(\mu_e=2\) 成分約 \(1.44\,M_\odot\)（原文寫 1.46 為舊近似，本版修正）。大質量恆星核心坍縮成中子星，靠中子簡併與核力支撐，上限約 \(2\)–\(3\,M_\odot\)（依物態方程而定）；再重則形成黑洞。Ia 型超新星多源於白矮星吸積或併合達臨界質量後碳爆燃，Phillips（1993）關係把峰值光度與光變曲線衰減率聯繫，使其成為宇宙學距離指標。
 
-**Sirius:** $L = 25L_\odot$, $T_{eff} = 9640$ K → A1V (above MS, slightly evolved)
+Low- and intermediate-mass stars shed envelopes leaving carbon–oxygen white dwarfs supported by electron degeneracy, up to the Chandrasekhar limit near \(1.44\,M_\odot\) for \(\mu_e=2\) (the source's 1.46 is an older approximation, corrected here). Massive cores collapse to neutron stars supported by neutron degeneracy and nuclear forces up to roughly \(2\)–\(3\,M_\odot\); heavier remnants form black holes. Type Ia supernovae, mostly white dwarfs reaching critical mass by accretion or merger, obey the Phillips (1993) relation linking peak luminosity to light-curve decline, making them cosmological distance indicators.
 
-**Betelgeuse:** $L \approx 100,000L_\odot$, $T_{eff} \approx 3500$ K → M1-2 Iab (red supergiant)
+$$M_{\rm Ch}\approx1.44\left(\frac{2}{\mu_e}\right)^2 M_\odot,\qquad L_{\rm Edd}=\frac{4\pi G M m_p c}{\sigma_T}$$
 
-**Proxima Centauri:** $L = 0.0017L_\odot$, $T_{eff} = 3050$ K → M5.5Ve (red dwarf, near bottom of MS)
+太陽質量恆星的愛丁頓光度約 \(1.3\times10^{31}\) W，約 \(3.3\times10^4L_\odot\)，遠高於太陽實際光度，故輻射壓對太陽可忽略，對大質量恆星則主導。
 
-**Key insight:** H-R diagram shows mass determines position; evolution traces paths across it.
+A solar-mass Eddington luminosity is about \(1.3\times10^{31}\) W, roughly \(3.3\times10^4L_\odot\), far above the Sun's actual output; radiation pressure is negligible for the Sun but dominant for massive stars.
 
-**Engineering implication:** H-R diagram is the fundamental observational tool of stellar astrophysics.
+```mermaid
+flowchart LR
+    A[初始質量] --> B{約小於8太陽質量?}
+    B -- 是 --> C[紅巨星與AGB]
+    C --> D[白矮星]
+    B -- 否 --> E[核心坍縮超新星]
+    E --> F{殘骸質量}
+    F -- 較輕 --> G[中子星]
+    F -- 較重 --> H[黑洞]
+```
 
----
+### Deep Dive 5：觀測如何約束模型 Observations constrain models
+光譜給 \(T_{\rm eff}\)（連續譜與電離平衡）、\(\log g\)（譜線壓力致寬）、[Fe/H]（鐵線強度）；視差給距離與光度；星震學給內部聲速剖面，太陽中微子直接探測核心反應率。模型須同時擬合這些獨立約束，任何一項不符都暴露物理缺失——例如早期太陽中微子虧缺最終由中微子振盪解釋，而非太陽模型錯誤，顯示跨領域約束的力量。
 
-## 自測 5：Schwarzschild Criterion for Convection
-**Derive the Schwarzschild criterion and explain why stars develop convection zones.**
+Spectra give \(T_{\rm eff}\) from continuum and ionisation balance, \(\log g\) from pressure broadening, [Fe/H] from iron-line strengths; parallax gives distance and luminosity; asteroseismology probes sound-speed profiles; solar neutrinos measure core reaction rates directly. Models must satisfy all independent constraints at once — the historical solar-neutrino deficit was resolved by neutrino oscillation, not by faulty solar models, showing the power of cross-field constraints.
 
-**Answer:**
-**Radiative temperature gradient:**
-$$\nabla_{rad} = \left(\frac{d\ln T}{d\ln P}\right)_{rad} = \frac{3\kappa L}{64\pi\sigma GM T^4}$$
-
-**Adiabatic temperature gradient:**
-$$\nabla_{ad} = \left(\frac{d\ln T}{d\ln P}\right)_{S} \approx \frac{\gamma-1}{\gamma}$$
-
-For ideal gas with radiation: $\nabla_{ad} \approx 2/5 = 0.4$ (monatomic)
-
-**Schwarzschild criterion (1906):**
-$$\nabla_{rad} > \nabla_{ad} \implies \text{unstable} \implies \text{convection}$$
-
-**Physical interpretation:**
-- If $\nabla_{rad} > \nabla_{ad}$: a rising fluid element remains hotter than its surroundings
-- Buoyancy accelerates it upward → convective instability
-- If $\nabla_{rad} < \nabla_{ad}$: element cools adiabatically, sinks back → stable
-
-**Sun's structure:**
-- Core: $T_c = 1.5\times 10^7$ K, $\kappa$ low → radiative
-- Outer envelope: $T \approx 10^6$ K, H/He ionization → high $\kappa$ → convective
-
-**Engineering implication:** Convection transports energy far more efficiently than radiation in the Sun's outer envelope.
-
----
-
-## 自測 6：Type Ia Supernovae as Standard Candles
-**Why are Type Ia supernovae standardizable candles, and what is the Phillips relation?**
-
-**Answer:**
-**What Type Ia SNe are:** Thermonuclear explosion of a white dwarf in a binary system when it reaches $M_{Ch} \approx 1.4M_\odot$ (CO WD + companion donation or merger).
-
-**Standardization problem:** Not all SNe Ia have the same peak luminosity.
-
-**The Phillips relation (Phillips 1993, *ApJ*):**
-$$M_B(\max) = -21.726 + 2.698\,\Delta m_{15}(B)$$
-
-where $\Delta m_{15}(B)$ = decline in B-magnitude from maximum to 15 days later.
-
-**Physical basis of standardization:**
-- Brighter SNe Ia decline slower (deeper Ni-56 distribution → more heating → slower decline)
-- Calibration by $\Delta m_{15}(B)$ reduces scatter from $\sigma \approx 0.4$ mag to $\sigma \approx 0.12$ mag
-
-**Cosmic applications:**
-- Peak luminosity $\approx 10^{43}$ erg/s (1 LMC at 50 kpc = $3\times 10^{32}$ erg/s → SNe Ia are $10^{10}$ times brighter)
-- Used as standard candles up to $z \sim 1$ for measuring cosmic expansion
-- 1998 discovery: $H_0$ tension arose from SNe Ia + $\Lambda$CDM measurements
-
-**Engineering implication:** Type Ia SNe Ia enabled the discovery of dark energy (2011 Nobel Prize: Perlmutter, Riess, Schmidt).
-
----
-
-## 自測 7：Boltzmann Equation for Spectral Lines
-**Given a stellar spectrum, how do you measure $T_{eff}$, $\log g$, and $[Fe/H]$?**
-
-**Answer:**
-
-**$T_{eff}$ — from SED fitting:**
-- Fit observed broadband magnitudes to model atmospheres
-- Use Stefan-Boltzmann: $F = \sigma T_{eff}^4$
-- Balmer jump at 3646 Å: sensitive to $T_{eff}$ (H ionization)
-$$B_\lambda(T) \propto \frac{2hc^2}{\lambda^5}\frac{1}{e^{hc/(\lambda k_BT)}-1$$
-
-**$\log g$ — from line broadening:**
-- Stark broadening (linear for H lines, quadratic for metals): $\Delta\lambda_{Stark} \propto n_e \propto P \propto g$
-- Balmer lines (H$\alpha$, H$\beta$, etc.): wings sensitive to $\log g$
-- Granulation velocity fields add ~0.1 dex uncertainty
-
-**$[Fe/H]$ — from line equivalent widths:**
-$$W_\lambda = \int (1 - e^{-\tau_\lambda})\, d\lambda \approx \frac{\pi e^2}{m_e c^2}\lambda^2 N_{elem}\, gf\, \frac{1}{\kappa}$$
-
-For weak lines ($W_\lambda \ll \lambda$): $W_\lambda \propto N_{elem}$ (line strength proportional to abundance).
-
-Compare $W_\lambda$ of Fe I, Fe II lines to model atmospheres.
-
-**Typical uncertainties:**
-- $T_{eff}$: $\pm 50$–100 K
-- $\log g$: $\pm 0.1$ dex
-- $[Fe/H]$: $\pm 0.05$ dex (for FGK stars)
-
-**Engineering implication:** Stellar parameters enable galactic archaeology, age-dating, and chemical evolution studies.
-
----
-
-## 自測 8：End States of Stellar Evolution
-**How do you determine whether a star ends as a white dwarf, neutron star, or black hole?**
-
-**Answer:**
-
-**Step 1: Core mass at death**
-
-The mass of the degenerate core when fusion stops:
-$$M_{core} \approx 0.46M_\odot + 0.063M_\odot \times \ln\left(\frac{M_{initial}}{M_\odot}\right) \quad \text{(Habets & Heintz 1981)}$$
-
-**Step 2: Classification by core mass**
-
-| Final core mass | Outcome | Mechanism |
-|---------------|---------|-----------|
-| $M_c < 1.4M_\odot$ (CO WD) | White dwarf | e$^-$ degeneracy supports against gravity |
-| $1.4 < M_c < 2-3M_\odot$ (ONeMg WD) | Neutron star | Neutron degeneracy + nuclear force |
-| $M_c > 2-3M_\odot$ | Black hole | No known force resists gravity |
-
-**Step 3: Neutron star equation of state**
-
-Idealization: $P \propto n^{4/3}$ (relativistic degeneracy)
-
-More realistic: $P_{NS}(n)$ from nuclear physics experiments + QCD
-
-Observed masses: PSR J0348+0432 = $2.01M_\odot$ (Antoniadis et al. 2013, *Science*) → rules out soft EOS
-
-**Step 4: Black hole formation**
-
-Direct collapse vs fallback:
-- Direct: $M_{remnant} \approx M_{core}$ for $M > 40M_\odot$
-- Fallback: $M_{remnant} = f(M_{initial})$ where $f \approx 0.1$–$1$
-
-**Engineering implication:** The endpoint of stellar evolution probes fundamental physics.
-
----
-
-## 自測 9：Nuclear Burning Rate Scaling
-**Derive the temperature sensitivity of nuclear reaction rates and explain the pp-chain vs CNO cycle dominance.**
-
-**Answer:**
-**Non-resonant reaction rate:**
-$$\langle\sigma v\rangle \propto T^{n} \quad \text{where } n = \frac{1}{3}\frac{d\ln\langle\sigma v\rangle}{d\ln T}$$
-
-For Coulomb barrier penetration ($\sigma \propto e^{-2\pi Z_1Z_2/\hbar v}$), quantum tunneling gives:
-$$n \approx \frac{Z_1Z_2}{\sqrt{k_BT/E_0}} \quad \text{(Gamow peak)}$$
-
-**Gamow peak (Gamow 1928):**
-$$E_0 = 1.22\,(Z_1^2Z_2^2\mu A)^{1/3}T_6^{2/3}\ \text{keV}$$
-
-where $\mu$ = reduced mass in atomic mass units, $T_6 = T/10^6$ K.
-
-**Reaction rate temperature exponents:**
-
-| Reaction | $n$ | Dominates at |
-|---------|------|------------|
-| $p + p \to {}^2H$ | 4–5 | $T < 1.5\times 10^7$ K |
-| $p + e^- + p \to {}^2H + \nu$ | 3 | $T < 10^7$ K |
-| ${}^{12}C + p \to {}^{13}N + \gamma$ | 17–20 | $T > 2\times 10^7$ K |
-| ${}^{14}N + p \to {}^{15}O + \gamma$ | 17–20 | $T > 2\times 10^7$ K |
-
-**Sun's CNO contribution:** Only ~1% of solar energy, but $\epsilon_{CNO} \propto T^{17}$ explains why more massive stars are dominated by CNO.
-
-**Engineering implication:** The steep $T$-sensitivity of nuclear reactions explains why stars have well-defined ignition thresholds.
-
----
-
-## 自測 10：Eddington Luminosity Limit
-**Derive the Eddington luminosity limit and explain its physical significance.**
-
-**Answer:**
-**Radiation pressure on free electrons:**
-$$P_{rad} = \frac{4\sigma}{3c}T^4, \quad F_{rad} = \frac{\kappa\rho L}{4\pi r^2}$$
-
-**Eddington balance:** At the surface of a spherically symmetric star:
-$$\frac{dP_{rad}}{dr} = \frac{\kappa\rho}{c}F_{rad} = \frac{\kappa\rho L}{4\pi cr^2}$$
-
-**Total pressure gradient (radiation + gas):**
-$$\frac{dP}{dr} = -\frac{GM\rho}{r^2}$$
-
-Setting $P_{rad} = L_{Edd}$ where radiation pressure gradient exactly balances gravity:
-$$L_{Edd} = \frac{4\pi cGM}{\kappa}$$
-
-**For electron scattering opacity** ($\kappa = \kappa_{es} = 0.2(1+X)$ cm$^2$/g):
-$$L_{Edd} = 3.3\times 10^4\,L_\odot\left(\frac{M}{M_\odot}\right) \approx 1.3\times 10^{38}\left(\frac{M}{M_\odot}\right)\ \text{erg/s}$$
-
-**Physical meaning:** At $L > L_{Edd}$, radiation pressure on electrons exceeds gravitational pull → star loses mass catastrophically.
-
-**Applications:**
-- Wolf-Rayet stars: $L > L_{Edd}$, strong mass loss
-- AGN accretion disks: $L \sim L_{Edd}$
-- Star formation limit: $M \lesssim 100M_\odot$
-
-**Engineering implication:** $L_{Edd}$ determines the maximum mass of luminous stars.
-
----
-
-## 📊 Diagram 1: Stellar Evolution Map
 ```mermaid
 mindmap
-  root((Stellar Astrophysics))
-    Structure
-      Hydrostatic: dP/dr = -GMρ/r²
-      Mass: dM/dr = 4πr²ρ
-      Energy: dL/dr = 4πr²ρε
-      Temperature: radiative vs adiabatic
-    Evolution
-      PMS: Hayashi track
-      MS: H burning
-      RGB: He core, H shell
-      HB: He burning
-      AGB: double shell
-    Atmospheres
-      Radiative transfer
-      LTE spectroscopy
-      Teff logg [Fe/H]
-    Remnants
-      WD: degenerate e- gas
-      NS: degenerate neutrons
-      BH: event horizon
-```
-
-## 📊 Diagram 2: Stellar Structure ODEs
-```mermaid
-graph TD
-    A[r = 0] --> B[M=0, L=0]
-    B --> C[Integrate outward]
-    C --> D{dM/dr = 4πr²ρ}
-    D --> E{dP/dr = -GMρ/r²}
-    E --> F{Convective?}
-    F -->|Yes| G[∇ad = 2/5]
-    F -->|No| H[∇rad = 3κL/64πσGM T⁴]
-    G --> I[Convective gradient]
-    H --> I
-    I --> J{dL/dr = 4πr²ρε}
-    J --> K{dT/dr}
-    K --> L[r = R]
-    L --> M[M=L, T=Teff]
-```
-
-## 📊 Diagram 3: H-R Diagram Evolution
-```mermaid
-graph TD
-    A[Pre-MS: Hayashi] --> B[ZAMS: H ignition]
-    B --> C{Mass}
-    C -->|M < 0.5| D[Red dwarf, 10^10 yr]
-    C -->|M = 1| E[Sun, 10^10 yr]
-    C -->|M = 5| F[Massive MS, 10^8 yr]
-    C -->|M > 8| G[Supergiant, 10^6 yr]
-    D --> H[Exhaust H → RGB]
-    E --> H
-    F --> I[He flash → HB]
-    G --> J[Core collapse → SN]
-    H --> K[He burning → AGB]
-    J --> L[NS or BH]
-    K --> M[PN → WD]
-```
-
-## 📊 Diagram 4: pp-Chain vs CNO
-```mermaid
-graph TD
-    A[Core temperature] --> B{T < 1.5e7 K}
-    A --> C{T > 2e7 K}
-    B --> D[pp-chain: ε ∝ T^4]
-    C --> E[CNO: ε ∝ T^17]
-    D --> F[99% Solar energy]
-    E --> G[Dominates in massive stars]
-    F --> H[Stable, 10^10 yr lifetime]
-    G --> I[Unstable, < 10^8 yr]
-```
-
-## 📊 Diagram 5: Compact Remnants
-```mermaid
-graph TD
-    A[Initial mass Mi] --> B{Core Mc at death}
-    B -->|Mc < 1.4| C[White Dwarf]
-    B -->|1.4 < Mc < 3| D[Neutron Star]
-    B -->|Mc > 3| E[Black Hole]
-    C --> F[CO core, T ~ 10^7 K]
-    D --> G[Degenerate neutrons]
-    E --> H[Event horizon Rs = 2GM/c²]
-    F --> I[Cooling: L ~ t^-5/7]
-    G --> J[NS cooling curves]
+  root((恆星觀測))
+    光譜
+      有效溫度
+      表面重力
+      金屬豐度
+    測光
+      光度
+      光變曲線
+    星震學
+      聲速剖面
+      對流區底
+    中微子
+      核心反應率
+    干涉測量
+      角直徑
+      半徑
 ```
 
 ---
 
-## 深度總結 Deep Insights Summary
+## 5. 十條編號詳解 Numbered Solutions
 
-1. **Stellar structure = 4 coupled ODEs** — hydrostatic equilibrium, mass conservation, energy transport, and energy generation are the complete description of stars; numerical integration yields detailed stellar models (Kippenhahn & Weigert 1990, *Stellar Structure and Evolution*).
+### 詳解 1：質量上下限
+下限約 \(0.08\,M_\odot\)：質量更小者核心溫度達不到穩定氫燃燒所需約 \(4\times10^6\) K，成為褐矮星，只靠收縮與氘燃燒短暫發光。上限無單一硬數字：輻射壓佔比隨質量上升，接近愛丁頓光度時包層不穩定、質量損失劇增，觀測上最重恆星約 \(150\)–\(200\,M_\odot\) 量級，且受形成環境與金屬豐度影響。原文「150」應理解為觀測量級而非定律。
 
-2. **Nuclear fusion powers stars for ~10 Gyr** — the pp-chain ($T^4$ sensitivity) powers Sun-like stars; the CNO cycle ($T^{17}$ sensitivity) dominates massive stars; the fuel lasts because $\epsilon_{nuc}/\epsilon_{grav} \sim 10^5$ (Salpeter 1952).
+Lower limit near \(0.08\,M_\odot\): smaller cores never reach the roughly \(4\times10^6\) K needed for stable hydrogen burning and become brown dwarfs. No single hard upper limit exists: radiation pressure grows with mass, envelopes near the Eddington luminosity destabilise and lose mass rapidly; the heaviest observed stars are of order \(150\)–\(200\,M_\odot\), depending on environment and metallicity. The source's 150 is an observed scale, not a law.
 
-3. **H-R diagram = stellar evolution roadmap** — tracks $L$ and $T_{eff}$ reveal stellar mass, age, and evolutionary stage; main sequence turnoff age-dates star clusters (Eddington 1924, *The Internal Constitution of Stars*).
+### 詳解 2：主序壽命標度
+可用燃料約正比於 \(M\)，光度近似 \(L\propto M^{3.5}\)，故 \(t\propto M/L\propto M^{-2.5}\)。以太陽 \(10^{10}\) 年為錨：\(2M_\odot\) 恆星約 \(10^{10}/2^{2.5}\approx1.8\times10^9\) 年；\(10M_\odot\) 約 \(3.2\times10^7\) 年。標度在低質量端因完全對流、燃料比例更高而偏離，須用詳細模型。
 
-4. **Convection is controlled by opacity** — Schwarzschild criterion $\nabla_{rad} > \nabla_{ad}$ identifies convective zones; ionization zones (H, He) regulate solar thermostat; MLT (1 free parameter $\alpha$) enables stellar modeling.
+Fuel scales as \(M\), luminosity roughly as \(M^{3.5}\), so \(t\propto M^{-2.5}\). Anchored to the Sun's \(10^{10}\) years: \(2M_\odot\) lives about \(1.8\times10^9\) years, \(10M_\odot\) about \(3.2\times10^7\) years. Fully convective low-mass stars burn a larger fuel fraction and deviate; detailed models are needed there.
 
-5. **Compact remnants probe extreme physics** — Chandrasekhar limit $M_{Ch} = 1.46M_\odot$ distinguishes WDs from NSs; NS EOS constraints from pulsar timing and gravitational waves; BHs from stellar collapse at $M > 25M_\odot$ (Chandrasekhar 1935).
+### 詳解 3：林忠四郎軌跡
+完全對流原恆星的表面溫度由氫電離與不透明度決定，約維持在數千 K 近乎不變；收縮時半徑減小，由 \(L=4\pi R^2\sigma T_{\rm eff}^4\) 光度隨 \(R^2\) 下降，故在赫羅圖上近垂直下落。待核心升溫、輻射區形成，軌跡才轉向主序。
+
+A fully convective protostar's surface temperature is set by hydrogen ionisation and opacity, staying near a few thousand kelvin; as it contracts, \(L=4\pi R^2\sigma T_{\rm eff}^4\) falls as \(R^2\), so the track drops nearly vertically on the H–R diagram. Once the core heats and a radiative zone forms, the track turns toward the main sequence.
+
+### 詳解 4：太陽恆溫器
+核心溫度微升使核反應率上升、壓力增加、核心膨脹做功而降溫，反之亦然，負反饋穩定燃燒。光子由核心擴散至表面需約 \(10^5\) 年量級，進一步平滑短期波動。太陽光度在地質時間仍緩慢上升（主序演化），與短期穩定並不矛盾。
+
+A slight core temperature rise accelerates reactions, raises pressure, expands and cools the core, and vice versa — negative feedback stabilises burning. Photons take of order \(10^5\) years to diffuse out, smoothing short fluctuations. Solar luminosity still rises slowly over geological time through main-sequence evolution, consistent with short-term stability.
+
+### 詳解 5：質量—光度關係
+同系標度：流體靜力平衡給 \(P_c\propto M^2/R^4\)，理想氣體給 \(T_c\propto M/R\)，輻射擴散給 \(L\propto R^4T_c^4/(\kappa M)\)。取電子散射不透明度近常數，得 \(L\propto M^3\)；取 Kramers 不透明度 \(\kappa\propto\rho T^{-3.5}\)，得更陡的約 \(M^{5.5}\)。觀測主序約 \(L\propto M^{3.5}\) 居其間，反映不透明度隨條件變化。
+
+Homology: hydrostatic balance gives \(P_c\propto M^2/R^4\), ideal gas \(T_c\propto M/R\), radiative diffusion \(L\propto R^4T_c^4/(\kappa M)\). Electron-scattering opacity, nearly constant, yields \(L\propto M^3\); Kramers opacity \(\kappa\propto\rho T^{-3.5}\) yields about \(M^{5.5}\). The observed main sequence near \(M^{3.5}\) lies between, reflecting opacity variation.
+
+### 詳解 6：史瓦西判據圖像
+想像一氣團被推升並絕熱膨脹降溫。若環境溫度隨高度下降得比氣團快（輻射梯度陡），氣團仍比新環境熱、密度低，浮力使其繼續上升——對流。若環境梯度平緩，氣團變得比環境冷而沉回——穩定分層。判據本質是浮力穩定性判據。
+
+Push a parcel up; it expands and cools adiabatically. If the environment cools faster with height (steep radiative gradient), the parcel stays hotter and less dense than its new surroundings and buoyancy keeps it rising: convection. If the environmental gradient is shallow, the parcel becomes colder and sinks back: stable stratification. The criterion is buoyancy stability.
+
+### 詳解 7：溫度指數 \(n\)
+帶電粒子反應須穿透庫侖勢壘，穿透率對能量極敏感，與麥克斯韋尾端摺積後形成 Gamow 峰。pp 反應電荷低，\(n\approx4\)；CNO 中質子撞碳、氮核電荷高，勢壘陡峭，\(n\approx16\)–\(20\)。故 CNO 能量產生高度集中於核心最熱處，促成對流核心。
+
+Charged-particle reactions tunnel through the Coulomb barrier; tunnelling folded with the Maxwellian tail forms the Gamow peak. Low-charge pp reactions give \(n\approx4\); protons striking carbon and nitrogen nuclei face steeper barriers, \(n\approx16\)–\(20\). CNO generation therefore concentrates in the hottest core, driving a convective core.
+
+### 詳解 8：殘骸分野
+分野由核心質量與物態方程決定：電子簡併壓支撐至 \(1.44\,M_\odot\)；中子簡併加核斥力支撐至約 \(2\)–\(3\,M_\odot\)，確切上限取決於高密度物態方程，是核物理與引力波觀測的共同前沿；超過則無已知壓力可抗衡廣義相對論引力，形成黑洞。
+
+Core mass and equation of state decide: electron degeneracy supports up to \(1.44\,M_\odot\); neutron degeneracy plus nuclear repulsion to about \(2\)–\(3\,M_\odot\), the exact cap depending on the high-density equation of state, a joint frontier of nuclear physics and gravitational-wave astronomy; beyond that no known pressure resists general-relativistic gravity and a black hole forms.
+
+### 詳解 9：Ia 型超新星標準化
+Ia 型爆發的鎳-56 產量決定峰值光度，也決定光變曲線寬度：鎳多則更亮、衰減較慢。Phillips（1993）關係量化此相關，經光變曲線形狀與顏色校正後，Ia 型超新星距離精度達百分之幾，成為發現宇宙加速膨脹的關鍵工具。
+
+Nickel-56 yield sets both peak luminosity and light-curve width: more nickel means brighter and slower-declining. The Phillips (1993) relation quantifies this; after shape and colour correction, Type Ia distances reach few-percent precision and enabled discovery of cosmic acceleration.
+
+### 詳解 10：光譜定參數
+\(T_{\rm eff}\) 由連續譜形狀與不同電離態譜線比（Saha 方程）定；\(\log g\) 由譜線翼的壓力致寬（Stark 與范德華致寬）定；[Fe/H] 由鐵線等值寬度與模型大氣比較定。三者耦合，現代做法以模型光譜網格同時擬合整段光譜，並以視差、干涉半徑等獨立量交叉驗證。
+
+\(T_{\rm eff}\) comes from continuum shape and ionisation ratios via the Saha equation; \(\log g\) from pressure-broadened line wings; [Fe/H] from iron-line equivalent widths against model atmospheres. The three couple, so modern work fits whole spectra against model grids and cross-checks with parallax and interferometric radii.
 
 ---
 
-**自學建議**
-- 必讀: Kippenhahn, Weigert & Weiss "Stellar Structure and Evolution" (3rd ed., 2012); Carroll & Ostlie "Modern Astrophysics"; Hansen, Kawaler & Trimble "Stellar Interiors"
-- 配對: PHYS 3032 (Classical Mechanics for stellar dynamics); MSPY 5110 (Data Analysis for spectroscopy)
-- 工具: MESA (Modules for Experiments in Stellar Astrophysics), Python (isochrones), TOPCAT (catalogs)
-- 產出: Model a 1$M_\odot$ star using MESA; plot H-R track; compare with observations
+## 6. 狀態圖與檢查清單
 
-**References**
-- Kippenhahn, R., Weigert, A. & Weiss, A. (2012). *Stellar Structure and Evolution* (3rd ed.). Springer.
-- Carroll, B.W. & Ostlie, D.A. (2007). *An Introduction to Modern Astrophysics* (2nd ed.). Pearson.
-- Salpeter, E.E. (1952). "Nuclear Reactions in Stars Without Hydrogen." *ApJ*, 115, 326.
-- Chandrasekhar, S. (1935). "The Density of White Dwarf Stars." *Phil. Mag.*, 11, 592.
-- Phillips, M.M. (1993). "The Absolute Magnitudes of Type IA Supernovae." *ApJ*, 413, L105.
-- Gough, D.O. (1981). "Solar Luminosity and the Sunspot Cycle." *Nature*, 288, 541–544.
+```mermaid
+stateDiagram-v2
+    [*] --> 原恆星
+    原恆星 --> 主序: 氫燃燒點火
+    主序 --> 紅巨星: 核心氫耗盡
+    紅巨星 --> 氦燃燒: 氦閃或平穩點火
+    氦燃燒 --> AGB: 核心碳氧形成
+    AGB --> 白矮星: 包層拋出
+    主序 --> 超新星: 大質量核心坍縮
+    超新星 --> 中子星
+    超新星 --> 黑洞
+```
+
+- [ ] 能寫出四條結構方程並解釋每項
+- [ ] 能估算太陽中心壓力與三個時標
+- [ ] 能用史瓦西判據判斷對流區位置
+- [ ] 能由質量預測演化終點
+- [ ] 能說明光譜如何給出三個大氣參數
+
+---
+
+## References 參考文獻
+
+- Böhm-Vitense, E. (1958). Über die Wasserstoffkonvektionszone in Sternen. *Zeitschrift für Astrophysik*, 46, 108–143.
+- Castor, J. I., Abbott, D. C., & Klein, R. I. (1975). Radiation-driven winds in Of stars. *Astrophysical Journal*, 195, 157–174.
+- Chandrasekhar, S. (1939). *An Introduction to the Study of Stellar Structure*. University of Chicago Press.
+- Hertzsprung, E. (1911). Über die Verwendung photographischer effektiver Wellenlängen zur Bestimmung von Farbenäquivalenten. *Publikationen des Astrophysikalischen Observatoriums zu Potsdam*, 22, 1–40.
+- Kippenhahn, R., Weigert, A., & Weiss, A. (2012). *Stellar Structure and Evolution* (2nd ed.). Springer.
+- Phillips, M. M. (1993). The absolute magnitudes of Type Ia supernovae. *Astrophysical Journal*, 413, L105–L108.
+- Russell, H. N. (1914). Relations between the spectra and other characteristics of the stars. *Popular Astronomy*, 22, 275–294.
+- Salpeter, E. E. (1952). Nuclear reactions in stars. *Annual Review of Nuclear Science*, 2, 41–62.
+
+> 修正紀錄：輻射溫度梯度補回 \(\sigma\)；「Castor-Axelrot」更正為 Castor, Abbott & Klein (1975)；錢德拉塞卡極限更新為約 \(1.44\,M_\odot\)；質量上限改述為觀測量級。
+
+
+Corrections: restored \(\sigma\) in the radiative gradient; 'Castor-Axelrot' corrected to Castor, Abbott & Klein (1975); Chandrasekhar limit updated to about \(1.44\,M_\odot\); the mass ceiling restated as an observed scale.
