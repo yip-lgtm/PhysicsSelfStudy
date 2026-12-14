@@ -1,915 +1,475 @@
-# PhD — PhD Qualifying Examination
-> **HKUST PhD Qualifying Examination | Advanced · Comprehensive Physics & Mathematics**  
-> **深度自學檔案 · Deep Study Format · 中英對照 Bilingual**
+# PhD — PhD Qualifying Examination（納米科學與技術版）
 
----
+納米科學與技術博士資格考試，本質上不是再考一次本科期末試，而是學院用來判斷候選人能否由「會做習題」過渡到「能獨立提出、辯護並推進研究問題」的門檻。納米領域橫跨凝聚態物理、材料化學、電子工程、生物介面與先進表徵，因此考官通常同時看重廣度與深度：廣度證明你不會把自己的材料或器件誤當成整個領域，深度則證明你能在專長方向追溯假設、估算量級、設計對照實驗並承認證據的邊界。準備時最危險的誤解，是把資格考理解為背誦名詞表；真正穩健的表現，是面對陌生但相關的問題時，能先辨認尺度、守恆量、主導機制與可測觀測量，再逐步收斂到可檢驗的答案。
 
-# 🔖 Section A — 5MM (Five Mental Models)
+The qualifying examination for a PhD in nanoscience and technology is not simply another undergraduate final. It is a threshold at which a programme judges whether a candidate can move from solving set exercises to independently formulating, defending, and advancing a research problem. Because nanoscience spans condensed-matter physics, materials chemistry, electrical engineering, biological interfaces, and advanced characterisation, examiners normally value both breadth and depth: breadth shows that you do not mistake your own material or device for the whole field, while depth shows that, within your specialism, you can trace assumptions, estimate orders of magnitude, design controls, and recognise the limits of evidence. The most dangerous misconception is to treat the examination as memorising a glossary; robust performance means that, faced with an unfamiliar but related problem, you first identify the relevant scale, conserved quantities, dominant mechanism, and measurable observable, and only then converge on a testable answer.
 
-## What are the 5 mental models every PhD-level physicist carries?
+本章只提供一般性的備考框架，不宣稱任何一所大學、學系或年度的正式規則。考試科目、及格標準、重考次數、口試組成、研究計劃書格式、截止日期、申訴程序與學術誠信要求，都必須以你所屬課程當年的官方學生手冊、研究生院通告及導師或課程主任的書面確認為準；若本章與官方文件有任何不一致，應以官方文件為準。把這一點寫在筆記首頁並非形式主義，因為資格考的行政細節往往決定你應把時間投放在筆試、口試還是計劃書答辯，亦決定哪些材料可以帶入考場、哪些合作討論屬於允許範圍。
 
-### MM-1: **Conservation Laws as Invariants of Motion**
-**守恆定律作為運動的不變量**
+This chapter provides only a general preparation framework and does not state the formal rules of any particular university, department, or year. Examination subjects, pass standards, the number of permitted attempts, the composition of an oral panel, proposal format, deadlines, appeal procedures, and academic-integrity requirements must all be checked in the official handbook for your programme and year, in graduate-school notices, and in written confirmation from your supervisor or programme director; if anything here conflicts with an official document, the official document prevails. Putting this on the first page of your notes is not formalism, because administrative details often determine whether your time should go mainly to written papers, an oral examination, or a proposal defence, and they also determine what materials may be taken into the room and what collaborative discussion is permitted.
 
-Every dynamical system in physics is governed by quantities that **do not change under time evolution**. This is the empirical bedrock of physics:
+## 雙語關鍵概念表 Bilingual Key Concepts
 
-$$\frac{dQ}{dt} = 0 \quad \Longleftrightarrow \quad Q = \text{const on trajectories}$$
-
-**Specific conserved quantities / 具體守恆量:**
-
-| Quantity | Symbol | Origin | Year |
-|---|---|---|---|
-| Energy | $E$ | Noether (time-translation symmetry) | Noether 1918 |
-| Momentum | $\mathbf{p}$ | Noether (space-translation symmetry) | Noether 1918 |
-| Angular momentum | $\mathbf{L}$ | Noether (rotation symmetry) | Noether 1918 |
-| Charge | $Q$ | $U(1)$ gauge symmetry | Weyl 1929 |
-| Baryon number | $B$ | Approximate global symmetry | Weyl 1929 |
-
-**Key equations / 核心方程:**
-
-$$E = \sqrt{(pc)^2 + (mc^2)^2} \quad (\text{Einstein 1905 — relativistic energy-momentum})$$
-
-$$\sum_i \mathbf{p}_i^{\,\text{in}} = \sum_f \mathbf{p}_f^{\,\text{out}} \quad (\text{momentum conservation, Newton 1687})$$
-
-$$I\frac{d^2\theta}{dt^2} = \tau_{\text{net}} \quad (\text{angular momentum conservation})$$
-
-The PhD-level practitioner **always begins with identifying which symmetries apply** before writing down a single equation. This is the Noether inversion: **physics is constraint**, and constraints come from symmetry.
-
-**應用場景 Application:** In accelerator physics (Wiedemann 2015), beam stability analysis starts from conserved emittance; in statistical mechanics (Landau & Lifshitz 1980), partition function $Z = \sum_i e^{-\beta E_i}$ is built upon energy conservation as the primary anchor.
-
----
-
-### MM-2: **Symmetry → Law (Noether Inversion)**
-**對稱性反推定律（Noether 反演）**
-
-The deepest move in modern physics is **reverse inference**: from a symmetry, deduce the law. Noether's theorem (Noether 1918) states that every differentiable continuous symmetry of the action $S = \int L\, dt$ yields a conserved current:
-
-$$j^\mu = \frac{\partial L}{\partial(\partial_\mu \phi)}\delta\phi - \mathcal{J}^\mu \quad;\quad \partial_\mu j^\mu = 0 \text{ when } \delta\phi = \delta_L \phi$$
-
-**Action principle / 作用量原理:**
-
-$$S[\phi] = \int d^4x \,\mathcal{L}(\phi, \partial_\mu \phi) \quad;\quad \delta S = 0 \iff \text{Euler-Lagrange}$$
-
-$$\frac{\partial \mathcal{L}}{\partial \phi} - \partial_\mu \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} = 0 \quad (\text{Euler-Lagrange, Euler 1753; Lagrange 1788})$$
-
-**Specific symmetry-group structure / 對稱群結構:**
-
-| Symmetry | Group | Yielded conservation law | Scholar |
-|---|---|---|---|
-| Time-translation | $\mathbb{R}$ | Energy | Noether 1918 |
-| Space-translation | $\mathbb{R}^3$ | Momentum | Noether 1918 |
-| Rotation | $SO(3)$ | Angular momentum | Noether 1918 |
-| U(1) phase | $U(1)$ | Charge | Weyl 1929 |
-| Lorentz | $SO(1,3)$ | 4-momentum & spin | Poincaré 1905; Minkowski 1908 |
-| Gauge $SU(3)\times SU(2)\times U(1)$ | Yang–Mills | SM interactions | Yang & Mills 1954 |
-
-This is the **meta-law from which laws are derived**. A PhD candidate who knows the group structure can predict the allowed interactions before writing a Lagrangian.
-
----
-
-### MM-3: **Perturbative & Variational Approximations**
-**微擾與變分近似 — Analytical engine of physics**
-
-Most physical problems lack closed-form solutions. The PhD-level move is to **organize around small parameters** $\epsilon \ll 1$ or variational anchors. Taylor expansion, perturbation theory, WKB, saddle-point, and variational calculus form the unifying toolkit:
-
-$$\text{True solution} = \sum_{n=0}^{\infty} a_n \epsilon^n \quad \text{or} \quad x^* = \arg\min_{x} F(x)$$
-
-**Core methodological equations / 核心方法方程:**
-
-$$E_n^{(1)} = \langle \psi_n^{(0)} | H' | \psi_n^{(0)}\rangle \quad (\text{1st-order perturbation, Schrödinger 1926})$$
-
-$$E_n^{(2)} = \sum_{m\neq n}\frac{|\langle \psi_m^{(0)}|H'|\psi_n^{(0)}\rangle|^2}{E_n^{(0)} - E_m^{(0)}} \quad (\text{2nd-order})$$
-
-$$\Gamma = \frac{2\pi}{\hbar}|\langle f|H'|i\rangle|^2 \rho(E_f) \quad (\text{Fermi's golden rule, Fermi 1934})$$
-
-$$\hbar \omega \approx E_{\text{classical}}(A) \quad \text{for} \quad n\to\infty \quad (\text{Bohr-Sommerfeld, Bohr 1913})$$
-
-**Variational anchor / 變分錨點:**
-
-$$\langle \psi | H | \psi \rangle \geq E_0 \quad (\text{variational principle, Ritz 1909; Hylleraas 1929})$$
-
-For non-perturbative regimes, **asymptotic** and **saddle-point** methods (Bender & Orszag 1999; Wong 2001) take over. Bohr's correspondence principle (Bohr 1923) demands that classical-quantum agreement emerge at high quantum numbers — a key sanity check.
-
----
-
-### MM-4: **Scale Separation & Effective Field Theories**
-**尺度分離與有效場論 — The Wilsonian picture**
-
-A PhD physicist reasons across **decades of length and energy scales**, never trusting the same law at all scales. The Wilsonian renormalization-group flow (Wilson 1971, Nobel 1982) is the mental scaffold:
-
-$$\frac{d g}{d \ln \mu} = \beta(g) \quad;\quad \mu = \text{renormalization scale}$$
-
-**Scaling laws / 標度律:**
-
-$$\lambda_D = \sqrt{\frac{\epsilon_0 k_B T}{n_e e^2}} \quad (\text{Debye length, Debye 1923})$$
-
-$$\xi \sim |T - T_c|^{-\nu} \quad (\text{critical exponent, Widom 1965; Kadanoff 1966})$$
-
-$$\eta/s \approx \frac{1}{4\pi} \quad (\text{Kovtun-Son-Starinets bound, Kovtun et al. 2005})$$
-
-**Effective theory hierarchy / 有效理論層級:**
-
-| Scale | Theory | Pioneers | Year |
-|---|---|---|---|
-| Planck $10^{19}$ GeV | Quantum gravity (speculative) | — | — |
-| GUT $\sim 10^{16}$ GeV | $SU(5)$, $SO(10)$ GUTs | Georgi & Glashow 1974 | 1974 |
-| EW $\sim 100$ GeV | SM $SU(3)\times SU(2)\times U(1)$ | Glashow 1961; Weinberg 1967; Salam 1968 | 1960s |
-| QCD $\sim 1$ GeV | Chiral Lagrangians, NRQCD | Weinberg 1979 | 1979 |
-| Hadron $\sim 1$ GeV | ChPT $\pi\pi$ scattering | Gell-Mann 1953 | 1953 |
-| Atomic $\sim$ eV | QED, atomic physics | Dirac 1928; Feynman 1949 | 1928+ |
-| Condensed $\sim$ meV | BCS, Ginzburg-Landau | Bardeen-Cooper-Schrieffer 1957 | 1957 |
-
-The PhD mantra: **at each scale, identify the relevant degrees of freedom, the symmetries that protect them, and the small parameter that controls the expansion.**
-
----
-
-### MM-5: **Measurement → Inference (Bayesian & Frequentist Duality)**
-**測量→推斷：貝氏與頻率派的二重性**
-
-Physics is the only science in which **theory and experiment meet quantitatively at 10+ significant figures**. The PhD-level practitioner masters both:
-
-$$P(H|D) = \frac{P(D|H)P(H)}{P(D)} \quad (\text{Bayes 1763})$$
-
-$$\chi^2 = \sum_i \frac{(y_i - f(x_i; \theta))^2}{\sigma_i^2} \quad \text{minimize over } \theta$$
-
-**Core inferential expressions / 核心推斷表達:**
-
-$$S/N = \frac{\mu_s}{\sigma_N} \quad (\text{signal-to-noise ratio})$$
-
-$$\delta \theta \geq \sqrt{(F^{-1})_{\theta\theta}} \quad ;\quad F_{ij} = -\frac{\partial^2 \ln L}{\partial \theta_i \partial \theta_j} \quad (\text{Fisher info, Fisher 1925})$$
-
-**Practical hierarchy / 實驗等級:**
-
-| Source | Typical precision | Example |
+| 中文概念 | English concept | 備考要點 Exam focus |
 |---|---|---|
-| Electron $g-2$ | $10^{-12}$ | (Hanneke et al. 2008) |
-| Rydberg constant | $10^{-12}$ | (Mohr et al. 2012) |
-| Higgs mass | $10^{-3}$ | (ATLAS+CMS 2012) |
-| Muon $g-2$ anomaly | $10^{-9}$ deviation | (BNL 2006; Fermilab 2023) |
-| Neutrino mixing $\theta_{13}$ | 1° | (Daya Bay 2012) |
+| 資格考試 | qualifying examination | 判斷能否進入博士研究階段的門檻 |
+| 廣度 | breadth | 跨物理、化學、材料與器件的基礎覆蓋 |
+| 深度 | depth | 在專長方向追溯機制與證據 |
+| 筆試 | written examination | 限時推導、估算與概念判斷 |
+| 口試 | oral examination | 即時追問下保持推理鏈完整 |
+| 研究計劃書 | research proposal | 問題、假設、方法、風險與里程碑 |
+| 計劃答辯 | proposal defence | 為選擇與取捨提供理由 |
+| 量子限域 | quantum confinement | 尺寸接近激子玻爾半徑時能級離散化 |
+| 表面與介面 | surface and interface | 納米尺度下表面原子比例急升 |
+| 能帶結構 | band structure | 導體、半導體與絕緣體的電子態 |
+| 費米能級 | Fermi level | 佔據態與輸運、摻雜的關係 |
+| 態密度 | density of states | 維度如何改變電子與聲子譜 |
+| 隧穿 | tunnelling | 勢壘寬度與高度的指數敏感性 |
+| 庫侖阻塞 | Coulomb blockade | 充電能大於熱能時的單電子效應 |
+| 等離激元 | plasmon | 金屬納米結構的光學共振 |
+| 激子 | exciton | 電子—空穴束縛態及其結合能 |
+| 聲子 | phonon | 熱輸運、拉曼光譜與電子—聲子耦合 |
+| 缺陷 | defect | 空位、摻雜、晶界如何改寫性質 |
+| 自組裝 | self-assembly | 熵、焓與動力學陷阱的競爭 |
+| 氣相沉積 | vapour deposition | 前驅體、成核與生長窗口 |
+| 溶液合成 | colloidal synthesis | 配體、尺寸分布與表面化學 |
+| 光刻 | lithography | 解析度、對準與製程偏差 |
+| 電子顯微鏡 | electron microscopy | 影像對比不等於成分證明 |
+| 掃描探針 | scanning probe microscopy | 形貌、電學與力學訊號的耦合 |
+| X 射線衍射 | X-ray diffraction | 晶格、織構與相鑑定 |
+| 光譜表徵 | spectroscopic characterisation | 峰位、線寬、強度與選擇定則 |
+| 對照實驗 | control experiment | 排除基底、溶劑、熱與污染效應 |
+| 可重現性 | reproducibility | 批次、統計與原始數據保存 |
+| 量級估算 | order-of-magnitude estimate | 先判斷效應是否值得精算 |
+| 模擬考試 | mock examination | 限時、閉卷、事後逐題覆盤 |
+| 間隔重溫 | spaced retrieval | 以提取練習取代反覆閱讀 |
+| 錯題分類 | error taxonomy | 概念、代數、單位、假設或時間錯誤 |
+| 風險登記表 | risk register | 替代路線、停損點與備用樣品 |
+| 里程碑 | milestone | 可交付成果而非模糊的進度百分比 |
+| 學術誠信 | academic integrity | 引用、數據處理與合作邊界 |
+
+## 五個心智模型
+
+### 心智模型一：尺度先行，公式隨後
+
+納米問題的第一步不是搜尋記憶中的公式，而是問特徵長度有多大、與哪一個物理長度相比。當粒子半徑接近激子玻爾半徑，量子限域使能級由連續帶邊變為離散態；當金屬島的電容小到充電能超過熱能，單電子隧穿才可能被分辨；當薄膜厚度接近電子平均自由程，表面散射便由修正項變成主導項。考場上先寫下相關尺度與比值，往往能避免把宏觀直覺硬套到納米系統，也能讓考官看見你知道近似何時失效。
+
+The first step in a nanoscale problem is not to search memory for a formula, but to ask how large the characteristic length is and which physical length it should be compared with. When a particle radius approaches the exciton Bohr radius, quantum confinement turns a continuous band edge into discrete states; when a metallic island is small enough that its charging energy exceeds thermal energy, single-electron tunnelling may become resolvable; when a film thickness approaches the electron mean free path, surface scattering changes from a correction into the dominant effect. Writing down the relevant scales and ratios in an examination often prevents macroscopic intuition from being forced onto a nanoscale system, and it shows the examiner that you know when an approximation breaks down.
+
+尺度思維還要求同時檢查能量與時間。一個在低溫下清晰的共振，到了室溫可能被熱展寬淹沒；一個在飛秒尺度成立的相干過程，經過聲子散射後只剩下布居動力學；一個化學合成在熱力學上可行，卻可能因成核勢壘太高而在實驗時間內毫無產物。優秀答案會把長度、能量、時間三把尺並排，指出哪一個比值控制現象，並說明若把尺寸、溫度或偏壓改變一個量級，結論會如何翻轉。
+
+Scale thinking also requires checking energy and time at the same time. A resonance that is sharp at low temperature may be buried by thermal broadening at room temperature; a coherent process that exists on a femtosecond scale may leave only population dynamics after phonon scattering; a chemical synthesis may be thermodynamically favourable yet produce nothing within the experimental time because the nucleation barrier is too high. A strong answer places the three rulers of length, energy, and time side by side, identifies which ratio controls the phenomenon, and explains how the conclusion would change if size, temperature, or bias were altered by an order of magnitude.
 
-**Key scholars / 關鍵學者:** Bayes 1763, Fisher 1925, Neyman 1937, Efron 1979 (bootstrap), Cowan et al. 2011 (Particle Data Group statistics review). The PhD mantra: **every published number is a posterior; every prediction is a likelihood; every discrepancy is a discovery.**
-
----
-
-# 🔖 Section B — 3DG (Three Fundamental Disagreements)
-
-## Disagreement 1: **Reductionism vs. Emergence**
-
-**還原論 vs. 涌現論**
-
-### Position A — Reductionism / 還原論派
-
-In the tradition of **Laplace (1814)** and **Anderson's "More is Different" rebuttal target**:
-
-> "The behavior of the whole is the sum of the behavior of the parts." — methodological reductionism
-
-The Standard Model Lagrangian (Glashow 1961; Weinberg 1967; Salam 1968) — written in $\sim 20$ parameters on a postcard — explains essentially all low-energy particle physics. Condensed matter's Landau Fermi liquid theory (Landau 1956) reduces metals to a one-parameter renormalization. The dream: a **Theory of Everything** (string theory, Witten 1995) at $\ell_{\text{Pl}} \sim 1.6\times 10^{-35}$ m from which thermodynamics emerges.
-
-### Position B — Emergence / 涌現論派
-
-In the tradition of **Anderson 1972** ("More is Different"), **Laughlin & Pines 2000**, and **Kadanoff 2009**:
-
-> "At each scale, new laws emerge that are not obviously written in the Lagrangian of smaller scales." — emergent phenomena
-
-Examples: superconductivity (Bardeen-Cooper-Schrieffer 1957) cannot be derived perturbatively from the electron-phonon interaction alone; turbulence (Richardson 1922; Kolmogorov 1941) obeys scaling laws $E(k) \sim k^{-5/3}$ outside any $ab$ initio equation; the **fractional quantum Hall effect** (Tsui et al. 1982, Nobel 1998) has quasiparticles with charge $e/3$.
-
-### Tension / 張力
-
-The LHC found the Higgs at 125 GeV (Aad et al. 2012; Chatrchyan et al. 2012) — a triumph of reductionism — yet **no current ab-initio calculation predicts high-$T_c$ superconductivity** in cuprates from QCD. The deepest unresolved question: **does emergence require new fundamental laws, or is it all already encoded, just computationally intractable?** (Cartwright 1999; Batterman 2010)
-
----
-
-## Disagreement 2: **Realism vs. Instrumentalism for Quantum Mechanics**
-
-**實在論 vs. 工具論（量子力學詮釋）**
-
-### Position A — Realist / 實在論
-
-Bohr (1913), Einstein-Podolsky-Rosen (1935), Bell (1964), Aspect (1982 Nobel 2022), Zeilinger (2022):
-
-> The wavefunction $\psi$ is real; the universe is nonlocal (via Bell inequality violations). Wavefunction collapse may be literal — or replaced by many-worlds (Everett 1957; DeWitt 1970).
-
-$$|\langle a,b|a',b'\rangle|^2 \le 2 \quad \text{(Bell-CHSH; Bell 1964; Clauser-Horne-Shimony-Holt 1969)}$$
-
-Violation confirmed (Aspect et al. 1982). Aspect, Clauser, Zeilinger awarded **Nobel Prize 2022**.
-
-### Position B — Instrumentalist / 工具論
-
-Heisenberg (1927), Peres (1991), Mermin (2004), QBism (Fuchs 2010), Rovelli (relational QM, 1996):
-
-> The wavefunction encodes probabilities for an agent's beliefs, not mind-independent reality. Use QM as tool; ontology is operational.
-
-[Copenhagen interpretation, Copenhagen school, Bohr 1927; Heisenberg 1927]
-
-### Tension / 張力
-
-Both camps use the same Schrödinger equation ($i\hbar \partial_t \psi = H\psi$, Schrödinger 1926) and predict identical experimental outcomes. Yet **interpretations diverge** — many-worlds (Everett 1957) and Bohmian mechanics (Bohm 1952) disagree on what is "real," and **decoherence does not solve the measurement problem** (Zurek 2003). The 2022 Nobel for Bell tests revived this philosophical rift.
-
----
-
-## Disagreement 3: **Classical vs. Quantum Gravity Path**
-
-**古典廣義相對論 vs. 量子重力路徑**
-
-### Position A — GR remains classical, geometry quantizes / 廣義相對論為古典, 幾何量子化
-
-Einstein (1915), Hawking (1976), Penrose (1996 Nobel 2020), Connes (1994):
-
-$$G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu} \quad (\text{Einstein 1915; Hilbert 1915})$$
-
-> Spacetime geometry is fundamental and continuous; quantum matter sits in it. Black hole information is **lost** (Hawking 1976) — leading to the information paradox.
-
-### Position B — Gravity must be quantized / 重力必須量子化
-
-Wheeler (1957), Weinberg (1995), 't Hooft (1997), Maldacena (1997 Nobel 2023? — *AdS/CFT*), Strominger-Vafa (1996):
-
-$$\hat{G}_{\mu\nu} = \frac{8\pi G}{c^4}\hat{T}_{\mu\nu} \quad (\text{linearized quantum gravity, Feynman 1963; DeWitt 1967})$$
-
-String theory: $\ell_s = \sqrt{\hbar G/c^3} \approx 1.6\times 10^{-35}\,\text{m}$; loop quantum gravity (Rovelli 2004); holography (Bekenstein 1973; 't Hooft 1993; Susskind 1995).
-
-### Tension / 張力
-
-- **Empirical access:** Planck scale is $\sim 15$ orders beyond LHC. Both camps cannot currently be falsified.
-- **Black-hole information paradox:** Asymptotic-safety (Reuter-Saueressig 2012) and fuzzball (Mathur 2005) versus ER = EPR ( Maldacena & Susskind 2013).
-- **Quantum entanglement and geometry:** ER = EPR suggests geometry **emerges** from entanglement (Van Raamsdonk 2010), nearly inverting the debate.
-
----
-
-# 🔖 Section C — 10Q (Ten Probing Questions)
-
-### Q1: Derive the classical Hamiltonian from Newton's second law via the Legendre transform, and explain why this matters for the PhD-level transition to quantum mechanics.
-
-**Answer (12+ lines):**
-
-Newton's second law $m\ddot{\mathbf{x}} = -\nabla V(\mathbf{x})$ is a second-order ODE for $\mathbf{x}(t)$. The **Lagrangian reformulation** introduces $L(\mathbf{x},\dot{\mathbf{x}},t) = T - V = \frac{1}{2}m\dot{\mathbf{x}}^2 - V(\mathbf{x})$, encoded in Hamilton's principle $\delta S = \delta \int L\, dt = 0$ (Hamilton 1833), yielding the Euler-Lagrange equation $\frac{d}{dt}\frac{\partial L}{\partial\dot{\mathbf{x}}} - \frac{\partial L}{\partial \mathbf{x}} = 0$.
-
-To upgrade to **Hamiltonian mechanics**, perform a Legendre transform (Legendre 1787; Hamilton 1833) on the velocities:
-
-$$H(\mathbf{x},\mathbf{p},t) = \mathbf{p}\cdot\dot{\mathbf{x}} - L(\mathbf{x},\dot{\mathbf{x}},t) \quad;\quad p_i \equiv \frac{\partial L}{\partial \dot{x}^i}$$
-
-The Hamiltonian then drives first-order flows:
-
-$$\dot{x}^i = \frac{\partial H}{\partial p_i}\quad;\quad \dot{p}_i = -\frac{\partial H}{\partial x^i}\quad (\text{Hamilton's equations})$$
-
-For a free particle $H = \mathbf{p}^2/2m$; for a charged particle in EM fields $H = \frac{1}{2m}(\mathbf{p} - q\mathbf{A})^2 + q\phi$.
-
-**Why it matters / 為何重要:** Dirac's canonical quantization procedure (Dirac 1925; 1930) replaces Poisson brackets $\{x,p\} = 1$ with commutators $[\hat{x},\hat{p}] = i\hbar$. The **Poisson-bracket structure** of classical mechanics **is preserved** as the **commutator algebra** in quantum mechanics. The Hamiltonian operator $\hat{H}$ becomes the Schrödinger equation evolution generator $i\hbar\partial_t|\psi\rangle = \hat{H}|\psi\rangle$. Without this transformation, **the bridge from classical to quantum is structurally opaque**. Modern extensions carry the same Legendre-transform logic to field theory: $\pi_\phi = \partial\mathcal{L}/\partial\dot{\phi}$, leading to the Dirac bracket procedure and constrained Hamiltonian systems (Dirac 1950).
-
----
-
-### Q2: Explain why Noether's theorem is the most powerful structural tool in theoretical physics, with a worked example.
-
-**Answer (12+ lines):**
-
-Noether's theorem (Noether 1918) is the **single greatest unification result** in mathematical physics: every differentiable continuous symmetry of an action $S[\phi]$ yields a conservation law. It is not just a theorem; it is an **inversion engine**.
-
-The formal statement: Let $S = \int d^4x\,\mathcal{L}(\phi,\partial\phi)$ be invariant under a one-parameter Lie group $\phi \to \phi + \epsilon \delta\phi$. Then there exists a conserved current $j^\mu$:
-
-$$j^\mu = \frac{\partial \mathcal{L}}{\partial(\partial_\mu \phi)} \delta\phi - K^\mu\quad;\quad \partial_\mu j^\mu = 0$$
-
-with corresponding conserved charge $Q = \int d^3x\,j^0$.
-
-**Worked example / 推導範例:** Consider a free complex scalar $\mathcal{L} = \partial_\mu \phi^*\partial^\mu \phi - m^2 \phi^*\phi$. This is invariant under global $U(1)$ phase rotation $\phi \to e^{-i\alpha}\phi$. Then $\delta\phi = -i\alpha \phi$, $\partial_\mu\delta\phi = -i\alpha\partial_\mu\phi$, so:
-
-$$j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi^*)}(-i\alpha\phi^*) + \text{c.c.} = i(\phi^*\partial^\mu\phi - \phi \partial^\mu\phi^*)$$
-
-Defining $J^\mu = i(\phi^*\partial^\mu\phi - \phi \partial^\mu\phi^*)$, we have $\partial_\mu J^\mu = 0$ by the equations of motion, so $Q = \int d^3x\, J^0 = i\int d^3x\, (\phi^*\dot\phi - \phi\dot\phi^*)$ is conserved. **Promote to local gauge symmetry $\alpha(x)$**, demand invariance, and you must introduce the **gauge field $A_\mu$** with covariant derivative $D_\mu\phi = \partial_\mu\phi + ieA_\mu\phi$. Out pops **electrodynamics** (Weyl 1929; Yang & Mills 1954). This single Noether step builds the Standard Model.
-
-**PhD-level takeaway:** Modern theorist working on BSM physics asks first "what symmetry is violated, broken, or hidden?" before writing any Lagrangian.
-
----
-
-### Q3: Why does the harmonic oscillator appear in **every** branch of physics?
-
-**Answer (12+ lines):**
-
-The simple harmonic oscillator $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2$ surfaces in **every** physical theory because of three structural features.
-
-**1. Small oscillations linearize any system.** Taylor-expand any potential $V(x) = V(x_0) + \frac{1}{2}V''(x_0)(x-x_0)^2 + \dots$. **To leading order near a minimum**, every degree of freedom behaves as an oscillator with $\omega = \sqrt{V''/m}$ (e.g., molecular vibrations: Herzberg 1945; lattice phonons in crystals: Born & von Kármán 1912, Nobel to Born 1954).
-
-**2. Quantum mechanically exactly solvable.** The Schrödinger equation $-\frac{\hbar^2}{2m}\partial_x^2\psi + \frac{1}{2}m\omega^2 x^2 \psi = E\psi$ yields $E_n = (n + \frac{1}{2})\hbar\omega$ using ladder operators $\hat{a}|n\rangle = \sqrt{n}|n-1\rangle$, $\hat{a}^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$, $[\hat{a},\hat{a}^\dagger] = 1$ (Dirac 1927). The zero-point energy $\frac{1}{2}\hbar\omega$ is a purely quantum phenomenon (confirmed by Casimir-style measurements; Lamoreaux 1997).
-
-**3. Coherent states localize classical motion.** $|α\rangle = e^{-|α|^2/2}\sum_n \frac{α^n}{\sqrt{n!}}|n\rangle$ gives $\langle α | \hat{x} | α \rangle = \sqrt{2\hbar/m\omega}\,\text{Re}\,\alpha$, $\langle α | \hat{p} | α \rangle = \sqrt{2m\hbar\omega}\,\text{Im}\,\alpha$, tracing classical trajectories (Glauber 1963, Nobel 2005).
-
-**Deep reason / 深刻原因:** The SHO is the **kernel of Fock space** and the building block of every bosonic quantum field via second quantization. Quantum field theory's free fields $\phi(\mathbf{x},t) = \int \frac{d^3k}{(2\pi)^3 2E_k}(a_{\mathbf{k}}e^{-ikx} + a_{\mathbf{k}}^\dagger e^{ikx})$ are **literally** an infinity of SHO modes, one per $\mathbf{k}$. Quantum optics, condensed matter field theory (Schwinger bosons), and string theory's vibrational spectra (Polchinski 1998) all decompose into oscillators. Coherent states, squeezed states, and the Wigner function's signature are all rooted in this archetype (Yaffe 1982).
-
----
-
-### Q4: Compute the magnetic moment of an electron from Dirac's equation, and discuss the QED correction.
-
-**Answer (12+ lines):**
-
-The Dirac equation (Dirac 1928) for a free electron $i\hbar\partial_t\psi = (\boldsymbol{\alpha}\cdot\mathbf{p}c + \beta mc^2)\psi$ coupled minimally to EM field $\boldsymbol{\pi} = \mathbf{p} - q\mathbf{A}$ yields — in the non-relativistic limit via Foldy-Wouthuysen (Foldy & Wouthuysen 1950) — the Pauli Hamiltonian:
-
-$$H = \frac{(\mathbf{p}-q\mathbf{A})^2}{2m} + q\phi - \frac{q\hbar}{2m}\boldsymbol{\sigma}\cdot\mathbf{B} + \dots$$
-
-The third term is the magnetic-moment interaction, identifying the **Landé $g$-factor** $g = 2$ exactly:
-
-$$\boldsymbol{\mu} = g\frac{q}{2m}\mathbf{S} \quad;\quad \hat{H}_{\mu} = -\boldsymbol{\mu}\cdot\mathbf{B} \quad(\text{gives } g=2 \text{ exactly})$$
-
-**The famous QED one-loop correction** (Schwinger 1948; Nobel 1965):
-
-$$g/2 = 1 + \frac{\alpha}{2\pi} - 0.328\,\frac{\alpha^2}{\pi^2} + \dots \approx 1.001\,159\,652\,180\,73$$
-
-where $\alpha = e^2/(4\pi\epsilon_0\hbar c) \approx 1/137.035999084$ (Mohr et al. 2012 CODATA). The most precise experimental measurement is from **single trapped electrons** (Hanneke, Fogwell, Gabrielse 2008; Fan et al. 2023):
-
-$$\delta(g/2)_{\text{exp-theo}} \sim 10^{-13}$$
-
-This is one of the **most stringent tests of QED**, sensitive to new physics at $\sim 10$ TeV scales. The agreement fails for **muon $g-2$** (BNL/FNAL experiments, Aguillard et al. 2023) where the discrepancy with SM theory is $\sim 5\sigma$ — possibly hinting at new physics (Crivellin 2021). The PhD-level implication: any deviation is evidence; the loop structure reveals the subtleties of renormalization (Tomonaga 1946; Schwinger 1948; Feynman 1949; Dyson 1949).
-
----
-
-### Q5: What is the role of the renormalization group, and how did Wilson change physics?
-
-**Answer (12+ lines):**
-
-The renormalization group (RG), in its modern Wilsonian form (Wilson 1971, Nobel 1982), is the conceptual move that **shifted physics from asking "what are the laws?" to "what are the effective laws at scale $\mu$?"**
-
-The key idea: integrate out high-momentum modes shell-by-shell, with cutoff $\Lambda$, to get an effective action at lower scale $\mu$:
-
-$$\int \mathcal{D}\phi_{k>\mu} e^{-S[\phi;\Lambda]} = e^{-S_{\text{eff}}[\phi_{k<\mu};\mu]}$$
-
-This defines the RG flow: how couplings $g_i(\mu)$ depend on scale:
-
-$$\frac{dg_i}{d\ln\mu} = \beta_i(g_1,g_2,\dots) \quad (\beta\text{-function})$$
-
-**Worked example:** For QED, the running coupling is:
-
-$$\alpha^{-1}(\mu) = \alpha^{-1}(m_e) - \frac{2}{3\pi}N_f \ln\frac{\mu}{m_e} \quad (\text{Gell-Mann & Low 1954})$$
-
-For QCD, asymptotic freedom (Gross & Wilczek 1973; Politzer 1973; Nobel 2004):
-
-$$\alpha_s(\mu) = \frac{12\pi}{(33-2N_f)\ln(\mu/\Lambda_{\text{QCD}})} \to 0 \text{ as } \mu \to \infty$$
-
-**Fixed points:** $\beta(g^*) = 0$ characterize scale-invariant theories, e.g., the Wilson-Fisher fixed point (Wilson & Fisher 1972) of critical phenomena describes second-order phase transitions with universal exponents depending only on symmetry and dimension. Wilson unified critical phenomena (Kadanoff 1966; Widom 1965) by showing that universality classes are **RG basins of attraction**.
-
-**PhD takeaway:** Modern physics organizes by **relevant, irrelevant, and marginal** operators. The Standard Model emerges as the low-energy effective theory of *something*, possibly a string vacuum (Vafa 1996; Seiberg & Witten 1994). The RG is no longer a technical tool; it is the lens through which **fundamental vs. effective** is decided.
-
----
-
-### Q6: Why is the Path Integral formulation equivalent to Canonical Quantum Mechanics?
-
-**Answer (12+ lines):**
-
-Feynman's path integral (Feynman 1948; Hibbs 1965) expresses the propagator as a sum over **all classical histories weighted by $e^{iS/\hbar}$**:
-
-$$K(x_f, t_f; x_i, t_i) = \langle x_f | e^{-iH(t_f-t_i)/\hbar} | x_i \rangle = \int \mathcal{D}x(t)\, e^{iS[x]/\hbar}$$
-
-where $S[x] = \int_{t_i}^{t_f} L(x,\dot{x})\, dt$. The classical limit ($\hbar \to 0$) is dominated by **stationary phase** $\delta S = 0$, recovering the Euler-Lagrange equation.
-
-**Equivalence / 等價性:** Expand the path integral perturbatively in $V(x)$:
-
-$$K = \int \mathcal{D}x\, e^{iS_0/\hbar}e^{-i\int V\,dt/\hbar} = \sum_{n=0}^{\infty}\frac{(-i)^n}{n!\hbar^n}\int dt_1\cdots dt_n \langle 0|T\, V(t_1)\cdots V(t_n)|0\rangle_0$$
-
-This exactly reproduces the **Dyson series** of time-dependent perturbation theory (Dyson 1949). The path integral retrieves all of quantum mechanics (amplitudes, scattering, tunneling) but with one **conceptual advantage**: gauge theory, Faddeev-Popov ghosts, instantons, and the entire Standard Model are manifestly local and relativistic in path-integral form (Peskin & Schroeder 1995).
-
-**Quantum field theory version / 量子場論版本:**
-
-$$Z[J] = \int \mathcal{D}\phi\, e^{i(S[\phi] + \int J\phi)/\hbar}$$
-
-generates all $n$-point functions via $\langle \phi(x_1)\cdots\phi(x_n)\rangle = \frac{\delta^n \ln Z}{\delta J(x_1)\cdots \delta J(x_n)}\big|_{J=0}$. The canonical-operator formalism requires Schauder bases and Hilbert-space structure; the path integral is a **functional integral on configuration space** — closer to classical intuition.
-
-**PhD-level relevance:** The path integral is the language of Hawking radiation (Hawking 1975), instanton calculus ('t Hooft 1976; Coleman 1985), lattice QCD (Wilson 1974), holography (Maldacena 1997), and supersymmetric gauge theory. The **canonical and path integral approaches** are unitarily equivalent in Minkowski space, but path integrals **extend to Euclidean signature** where statistical-mechanics analogies become exact (Wick rotation $\tau = it$).
-
----
-
-### Q7: What is quantum entanglement, and why does it violate local realism?
-
-**Answer (12+ lines):**
-
-Two particles prepared in a singlet state $\Psi = \frac{1}{\sqrt{2}}(|\uparrow\rangle_A|\downarrow\rangle_B - |\downarrow\rangle_A|\uparrow\rangle_B)$ are **entangled**: the joint state cannot be written as a product $|\psi\rangle_A \otimes |\psi\rangle_B$ (Schrödinger 1935). Measuring spin of $A$ along $\hat{n}$ instantly determines the outcome of $B$ — regardless of separation.
-
-The **Bell inequality** (Bell 1964) places a bound on any local hidden-variable theory:
-
-$$S = |E(\hat{a},\hat{b}) - E(\hat{a},\hat{b}') + E(\hat{a}',\hat{b}) + E(\hat{a}',\hat{b}')| \le 2$$
-
-with $E(\hat{a},\hat{b}) = \langle \Psi | \boldsymbol{\sigma}_A\cdot\hat{a}\,\boldsymbol{\sigma}_B\cdot\hat{b} | \Psi\rangle$. Quantum mechanics predicts $S = 2\sqrt{2} \approx 2.828$ for optimal angles.
-
-**Aspect experiment / Aspect 實驗** (Aspect, Dalibard, Roger 1982) — using time-varying polarizers — closed the locality loophole. Since 2015, **loophole-free Bell tests** (Hensen et al. 2015; Giustina et al. 2015; Shalm et al. 2015) ruled out local realism at $\sim 7\sigma$ confidence. The 2022 **Nobel Prize in Physics** went to Aspect, Clauser, and Zeilinger.
-
-**Quantitative consequences:**
-
-- **CHSH violation magnitude** = measure of entanglement.
-- **Monogamy of entanglement** (Coffman-Kundu-Wootters 2000): maximally-entangled qubits cannot share entanglement with a third.
-- **Quantum teleportation** (Bennett et al. 1993): consumes 2 classical bits + 1 ebit to teleport 1 qubit, verified experimentally (Bouwmeester et al. 1997; Boschi et al. 1998).
-
-**PhD implication:** Entanglement is now a **physical resource** for quantum computing (Shor 1994), quantum metrology ($\Delta\phi \sim 1/N$ Heisenberg limit), and quantum networks. The **Tsirelson bound** $2\sqrt{2}$ separates quantum from super-quantum correlations. Recent work on **device-independent QKD** (Acín et al. 2007) exploits Bell violations as security certificates — physics is now used **to define** cryptographic protocol trust.
-
----
-
-### Q8: How does spontaneous symmetry breaking generate mass in the Standard Model?
-
-**Answer (12+ lines):**
-
-The **Brout-Englert-Higgs (BEH) mechanism** (Englert & Brout 1964; Higgs 1964; Guralnik-Hagen-Kibble 1964; Nobel 2013) gives massless gauge bosons mass **without destroying gauge invariance**.
-
-Start with Lagrangian containing a complex scalar doublet $\Phi$ in $SU(2)_L$:
-
-$$\mathcal{L} = (D_\mu\Phi)^\dagger (D^\mu \Phi) - V(\Phi) \quad;\quad D_\mu = \partial_\mu + ig\frac{\tau^a}{2}W^a_\mu + ig'\frac{Y}{2}B_\mu$$
-
-with potential $V(\Phi) = \mu^2\Phi^\dagger\Phi + \lambda(\Phi^\dagger\Phi)^2$, **$\mu^2 < 0$**. The vacuum expectation value $\langle \Phi \rangle = \frac{1}{\sqrt{2}}\binom{0}{v}$ is non-zero, with $v = \sqrt{-\mu^2/\lambda} \approx 246$ GeV (set by Fermi constant $G_F$).
-
-**Expand $\Phi = \frac{1}{\sqrt{2}}\binom{0}{v + h(x)}$** — small fluctuations around vacuum. The gauge field mass matrix comes from:
-
-$$|D_\mu \langle\Phi\rangle|^2 = \frac{1}{8}(v^2 g^2 W^{+}_\mu W^{-,\mu} + \frac{v^2}{4}(g^2 + g'^2) Z_\mu Z^\mu)$$
-
-giving $M_W = gv/2 = 80.377$ GeV, $M_Z = \sqrt{g^2 + g'^2}\,v/2 = 91.1876$ GeV, and a physical scalar $h(x)$ with $m_h^2 = 2\lambda v^2$. Photon remains massless due to unbroken $U(1)_{\text{em}}$.
-
-**Higgs discovery:** ATLAS (Aad et al. 2012) and CMS (Chatrchyan et al. 2012) observed a 125 GeV scalar with production and decay rates consistent with SM. Nobel 2013.
-
-**Mass generation for fermions / 費米子質量生成:** Yukawa couplings $y_f \bar\psi_L \Phi \psi_R$ produce $m_f = y_f v/\sqrt{2}$. **Origin of Yukawa hierarchy $y_t/y_e \sim 10^5$ remains unexplained** — open problem. Possible extensions: composite Higgs (Kaplan & Georgi 1984), walking technicolor (Holdom 1981; Susskind 1979), or extra dimensions (Arkani-Hamed et al. 1998 ADD).
-
----
-
-### Q9: Derive the Schwarzschild metric and explain the perihelion precession of Mercury as a classical GR test.
-
-**Answer (12+ lines):**
-
-Einstein's vacuum field equations (Einstein 1915) in the static, spherically symmetric case admit the Schwarzschild metric (Schwarzschild 1916, just months after Einstein's GR):
-
-$$ds^2 = -\left(1 - \frac{2GM}{rc^2}\right)c^2 dt^2 + \left(1 - \frac{2GM}{rc^2}\right)^{-1}dr^2 + r^2 d\Omega^2$$
-
-The dimensionless gravitational radius $r_s = 2GM/c^2$. For the Sun, $r_s \approx 2.95$ km; Mercury's orbit is at $r \approx 5.8\times 10^{10}$ m, ratio $\sim 10^{-8}$ — confirming small-corrections regime.
-
-**Perihelion precession / 近日點進動:** For a test particle on a nearly-Newtonian orbit, the geodesic equation in Schwarzschild reduces to:
-
-$$\frac{d^2 u}{d\phi^2} + u = \frac{GM}{L^2} + 3\frac{GM}{c^2}u^2 \quad;\quad u = 1/r$$
-
-The $\mathcal{O}(1/c^2)$ term causes the orbit to **not close** — the perihelion advances by:
-
-$$\Delta\phi_{\text{per orbit}} = \frac{6\pi GM}{a(1-e^2)c^2}$$
-
-For Mercury ($a = 5.79\times10^{10}$ m, $e = 0.2056$, $M = M_\odot$), $\Delta\phi \approx 42.98''$/century — verified by 1974 Mariner 10 and ongoing tracking.
-
-**Total measured precession:** $\sim 5600''$/century, with classical (Newtonian + quadrupole + other planetary perturbations) accounting for $\sim 5557''$/century, **leaving 43''/century** as GR's prediction (Einstein 1916). Radar ranging (Shapiro 1964; tested by Shapiro delay) and **Gravity Probe B** (Everitt et al. 2011) — measuring Earth's geodetic effect to 0.28% — further confirmed GR.
-
-**Why it matters / 為何重要:** This was the *first* major confirmation of GR. Modern versions include **black hole imaging** (Event Horizon Telescope; Akiyama et al. 2019 image of M87*) and **gravitational waves** (LIGO; Abbott et al. 2016 — first detection of GW150914 from two $\sim 30 M_\odot$ black holes). **PhD-level work** currently focuses on tests of GR using extreme mass-ratio inspirals and pulsar timing arrays (EPTA 2023; NANOGrav 2023).
-
----
-
-### Q10: What are the four biggest open problems in contemporary physics?
-
-**Answer (12+ lines):**
-
-### (a) **Quantum Gravity / Unification**  
-Reconciling GR with the SM — and explaining the cosmological constant $\Lambda$ (Weinberg 1989; Carroll 2001). The cosmological-constant problem: $\rho_{\text{vac,obs}} \sim (10^{-3}\text{ eV})^4$ but QCD+EW contribute $\sim (10^{26}\text{ eV})^4$, a $10^{120}$ discrepancy (Carroll 2001; Padmanabhan 2003). String theory (Green-Schwarz-Witten 1987; Polchinski 1998), loop quantum gravity (Rovelli 2004), asymptotic safety (Reuter-Saueressig 2012), and causal sets (Sorkin 2007) all propose answers without empirical verification.
-
-### (b) **Matter-Antimatter Asymmetry / Baryogenesis**  
-Why is there more matter than antimatter? Sakharov conditions (Sakharov 1967):
-1. Baryon number violation
-2. C and CP violation
-3. Departure from thermal equilibrium
-
-CP violation in SM is **too small** by $\sim 10$ orders of magnitude (Kobayashi-Maskawa 1973; verified at BaBar/Belle: Aubert et al. 2001; Abe et al. 2001). Leptogenesis (Fukugita-Yanagida 1986) — heavy Majorana neutrinos in seesaw models — could bridge the gap.
-
-### (c) **Dark Matter & Dark Energy**  
-- **Dark matter:** $\Omega_{\text{DM}} \approx 0.265$ (Planck 2018: $\Omega_c h^2 = 0.120 \pm 0.001$) — made of what? WIMPs (Roszkowski et al. 2017) are heavily constrained; axions (Peccei-Quinn 1977; Weinberg-Wilczek 1978) emerge as string-theory-motivated candidates; **direct-detection experiments** (XENONnT, LUX-ZEPLIN, PandaX) so far null.
-- **Dark energy** $w = p/\rho$: Planck 2018 gives $w_0 = -1 \pm 0.03$, consistent with cosmological constant $\Lambda$; but equation of state can vary (Caldwell 2002 quintessence).
-
-### (d) **Measurement Problem & Quantum Foundations**  
-GRW collapse theories (Ghirardi-Rimini-Weber 1986); Penrose objective reduction (Penrose 1996); QBism (Fuchs 2010); many-worlds (Everett 1957; Carroll 2019). **What qualifies as "fundamental"?** Increasingly, modern research blends these — e.g., **Page-Wootters** (1983) uses entanglement to define time, replacing external clocks.
-
-**PhD takeaway:** Open problems are where the **next textbook is being written**. Choosing one problem shapes a 5-10 year research career.
-
----
-
-# 🔖 Section D — 5DD (Five Deep Dives)
-
-## Deep Dive 1: **Classical Foundations & Lagrangian-Hamiltonian Reformulation**
-
-**深入 1：古典基礎與拉格朗日-漢米爾頓重構化**
-
-### Bilingual Concept Table
-
-| English | 中英對照 | Physical Meaning | 物理意義 |
-|---|---|---|---|
-| Action principle | 作用量原理 | $S = \int L dt$, extremized for classical path | 路徑的極值原理 |
-| Euler-Lagrange equation | 歐拉-拉格朗日方程 | Equation of motion from $\delta S = 0$ | 從變分原理導出運動方程 |
-| Canonical momentum | 正則動量 | $p_i = \partial L / \partial \dot{q}^i$ | 拉格朗日的共軛動量 |
-| Hamiltonian | 漢米爾頓函數 | $H = p\dot{q} - L$ via Legendre transform | 經勒壤得變換得到的總能量 |
-| Poisson bracket | 普瓦松括號 | $\{f,g\} = \frac{\partial f}{\partial q}\frac{\partial g}{\partial p} - \frac{\partial f}{\partial p}\frac{\partial g}{\partial q}$ | 古典力學的代數結構 |
-| Phase space | 相空間 | Coordinates $(q,p)$ describing state | 描述系統狀態的空間 |
-| Generating function | 生成函數 | Canonical transformation master | 正則變換的產生器 |
-
-### Key Derivation / 核心推導
-
-**Lagrange from Newton's second law:**
-
-For a particle in 3D, Newton's 2nd law $m\ddot{\mathbf{x}} = \mathbf{F}$ with $\mathbf{F}$ derived from a potential $V(\mathbf{x})$ yields the Euler-Lagrange equation. In a generalized coordinate $q$:
-
-$$\frac{d}{dt}\frac{\partial T}{\partial \dot{q}} - \frac{\partial T}{\partial q} = Q \quad ; \quad \text{if } Q = -\frac{\partial V}{\partial q} \implies \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} - \frac{\partial L}{\partial q} = 0 \quad (L = T - V)$$
-
-**Hamiltonian via Legendre transform:**
-
-$$H(q,p,t) = p\dot{q} - L(q,\dot{q},t)\quad;\quad p \equiv \frac{\partial L}{\partial \dot{q}}$$
-
-$$\dot{q} = \frac{\partial H}{\partial p} \quad;\quad \dot{p} = -\frac{\partial H}{\partial q}$$
-
-**Action-angle variables / 作用-角度變量:** For integrable systems (Liouville-Arnold theorem; Arnold 1978), conserved quantities $I_i$ define tori, and $H = H(\mathbf{I})$ only — frequencies $\omega_i = \partial H/\partial I_i$ are constant. This is the foundation for canonical quantization $I_i \to n_i\hbar$ (Einstein 1917; Keller 1958 EBK quantization).
-
-### PhD-Level Application
-
-The **canonical transformation machinery** underpins accelerator physics (Wiedemann 2015), celestial mechanics (Laskar 1994 — Milankovitch cycles), and the Hamiltonian formulation of GR (Dirac 1950; Arnowitt-Deser-Misner 1962 — ADM formalism). Modern chaos theory (Wiggins 2003) and KAM theory (Kolmogorov 1954; Arnold 1963; Moser 1962) classify when integrability breaks. Real systems in **3-body problem** typically become chaotic (Poincaré 1890) — motivating stochastic dynamics in celestial mechanics and demonstrating limits of perturbative analysis.
-
-### Mermaid Diagram: State Diagram
 ```mermaid
-stateDiagram-v2
-    [*] --> NewtonForm
-    NewtonForm --> Lagrangian: LegendreTransform(L)
-    Lagrangian --> Hamiltonian: LegendreTransform(p)
-    Hamiltonian --> QuantumMechanics: CanonicalQuantization
-    Hamiltonian --> ClassicalChaos: PerturbationBreakdown
-    ClassicalChaos --> [*]
-    QuantumMechanics --> QFT: SecondQuantization
-    QFT --> QuantumGravity: IncludeGravity
-    QuantumGravity --> [*]
-    state NewtonForm { description: "F = ma, Newton 1687" }
-    state Lagrangian { description: "L = T - V, Euler-Lagrange" }
-    state Hamiltonian { description: "H = p²/2m + V, Hamilton 1833" }
-    state QuantumMechanics { description: "Dirac 1925, Schrödinger 1926" }
-    state ClassicalChaos { description: "Poincaré 1890, KAM 1954-62" }
-    state QFT { description: "Dirac 1927, Fock 1932" }
-    state QuantumGravity { description: "open problem" }
+flowchart TD
+    A[收到陌生納米問題] --> B{先比較哪個尺度}
+    B --> C[長度: 尺寸對玻爾半徑或平均自由程]
+    B --> D[能量: 充電能或能隙對熱能]
+    B --> E[時間: 相干時間對測量時間]
+    C --> F[判斷主導機制]
+    D --> F
+    E --> F
+    F --> G[寫出近似與失效條件]
+    G --> H[提出可測預測]
 ```
 
----
+### 心智模型二：廣度是地圖，深度是鑽探
 
-## Deep Dive 2: **Symmetry Principles & Group Theory in Modern Physics**
+廣度與深度不是二選一，而是兩種不同的認知工作。廣度像地圖，讓你知道量子點、碳納米管、二維材料、金屬有機框架、納米藥物載體與自旋電子器件各自位於哪個概念鄰域，彼此共享哪些語言，又在哪些地方不能類比。深度像鑽探，要求你在自己的題目上穿過表層術語，抵達樣品製備、測量假設、數據處理與替代解釋。資格考若只測地圖，會獎勵泛讀；若只測鑽探，又無法保證候選人能與鄰近領域合作，因此多數課程在一般意義上會兩者兼顧，但具體比例必須查官方手冊。
 
-**深入 2：現代物理中的對稱原理與群論**
+Breadth and depth are not alternatives; they are two different kinds of cognitive work. Breadth is like a map: it tells you where quantum dots, carbon nanotubes, two-dimensional materials, metal–organic frameworks, nanocarriers for drugs, and spintronic devices sit in conceptual space, which language they share, and where analogies between them fail. Depth is like drilling: in your own topic you must pass through surface terminology to sample preparation, measurement assumptions, data processing, and alternative explanations. An examination that tested only the map would reward superficial reading, while one that tested only drilling could not assure collaboration with neighbouring fields, so programmes in general tend to value both, although the exact balance must be checked in the official handbook.
 
-### Bilingual Concept Table
+備考時應為每個廣度主題準備一頁「可講三分鐘」的卡片，內容包括定義、一個代表方程或標度律、一個經典實驗、一個常見誤解與一個與自己研究的連接。深度主題則需要十頁以上的證據鏈，能回答為什麼選這種材料、為什麼不用更簡單的對照、訊號還可能來自哪裡、若結果為零你會學到什麼。這種分層準備能防止兩種失敗：一種是每樣都懂一點但被追問兩層便崩塌，另一種是只會講自己的樣品而無法把工作放回學科版圖。
 
-| English | 中英對照 | Physical Meaning | 物理意義 |
-|---|---|---|---|
-| Lie group | 李群 | Continuous symmetry group | 連續對稱群 |
-| Lie algebra | 李代數 | Infinitesimal generators, structure constants | 生成元代數 |
-| Representation | 表示 | Action of group on vector space | 群作用於向量空間 |
-| Wigner-Eckart theorem | Wigner-Eckart 定理 | $\langle jm|T^q_k|j'm'\rangle \propto \text{Clebsch-Gordan}$ | 矩陣元分解定理 |
-| Root system | 根系 | Structure of semi-simple Lie algebras | 半單李代數結構 |
-| Dynkin diagram | Dynkin 圖 | Cartan classification visualization | 嘉當分類 |
-| Spontaneous symmetry breaking | 自發對稱破缺 | Ground state asymmetric under full symmetry | 基態破壞對稱性 |
-| Goldstone boson | Goldstone 玻色子 | Massless mode from broken continuous symmetry | 破缺後的無質量激發 |
+For revision, prepare a one-page card for each breadth topic that you can speak from for three minutes, containing a definition, one representative equation or scaling law, one classic experiment, one common misconception, and one connection to your own research. A depth topic needs a much longer evidence chain that can answer why this material was chosen, why a simpler control is insufficient, where else the signal could come from, and what you would learn from a null result. This layered preparation prevents two failures: knowing a little about everything but collapsing after two follow-up questions, and being able to discuss only your own sample without placing the work back on the map of the discipline.
 
-### Key Derivation / 核心推導
+### 心智模型三：證據鏈而非單一神圖
 
-**Group classification table:**
+納米研究很容易被一張漂亮的電子顯微鏡影像或一條陡峭的電流—電壓曲線說服，但資格考考官真正追問的是證據鏈是否閉合。形貌需要成分與晶相支持，成分需要表面與體相區分，光學峰需要激發功率、溫度與對照樣品排除缺陷發光，器件性能需要接觸電阻、遲滯、批次統計與穩定性數據。把每個結論拆成「觀測、推論、替代解釋、排除方法」四欄，是訓練自己不被單一圖像俘虜的最有效方法。
 
-| Group | Dimension | Physical application | Year/Scholar |
-|---|---|---|---|
-| $U(1)$ | 1 | QED, electromagnetism | Weyl 1929 |
-| $SU(2)$ | 3 | Weak interaction, isospin | Yang-Mills 1954 |
-| $SU(3)$ | 8 | Color, QCD | Fritzsch-Gell-Mann 1972 |
-| $SO(3)$ | 3 | Rotation, angular momentum | Euler 1770 |
-| $SO(1,3)$ | 6 | Lorentz, special relativity | Poincaré 1905 |
-| $SU(2)\times SU(2)$ | 6 | Chiral symmetry | Gell-Mann 1964 |
-| $SU(3)\times SU(2)\times U(1)$ | 12 | Standard Model | Glashow 1961; Weinberg 1967 |
+Nanoscale research is easily seduced by a beautiful electron-microscopy image or a steep current–voltage curve, but qualifying examiners probe whether the evidence chain is closed. Morphology needs support from composition and crystal phase; composition requires distinguishing surface from bulk; an optical peak needs excitation-power, temperature, and control-sample tests to exclude defect emission; device performance needs contact resistance, hysteresis, batch statistics, and stability data. Splitting every conclusion into observation, inference, alternative explanation, and method of exclusion is the most effective way to train yourself not to be captured by a single figure.
 
-**Cartan classification theorem:** Every compact semi-simple Lie algebra corresponds to a **Dynkin diagram** $A_n, B_n, C_n, D_n$ (classical) or $E_6, E_7, E_8, F_4, G_2$ (exceptional). The dimension $d = n + \text{rank}$, rank = maximal commuting set, weight lattice determines representations. Roots lengths squared sum: $\sum \alpha^2 = d \cdot n$.
+這也改變了閱讀論文的方式。不要只摘錄作者宣稱的機制，要標記樣品如何製備、測量在何種環境進行、圖軸是否截斷、誤差棒代表標準差還是標準誤、代表性器件是否同時給出分布。當你在口試中能主動說出「這條曲線與我的模型一致，但也與接觸勢壘改變一致，所以我會補做四探針與溫度依賴測量」，你展示的不是心虛，而是博士研究者應有的可證偽思維。
 
-**Wigner-Eckart theorem / Wigner-Eckart 定理:**
+This also changes how papers should be read. Do not merely extract the mechanism claimed by the authors; note how the sample was prepared, in what environment the measurement was made, whether axes are truncated, whether error bars show standard deviation or standard error, and whether a representative device is accompanied by a distribution. When you can say in an oral examination that a curve is consistent with your model but also with a changed contact barrier, and that you would therefore add four-probe and temperature-dependent measurements, you are not showing weakness but the falsifiable thinking expected of a doctoral researcher.
 
-$$\langle n,j,m| T^q_k | n',j',m' \rangle = \frac{\langle j,m | k,q ; j', m' \rangle}{\sqrt{2j+1}} \langle n,j || T_k || n', j' \rangle$$
+### 心智模型四：提取練習勝過熟悉感
 
-Selection rules decompose tensor operators into irreducible representations of $SU(2)$, $SU(3)$, etc.
+反覆閱讀筆記會製造熟悉感，卻不能保證在限時與追問下提取出來。認知心理學長期顯示，提取練習與間隔重溫通常比重讀更能支持長期保留，Roediger 與 Karpicke (2006) 的工作常被引用來說明測試本身可以促進學習。對資格考而言，這意味著每讀完一個主題，都應合上書寫出定義、推導骨架與一個例子；隔數天再以不同題型重測，並把錯誤按概念、代數、單位、假設與時間管理分類，而不是只記下分數。
 
-**Goldstone's theorem (Goldstone 1962):** Spontaneous breaking of a continuous global symmetry $\to$ massless scalar (Goldstone boson). Examples: pions ($\chi$SB; Nambu-Jona-Lasinio 1961), magnons (broken spin-rotation; Anderson 1952).
+Repeatedly reading notes creates a feeling of familiarity but does not guarantee retrieval under time pressure and follow-up questioning. Cognitive psychology has long shown that retrieval practice and spaced review generally support long-term retention better than rereading, and the work of Roediger and Karpicke (2006) is often cited to show that testing itself can promote learning. For a qualifying examination, this means that after studying each topic you should close the book and write the definition, the skeleton of a derivation, and one example; days later you should test yourself again in a different format and classify errors as conceptual, algebraic, unit-related, assumption-related, or time-management errors rather than recording only a score.
 
-### PhD-Level Application
+下面的形式模型只是說明性的備考工具，不是任何課程的評分公式。它提醒我們，準備度不應只用「讀了多少小時」衡量，而應同時看覆蓋率、限時正確率、口頭解釋流暢度與錯誤是否重犯。若覆蓋率很高但限時正確率低，問題在提取速度；若筆試穩定但口頭解釋跳步，問題在推理外化；若同一類錯誤反覆出現，繼續刷題只會鞏固壞習慣，必須回到概念或檢查程序本身。
 
-**Grand Unified Theories** (Georgi-Glashow 1974): $SU(5)$ groups quarks and leptons into $\mathbf{\bar{5}} \oplus \mathbf{10}$, predicting proton decay $p \to e^+\pi^0$ via heavy leptoquarks $X$ with $m_X \sim 10^{15}$ GeV. Experimentally constrained to $\tau_p > 10^{34}$ years (Super-Kamiokande; Abe et al. 2017). **Supersymmetry** (Wess-Zumino 1974; Golfand-Likhtman 1971) extends spacetime symmetry; the **MSSM** doubles Standard Model spectrum with superpartners, stabilizes Higgs mass, offers DM candidates. Modern theoretical research pursues **non-susy GUTs**, **string-derived models**, and **flavor symmetries** (e.g., $A_4$ for neutrino mixing; Altarelli-Feruglio 2005; Ma 2007).
+The formal model below is only an illustrative revision tool, not the marking formula of any programme. It is a reminder that readiness should not be measured only by hours read, but also by coverage, timed accuracy, fluency of oral explanation, and whether the same errors recur. If coverage is high but timed accuracy is low, the problem is retrieval speed; if written work is stable but oral explanation skips steps, the problem is externalising reasoning; if the same class of error keeps recurring, more drilling will only entrench a bad habit and you must return to the concept or to the checking procedure itself.
 
-### Mermaid Diagram: Class Diagram
-```mermaid
-classDiagram
-    class LieGroup {
-        <<abstract>>
-        +dim: int
-        +rank: int
-        +generators: array
-        +reprs: List
-    }
-    class UnitaryGroup {
-        +U(1) QED
-        +SU(2) Weak
-        +SU(3) Color
-    }
-    class SpecialUnitary {
-        +hermiticity
-        +det=1
-    }
-    class OrthogonalGroup {
-        +SO(3) rotation
-        +SO(1,3) Lorentz
-    }
-    class StandardModel {
-        +SU(3)xSU(2)xU(1)
-        +Higgs doublet
-        +3 generations
-    }
-    class GrandUnification {
-        +SU(5)
-        +SO(10)
-        +E6
-    }
-    class Representation {
-        +fund: vector
-        +adj: matrix
-        +tensor products
-    }
-    class Bracket {
-        +commutator
-        +anticommutator
-        +Lie algebra
-    }
-    LieGroup <|-- UnitaryGroup
-    LieGroup <|-- OrthogonalGroup
-    UnitaryGroup <|-- SpecialUnitary
-    SpecialUnitary <|-- StandardModel
-    StandardModel <|-- GrandUnification
-    LieGroup "*" *-- "*" Representation : has
-    Representation "*" *-- "*" Bracket : acts_with
-```
+$$
+R_{\mathrm{illustrative}}=w_C C+w_T T+w_O O-w_E E_{\mathrm{repeat}},\qquad w_C+w_T+w_O=1
+$$
 
----
+### 心智模型五：計劃書是可管理的承諾
 
-## Deep Dive 3: **Quantum Foundations: The Bridge Between Classical and Quantum**
+研究計劃書不是願望清單，而是一份可管理的承諾：它要說明問題為何重要、現有證據缺口在哪裡、你的假設如何被證偽、第一年能交付什麼、失敗時轉向哪裡。答辯委員最常追問的，往往不是你能否背出最新文獻，而是你是否理解自己方法的選擇代價，例如高解析表徵可能需要稀缺機時、溶液合成批次差異可能吞沒效應、器件良率太低會使統計結論無效。把風險寫進計劃並不削弱雄心，反而顯示你知道博士時間是有限資源。
 
-**深入 3：量子基礎——古典與量子的橋樑**
+A research proposal is not a wish list but a manageable commitment: it should explain why the problem matters, where the gap in existing evidence lies, how your hypothesis could be falsified, what can be delivered in the first year, and where you would turn if the first route fails. Defence panels often probe not whether you can recite the newest literature, but whether you understand the cost of your methodological choices—for example, that high-resolution characterisation may require scarce instrument time, that batch variation in colloidal synthesis may swamp an effect, or that low device yield can invalidate statistical conclusions. Writing risks into a proposal does not weaken ambition; it shows that you know doctoral time is a finite resource.
 
-### Bilingual Concept Table
+好的里程碑應以可交付成果表述，例如完成三批可重現樣品並給出尺寸分布、建立接觸電阻的溫度依賴基線、或用兩種獨立表徵確認相純度，而不是寫「深入研究機制」這類無法驗收的句子。每個里程碑還應配備停損或轉向條件：若某訊號在對照樣品中同樣出現，就停止把它歸因於目標結構；若良率在既定製程窗口內仍不足，就轉向更簡單的測試結構。這種寫法讓委員看見，你的計劃既有方向感，也有現實感。
 
-| English | 中英對照 | Physical Meaning | 物理意義 |
-|---|---|---|---|
-| Wave function | 波函數 | $\psi(\mathbf{x},t)$, complex state | 描述量子態的複數函數 |
-| Density matrix | 密度矩陣 | $\rho$ for mixed states, $\text{Tr}\,\rho = 1$ | 混合態的描述 |
-| Bra-ket notation | 括號記法 | Dirac's vector notation | Dirac 向量記號 |
-| Hilbert space | 希爾伯特空間 | Complete inner-product space | 完備的內積空間 |
-| Commutator | 對易子 | $[\hat{A},\hat{B}] = \hat{A}\hat{B} - \hat{B}\hat{A}$ | 算符對易關係 |
-| Ehrenfest theorem | Ehrenfest 定理 | Quantum → classical correspondence | 量子到古典的對應極限 |
+Good milestones should be stated as deliverables, such as completing three reproducible batches with size distributions, establishing a temperature-dependent baseline for contact resistance, or confirming phase purity with two independent characterisation methods, rather than untestable phrases about studying a mechanism in depth. Each milestone should also carry a stopping or pivoting condition: if a signal appears equally in a control sample, stop attributing it to the target structure; if yield remains inadequate within a defined process window, move to a simpler test structure. This style shows a panel that your plan has both direction and realism.
 
-### Key Derivation / 核心推導
+## 三個根本分歧
 
-**Schrödinger equation in one dimension:**
+### 根本分歧一：資格考應以廣度篩選，還是以研究深度為主
 
-$$i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2 \psi}{\partial x^2} + V(x)\psi$$
+支持廣度篩選的最強論證，是納米科學本身就是跨學科領域，博士畢業生日後要審稿、合作、教學並判斷鄰近方向的宣稱是否可信。若候選人只懂自己的合成路線，卻不能解釋能帶、隧穿、表面化學或基本統計，學院很難保證其學位代表獨立學者而非熟練技術員。廣度考試還能在研究方向尚未完全定型時，暴露本科與碩士訓練的結構性缺口，讓補救發生在投入數年實驗之前，而不是論文答辯前夕才發現基礎不牢。
 
-**Free particle plane wave:** $\psi(x,t) = A e^{i(kx - \omega t)}$ with dispersion $\omega = \hbar k^2/2m$. **In well of width $L$:** stationary states $\psi_n(x) = \sqrt{2/L}\sin(n\pi x/L)$, $E_n = n^2\pi^2\hbar^2/2mL^2$.
+The strongest argument for breadth-based screening is that nanoscience is itself interdisciplinary, and doctoral graduates must later review papers, collaborate, teach, and judge claims from neighbouring directions. If a candidate knows only one synthesis route but cannot explain bands, tunnelling, surface chemistry, or basic statistics, a programme can hardly assure that the degree represents an independent scholar rather than a skilled technician. Breadth examinations can also expose structural gaps from earlier training before years are invested in experiments, allowing remediation early instead of discovering weak foundations on the eve of a thesis defence.
 
-**Uncertainty principle / 測不準原理:**
+支持以深度為主的最強論證，是博士研究的核心能力並非百科全書式記憶，而是在狹窄前沿中持續推進、處理失敗並產出原創證據。過寬的筆試可能獎勵短期背誦與考試技巧，懲罰已在實驗室承擔真實項目的學生，並把跨學科背景誤判為基礎不足，因為不同入學路徑本來就帶來不同的知識形狀。若深度答辯設計良好，委員完全可以由候選人的計劃向外追問基礎概念，從而在真實研究語境中同時檢驗廣度與判斷力。
 
-$$\sigma_x \sigma_p \geq \frac{\hbar}{2} \quad (\text{Heisenberg 1927})$$
+The strongest argument for emphasising depth is that the core doctoral ability is not encyclopaedic recall but sustained advance at a narrow frontier, handling failure, and producing original evidence. An overly broad written examination may reward short-term memorisation and examination technique, penalise students already carrying real laboratory projects, and misread an interdisciplinary background as weak preparation, because different entry routes naturally produce different shapes of knowledge. If a depth defence is well designed, a panel can question outward from the candidate's proposal into foundational concepts, thereby testing breadth and judgement inside a genuine research context.
 
-derived from $\sigma_A^2 \sigma_B^2 \geq |\langle [\hat{A},\hat{B}]\rangle/2i|^2$ (Robertson 1929).
+兩邊真正的分歧不在要不要基礎，而在證據應以何種形式收集。筆試標準化程度高、較易比較，卻可能測到備考資源而非研究潛力；口頭深度答辯更接近真實學術生活，卻更依賴委員提問品質與一致性。考生無法改變制度設計時，最佳策略是雙軌準備：用廣度卡片守住地圖，用證據鏈守住鑽探，並在答辯中主動把自己的題目連回基礎原理，讓任何一種考法都能看見完整能力。
 
-**Time-independent perturbation theory:**
+The real disagreement is not whether foundations matter, but in what form evidence should be collected. Written papers are standardised and easier to compare, yet they may measure preparation resources rather than research potential; an oral depth defence is closer to real academic life, yet depends more on the quality and consistency of panel questioning. When candidates cannot change the institutional design, the best strategy is dual-track preparation: guard the map with breadth cards, guard the drilling with an evidence chain, and in the defence actively connect your topic back to foundational principles so that either format reveals complete competence.
 
-$$\psi_n = \psi_n^{(0)} + \sum_{m\neq n}\frac{\langle m^{(0)}|H'|n^{(0)}\rangle}{E_n^{(0)}-E_m^{(0)}}\psi_m^{(0)} + \dots$$
+### 根本分歧二：限時筆試測到的是理解，還是速度與抗壓
 
-$$E_n = E_n^{(0)} + \langle n^{(0)}|H'|n^{(0)}\rangle + \sum_{m\neq n}\frac{|\langle m^{(0)}|H'|n^{(0)}\rangle|^2}{E_n^{(0)}-E_m^{(0)}} + \dots$$
+支持限時筆試的最強論證，是研究者經常要在研討會、審稿與實驗異常面前迅速判斷，慢工出細活不能完全取代即時推理。限時題能迫使考生選擇主導機制、捨棄次要修正、用單位與極限檢查答案，這些正是成熟物理與材料思維的一部分。若題目設計得當，速度不是背誦速度，而是把概念組織成可執行步驟的速度，這種流暢度通常來自真正理解而非表面熟悉。
 
-### Ehrenfest Theorem (Ehrenfest 1927)
+The strongest argument for timed written papers is that researchers often must judge quickly in seminars, refereeing, and experimental anomalies, and slow craftsmanship cannot wholly replace immediate reasoning. Timed questions force candidates to choose the dominant mechanism, discard secondary corrections, and check answers with units and limits, all of which belong to mature physical and materials thinking. If questions are well designed, speed is not recall speed but the speed of organising concepts into executable steps, and such fluency usually comes from genuine understanding rather than surface familiarity.
 
-$$\frac{d\langle \hat{p}\rangle}{dt} = -\langle \nabla V \rangle \quad;\quad \frac{d\langle \hat{x}\rangle}{dt} = \frac{\langle \hat{p}\rangle}{m}$$
+反對過度依賴限時筆試的最強論證，是博士研究的大部分價值恰恰來自長時間查證、反覆實驗與承認不確定性，而這些品質在倒數計時中可能被誤判為遲疑。語言背景、考試焦慮、身心狀況與照顧責任都可能影響限時表現，若制度把單次速度當作學術潛力的代理變量，公平性便需要嚴格審視。更重要的是，納米研究的問題往往沒有唯一正確路線，限時標準答案可能壓抑提出替代解釋與設計對照實驗的創造力。
 
-Quantum expectation values obey **Newton's equations**. Classical mechanics is recovered when $\sigma_x \sigma_p \ll$ macroscopic scale.
+The strongest argument against over-relying on timed papers is that much of the value of doctoral research comes precisely from prolonged checking, repeated experiments, and acknowledging uncertainty, qualities that can be misread as hesitation under a countdown. Language background, examination anxiety, health, and caring responsibilities can all affect timed performance, so if an institution treats one episode of speed as a proxy for academic potential, fairness needs close scrutiny. More importantly, nanoscale problems often have no single correct route, and timed model answers may suppress the creativity of proposing alternative explanations and designing controls.
 
-### PhD-Level Application
+對考生而言，這場分歧的實用含義是把速度訓練與理解訓練分開記錄。模擬考試要嚴格限時，因為你需要知道自己在哪一類題目上耗損；覆盤時則要不限時重做，判斷錯誤究竟來自概念缺失還是時間分配。若不限時也做不出，補概念；若不限時正確而限時崩塌，練題型識別、答題骨架與跳題紀律。把兩者混為一談，會讓人用更多刷題掩蓋真正的知識洞。
 
-**Decoherence / 退相干:** A quantum system interacting with an environment loses phase coherence between branches of superposition. The reduced density matrix evolves as $\rho_S(t) = \text{Tr}_E[U(t)\rho_{S+E}(0)U^\dagger(t)]$, with off-diagonal terms decaying $\sim e^{-\Gamma t}$ (Zurek 1981; 2003). This is **not** the full measurement problem (einselection selects preferred basis; Joos-Zeh-Zurek 2003) — but it removes macroscopic interference.
+For candidates, the practical implication of this disagreement is to record speed training and understanding training separately. Mock examinations should be strictly timed, because you need to know which question types consume your time; review should then redo the same questions without a limit to decide whether errors came from missing concepts or from time allocation. If you cannot solve a problem untimed, repair the concept; if you are correct untimed but collapse under time pressure, practise question-type recognition, answer skeletons, and the discipline of skipping. Confusing the two leads people to hide genuine knowledge gaps beneath ever more drilling.
 
-**Open quantum systems / 開放量子系統:** Lindblad master equation:
+### 根本分歧三：計劃書應承諾明確路線，還是保留探索空間
 
-$$\dot{\rho} = -i[H, \rho] + \sum_k \gamma_k\left(L_k \rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k,\rho\}\right)$$
+支持明確路線的最強論證，是博士時間、經費、機時與導師注意力都有限，委員必須判斷項目是否可在學制內完成。明確假設、樣品數量、表徵方法、統計計劃與里程碑能讓風險提前暴露，也讓學生在第一年就有可驗收的進展。若計劃只寫宏大願景而無操作細節，答辯便無法區分真正有準備的探索與尚未想清楚的漂流，後者在納米實驗中尤其昂貴，因為每一次製程迭代都消耗材料與排程。
 
-describes Markovian dynamics (Lindblad 1976; Gorini-Kossakowski-Sudarshan 1976), used in **quantum optics, trapped ions, and quantum computing** to model decoherence. For non-Markovian dynamics: Breuer-Petruccione formalism (Breuer & Petruccione 2002), Nakajima-Zwanzig projection (Nakajima 1958; Zwanzig 1960).
+The strongest argument for a clearly committed route is that doctoral time, funding, instrument access, and supervisory attention are finite, and a panel must judge whether a project can be completed within the programme. Explicit hypotheses, sample numbers, characterisation methods, statistical plans, and milestones expose risk early and give the student verifiable progress in the first year. If a proposal contains only a grand vision without operational detail, a defence cannot distinguish genuinely prepared exploration from drifting that has not yet been thought through, and drifting is especially expensive in nanoscale experiments because every process iteration consumes materials and scheduling.
 
-### Mermaid Diagram: Sequence Diagram
+支持保留探索空間的最強論證，是前沿研究的價值常來自意外結果，過早鎖定路線會把計劃書變成合約，迫使學生忽略新證據或美化失敗。納米材料尤其如此：一個本應發光的結構可能因缺陷而展現催化活性，一個器件的遲滯可能指向離子遷移的新問題。若答辯只獎勵可預測交付，候選人會傾向選擇安全而增量有限的題目，學院也失去培養獨立判斷的機會。
+
+The strongest argument for preserving exploratory space is that frontier research often gains its value from unexpected results, and locking a route too early turns a proposal into a contract that pressures students to ignore new evidence or cosmeticise failure. This is especially true for nanomaterials: a structure intended to emit light may show catalytic activity because of defects, and hysteresis in a device may point to a new problem in ion migration. If a defence rewards only predictable delivery, candidates will choose safe projects with limited increment, and the programme loses the chance to cultivate independent judgement.
+
+成熟的折衷是承諾問題與判準，而非承諾結果。計劃書應固定研究問題、證據標準、對照設計與轉向條件，同時允許材料、參數窗口或表徵組合在證據出現時調整。答辯時若委員問「若第一條路線失敗怎麼辦」，不要只說會努力優化；要指出哪個觀測會觸發轉向、轉向後保留哪些已完成資產、以及新路線如何仍回答原問題。這種回答同時滿足可管理性與探索性。
+
+A mature compromise is to commit to the question and the criteria, not to the result. A proposal should fix the research problem, evidence standards, control design, and pivot conditions, while allowing materials, parameter windows, or characterisation combinations to adjust as evidence appears. If a panel asks what happens if the first route fails, do not merely promise harder optimisation; identify which observation would trigger a pivot, which completed assets would be retained, and how the new route would still answer the original question. Such an answer satisfies manageability and exploration at the same time.
+
 ```mermaid
 sequenceDiagram
-    participant Cl as Classical System
-    participant Qm as Quantum System
-    participant Em as Ehrenfest Theorem
-    participant EC as Env Correlation
-    participant Dm as Decoherence
-    Cl->>Qm: Canonical quantization [Ĥ, x̂] = iℏ
-    activate Qm
-    Qm-->>Em: ⟨p̂⟩, ⟨x̂⟩ evolve
-    Em->>Cl: Newton law emerges (σ → 0)
-    deactivate Qm
-    Qm->>EC: Coupling to environment
-    activate EC
-    EC->>Dm: Off-diagonal loss
-    Dm-->>Qm: Reduced ρ_S appears classical
-    deactivate EC
-    Note over Cl,Em: Correspondence Principle (Bohr 1923)
-    Note over Qm,Dm: Measurement problem remains
+    participant C as 考生 Candidate
+    participant P as 委員 Panel
+    participant E as 證據 Evidence
+    C->>P: 陳述問題與假設
+    P->>C: 追問替代解釋
+    C->>E: 提出對照與判準
+    E-->>C: 支持或反駁假設
+    C->>P: 說明保留資產與轉向條件
+    P-->>C: 判斷計劃是否可管理
 ```
 
----
+## 十個深度問題
 
-## Deep Dive 4: **Statistical Mechanics, Phase Transitions & Critical Phenomena**
+### 深度問題 1：為何表面效應在納米尺度由修正變成主角
 
-**深入 4：統計力學、相變與臨界現象**
+當顆粒半徑縮小，表面原子所佔比例大致隨半徑倒數上升，表面能、配體覆蓋、氧化層與缺陷態便能改寫整體的光學、催化與輸運性質。回答時應先做比例估算，再指出表面不是均勻邊界：不同晶面、邊與角的配位數不同，反應活性與陷阱深度也不同。若只說「表面積大所以活性高」，考官會追問為何某些更小顆粒反而因表面重構或配體毒化而活性下降，這正是區分口號與機制的地方。
 
-### Bilingual Concept Table
+As particle radius decreases, the fraction of surface atoms rises roughly with the inverse radius, so surface energy, ligand coverage, oxide layers, and defect states can rewrite the optical, catalytic, and transport properties of the whole particle. An answer should begin with a proportional estimate and then note that a surface is not a uniform boundary: different facets, edges, and corners have different coordination numbers and therefore different reactivity and trap depths. If you say only that a large surface area means high activity, an examiner will ask why some smaller particles are less active because of surface reconstruction or ligand poisoning, which is exactly where slogans separate from mechanisms.
 
-| English | 中英對照 | Physical Meaning | 物理意義 |
-|---|---|---|---|
-| Microstate | 微觀態 | $\Omega(E,V,N)$ configurations | 系統的具體組態 |
-| Macrostate | 宏觀態 | Specified by few thermodynamic variables | 熱力學變量描述 |
-| Boltzmann entropy | 波茲曼熵 | $S = k_B \ln \Omega$ | 計數微觀態 |
-| Gibbs entropy | Gibbs 熵 | $S = -k_B \text{Tr}(\rho \ln \rho)$ | 平衡態密度矩陣熵 |
-| Partition function | 配分函數 | $Z = \sum_i e^{-\beta E_i}$ | 全部統計資訊 |
-| Phase transition | 相變 | Discontinuous $\partial \Phi/\partial x$ | 熱力勢的奇異 |
-| Order parameter | 序參量 | $\langle\phi\rangle \to 0$ at $T_c$ | 對稱破缺的量度 |
-| Critical exponent | 臨界指數 | $\xi \sim |T-T_c|^{-\nu}$, etc. | 標度律 |
+### 深度問題 2：量子限域何時可觀察，何時只是名詞
 
-### Key Derivations / 核心推導
+量子限域要求結構尺寸與載流子波函數的自然尺度可比，且能級間距大於熱展寬、無序展寬與測量解析度。半導體量子點的吸收藍移常被用作證據，但尺寸分布、表面陷阱與介電環境同樣能移動或展寬光譜，因此需要尺寸統計與單顆粒或窄分布對照。成熟答案會同時給出判準與反例：若尺寸遠大於激子玻爾半徑卻仍宣稱強限域，必須提出其他局域化機制，否則只是把納米一詞當作解釋。
 
-**Partition function / 配分函數:**
+Quantum confinement requires the structure size to be comparable with the natural scale of the carrier wavefunction, and the level spacing to exceed thermal broadening, disorder broadening, and measurement resolution. A blue shift in semiconductor quantum-dot absorption is often used as evidence, but size distribution, surface traps, and dielectric environment can also shift or broaden spectra, so size statistics and narrow-distribution or single-particle controls are needed. A mature answer gives both a criterion and a counterexample: if the size is far larger than the exciton Bohr radius yet strong confinement is claimed, another localisation mechanism must be proposed, otherwise the word nano is being used as an explanation.
 
-$$Z = \sum_i e^{-\beta E_i} \quad;\quad \beta = 1/k_B T$$
+### 深度問題 3：能帶圖能解釋什麼，又遮蔽什麼
 
-All thermodynamic quantities derive:
+能帶圖把週期勢中的電子態、費米能級與摻雜效應壓縮成可推理的圖像，對判斷導電性、異質結方向與光吸收閾值極為有用。但納米結構常有表面態、量子限域、應變與無序，理想能帶邊可能被釘扎或展寬，接觸介面還會引入勢壘與偶極層。答題時應先畫平衡與偏壓下的能帶，再明確標出你忽略了什麼，以及哪種測量能檢查費米能級釘扎或接觸限制。
 
-$$\langle E \rangle = -\frac{\partial \ln Z}{\partial \beta}\quad;\quad F = -k_B T \ln Z\quad;\quad S = k_B(\ln Z + \beta\langle E\rangle)\quad;\quad C_V = \frac{\partial \langle E\rangle}{\partial T}$$
+A band diagram compresses electronic states in a periodic potential, the Fermi level, and doping effects into an image that can be reasoned with, and it is extremely useful for judging conductivity, heterojunction direction, and optical absorption thresholds. Yet nanostructures often have surface states, quantum confinement, strain, and disorder; ideal band edges may be pinned or broadened, and contact interfaces introduce barriers and dipole layers. In an answer, draw bands at equilibrium and under bias, then state explicitly what you have neglected and which measurement could test Fermi-level pinning or contact limitation.
 
-**Ising model / Ising 模型** (Ising 1925; solved in 1D exactly, 2D by Onsager 1944):
+### 深度問題 4：隧穿與熱激活如何由數據區分
 
-$$H = -J\sum_{\langle ij \rangle} s_i s_j - h\sum_i s_i \quad;\quad s_i = \pm 1$$
+隧穿電流對勢壘寬度與高度呈強烈指數依賴，溫度依賴相對弱；熱激活過程則常呈現阿倫尼烏斯型溫度依賴，並受活化能控制。區分兩者不能只看一條室溫曲線的形狀，而要改變溫度、勢壘厚度、偏壓範圍與電極材料，並檢查數據是否能被同一組參數一致描述。考場上若被問到接觸電阻，記得先問電流是受通道、接觸勢壘還是串聯電阻限制，因為三者的優化策略完全不同。
 
-Onsager's exact 2D solution: $\sinh(2J/k_B T_c) = 1$ giving $T_c = 2.269\,J/k_B$. Magnetization below $T_c$:
+Tunnelling current depends strongly and exponentially on barrier width and height, with comparatively weak temperature dependence; thermally activated processes often show Arrhenius-type temperature dependence controlled by an activation energy. Distinguishing them requires more than the shape of one room-temperature curve: vary temperature, barrier thickness, bias range, and electrode material, and check whether one parameter set describes all the data consistently. If asked about contact resistance, first ask whether current is limited by the channel, the contact barrier, or series resistance, because the optimisation strategies for the three are entirely different.
 
-$$M \sim (T_c - T)^{1/8} \quad;\quad \beta = 1/8$$
+### 深度問題 5：表徵技術的解析度與代表性如何取捨
 
-**Renormalization group near criticality / 臨界重整化群:** Wilson (Wilson 1971) showed that scaling variables obey
+高解析技術常只看極小區域，低解析技術卻能給出統計平均，資格考希望考生理解兩者互補而非互相取代。透射電子顯微鏡能揭示晶格與缺陷，卻可能受電子束損傷、樣品製備與取樣偏差影響；X 射線衍射能給出相與織構的整體資訊，卻對少量非晶相或表面層不敏感。計劃書中應寫明每種技術回答哪個子問題、取樣多少區域、如何避免只挑漂亮影像。
 
-$$\xi \sim |T-T_c|^{-\nu}\quad;\quad \nu \approx 0.630 \text{ (3D Ising)}$$
+High-resolution techniques often examine only a tiny region, while lower-resolution methods give statistical averages, and examiners expect candidates to understand that the two complement rather than replace each other. Transmission electron microscopy can reveal lattice and defects but may be affected by beam damage, sample preparation, and sampling bias; X-ray diffraction gives bulk information on phase and texture but is insensitive to small amounts of amorphous phase or surface layers. A proposal should state which sub-question each technique answers, how many regions will be sampled, and how cherry-picking beautiful images will be avoided.
 
-with $\eta \approx 0.036$, $\alpha \approx 0.110$. **Universality:** all systems with the same $(d, n)$ share exponents — explained by RG fixed points (Fisher 1974; Wilson & Fisher 1972).
+### 深度問題 6：合成可重現性為何是科學問題而不只是工藝問題
 
-**Landau-Ginzburg / 朗道-金茲堡:**
+納米合成對前驅體純度、水分、升溫速率、攪拌、配體老化與反應器幾何極為敏感，批次差異本身就包含機制資訊。若尺寸或性能隨批次漂移，先不要急著平均掉，而應把批次當作變量記錄，檢查哪個參數與結果共變，並用設計實驗而非逐一試錯來定位敏感因子。可重現性因此不是把配方寫得更長，而是找出哪些參數必須控制、哪些可以容忍、以及容忍範圍如何由數據決定。
 
-$$F[\phi] = \int d^dx \left[\frac{1}{2}(\nabla\phi)^2 + \frac{a}{2}\phi^2 + \frac{b}{4}\phi^4 - h\phi\right]$$
+Nanoscale synthesis is extremely sensitive to precursor purity, moisture, heating rate, stirring, ligand ageing, and reactor geometry, so batch variation itself contains mechanistic information. If size or performance drifts between batches, do not average it away immediately; record batch as a variable, examine which parameters covary with the outcome, and use designed experiments rather than one-at-a-time trial and error to locate sensitive factors. Reproducibility is therefore not writing a longer recipe, but discovering which parameters must be controlled, which can be tolerated, and how the tolerance range is determined by data.
 
-Mean-field limits hold for $d > 4$; corrections at lower $d$ require $\epsilon = 4-d$ expansion (Wilson 1971; Wilson-Fisher 1972).
+### 深度問題 7：器件性能宣稱需要哪些統計與穩定性證據
 
-### PhD-Level Application
+單一最佳器件只能證明某種結果曾經發生，不能證明製程或材料普遍有效。完整宣稱需要器件數量、良率、分布而非僅最大值、遲滯方向、掃描速率、環境條件與老化曲線，並區分本徵材料改進與接觸或幾何效應。答辯時主動報告中位數與失敗模式，通常比只展示冠軍器件更能贏得信任，因為委員知道納米器件的變異性正是研究對象的一部分。
 
-**Renormalization of polymers (de Gennes 1979; Nobel 1991):** Self-avoiding walk in $d$ dimensions with $n\to 0$ component is mathematically equivalent to the Ising model — the **tricritical point** appears, with $\nu = 1/2$ in MF.
+A single best device proves only that an outcome once occurred, not that a process or material is generally effective. A complete claim needs the number of devices, yield, distributions rather than only maxima, hysteresis direction, scan rate, environmental conditions, and ageing curves, while distinguishing intrinsic material improvement from contact or geometry effects. Volunteering medians and failure modes in a defence usually earns more trust than showing only a champion device, because panels know that variability in nanodevices is part of the object of study.
 
-**Kardar-Parisi-Zhang (KPZ) equation** (Kardar-Parisi-Zhang 1986):
+### 深度問題 8：模擬在資格考與計劃書中應扮演什麼角色
 
-$$\partial_t h = \nu\nabla^2 h + \frac{\lambda}{2}(\nabla h)^2 + \eta$$
+模擬的價值在於把假設變成可比較的預測，例如密度泛函理論給出吸附能趨勢、有限元素模型給出場增強分布、蒙特卡洛方法給出成核統計；但模擬結果受泛函、邊界條件、參數來源與尺度截斷影響，不能代替實驗證據。好的答辯會說明模擬用來排除哪個機制、預測哪個趨勢、與哪個可測量對接，以及若模擬與實驗不一致時先檢查哪一層假設。把彩色模擬圖當作裝飾，是委員最容易識破的弱點。
 
-describes interface growth, with scaling exponents $\chi = 1/2$ (KPZ universality class). Exact solutions exist in 1+1D via determinantal point processes (Sasamoto 2005; Spohn 2006).
+The value of simulation is to turn assumptions into comparable predictions: density-functional theory may give adsorption-energy trends, finite-element models field-enhancement distributions, and Monte Carlo methods nucleation statistics; but results depend on functionals, boundary conditions, parameter sources, and scale cut-offs, and cannot replace experimental evidence. A good defence explains which mechanism a simulation is meant to exclude, which trend it predicts, which measurable quantity it connects to, and which layer of assumption would be checked first if simulation and experiment disagree. Using colourful simulation figures as decoration is a weakness panels detect easily.
 
-**Black hole entropy as thermodynamics / 黑洞熱力學:** Bekenstein-Hawking formula (Bekenstein 1973; Hawking 1975):
+### 深度問題 9：跨學科合作中如何避免概念借用失真
 
-$$S_{BH} = \frac{k_B c^3 A}{4 G \hbar} = \frac{A}{4 \ell_P^2} \quad;\quad T_{BH} = \frac{\hbar c^3}{8\pi G M k_B}$$
+納米領域常借用生物、化學與工程語言，例如把顆粒進入細胞稱為靶向、把電流上升稱為傳感、把自組裝稱為智能材料；借用本身沒有錯，失真發生在隱喻取代判準之時。考生應為每個跨學科術語給出操作定義：靶向需要何種對照與定量、傳感需要選擇性與干擾測試、自組裝需要證明結構由系統自身相互作用形成而非外力排列。能把隱喻翻譯回測量，是跨學科博士生的核心素養。
 
-For M87* $r_S \approx 1.2\times 10^{13}$ m, $S \sim 10^{77}\,k_B$. **Page curve** (Page 1976) and **recent RT formula** (Ryu-Takayanagi 2006; Engelhardt-Wall 2015) treat entanglement entropy as geometric — connecting field theory and gravity.
+Nanoscience often borrows language from biology, chemistry, and engineering, calling particle entry into cells targeting, a current rise sensing, or self-assembly a smart material; borrowing is not wrong in itself, and distortion occurs when metaphor replaces criteria. Candidates should give an operational definition for each interdisciplinary term: what controls and quantification targeting requires, what selectivity and interference tests sensing requires, and how self-assembly must be shown to arise from the system's own interactions rather than external arrangement. Translating metaphor back into measurement is a core competence for an interdisciplinary doctoral researcher.
 
-### Mermaid Diagram: ER Diagram
+### 深度問題 10：失敗結果如何寫成知識而非藉口
+
+失敗結果若有對照、統計與邊界條件，能排除機制、縮小參數空間並指導下一步，因此是知識；沒有記錄條件的失敗只是軼事。資格考答辯中，考生應能說出若假設錯誤，最可能看到什麼訊號、自己會在哪個時間點承認路線不通、以及已收集的樣品與數據如何轉用到新問題。這種坦白不會降低評價，反而顯示你理解博士研究不是線性執行，而是受證據約束的搜尋。
+
+A failed result with controls, statistics, and boundary conditions can exclude mechanisms, narrow parameter space, and guide the next step, and is therefore knowledge; failure without recorded conditions is only anecdote. In a qualifying defence, candidates should be able to say what signal would most likely appear if the hypothesis were wrong, at what point they would admit that a route does not work, and how collected samples and data could be reused for a new question. Such candour does not lower evaluation; it shows that you understand doctoral research not as linear execution but as evidence-constrained search.
+
 ```mermaid
-erDiagram
-    MICROSTATE ||--o{ STATE_COUNT : "Omega"
-    MICROSTATE ||--|| MACROSTATE : "Reduction"
-    MACROSTATE ||--|| PARTITION_FUNC : "Z = sum e^{-bE}"
-    PARTITION_FUNC {
-        float beta
-        float Z_value
-        float dlnZ_dbeta
-    }
-    PARTITION_FUNC ||--|| THERMODYNAMICS : "all info"
-    THERMODYNAMICS {
-        float FreeEnergy
-        float MeanEnergy
-        float Entropy
-        float SpecificHeat
-    }
-    THERMODYNAMICS ||--o{ PHASE_TRANSITION : "singular"
-    PHASE_TRANSITION {
-        float T_c
-        int Order
-        float ExponentBeta
-        float ExponentGamma
-    }
-    PHASE_TRANSITION ||--|| CRITICAL_PHENOMENA : "RG"
-    CRITICAL_PHENOMENA {
-        float nu
-        float eta
-        float alpha
-        float universality_class
-    }
-    CRITICAL_PHENOMENA ||--o{ UNIVERSALITY : "Same (d,n)"
+mindmap
+  root((納米資格考))
+    廣度地圖
+      能帶與輸運
+      表面與合成
+      光學與聲子
+    深度鑽探
+      證據鏈
+      對照實驗
+      替代解釋
+    表現形式
+      限時筆試
+      口頭追問
+      計劃答辯
+    備考方法
+      提取練習
+      模擬考試
+      錯題分類
 ```
 
----
+## 五個 Deep Dives 深度探討
 
-## Deep Dive 5: **Cosmology, General Relativity, and the Standard Model of Cosmology (ΛCDM)**
+### Deep Dive 1：筆試準備——由題型庫到答題骨架
 
-**深入 5：宇宙論、廣義相對論與標準宇宙學模型**
+筆試準備的第一步是建立題型庫而非收集無邊際的題目。每道練習題都標記它測的是定義、推導、估算、圖像判讀、實驗設計還是文獻批判，並記錄自己在哪一步卡住；數週後你會看見個人弱點的形狀，例如總在邊界條件上出錯，或總忘記檢查單位與極限。題型庫的價值在於把焦慮轉化為可排程的工作：弱點若集中在三類題型，就不需要平均重讀所有教材。
 
-### Bilingual Concept Table
+The first step in written-paper preparation is to build a question-type bank rather than collect questions without limit. Tag each practice question by whether it tests definition, derivation, estimation, graph interpretation, experimental design, or literature criticism, and record where you became stuck; after several weeks you will see the shape of your weaknesses, such as always erring on boundary conditions or forgetting to check units and limits. The value of the bank is that it turns anxiety into schedulable work: if weaknesses concentrate in three question types, there is no need to reread all material evenly.
 
-| English | 中英對照 | Physical Meaning | 物理意義 |
-|---|---|---|---|
-| FLRW metric | FLRW 度規 | Homogeneous, isotropic universe | 均勻各向同宇宙 |
-| Scale factor | 尺度因子 | $a(t)$, $\dot{a}/a = H(t)$ | 宇宙膨脹率 |
-| Hubble parameter | 哈勃參數 | $H = H_0$ today $\approx 67.4$ km/s/Mpc | 當前膨脹率 |
-| Redshift | 紅移 | $1+z = a_0/a(t_{\rm emit})$ | 光波被宇宙膨脹拉長 |
-| Critical density | 臨界密度 | $\rho_c = 3H^2/8\pi G \approx 8.5\times10^{-27}$ kg/m³ | 平坦宇宙密度 |
-| Baryon acoustic oscillations | 聲學振盪 | Standard ruler $r_s \approx 150$ Mpc | 標準尺 |
-| Cosmic microwave background | 宇宙微波背景 | $T = 2.7255$ K blackbody | 大爆炸餘暉 |
-| Inflation | 暴脹 | $\ddot a/a > 0$, exponential expansion | 指數膨脹時期 |
+每類題型都應有答題骨架。推導題先寫假設與守恆量，再寫主方程，最後檢查極限；估算題先列特徵尺度與比值，再代入數字，並給出不確定範圍；實驗設計題先寫假設與對照，再寫測量與判準，最後寫失敗模式。骨架不是模板填空，而是防止在壓力下漏掉關鍵步驟的檢查表；考官給分往往不只看最後數字，也看推理是否可跟隨、近似是否被承認。
 
-### Key Derivations / 核心推導
+Each question type should have an answer skeleton. Derivation questions begin with assumptions and conserved quantities, then the main equation, and finally limit checks; estimation questions list characteristic scales and ratios before inserting numbers and giving an uncertainty range; experimental-design questions state hypothesis and controls before measurement and criteria, and end with failure modes. A skeleton is not template filling but a checklist that prevents key steps being omitted under pressure; examiners often reward not only the final number but whether reasoning can be followed and approximations are acknowledged.
 
-**Friedmann equations (Friedmann 1922; Lemaître 1927; Robertson 1929; Walker 1935):**
+模擬考試必須模擬真實約束，包括閉卷、限時、不用手機、按正式順序作答，並在結束後立即記錄每題耗時與信心。覆盤時把分數拆開：哪些分因概念缺失而失，哪些因計算滑誤，哪些因時間分配，哪些因題意誤讀。若只看總分，你會把四種完全不同的問題誤診為「不夠努力」。以下形式模型同樣只是說明性工具，用來提醒考生同時追蹤正確率與速度，而非任何官方計分方式。
 
-$$H^2 \equiv \left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}$$
+Mock examinations must simulate real constraints, including closed books, time limits, no phone, answering in the formal order, and immediately recording time spent and confidence for each question. In review, decompose the score: which marks were lost to missing concepts, which to calculation slips, which to time allocation, and which to misreading the question. Looking only at a total score misdiagnoses four different problems as insufficient effort. The formal model below is likewise only an illustrative tool reminding candidates to track accuracy and speed together, not any official marking method.
 
-$$\frac{\ddot a}{a} = -\frac{4\pi G}{3}\left(\rho + \frac{3p}{c^2}\right) + \frac{\Lambda c^2}{3}$$
+$$
+S_{\mathrm{illustrative}}=\frac{N_{\mathrm{correct}}}{N_{\mathrm{attempted}}}-\lambda\frac{T_{\mathrm{overrun}}}{T_{\mathrm{allowed}}}
+$$
 
-**Equation of state:** $w = p/\rho c^2$ determines evolution:
-- Matter (dust): $w=0$, $a(t) \propto t^{2/3}$
-- Radiation: $w=1/3$, $a(t) \propto t^{1/2}$
-- Cosmological constant: $w=-1$, $a(t) \propto e^{Ht}$
-- Curvature: $w = -1/3$
-
-**Planck 2018 measurements / Planck 2018 觀測:**
-
-| Parameter | Value | Uncertainty |
-|---|---|---|
-| $H_0$ | 67.4 km/s/Mpc | ±0.5 |
-| $\Omega_m$ | 0.315 | ±0.007 |
-| $\Omega_\Lambda$ | 0.685 | ±0.007 |
-| $\Omega_b h^2$ | 0.0224 | ±0.0001 |
-| $n_s$ | 0.965 | ±0.004 |
-| $\sigma_8$ | 0.811 | ±0.006 |
-
-(Planck Collaboration 2020; arXiv:1807.06209)
-
-**Inflation / 暴脹 (Guth 1981; Linde 1982; Albrecht-Steinhardt 1982):**
-
-$$\ddot a/a = \frac{\kappa^2}{3}(V(\phi) + \frac{1}{2}\dot\phi^2) > 0$$
-
-slow-roll conditions: $\epsilon = \frac{1}{2}(V'/V)^2 \ll 1$, $\eta = V''/V \ll 1$. Generates scale-invariant power spectrum $P(k) = A_s (k/k_*)^{n_s-1}$.
-
-**Hubble tension / 哈勃張力:** Local measurement $H_0 = 73.0 \pm 1.0$ km/s/Mpc (SH0ES; Riess et al. 2022) versus Planck CMB $\Lambda$CDM $H_0 = 67.4 \pm 0.5$ km/s/Mpc — **5σ tension**. Active research on **early dark energy** (Karwal & Kamionkowski 2016; Smith et al. 2020), **late-time modifications**, or **systematic errors**.
-
-### PhD-Level Application
-
-**Cosmic inflation's predictions:** 
-- Near-scale-invariant $P_\zeta(k) \propto k^{n_s-1}$
-- Gaussian curvature perturbations (Planck 2018: $f_{\rm NL} < 10$)
-- Tensor-to-scalar ratio $r < 0.06$ (BICEP/Keck 2021)
-- Reheating temperature $T_{\rm reh} > 5$ MeV (BBN constraints)
-
-**CMB B-mode polarization** would directly detect primordial gravitational waves via the tensor modes of inflation — currently upper-bounded by **BICEP3** and **Simons Observatory** efforts.
-
-**Baryogenesis / 重子生成:** Sakharov's 3 conditions plus CP violation. **Standard Model CP violation** is $\sim 10$ orders too small. Baryogenesis via **leptogenesis** (Fukugita-Yanagida 1986): heavy Majorana $N$ decays violate $L$, which combined with sphalerons (Kuzmin-Rubakov-Shaposhnikov 1985) creates $B$.
-
-**Future directions:** **Euclid** (Racca et al. 2016), **Rubin Observatory** (LSST), **SKA** radio arrays, **LISA** space-based GW detector. CMB-S4 (Abazajian et al. 2016) and PICO target $r \sim 10^{-3}$. **PhD-level challenges:** simulate $N$-body cosmic structure (Millennium, IllustrisTNG; Springel et al. 2018) and bridge non-linear regime with perturbative EFT (Carrasco-Hertz-Maldacena 2012).
-
-### Mermaid Diagram: Flowchart
 ```mermaid
-graph TD
-    A[Big Bang t=0] --> B{Inflation? phi > 0}
-    B -- Yes --> C[Exponential expansion]
-    C --> D[Reheating T_RH > 5 MeV]
-    D --> E[Radiation era: a ~ t^1/2]
-    E --> F[Matter era: a ~ t^2/3]
-    F --> G[DE domination ~ 10 Gyr]
-    G --> H[Friedmann eqn. evolves]
-    H --> I{Probe observations}
-    I --> J[CMB power spectrum<br/>Planck 2018]
-    I --> K[BAO scale<br/>DES 2023]
-    I --> L[Type Ia SNe<br/>SH0ES 2022]
-    I --> M[Hubble tension 5sigma]
-    M --> N{Resolution}
-    N --> O[Early DE<br/>late physics]
-    N --> P[Modified Gravity]
-    N --> Q[Systematic error]
-    J --> R[LambdaCDM fit]
-    K --> R
-    L --> R
-    R --> S{Open problems}
-    S --> T[Dark matter identity]
-    S --> U[Inflation mechanism]
-    S --> V[Hubble tension]
-    S --> W[Baryogenesis source]
+gantt
+    title 十二週備考節奏示意
+    dateFormat YYYY-MM-DD
+    section 廣度
+    主題卡片與提取練習 :a1, 2026-01-05, 28d
+    section 深度
+    證據鏈與計劃書 :a2, 2026-01-19, 35d
+    section 模擬
+    限時模擬與覆盤 :a3, 2026-02-16, 28d
+    section 答辯
+    口頭演練與追問 :a4, 2026-03-02, 21d
 ```
 
----
+### Deep Dive 2：口試準備——把推理說出聲
 
-# 🔖 Section E — 10SL (Ten Self-Test Solutions)
+口試與筆試的差別，在於考官能即時追問你跳過的步驟。你在紙上寫「因此表面態主導」，委員會問表面態能量在哪裡、如何測量、為何不是接觸效應；你在計劃書寫「性能顯著提升」，委員會問樣本數、分布與對照。口頭演練因此不能只是朗讀簡報，而要請同儕或導師扮演追問者，專門攻擊定義、假設、對照與替代解釋，並練習用三十秒、一分鐘與三分鐘三種長度回答同一問題。
 
-## Self-Test 1: **Derive the Euler-Lagrange equation from Hamilton's principle.**
+The difference between an oral and a written examination is that examiners can immediately probe steps you skipped. If you write that surface states dominate, a panel will ask where those states lie in energy, how they are measured, and why the effect is not from contacts; if your proposal claims a significant performance improvement, the panel will ask about sample number, distribution, and controls. Oral practice must therefore be more than reading slides aloud: ask peers or a supervisor to act as questioners who attack definitions, assumptions, controls, and alternative explanations, and practise answering the same question in thirty seconds, one minute, and three minutes.
 
-**Self-Test 1 — Solution:**
+遇到不會的問題時，誠實劃界比編造更能保住信任。可以先重述問題、指出它與自己領域的連接、給出尺度或機制層面的初步推理，並明確說哪一部分需要查證。委員通常能分辨「暫時不知道但推理方法正確」與「用術語掩蓋空白」；前者顯示可培養性，後者會引發更深追問。練習說出「我不確定，但我會這樣檢查」，是口試準備中被低估的一課。
 
-**Setup / 設定:** Hamilton's principle (Hamilton 1833) states that classical paths extremize $S = \int_{t_1}^{t_2} L(q,\dot q,t
+When you meet a question you cannot answer, honestly marking the boundary preserves trust better than invention. Restate the question, identify its connection to your field, offer preliminary reasoning at the level of scale or mechanism, and state clearly which part would need checking. Panels can usually distinguish temporary ignorance with correct reasoning method from terminology used to hide a blank; the former shows trainability, while the latter invites deeper probing. Practising the sentence that you are unsure but would check in a specified way is an underestimated lesson in oral preparation.
+
+白板或紙筆推導也要演練。許多考生在腦中覺得懂，寫到第三行才發現符號未定義、邊界條件缺失或單位不一致。演練時邊寫邊說每一步的理由，讓委員能跟上你的思路；若走入死路，主動退回上一個可靠步驟，而不是沉默擦掉重來。口試評價的對象是活生生的推理過程，展示如何修正錯誤往往與一次寫對同樣重要。
+
+Whiteboard or paper derivation also needs rehearsal. Many candidates feel they understand in their heads, only to discover at the third line that symbols are undefined, boundary conditions are missing, or units are inconsistent. While practising, narrate the reason for each step as you write so the panel can follow your thinking; if you enter a dead end, return explicitly to the last reliable step rather than silently erasing and restarting. An oral examination evaluates living reasoning, and showing how you correct an error can matter as much as writing it correctly the first time.
+
+### Deep Dive 3：納米核心物理——限域、隧穿與表面
+
+納米核心物理可由三條線組織。第一條是量子限域：尺寸縮小使能級間距上升、態密度形狀改變、激子結合能增強，量子點與二維材料的光學性質因此可調。第二條是隧穿與充電：勢壘與電容在納米尺度使單電子效應、接觸限制與介面偶極變得重要，器件電流不再只由通道材料決定。第三條是表面與缺陷：配位不足的原子、氧化層與晶界提供陷阱、催化位點與散射中心，常同時是功能來源與不穩定來源。
+
+Core nanoscale physics can be organised along three lines. The first is quantum confinement: shrinking size raises level spacing, changes the shape of the density of states, and strengthens exciton binding, making the optical properties of quantum dots and two-dimensional materials tunable. The second is tunnelling and charging: barriers and capacitance at the nanoscale make single-electron effects, contact limitation, and interface dipoles important, so device current is no longer determined by the channel material alone. The third is surfaces and defects: under-coordinated atoms, oxide layers, and grain boundaries provide traps, catalytic sites, and scattering centres, often serving simultaneously as sources of function and instability.
+
+把三條線連起來，才能回答跨主題問題。例如量子點發光效率下降，可能來自限域改變輻射速率，也可能來自表面陷阱開啟非輻射通道，還可能來自充電導致俄歇復合；三種機制對尺寸、激發功率、溫度與表面鈍化的預測不同。資格考的高分答案通常不是選一個機制大聲宣稱，而是列出競爭機制並設計能區分它們的測量組合。
+
+Connecting the three lines is what allows cross-topic questions to be answered. A fall in quantum-dot emission efficiency, for example, could come from confinement changing the radiative rate, from surface traps opening non-radiative channels, or from charging leading to Auger recombination; the three mechanisms predict different dependences on size, excitation power, temperature, and surface passivation. High-scoring qualifying answers usually do not loudly proclaim one mechanism, but list competing mechanisms and design a measurement combination that can distinguish them.
+
+Feynman (1960) 以「底層有大量空間」提醒人們原子尺度操控的可能性，Drexler (1986) 則把分子製造的想像推向公眾討論；兩者都應在今天被批判性閱讀，因為現代納米科學的進展更多來自表徵、合成與器件物理的累積，而非單一願景。資格考若提到學科史，重點不是背誦名言，而是能說明早期想像與今日證據標準之間的距離。
+
+Feynman (1960) used the image of plenty of room at the bottom to point to atomic-scale manipulation, and Drexler (1986) pushed molecular manufacturing into public discussion; both should be read critically today, because modern nanoscience has advanced more through accumulated characterisation, synthesis, and device physics than through any single vision. If disciplinary history appears in a qualifying examination, the point is not reciting famous phrases but explaining the distance between early imagination and present standards of evidence.
+
+### Deep Dive 4：合成、製程與表徵的證據閉環
+
+合成、製程與表徵構成一個閉環，任何一環含糊都會污染結論。溶液合成要報告前驅體、配體、溫度曲線、純化與儲存條件；氣相沉積要報告基底處理、壓力、流量、成核延遲與厚度校準；光刻與刻蝕要報告線寬偏差、對準誤差與刻蝕損傷。表徵則要回答樣品究竟是什麼，而不是只挑最符合預期的影像或光譜。計劃書把這三環寫清楚，委員才相信後續性能數據有解釋基礎。
+
+Synthesis, fabrication, and characterisation form a closed loop, and vagueness in any part contaminates conclusions. Colloidal synthesis should report precursors, ligands, temperature profile, purification, and storage conditions; vapour deposition should report substrate treatment, pressure, flow, nucleation delay, and thickness calibration; lithography and etching should report linewidth bias, alignment error, and etch damage. Characterisation must answer what the sample actually is, rather than selecting only the image or spectrum that best fits expectation. Only when a proposal writes these three parts clearly will a panel trust that later performance data have an interpretive foundation.
+
+閉環思維也要求預先決定接受與拒絕樣品的標準。若只在看到性能後才決定哪些批次「品質不好」，統計結論會被選擇偏差污染；若表徵發現第二相，卻仍把全部性能歸因於目標相，機制宣稱便站不住。預先登記判準在探索性研究中不必僵化，但任何事後排除都應透明報告理由與數量。這是學術誠信的日常形式，不只是考試規則。
+
+Closed-loop thinking also requires deciding sample acceptance and rejection criteria in advance. If batches are labelled poor quality only after performance is seen, statistical conclusions are contaminated by selection bias; if characterisation finds a second phase yet all performance is still attributed to the target phase, the mechanistic claim cannot stand. Pre-registering criteria need not be rigid in exploratory research, but any post hoc exclusion should transparently report its reason and number. This is the everyday form of academic integrity, not merely an examination rule.
+
+```mermaid
+stateDiagram-v2
+    [*] --> 合成或沉積
+    合成或沉積 --> 表徵驗證
+    表徵驗證 --> 性能測量: 相與尺寸合格
+    表徵驗證 --> 調整參數: 第二相或分布過寬
+    調整參數 --> 合成或沉積
+    性能測量 --> 對照檢查
+    對照檢查 --> 機制結論: 替代解釋被排除
+    對照檢查 --> 重新設計: 對照同樣有訊號
+    重新設計 --> 合成或沉積
+    機制結論 --> [*]
+```
+
+### Deep Dive 5：計劃書答辯——問題、方法、風險與時間
+
+計劃書答辯的敘事順序應是問題先於方法。先用兩分鐘說明知識缺口與為何現在可解，再介紹假設與判準，然後才進入材料與測量細節；若一開始便沉浸在製程參數，委員會不知道這些細節服務於什麼問題。每一張圖都應回答一個子問題，圖注要能獨立說明樣本、條件與結論方向，避免委員在追問前先花時間猜測座標軸。
+
+The narrative order of a proposal defence should put the problem before the method. Use two minutes to explain the knowledge gap and why it is solvable now, then introduce hypothesis and criteria, and only then enter material and measurement details; if you begin immersed in process parameters, the panel will not know what problem those details serve. Each figure should answer one sub-question, and its caption should independently state sample, conditions, and direction of conclusion, so the panel does not spend time guessing axes before questioning begins.
+
+風險部分要具體到觸發條件與備案成本。不要寫「若合成失敗將優化條件」，而要寫若三個既定參數窗口內尺寸分布仍過寬，將轉向商業或合作來源的基準樣品以先建立測量基線，同時保留合成線作為第二階段。委員聽到的不是悲觀，而是你已把博士時間切成可管理的決策點。時間表亦應留出機時排隊、樣品重做與寫作修訂的緩衝，否則計劃在紙上完美、在日曆上不可能。
+
+The risk section should be concrete about trigger conditions and the cost of alternatives. Do not write that conditions will be optimised if synthesis fails; write that if size distribution remains too broad within three defined parameter windows, you will turn to a commercial or collaborative reference sample to establish a measurement baseline while retaining synthesis as a second phase. The panel hears not pessimism but that you have divided doctoral time into manageable decision points. The timetable should also leave buffer for instrument queues, sample remaking, and writing revision, otherwise a plan can be perfect on paper and impossible on the calendar.
+
+最後，答辯結束前應主動總結你希望委員判斷的三件事：問題是否重要、證據標準是否足夠、計劃是否可在時間內管理。這個總結不是重複簡報，而是把評價焦點拉回博士訓練的本質。若委員提出尖銳批評，先確認你理解問題，再區分哪些可立即修正、哪些需要補數據、哪些屬於學術判斷分歧；防禦性反駁通常比承認缺口更損害信任。
+
+Finally, before a defence ends, actively summarise the three judgements you want the panel to make: whether the problem is important, whether the evidence standard is sufficient, and whether the plan is manageable in time. This summary is not a repetition of the presentation but a return of evaluative focus to the essence of doctoral training. If the panel offers sharp criticism, first confirm that you understand the point, then distinguish what can be corrected immediately, what needs additional data, and what is a genuine difference in academic judgement; defensive rebuttal usually damages trust more than admitting a gap.
+
+```mermaid
+flowchart LR
+    A[知識缺口] --> B[可證偽假設]
+    B --> C[對照與判準]
+    C --> D[第一年交付]
+    D --> E{證據是否支持}
+    E -->|支持| F[擴大樣本與機制]
+    E -->|不支持| G[觸發轉向條件]
+    G --> H[保留資產再出發]
+    H --> B
+```
+
+## 十道練習詳解
+
+### 詳解 1：估算表面原子比例
+
+練習題：半徑為五納米的球形顆粒，若表面層厚度約零點三納米，估算表面原子比例並說明其化學含義。詳解先用殼層體積近似，比例約為三倍厚度除以半徑，即約百分之十八；若半徑縮至二納米，比例升至約百分之四十五。這說明小顆粒的配體、氧化與缺陷不再是表面裝飾，而能主導溶解、催化與發光，答案還應提醒真實晶面與邊角使比例只是量級估算。
+
+Practice question: for a spherical particle of radius five nanometres with a surface layer about zero point three nanometres thick, estimate the surface-atom fraction and explain its chemical meaning. The solution begins with a shell-volume approximation, giving a fraction of roughly three times thickness divided by radius, or about eighteen percent; if the radius falls to two nanometres, the fraction rises to about forty-five percent. This shows that ligands, oxidation, and defects in small particles are not surface decoration but can dominate dissolution, catalysis, and emission, and the answer should note that real facets, edges, and corners make the fraction only an order-of-magnitude estimate.
+
+### 詳解 2：判斷量子限域是否合理
+
+練習題：某半導體顆粒平均直徑為二十納米，激子玻爾半徑約五納米，作者把吸收峰移動歸因於強量子限域，應如何質疑。詳解指出顆粒半徑已大於玻爾半徑，強限域的尺度判準不成立，峰移更可能來自成分、應變、尺寸分布或表面化學；若作者堅持限域，必須證明有效局域長度遠小於顆粒尺寸，例如由缺陷或核殼結構造成。好的質疑不是斷言作者錯誤，而是要求證據與尺度判準一致。
+
+Practice question: a semiconductor particle has mean diameter twenty nanometres and an exciton Bohr radius of about five nanometres, yet the authors attribute an absorption shift to strong quantum confinement; how should this be challenged? The solution notes that the particle radius already exceeds the Bohr radius, so the scale criterion for strong confinement is not met, and the shift more likely comes from composition, strain, size distribution, or surface chemistry; if the authors insist on confinement, they must prove that the effective localisation length is far smaller than the particle size, for example because of defects or a core–shell structure. Good criticism does not simply declare the authors wrong, but requires evidence to match the scale criterion.
+
+### 詳解 3：區分接觸限制與通道限制
+
+練習題：二維材料電晶體電流隨溫度升高而增加，作者宣稱通道為熱激活半導體，設計檢查方法。詳解要求四探針測量分離接觸電阻、改變通道長度檢查標度、改變電極金屬或接觸面積，並在不同閘壓下提取活化能。若電流主要由蕭特基勢壘控制，溫度依賴反映的是接觸而非通道能隙；若四探針電導仍呈相同激活行為，通道解釋才較可信。
+
+Practice question: current in a two-dimensional-material transistor rises with temperature and the authors claim the channel is a thermally activated semiconductor; design a check. The solution requires four-probe measurements to separate contact resistance, channel-length scaling, changes in electrode metal or contact area, and extraction of activation energy at different gate voltages. If current is mainly controlled by a Schottky barrier, the temperature dependence reflects the contact rather than the channel gap; only if four-probe conductance shows the same activated behaviour does the channel interpretation become more credible.
+
+### 詳解 4：設計光致發光對照
+
+練習題：納米結構在近紅外出現新發光峰，如何判斷它來自目標態而非缺陷或基底。詳解包括空白基底、無目標結構的製程對照、激發功率依賴、溫度依賴、時間分辨壽命與空間映射，並檢查峰位是否隨尺寸或成分按預測移動。缺陷發光常易飽和且線寬較大，基底訊號應在對照中重現；任何單一檢查都不充分，組合起來才能收窄解釋。
+
+Practice question: a nanostructure shows a new near-infrared emission peak; how can one judge whether it comes from the target state rather than defects or substrate? The solution includes a blank substrate, a process control without the target structure, excitation-power dependence, temperature dependence, time-resolved lifetime, and spatial mapping, and checks whether the peak moves with size or composition as predicted. Defect emission often saturates easily and is broader, while substrate signal should recur in controls; no single check is sufficient, but together they narrow the interpretation.
+
+### 詳解 5：解讀遲滯曲線
+
+練習題：器件電流—電壓曲線有明顯遲滯，列出三種可能機制與區分方法。詳解可包括電荷陷阱、離子遷移與鐵電極化：改變掃描速率與等待時間檢查動力學，改變溫度檢查激活行為，改變環境濕度與封裝檢查表面離子，改變厚度檢查體相或介面來源。遲滯本身不是性能優點或缺點，關鍵在應用需要記憶、穩定開關還是低功耗邏輯，答題應把機制與用途連起來。
+
+Practice question: a device current–voltage curve shows clear hysteresis; list three possible mechanisms and ways to distinguish them. The solution may include charge trapping, ion migration, and ferroelectric polarisation: vary scan rate and waiting time to test kinetics, temperature to test activation, humidity and encapsulation to test surface ions, and thickness to test bulk versus interface origin. Hysteresis itself is neither an advantage nor a defect; what matters is whether the application needs memory, stable switching, or low-power logic, and an answer should connect mechanism to use.
+
+### 詳解 6：評估催化活性宣稱
+
+練習題：某納米催化劑電流密度高於基準材料，但負載量與電化學活性面積未報告，如何評價。詳解指出幾何電流密度可能只反映更多材料或更粗糙表面，必須同時給出質量活性、面積歸一化活性、塔菲爾斜率、穩定性與產物選擇性，並檢查基底與黏結劑對照。若歸一化後優勢消失，結論應改為電極工程改善而非本徵催化機制突破，這種區分在答辯中非常重要。
+
+Practice question: a nanocatalyst shows higher current density than a benchmark, but loading and electrochemically active area are not reported; how should it be evaluated? The solution notes that geometric current density may merely reflect more material or a rougher surface, so mass activity, area-normalised activity, Tafel slope, stability, and product selectivity must be reported together with substrate and binder controls. If the advantage disappears after normalisation, the conclusion should become electrode-engineering improvement rather than an intrinsic catalytic breakthrough, a distinction that matters greatly in a defence.
+
+### 詳解 7：處理批次差異
+
+練習題：三批量子點發光峰位相差十納米，導師問你下一步做什麼。詳解先停止把三批混合作平均，逐批保存尺寸分布、成分、配體與合成溫度曲線，檢查峰位與哪個變量共變；再設計小規模因子實驗改變最可疑參數，並用同一表徵流程盲測。若差異來自尺寸，合成控制是問題；若尺寸相同而峰位不同，表面化學或成分漂移更值得追查。
+
+Practice question: three batches of quantum dots differ in emission peak by ten nanometres, and your supervisor asks what you would do next. The solution first stops averaging the batches together, preserves size distribution, composition, ligands, and synthesis temperature curves for each batch, and checks which variable covaries with peak position; it then designs a small factorial experiment varying the most suspicious parameter and uses the same characterisation workflow blindly. If the difference comes from size, synthesis control is the problem; if size is the same while peaks differ, surface chemistry or composition drift deserves investigation.
+
+### 詳解 8：寫出可證偽假設
+
+練習題：把「表面鈍化能提升器件性能」改寫成可證偽假設。詳解應具體到處理方法、對照、預測方向、測量量與失敗判準，例如在相同尺寸與接觸條件下，某配體交換若減少陷阱，應同時提高發光量子產率、延長壽命並降低遲滯；若只有電流上升而壽命不變，接觸改善可能是更合理解釋。可證偽不是悲觀，而是讓每個結果都能推動下一步決策。
+
+Practice question: rewrite the statement that surface passivation improves device performance as a falsifiable hypothesis. The solution should specify treatment, control, predicted direction, measured quantities, and failure criteria: for example, under the same size and contact conditions, a ligand exchange that reduces traps should raise photoluminescence quantum yield, lengthen lifetime, and reduce hysteresis together; if only current rises while lifetime is unchanged, contact improvement may be the better explanation. Falsifiability is not pessimism; it lets every result drive the next decision.
+
+### 詳解 9：安排最後四週
+
+練習題：距離資格考四週，廣度仍有三個主題未熟，計劃書圖表未完成，如何排程。詳解建議先確認官方格式與截止要求，再把時間按證據價值分配：每天保留限時提取練習處理廣度弱點，隔日進行口頭追問，計劃書圖表只保留能回答子問題者並提前請人批評。最後一週應降低新材料攝入，轉向模擬、睡眠與行政確認，因為疲憊會同時損害提取、判斷與情緒調節。
+
+Practice question: with four weeks until the qualifying examination, three breadth topics remain weak and proposal figures are unfinished; how should time be scheduled? The solution first confirms official format and deadlines, then allocates time by evidential value: daily timed retrieval practice for breadth weaknesses, oral questioning on alternate days, and proposal figures kept only if they answer a sub-question and sent early for criticism. The final week should reduce intake of new material and shift to mocks, sleep, and administrative confirmation, because fatigue damages retrieval, judgement, and emotional regulation together.
+
+### 詳解 10：回應尖銳追問
+
+練習題：委員說你的計劃只是把已知材料做小一點，你如何回應。詳解先承認尺寸縮小本身不是創新，再指出小尺寸跨過哪個物理閾值、產生哪個可測新效應、為何先前工作未在該參數區間檢驗，並給出若效應不出現時能排除的模型。若確實只是增量改進，也應誠實定位其工程價值與可交付成果，而不是用宏大詞彙掩蓋。委員常在測試候選人能否準確定位自己的貢獻。
+
+Practice question: a panel member says your proposal merely makes a known material smaller; how do you respond? The solution first admits that shrinking size alone is not innovation, then identifies which physical threshold the smaller size crosses, which measurable new effect it produces, why earlier work did not test that parameter region, and which model would be excluded if the effect does not appear. If the work is truly only an incremental improvement, its engineering value and deliverables should be located honestly rather than hidden behind grand vocabulary. Panels often test whether candidates can locate their own contribution accurately.
+
+## 備考檢查清單與形式模型
+
+最後的檢查清單應同時覆蓋學術與行政兩面。學術面包括廣度卡片能否脫稿講三分鐘、深度證據鏈能否回答替代解釋、模擬考試錯誤是否分類、計劃書每個里程碑是否有判準與轉向條件；行政面包括官方手冊版本、提交格式、考試時間地點、允許材料、口試安排與聯絡窗口。把行政確認留到最後一刻，是最不值得的風險，因為它與學術能力無關，卻能讓數月準備在形式上失效。
+
+A final checklist should cover both academic and administrative sides. The academic side includes whether breadth cards can be spoken for three minutes without notes, whether the depth evidence chain can answer alternative explanations, whether mock-examination errors have been classified, and whether every proposal milestone has criteria and pivot conditions; the administrative side includes the official handbook version, submission format, examination time and place, permitted materials, oral arrangements, and contact window. Leaving administrative confirmation to the last moment is the least worthwhile risk, because it is unrelated to academic ability yet can make months of preparation fail formally.
+
+下面的間隔重溫模型只是說明性近似，幫助考生理解為何在遺忘前提取比集中重讀更有效率；它不是個人記憶的精確預測，也不能取代模擬考試數據。實際排程應根據自己的錯誤率調整：答對且能解釋的主題拉長間隔，答錯或只能背誦的主題縮短間隔並換題型重測。當你能用自己的數據調整計劃，而不是盲從通用時間表，備考本身就已展現博士研究者的自我監測能力。
+
+The spaced-review model below is only an illustrative approximation helping candidates understand why retrieval before forgetting is more efficient than massed rereading; it is not a precise prediction of individual memory and cannot replace mock-examination data. Actual scheduling should adjust to your own error rates: lengthen intervals for topics answered correctly with explanation, shorten intervals and change question format for topics answered wrongly or only recited. When you can adjust a plan using your own data rather than blindly following a generic timetable, revision itself already displays the self-monitoring expected of a doctoral researcher.
+
+$$
+P_{\mathrm{recall,illustrative}}(t)=e^{-t/\tau},\qquad \tau_{n+1}=\tau_n(1+\alpha\ \mathrm{after\ successful\ retrieval})
+$$
+
+```mermaid
+quadrantChart
+    title 備考任務優先級
+    x-axis 低緊急 --> 高緊急
+    y-axis 低影響 --> 高影響
+    quadrant-1 立即處理
+    quadrant-2 深度投資
+    quadrant-3 可延後
+    quadrant-4 快速清理
+    官方格式確認: [0.9, 0.85]
+    深度證據鏈: [0.45, 0.95]
+    限時模擬覆盤: [0.75, 0.8]
+    廣度弱點卡片: [0.6, 0.75]
+    裝飾性圖表: [0.3, 0.2]
+```
+
+資格考的終點不是證明你永遠不會犯錯，而是證明你能在證據面前修正自己。把尺度、證據鏈、對照與轉向條件帶進考場，你帶去的就不只是知識，而是一種可被委員信任的研究習慣；考試結束後，這種習慣仍會陪你走過合成失敗、器件變異、審稿意見與論文寫作。願你的準備既有廣度的地圖，也有深度的鑽探，更有在追問之下保持誠實與清晰的勇氣。
+
+The endpoint of a qualifying examination is not proving that you will never make mistakes, but proving that you can correct yourself in front of evidence. If you take scale, evidence chains, controls, and pivot conditions into the examination room, you bring not only knowledge but a research habit a panel can trust; after the examination, that habit will accompany you through failed syntheses, device variability, referee reports, and thesis writing. May your preparation have both the map of breadth and the drilling of depth, and the courage to remain honest and clear under questioning.
+
+## References 參考文獻
+
+- Feynman, R. P. (1960). There's plenty of room at the bottom. *Engineering and Science*, 23(5), 22–36.
+- Drexler, K. E. (1986). *Engines of Creation: The Coming Era of Nanotechnology*. Anchor Books.
+- Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science*, 17(3), 249–255.
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
+- Ashby, M. F., Ferreira, P. J., & Schodek, D. L. (2009). *Nanomaterials, Nanotechnologies and Design*. Butterworth-Heinemann.
+- Poole, C. P., & Owens, F. J. (2003). *Introduction to Nanotechnology*. Wiley.
