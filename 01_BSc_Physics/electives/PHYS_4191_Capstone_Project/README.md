@@ -7,7 +7,7 @@
 
 Capstone 不是「做一份大功課」，而是第一次完整走完研究循環：提出可檢驗的問題、設計方法、取得證據、量化不確定度、面對反例、向同行溝通並接受質詢。原文模板把本課寫成泛泛物理口號（守恆律、對稱性），甚至混入無關的 $I=R\times T\times C$ 廣告公式——本重寫刪除該錯誤，回到專題本身：研究方法論、誤差分析、項目管理與學術誠信。物理內容由你的題目決定；方法紀律是共通的。
 
-A capstone is your first complete research cycle: a testable question, a designed method, evidence, quantified uncertainty, confrontation with counter-evidence, and defence before peers. The physics topic is yours; the methodological discipline is common.
+A capstone is not "doing one large assignment"; it is the first complete traversal of the research cycle: posing a testable question, designing a method, obtaining evidence, quantifying uncertainty, facing counterexamples, communicating with peers and accepting their questioning. The original template wrote this course as generic physics slogans (conservation laws, symmetry) and even mixed in the unrelated $I=R\times T\times C$ advertising formula — this rewrite removes that error and returns to the project itself: research methodology, error analysis, project management and academic integrity. The physics content is determined by your topic; the methodological discipline is common to all.
 
 ---
 
@@ -40,26 +40,40 @@ A capstone is your first complete research cycle: a testable question, a designe
 ## 1. Five Core Mental Models 五個核心心智模型
 
 ### Model 1 — A good question is half the project 好問題是專題的一半
+
 問題須可檢驗、有邊界、在時間與設備內可答。「研究超導」不是問題；「在 X 樣品中，臨界溫度隨摻雜如何變，誤差多少」才是。Feynman（1974）警告自欺：首要原則是不欺騙自己，因為自己最容易被騙。
-A question must be testable, bounded and answerable with your time and kit.
+
+A question must be testable, bounded, and answerable within the available time and equipment. "Researching superconductivity" is not a question; "In sample X, how does the critical temperature change with doping, and with what error?" is. Feynman (1974) warned against self-deception: the first principle is not to fool yourself, because you are the easiest person to fool.
 
 ### Model 2 — Design before data 先設計，後數據
+
 對照、盲法、隨機化、重複次數、停止規則，應在取數據前寫下。事後挑數據（p-hacking）使顯著性失效。預註冊（preregistration）是強力解藥。
-Controls and stopping rules belong before data collection, not after.
+
+Controls, blinding, randomisation, the number of repetitions and stopping rules should be written down before data are taken. Selecting data after the fact (p-hacking) invalidates significance. Preregistration is a powerful antidote.
 
 ### Model 3 — Uncertainty is a result, not an embarrassment 不確定度是結果，不是尷尬
+
 每個數字連同不確定度與來源。誤差傳播：
+
+Every number comes together with its uncertainty and its sources. Error propagation:
+
 $$\sigma_f^2=\sum_i\left(\frac{\partial f}{\partial x_i}\right)^2\sigma_{x_i}^2 \tag{1}$$
+
 （獨立誤差假設）驗算：$f=xy$，$x=10.0\pm0.1$，$y=2.00\pm0.02$，相對誤差各 $1\%$，$\sigma_f/f=\sqrt{1\%^2+1\%^2}=1.41\%$，$f=20.0\pm0.28$ ✓。
-Every number ships with its uncertainty and provenance.
+
+(Assuming independent errors) Check: $f=xy$, $x=10.0\pm0.1$, $y=2.00\pm0.02$, relative errors of $1\%$ each, $\sigma_f/f=\sqrt{1\%^2+1\%^2}=1.41\%$, $f=20.0\pm0.28$ ✓.
 
 ### Model 4 — Models are approximations with domains 模型是有適用域的近似
+
 守恆律與對稱性（Noether, 1918：連續對稱 $\leftrightarrow$ 守恆量）是骨架，但專題成敗在近似是否適用：微擾、變分、數值離散各有誤差階。寫明適用域與失效模式。
-State each approximation's domain and failure mode.
+
+Conservation laws and symmetry (Noether, 1918: continuous symmetry $\leftrightarrow$ conserved quantity) are the skeleton, but a project's success or failure lies in whether its approximations apply: perturbation theory, variational methods and numerical discretisation each have their own order of error. State the domain of applicability and the failure modes.
 
 ### Model 5 — Communication is part of the science 溝通是科學的一部分
+
 圖、表、摘要、答辯不是包裝，而是讓他人檢驗你的證據鏈。無法清楚說明的結果，通常自己也未真正理解。
-If you cannot explain it clearly, you probably do not understand it yet.
+
+Figures, tables, the abstract and the defence are not packaging; they are how others check your chain of evidence. A result that cannot be explained clearly is usually one you do not yet truly understand yourself.
 
 ```mermaid
 mindmap
@@ -86,19 +100,46 @@ mindmap
 ## 2. Three Fundamental Disagreements 三個根本分歧
 
 ### Disagreement 1 — Reductionist vs holistic projects 還原論 vs 整體論題目
+
 - **Reductionist 最強論點：** 分解為可控變量，因果清晰，本科時間內可完成，誤差可量化。
+
+  **Reductionist, strongest argument:** decompose the problem into controllable variables, so causality is clear, it can be completed within undergraduate time, and the errors can be quantified.
+
 - **Holistic 最強論點：** 涌現現象（相變、集體行為）不可由部分線性預測；過度簡化答非所問。
-- **Synthesis：** 題目尺度匹配資源：還原方法研究整體問題的一個可測側面，並明言外推限制。Match scope to resources; state extrapolation limits.
+
+  **Holistic, strongest argument:** emergent phenomena (phase transitions, collective behaviour) cannot be linearly predicted from their parts; oversimplification answers the wrong question.
+
+- **Synthesis：** 題目尺度匹配資源：還原方法研究整體問題的一個可測側面，並明言外推限制。
+
+  **Synthesis:** match the scale of the topic to the resources: use reductionist methods to study one measurable aspect of a holistic problem, and state the extrapolation limits explicitly.
 
 ### Disagreement 2 — Pure vs applied topic 純粹 vs 應用題目
+
 - **Pure：** 訓練理論深度，問題本身有趣，成果不依賴市場。
+
+  **Pure:** it trains theoretical depth, the question itself is interesting, and the outcome does not depend on the market.
+
 - **Applied：** 有外部判準（器件性能、劑量準確度），動機強，就業相關。
-- **Synthesis：** 評分看研究紀律，不看題目標籤；選你能持續投入一學期、且導師能指導的題目。Choose what sustains you and your supervisor can supervise.
+
+  **Applied:** it has external criteria (device performance, dose accuracy), strong motivation, and career relevance.
+
+- **Synthesis：** 評分看研究紀律，不看題目標籤；選你能持續投入一學期、且導師能指導的題目。
+
+  **Synthesis:** grading looks at research discipline, not the topic label; choose a topic you can sustain commitment to for a whole term and that your supervisor can supervise.
 
 ### Disagreement 3 — Novelty vs replication as capstone goal 創新 vs 重現
+
 - **Novelty：** 專題應推進知識邊界，哪怕一小步；重做已知結果學不到提問。
+
+  **Novelty:** a project should push the boundary of knowledge, even by one small step; redoing a known result teaches you nothing about formulating questions.
+
 - **Replication：** 重現危機（Open Science Collaboration, 2015）顯示重現本身是科學貢獻；本科生重現經典實驗，誤差分析訓練紮實，風險低。
-- **Synthesis：** 「重現加延伸」最佳：先重現已知結果校準方法，再推一步未知。Replicate first to calibrate, then extend one step.
+
+  **Replication:** the reproducibility crisis (Open Science Collaboration, 2015) shows that replication is itself a scientific contribution; an undergraduate replicating a classic experiment gets solid error-analysis training at low risk.
+
+- **Synthesis：** 「重現加延伸」最佳：先重現已知結果校準方法，再推一步未知。
+
+  **Synthesis:** "replication plus extension" is best: first replicate a known result to calibrate the method, then push one step into the unknown.
 
 ```mermaid
 flowchart TD
@@ -116,28 +157,66 @@ flowchart TD
 ## 3. Ten Deep Questions 十條深度問題
 
 1. 你的研究問題如何證偽？什麼結果會令你放棄假設？
+
+   How can your research question be falsified? What result would make you abandon the hypothesis?
+
 2. 系統誤差與隨機誤差如何分別估計與減小？
+
+   How are systematic error and random error each estimated and reduced?
+
 3. 對照組設計排除了哪些替代解釋？
+
+   Which alternative explanations does the control-group design exclude?
+
 4. 樣本量／重複次數如何由功效分析決定？
+
+   How is the sample size / number of repetitions determined by power analysis?
+
 5. 校準鏈如何溯源到 SI 標準？
+
+   How does the calibration chain trace back to SI standards?
+
 6. 數據處理管線如何保證可重現（版本、種子、原始數據）？
+
+   How does the data-processing pipeline guarantee reproducibility (versions, seeds, raw data)?
+
 7. 陰性結果如何報告才有科學價值？
+
+   How should a negative result be reported so that it has scientific value?
+
 8. 模型近似的誤差階如何估計？
+
+   How is the order of error of a model approximation estimated?
+
 9. 圖表如何誠實呈現不確定度（誤差棒、殘差圖）？
+
+   How do figures and tables honestly present uncertainty (error bars, residual plots)?
+
 10. 答辯中被問倒時，如何區分「不知道」與「證據不足」？
+
+    When stumped in the defence, how do you distinguish "I don't know" from "the evidence is insufficient"?
 
 ---
 
 ## 4. Five Deep Dives 五個深入探討
 
 ### Deep Dive 1 — Formulating the question and literature review 提問與文獻回顧
+
 用 FINER 判準（Feasible, Interesting, Novel, Ethical, Relevant）篩題。文獻回顧不是摘要堆砌，而是地圖：誰測了什麼、用什麼方法、誤差多少、爭議在哪。引用須可查證，不捏造；二手引用要標明。Popper（1959）證偽主義提醒：問題的價值在它排除什麼。
-A literature review is a map of methods, errors and disputes — not a pile of abstracts.
+
+Use the FINER criteria (Feasible, Interesting, Novel, Ethical, Relevant) to screen topics. A literature review is not a pile of abstracts but a map: who measured what, with what method, with what error, and where the disputes lie. Citations must be verifiable and never fabricated; secondary citations must be flagged as such. Popper's (1959) falsificationism is a reminder: the value of a question lies in what it excludes.
 
 ### Deep Dive 2 — Measurement, calibration and uncertainty budget 測量、校準與不確定度預算
+
 列不確定度預算表：儀器分辨率、校準、環境漂移、讀數、模型。合成標準不確定度 $u_c=\sqrt{\sum u_i^2}$（獨立時）。擴展不確定度 $U=ku_c$，$k=2$ 約 95% 覆蓋（正態假設）。GUM（JCGM 100:2008）是國際指引。
+
+List an uncertainty budget table: instrument resolution, calibration, environmental drift, readings and model. The combined standard uncertainty is $u_c=\sqrt{\sum u_i^2}$ (when the sources are independent). The expanded uncertainty is $U=ku_c$, with $k=2$ giving about 95% coverage (under a normal assumption). The GUM (JCGM 100:2008) is the international guide.
+
 $$U=k\,u_c,\qquad u_c=\sqrt{\sum_i u_i^2} \tag{2}$$
+
 驗算：$u_1=0.3,u_2=0.4\Rightarrow u_c=0.5$，$U(k=2)=1.0$ ✓（3-4-5 三角）。
+
+Check: $u_1=0.3, u_2=0.4 \Rightarrow u_c=0.5$, and $U(k=2)=1.0$ ✓ (the 3-4-5 triangle).
 
 ```mermaid
 sequenceDiagram
@@ -153,10 +232,16 @@ sequenceDiagram
 ```
 
 ### Deep Dive 3 — Statistics without self-deception 不自欺的統計
+
 $p<0.05$ 不是真理印章：多重比較、選擇性報告、HARKing（事後假設）都會膨脹假陽性。報告效應量與信賴區間；$\chi^2$ 擬合要看殘差結構，不只看數值。
+
+$p<0.05$ is not a stamp of truth: multiple comparisons, selective reporting and HARKing (hypothesising after the results are known) all inflate false positives. Report effect sizes and confidence intervals; in a $\chi^2$ fit, examine the residual structure, not only the numerical value.
+
 $$\chi^2=\sum_i\frac{(y_i-f(x_i))^2}{\sigma_i^2},\qquad \chi^2_{\mathrm{red}}=\frac{\chi^2}{N-p} \tag{3}$$
+
 $\chi^2_{\mathrm{red}}\approx1$ 表示誤差估計與模型相容；$\gg1$ 模型不足或誤差低估；$\ll1$ 誤差高估。
-Report effect sizes and intervals, not p-values alone.
+
+$\chi^2_{\mathrm{red}}\approx1$ indicates that the error estimates and the model are compatible; $\gg1$ means the model is inadequate or the errors are underestimated; $\ll1$ means the errors are overestimated.
 
 ```mermaid
 gantt
@@ -171,7 +256,11 @@ gantt
 ```
 
 ### Deep Dive 4 — Computation and simulation projects 計算與模擬專題
+
 數值專題同樣要驗證：收斂測試（步長減半）、守恆量監測、與解析極限比對、隨機種子記錄。蒙特卡洛誤差 $\sim1/\sqrt N$：精度提高十倍需百倍樣本——驗算：$N\to100N$，$\sigma\to\sigma/10$ ✓。代碼版本控制（git）與原始數據只讀保存。
+
+Numerical projects need validation too: convergence tests (halving the step size), monitoring conserved quantities, comparison against analytic limits, and recording random seeds. Monte Carlo error scales as $\sim1/\sqrt N$: a tenfold gain in precision needs a hundredfold sample — check: $N\to100N$ gives $\sigma\to\sigma/10$ ✓. Keep code under version control (git) and preserve raw data read-only.
+
 $$\sigma_{\bar x}=\frac{\sigma}{\sqrt N} \tag{4}$$
 
 ```mermaid
@@ -187,8 +276,10 @@ stateDiagram-v2
 ```
 
 ### Deep Dive 5 — Writing, figures and defence 寫作、圖表與答辯
+
 報告結構：摘要（問題、方法、結果、不確定度一句話）、引言、方法（可重現程度）、結果（圖先行）、討論（替代解釋、限制）、結論、參考文獻、附錄（原始數據位置）。圖：軸標籤連單位、誤差棒定義、圖注自足。答辯：先答問題本身，再補證據；不知道就說不知道並提出查證方法。
-Structure: question, method, result with uncertainty, limitations, references.
+
+Report structure: abstract (question, method, result and uncertainty in one sentence), introduction, methods (to a reproducible standard), results (figures first), discussion (alternative explanations, limitations), conclusion, references, and an appendix (where the raw data are). Figures: axis labels with units, a definition of the error bars, and self-contained captions. Defence: answer the question itself first, then add the evidence; if you do not know, say so and propose how it could be checked.
 
 ```mermaid
 classDiagram
@@ -217,15 +308,44 @@ pie title Time allocation 時間分配（建議）
 ## 5. Ten Numbered Solutions 十條編號詳解
 
 1. **證偽條件：** 寫下「若測得 X 在誤差外偏離 Y，則假設被拒」；無證偽條件的題目是展示，不是研究。
+
+   **Falsification condition:** write down "if X is measured to deviate from Y beyond the errors, the hypothesis is rejected"; a topic with no falsification condition is a display, not research.
+
 2. **系統 vs 隨機：** 隨機誤差隨 $\sqrt N$ 減小；系統誤差不隨重複減小，靠校準、換方法、盲法控制。兩者分開報告。
+
+   **Systematic vs random:** random error decreases as $\sqrt N$; systematic error does not decrease with repetition and is controlled by calibration, changing method, and blinding. Report the two separately.
+
 3. **對照設計：** 每個對照排除一類替代解釋（環境、儀器漂移、選擇偏差）；列替代解釋清單逐一對應。
+
+   **Control design:** each control excludes one class of alternative explanation (environment, instrument drift, selection bias); list the alternative explanations and match a control to each in turn.
+
 4. **功效分析：** 由預期效應量與噪聲定 $N$；功效不足的研究即使「顯著」也多半誇大效應（winner's curse）。
+
+   **Power analysis:** set $N$ from the expected effect size and the noise; an underpowered study, even when "significant", mostly exaggerates the effect (winner's curse).
+
 5. **溯源鏈：** 儀器校準證書 $\to$ 國家標準 $\to$ SI 定義；斷鏈處的不確定度要入預算表。
+
+   **Traceability chain:** instrument calibration certificate $\to$ national standard $\to$ SI definition; the uncertainty at any break in the chain must enter the budget table.
+
 6. **可重現管線：** 原始數據只讀、處理腳本版本化、隨機種子固定、環境記錄；他人一鍵重跑得同一圖表。
+
+   **Reproducible pipeline:** raw data read-only, processing scripts versioned, random seeds fixed, environment recorded; others can rerun it in one step and obtain the same figures and tables.
+
 7. **陰性結果：** 報告上限（upper limit）與靈敏度；「未見效應，$|effect|<X$（95% CL）」是知識，「失敗」不是結論。
+
+   **Negative result:** report an upper limit and the sensitivity; "no effect seen, $|effect|<X$ (95% CL)" is knowledge, whereas "failure" is not a conclusion.
+
 8. **近似誤差：** 微擾估下一階大小、數值估離散階、變分給能量上界；誤差階寫進討論。
+
+   **Approximation error:** in perturbation theory estimate the size of the next order, in numerics estimate the discretisation order, and variational methods give an upper bound on the energy; write the order of error into the discussion.
+
 9. **誠實圖表：** 誤差棒定義（$1\sigma$ 或 95%）、殘差圖、不用截斷軸誤導、數據點不隱藏。
+
+   **Honest figures and tables:** define the error bars ($1\sigma$ or 95%), show residual plots, do not mislead with truncated axes, and do not hide data points.
+
 10. **答辯應對：** 區分事實錯誤（承認改正）、證據不足（提出補測）、範圍外問題（說明邊界）。Feynman 原則：不自欺。
+
+    **Handling the defence:** distinguish a factual error (acknowledge and correct it), insufficient evidence (propose a supplementary measurement), and an out-of-scope question (state the boundary). The Feynman principle: do not fool yourself.
 
 ---
 
@@ -241,7 +361,10 @@ pie title Time allocation 時間分配（建議）
 - Nosek, B. A. et al. (2018). The preregistration revolution. *PNAS* 115, 2600.
 
 ## 7. Study Checklist 學習清單
+
 問題可證偽；設計先於數據；不確定度預算齊全；原始數據與腳本可重現；圖表誠實；答辯不自欺。六項做到，專題即達研究標準。
+
+The question is falsifiable; design comes before data; the uncertainty budget is complete; raw data and scripts are reproducible; figures and tables are honest; the defence involves no self-deception. Achieve these six and the project meets research standards.
 
 ---
 

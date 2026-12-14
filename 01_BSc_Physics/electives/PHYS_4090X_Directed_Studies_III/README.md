@@ -7,7 +7,7 @@
 
 Directed Studies 與 Capstone 的區別：Capstone 以產出（論文／答辯）為中心，Directed Studies 以學習過程為中心——在導師指導下深入一個課堂未覆蓋的專題，產出可以是閱讀報告、推導筆記、計算項目或小型實驗。原文模板把本課寫成泛泛物理口號，本重寫回到實質：如何選題、如何讀論文、如何做推導、如何用費曼技巧驗證理解、如何管理導師會議與進度。第三級（III）意味期望獨立性更高：學生應主導議程，導師是顧問而非講師。
 
-Directed Studies centres on the learning process under supervision — a topic beyond the taught curriculum, yielding a reading report, derivation notes, computation or mini-experiment. At level III the student drives the agenda; the supervisor advises.
+The difference between Directed Studies and a Capstone is this: a Capstone centres on output (a thesis or defence), whereas Directed Studies centres on the learning process — going deep, under a supervisor's guidance, into a topic not covered in class, where the output may be a reading report, derivation notes, a computational project or a small experiment. The original template wrote this course as generic physics slogans; this rewrite returns to substance: how to choose a topic, how to read papers, how to carry out derivations, how to use the Feynman technique to verify understanding, and how to manage supervisor meetings and progress. Level III means a higher expectation of independence: the student should lead the agenda, and the supervisor is an adviser rather than a lecturer.
 
 ---
 
@@ -41,23 +41,24 @@ Directed Studies centres on the learning process under supervision — a topic b
 
 ### Model 1 — Ownership of the agenda 議程自主
 III 級學生帶問題與草稿來開會，不是帶空白來聽課。每次會議：上次目標、完成證據、卡點、下次目標。導師時間最寶貴，用在判斷與方向，不用在朗讀教材。
-Bring questions and drafts, not a blank page. Supervisor time is for judgement, not dictation.
+A level-III student comes to meetings with questions and drafts, not with a blank page to listen to a lecture. Every meeting covers: the previous goals, evidence of completion, sticking points, and the next goals. Supervisor time is most precious and should be used for judgement and direction, not for reading the textbook aloud.
 
 ### Model 2 — Read in layers 分層閱讀
-三遍法（Keshav, 2007）：第一遍鳥瞰（標題、摘要、圖、結論），第二遍理解論證，第三遍重構推導並找漏洞。先綜述後一手，先經典後前沿。
-Three passes: overview, argument, reconstruction.
+三遍法（Keshav (2007)）：第一遍鳥瞰（標題、摘要、圖、結論），第二遍理解論證，第三遍重構推導並找漏洞。先綜述後一手，先經典後前沿。
+The three-pass method (Keshav (2007)): the first pass is an overview (title, abstract, figures, conclusions), the second pass understands the argument, and the third pass reconstructs the derivation and looks for gaps. Read reviews before primary sources, and classics before the frontier.
 
 ### Model 3 — Derivation is understanding 推導即理解
 能背公式不算懂；能從假設推導、指出每步近似、檢查量綱與極限，才算懂。量綱分析是最便宜的錯誤偵測器。
+Being able to recite a formula does not count as understanding it; only when you can derive it from assumptions, point out the approximation at each step, and check dimensions and limits does it count as understanding. Dimensional analysis is the cheapest error detector.
 $$[E]=ML^2T^{-2},\qquad E=\tfrac12mv^2\ \Rightarrow\ M(LT^{-1})^2=ML^2T^{-2}\ \checkmark \tag{1}$$
 
 ### Model 4 — Retrieval beats re-reading 提取勝於重讀
-認知科學證據（Roediger & Karpicke, 2006）：主動回憶（做題、自測、講解）比重讀筆記更能長期保留。費曼技巧即提取練習的極致。
-Active recall beats re-reading for long-term retention.
+認知科學證據（Roediger & Karpicke (2006)）：主動回憶（做題、自測、講解）比重讀筆記更能長期保留。費曼技巧即提取練習的極致。
+Evidence from cognitive science (Roediger & Karpicke (2006)) shows that active recall (doing problems, self-testing, explaining) retains material in the long term better than re-reading notes. The Feynman technique is retrieval practice taken to its extreme.
 
 ### Model 5 — Small, dated deliverables 小而有日期的交付物
 把學期拆成每兩週一個可檢驗產出：筆記、推導、代碼、圖。進度以產出計，不以「讀了多少頁」計。
-Progress is measured in deliverables, not pages read.
+Break the term into a verifiable output every two weeks: notes, a derivation, code, a figure. Progress is counted in outputs, not in 'how many pages were read'.
 
 ```mermaid
 mindmap
@@ -88,15 +89,21 @@ mindmap
 - **Depth 最強論點：** 深度訓練遷移能力：真正推導過一個專題，學到的是方法；淺嘗輒止只剩名詞。
 - **Synthesis：** T 型結構：一個專題挖深，周邊文獻掃廣；合約中明訂兩者比例。T-shaped: one deep topic, broad periphery.
 
+**Breadth, strongest argument:** at undergraduate level one should build a map, since specialising too early creates blind spots; broad reading helps in choosing a postgraduate direction. **Depth, strongest argument:** depth trains transferable ability — truly deriving one topic teaches method, whereas skimming leaves only terminology. **Synthesis:** a T-shaped structure: dig deep into one topic and scan the surrounding literature broadly, with the proportion of the two stated explicitly in the contract.
+
 ### Disagreement 2 — Theory reading vs hands-on project 理論閱讀 vs 動手項目
 - **Reading：** 成本低、覆蓋前沿、訓練批判閱讀，適合數學密集專題。
 - **Hands-on：** 計算／實驗給即時反饋，暴露理解漏洞，產出可展示。
 - **Synthesis：** 閱讀配最小可運行驗證：讀一篇論文，複現它一張圖。Reproduce one figure from every key paper.
 
+**Reading:** low cost, covers the frontier, and trains critical reading, suiting mathematically intensive topics. **Hands-on:** computation or experiment gives immediate feedback, exposes gaps in understanding, and produces something displayable. **Synthesis:** pair reading with a minimal runnable verification: read a paper and reproduce one of its figures.
+
 ### Disagreement 3 — Supervisor-led vs student-led 導師主導 vs 學生主導
 - **Supervisor-led：** 效率高、少走彎路、保證覆蓋核心。
 - **Student-led：** 訓練獨立性與品味，正是 III 級目標；彎路本身是學習。
 - **Synthesis：** 學生主導議程，導師設護欄：里程碑與評核標準由合約固定，路徑由學生選。Student drives, contract guards.
+
+**Supervisor-led:** efficient, with fewer detours, and guarantees coverage of the core. **Student-led:** trains independence and taste, which is exactly the level-III goal; the detours themselves are learning. **Synthesis:** the student leads the agenda and the supervisor sets the guardrails: milestones and assessment standards are fixed by the contract, while the path is chosen by the student.
 
 ```mermaid
 flowchart TD
@@ -123,17 +130,19 @@ flowchart TD
 9. 如何避免抄襲與過度依賴二手摘要？
 10. 期末如何自我評估並規劃下一步？
 
+In English: (1) How should a learning contract be written so that it is assessable without being rigid? (2) What is the output of each pass of the three-pass reading method? (3) How does one judge whether a paper's conclusions are supported by its data? (4) How should the conditions of validity of the approximation at each step of a derivation be recorded? (5) Which kinds of error can dimensional and limit checks catch, and which kinds can they not catch? (6) How do the places where a Feynman explanation stalls locate gaps in knowledge? (7) When reproducing a paper's figures, do differences come from the physics, the parameters, or the code? (8) How should one prepare for a supervisor meeting to make it efficient? (9) How does one avoid plagiarism and over-reliance on secondary summaries? (10) How does one self-assess at the end of term and plan the next step?
+
 ---
 
 ## 4. Five Deep Dives 五個深入探討
 
 ### Deep Dive 1 — The learning contract 學習合約
 合約五要素：專題範圍、學習目標（可觀察動詞：推導、計算、比較、評估）、產出清單、里程碑日期、評核標準。Bloom 分類提醒：目標應超越「理解」，到應用、分析、評估。合約可修訂，但修訂要記錄理由——這本身是研究管理訓練。
-Goals use observable verbs: derive, compute, compare, evaluate.
+The contract has five elements: the scope of the topic, learning goals (observable verbs: derive, compute, compare, evaluate), a list of outputs, milestone dates, and assessment standards. Bloom's taxonomy is a reminder that goals should go beyond 'understanding' to application, analysis and evaluation. The contract may be revised, but revisions must record their reasons — that itself is training in research management.
 
 ### Deep Dive 2 — Reading papers critically 批判閱讀論文
-每篇筆記五欄：問題、方法、關鍵結果（連不確定度）、假設與限制、與我的專題關係。警惕：圖軸截斷、誤差棒缺失、選擇性報告、引用二手結論。經典論文（如 Einstein, 1905 光電效應；Noether, 1918）值得第三遍重構。
-Five-column notes: question, method, result with uncertainty, limitations, relevance.
+每篇筆記五欄：問題、方法、關鍵結果（連不確定度）、假設與限制、與我的專題關係。警惕：圖軸截斷、誤差棒缺失、選擇性報告、引用二手結論。經典論文（如 Einstein (1905) 光電效應；Noether (1918)）值得第三遍重構。
+Notes on each paper have five columns: the question, the method, the key result (with its uncertainty), assumptions and limitations, and its relation to my topic. Watch out for: truncated figure axes, missing error bars, selective reporting, and citing secondary conclusions. Classic papers (such as Einstein (1905) on the photoelectric effect, and Noether (1918)) deserve a third-pass reconstruction.
 
 ```mermaid
 sequenceDiagram
@@ -149,8 +158,10 @@ sequenceDiagram
 
 ### Deep Dive 3 — Derivation discipline 推導紀律
 推導筆記格式：目標、假設、每步依據（定義／定理／近似）、量綱檢查、極限檢查、特例驗算。例：諧振子能量量子化 $E_n=(n+\tfrac12)\hbar\omega$，極限 $\hbar\to0$ 間距消失回到連續譜 ✓；零點能 $\tfrac12\hbar\omega$ 不可約化，是量子簽名。
+The format for derivation notes is: goal, assumptions, the basis for each step (definition, theorem or approximation), a dimensional check, a limit check, and a special-case verification. Example: the quantisation of harmonic-oscillator energy, $E_n=(n+\tfrac12)\hbar\omega$; in the limit $\hbar\to0$ the spacing vanishes and one returns to a continuous spectrum ✓; the zero-point energy $\tfrac12\hbar\omega$ cannot be reduced away and is a quantum signature.
 $$E_n=\left(n+\frac12\right)\hbar\omega,\qquad \Delta E=\hbar\omega \tag{2}$$
 驗算：$\omega=10^{14}\,\mathrm{rad/s}$，$\hbar\omega=1.054\times10^{-34}\times10^{14}=1.05\times10^{-20}\,\mathrm J\approx0.066\,\mathrm{eV}$ ✓。
+Check: with $\omega=10^{14}\,\mathrm{rad/s}$, $\hbar\omega=1.054\times10^{-34}\times10^{14}=1.05\times10^{-20}\,\mathrm J\approx0.066\,\mathrm{eV}$ ✓.
 
 ```mermaid
 gantt
@@ -164,10 +175,11 @@ gantt
 ```
 
 ### Deep Dive 4 — Practice, recall and feedback 練習、回憶與反饋
-刻意練習（Ericsson et al., 1993）：針對弱點、即時反饋、略超舒適區。間隔重複排程可用遺忘曲線模型 $R=e^{-t/S}$（$S$ 為記憶強度）理解：複習間隔隨 $S$ 增大而拉長。
+刻意練習（Ericsson et al. (1993)）：針對弱點、即時反饋、略超舒適區。間隔重複排程可用遺忘曲線模型 $R=e^{-t/S}$（$S$ 為記憶強度）理解：複習間隔隨 $S$ 增大而拉長。
+Deliberate practice (Ericsson et al. (1993)) means targeting weaknesses, with immediate feedback, slightly beyond the comfort zone. Spaced-repetition scheduling can be understood through the forgetting-curve model $R=e^{-t/S}$ (where $S$ is memory strength): the review interval stretches as $S$ grows.
 $$R(t)=e^{-t/S} \tag{3}$$
 驗算：$t=S\Rightarrow R=e^{-1}\approx0.37$ ✓。習題錯誤分類：概念、代數、量綱、近似——分類後針對性補強。
-Classify errors: concept, algebra, dimensions, approximation.
+Check: $t=S\Rightarrow R=e^{-1}\approx0.37$ ✓. Classify exercise errors as conceptual, algebraic, dimensional or approximation errors — then strengthen each category in a targeted way.
 
 ```mermaid
 stateDiagram-v2
@@ -182,7 +194,7 @@ stateDiagram-v2
 
 ### Deep Dive 5 — Portfolio and assessment 學習檔案與評核
 檔案含：合約、註釋書目、推導筆記、複現圖表、習題訂正、期末報告、反思。評核看過程證據與最終理解，不只看報告光鮮度。反思要具體：哪個概念曾誤解、如何修正、證據是什麼。
-Assessment weighs process evidence, not only final polish.
+The portfolio contains: the contract, an annotated bibliography, derivation notes, reproduced figures, corrected exercises, the final report, and reflection. Assessment looks at process evidence and final understanding, not only at how polished the report is. Reflection must be specific: which concept was once misunderstood, how it was corrected, and what the evidence is.
 
 ```mermaid
 classDiagram
@@ -224,6 +236,8 @@ pie title Effort allocation 投入分配（建議）
 9. **學術誠信：** 引用一手來源、改寫不抄句、圖表註明出處；AI 輔助按課程規定披露。
 10. **自我評估：** 對照合約逐項給證據，列未達項與下一步計劃；誠實評估是 III 級核心能力。
 
+In English: (1) **An assessable contract:** goals use observable verbs plus an output, such as 'derive X and reproduce Figure 3', not 'understand X'. (2) **Three-pass outputs:** pass one, the gist in one sentence; pass two, an outline of the argument; pass three, a reconstructed derivation plus a list of gaps. (3) **Checking conclusions:** the strength of a conclusion must not exceed the data — look at the sample, the errors, the controls, and whether alternative explanations have been excluded. (4) **Recording approximations:** label each step with the name of the approximation and the small parameter, for example $\sin x\approx x$ when $x\ll1$, with error $O(x^3)$. (5) **Dimensions and limits:** these catch unit and scaling errors; they cannot catch errors in dimensionless coefficients (such as a $2\pi$ factor), which need special-case verification to cover. (6) **Feynman localisation:** where the explanation stalls is the gap; go back to the original text, repair that link, and explain again until it flows. (7) **Reproduction differences:** check in turn the parameters, units, boundary conditions, numerical convergence and physical assumptions; recording the difference is itself a result. (8) **Meeting preparation:** one page — goals, evidence, sticking points, proposals — sent to the supervisor in advance. (9) **Academic integrity:** cite primary sources, paraphrase rather than copying sentences, state the source of figures and tables, and disclose AI assistance as the course rules require. (10) **Self-assessment:** give evidence item by item against the contract, list unmet items and the next-step plan; honest assessment is a core level-III ability.
+
 ---
 
 ## 6. Scholars and References 學者與參考文獻
@@ -238,6 +252,7 @@ pie title Effort allocation 投入分配（建議）
 
 ## 7. Study Checklist 學習清單
 合約明確；三遍閱讀；推導連量綱極限檢查；主動回憶練習；雙週產出；檔案齊全。做到六項，獨立研習名副其實。
+A clear contract; three-pass reading; derivations with dimensional and limit checks; active-recall practice; fortnightly outputs; a complete portfolio. Achieve these six and independent study lives up to its name.
 
 ---
 

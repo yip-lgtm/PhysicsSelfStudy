@@ -4,15 +4,13 @@
 
 ## 導論 Introduction
 
-Directed studies is the transition from solving problems with known answers to producing knowledge whose answer nobody yet knows. The core skills are choosing a question that is feasible and worthwhile, reviewing literature before collecting data, designing a method whose failure modes are understood in advance, keeping records that another person could reproduce, and communicating results honestly including negative ones. Stokes (1997) named the ideal Pasteur's quadrant: research driven simultaneously by fundamental understanding and practical use.
-
 專題研究是由解已知答案的習題，過渡到生產無人知曉答案的知識。核心技能包括：選一個可行且值得做的問題、在收集數據前先做文獻綜述、設計一個事先理解其失效模式的方法、保持他人可重現的記錄、誠實溝通結果包括負結果。Stokes（1997）把理想稱為巴斯德象限：同時由基礎理解與實際用途驅動的研究。
 
-Directed studies moves from problems with known answers to producing knowledge nobody yet has. Core skills are choosing a feasible worthwhile question, reviewing literature before collecting data, designing methods whose failure modes are understood in advance, keeping reproducible records, and reporting honestly including negative results. Stokes (1997) called the ideal Pasteur's quadrant: fundamental understanding and practical use together.
+Directed studies is the transition from solving problems with known answers to producing knowledge whose answer nobody yet knows. The core skills include choosing a question that is feasible and worthwhile, reviewing the literature before collecting data, designing a method whose failure modes are understood in advance, keeping records that another person could reproduce, and communicating results honestly, including negative results. Stokes (1997) called the ideal Pasteur's quadrant: research driven simultaneously by fundamental understanding and practical use.
 
 本檔案把一學期的專題拆成可管理的里程碑：問題定義、文獻綜述、方法設計、執行與記錄、分析、寫作與匯報。每個階段都有交付物與檢查標準，避免學期末才發現方向錯誤。研究管理的本質是風險管理：最貴的錯誤是做了三個月才發現問題已被解決、方法不可行或數據不可用；所有程序設計都是為了讓這些錯誤盡早暴露。
 
-This file splits a semester project into manageable milestones: question, literature, method, execution, analysis, writing and presentation, each with deliverables and checks. Project management is risk management: the costliest errors are discovering after three months that the problem is solved, the method infeasible or the data unusable, so procedures expose them early.
+This file breaks a one-semester project into manageable milestones: question definition, literature review, method design, execution and record-keeping, analysis, and writing and presentation. Each stage has deliverables and checking criteria, avoiding discovering only at the end of the semester that the direction was wrong. The essence of research management is risk management: the most expensive error is working for three months only to discover that the problem has already been solved, the method is infeasible, or the data are unusable; all procedural design exists to expose these errors as early as possible.
 
 ## 雙語概念表 Bilingual Concept Table
 
@@ -40,85 +38,75 @@ This file splits a semester project into manageable milestones: question, litera
 
 正問題是由理論預測觀測，反問題是由觀測推斷世界。研究設計就是安排觀測，使推斷盡可能唯一：控制變量、排除混淆、預先想好甚麼結果會推翻假設。設計時問「甚麼數據會令我改變想法」，答不出來的研究不值得做。
 
-Forward problems predict observations from theory; inverse problems infer the world from observations. Design observations so inference is as unique as possible, controlling variables and pre-specifying what would overturn the hypothesis. If no data would change your mind, it is not yet research.
-
-Design observations so inference is as unique as possible. If no possible data would change your mind, the project is not yet research.
+A forward problem predicts observations from theory, whereas an inverse problem infers the world from observations. Research design is arranging observations so that the inference is as unique as possible: controlling variables, excluding confounders, and thinking in advance about what result would overturn the hypothesis. When designing, ask "What data would make me change my mind?"; research that cannot answer that is not worth doing.
 
 ### 模型二：巴斯德象限 Pasteur's quadrant
 
 Stokes（1997）以「追求基礎理解」與「追求實際用途」兩軸劃分研究：玻爾象限純基礎、愛迪生象限純應用、巴斯德象限兩者兼備。專題選題時定位自己所在象限，有助於向導師與評審說明價值，也避免既不深也不用的中間地帶。
 
-Stokes (1997) divided research by fundamental understanding and practical use: Bohr's quadrant pure basic, Edison's pure applied, Pasteur's both. Locating your project clarifies its value to advisors and examiners and avoids the neither-deep-nor-useful middle.
-
-Locating a project in Stokes' quadrants clarifies its value proposition to advisors and examiners.
+Stokes (1997) divided research using the two axes of "pursuing fundamental understanding" and "pursuing practical use": Bohr's quadrant is purely basic, Edison's quadrant is purely applied, and Pasteur's quadrant combines both. When choosing a project topic, locating the quadrant you are in helps you explain its value to your advisor and examiners, and also avoids the middle ground that is neither deep nor useful.
 
 ### 模型三：可重複性是認識論問題 Reproducibility as epistemology
 
 Open Science Collaboration（2015）重做一百項心理學研究，只有約三成六得到顯著的相同方向結果。這不是某學科的醜聞，而是提醒：低功效、多重分析與發表偏差會系統性污染文獻。物理專題的對策是預先登記分析計劃、公開數據與程式碼、報告全部嘗試而非只報告成功者。
 
-The Open Science Collaboration (2015) repeated one hundred psychology studies; only about thirty-six percent obtained significant same-direction results. Low power, flexible analysis and publication bias systematically contaminate literatures. Countermeasures are pre-registration, open data and code, and reporting all attempts.
-
-Low power, flexible analysis and publication bias systematically contaminate literatures; pre-registration and open data are the countermeasures.
+The Open Science Collaboration (2015) repeated one hundred psychology studies, and only about thirty-six percent obtained a significant result in the same direction. This is not a scandal of one discipline, but a reminder: low power, multiple analyses, and publication bias systematically contaminate the literature. The countermeasures for a physics project are to pre-register the analysis plan, make the data and code public, and report all attempts rather than only the successful ones.
 
 ### 模型四：貝氏更新 Bayesian updating
 
 研究進展是信念的序貫更新：先驗乘似然得後驗，後驗成為下一輪先驗。把「我有多相信這個解釋」量化，能避免兩個極端——一次失敗就放棄正確方向，或無視證據死守錯誤假設。寫研究日誌時記錄每次更新的理由，期末寫作便有完整推理鏈。
 
-Progress is sequential belief updating: prior times likelihood gives posterior, which becomes the next prior. Quantifying belief avoids abandoning correct directions after one failure and stubbornly defending wrong hypotheses; logging update reasons builds the final reasoning chain.
-
-Quantifying belief updates prevents both premature abandonment and stubborn persistence.
+Research progress is the sequential updating of belief: the prior multiplied by the likelihood gives the posterior, and the posterior becomes the prior for the next round. Quantifying "how much do I believe this explanation" avoids two extremes: abandoning the correct direction after a single failure, or ignoring the evidence and stubbornly holding on to a wrong hypothesis. When writing the research log, record the reason for each update, and the end-of-term writing will then have a complete chain of reasoning.
 
 ### 模型五：引文網絡即知識圖譜 Citation network as knowledge graph
 
 文獻不是清單而是圖：節點是論文，邊是引用。奠基節點被廣泛引用、前沿節點引用最新工作、橋樑節點連結兩個子領域。讀文獻時繪製這張圖，能看見知識缺口的位置——缺口正是專題問題的來源。
 
-Literature is a graph, not a list: papers are nodes, citations edges. Foundation nodes are widely cited, frontier nodes cite the newest work, bridge nodes link subfields. Mapping the graph reveals knowledge gaps, which are where project questions live.
-
-Literature is a graph, not a list. Gaps in the citation graph are where project questions live.
+Literature is not a list but a graph: the nodes are papers and the edges are citations. Foundation nodes are widely cited, frontier nodes cite the newest work, and bridge nodes connect two subfields. When reading the literature, drawing this graph lets you see where the knowledge gaps are, and those gaps are precisely the source of project questions.
 
 ## 形式化模型 Formal Models
 
 貝氏更新（勝算形式）：
 
-Bayesian updating in odds form:
+Bayesian updating (odds form):
 
 $$\frac{P(H\mid D)}{P(\neg H\mid D)}=\frac{P(H)}{P(\neg H)}\times\frac{P(D\mid H)}{P(D\mid\neg H)}$$
 
 驗算：先驗概率 $0.1$（勝算 $1/9\approx0.111$），實驗似然比為 $9$，後驗勝算 $=1$，即後驗概率 $0.5$。再做一次相同強度且獨立的實驗，勝算變 $9$，概率 $0.9$。這顯示獨立重現的證據累積速度，也顯示單次實驗很少足以定案。
 
-Check: prior probability $0.1$ (odds $1/9$) with likelihood ratio $9$ gives posterior odds $1$, probability $0.5$. A second independent experiment of equal strength gives odds $9$, probability $0.9$, showing how independent replication accumulates and why single experiments rarely settle matters.
+Check: the prior probability is $0.1$ (odds $1/9\approx0.111$), the experimental likelihood ratio is $9$, and the posterior odds are $=1$, that is, a posterior probability of $0.5$. Doing another experiment of the same strength and independent of the first makes the odds $9$ and the probability $0.9$. This shows the speed at which evidence from independent replication accumulates, and also shows that a single experiment is rarely enough to settle the matter.
 
 統計功效的樣本量公式（兩組比較、效應量 $d$、顯著水準 $\alpha$、功效 $1-\beta$）：
 
-Sample-size formula for two-group comparison with effect size $d$, level $\alpha$ and power $1-\beta$:
+Sample-size formula for statistical power (two-group comparison, effect size $d$, significance level $\alpha$, power $1-\beta$):
 
 $$n\approx\frac{2\left(z_{1-\alpha/2}+z_{1-\beta}\right)^2}{d^2}$$
 
 驗算：$\alpha=0.05$ 時 $z=1.96$，功效 $0.8$ 時 $z=0.84$，和為 $2.80$，平方 $7.84$。效應量 $d=0.5$ 時每組 $n\approx2\times7.84/0.25\approx62.7$，即每組約 63 個樣本。效應量減半至 $0.25$，樣本量變四倍約 251，這是專題可行性評估最常用的算術。
 
-Check: $\alpha=0.05$ gives $z=1.96$, power $0.8$ gives $0.84$, sum $2.80$, square $7.84$. Effect $d=0.5$ needs about $63$ per group; halving the effect to $0.25$ quadruples it to about $251$. This is the commonest feasibility arithmetic.
+Check: when $\alpha=0.05$, $z=1.96$; when the power is $0.8$, $z=0.84$; the sum is $2.80$ and its square is $7.84$. With an effect size of $d=0.5$, each group has $n\approx2\times7.84/0.25\approx62.7$, that is, about 63 samples per group. If the effect size is halved to $0.25$, the sample size quadruples to about 251; this is the arithmetic most commonly used in assessing project feasibility.
 
 FINER 評分量表（每項 0–2 分，總分 10）：
 
-FINER rubric, each item 0-2, total 10:
+FINER scoring rubric (each item 0-2 points, total score 10):
 
 $$\text{FINER}=F_{\text{feasible}}+I_{\text{interesting}}+N_{\text{novel}}+E_{\text{ethical}}+R_{\text{relevant}}$$
 
 里程碑完成率與進度偏差：
 
-Milestone completion and schedule deviation:
+Milestone completion rate and schedule deviation:
 
 $$\text{Progress}=\frac{\text{已完成里程碑權重}}{\text{總權重}},\qquad \text{偏差}=\text{實際進度}-\text{計劃進度}$$
 
 資訊準則比較模型（Akaike, 1974）：
 
-Information criterion for model comparison (Akaike, 1974):
+Information criterion for comparing models, Akaike (1974):
 
 $$\mathrm{AIC}=2k-2\ln\hat{L}$$
 
 其中 $k$ 為參數數目、$\hat{L}$ 為最大似然；AIC 較小者較佳，懲罰過度擬合。
 
-Here $k$ is parameter count and $\hat{L}$ maximum likelihood; smaller AIC is better, penalising overfitting.
+Here $k$ is the number of parameters and $\hat{L}$ is the maximum likelihood; a smaller AIC is better, penalising overfitting.
 
 ## 問題 2：3 個根本分歧 Three Fundamental Disagreements
 
@@ -129,10 +117,10 @@ Here $k$ is parameter count and $\hat{L}$ maximum likelihood; smaller AIC is bet
 - **計算派最強論點**：模擬是第三條路，能探索實驗不可及的參數區、檢驗理論的全部後果，氣候與材料科學已證明其不可替代。
 - **裁決方向**：成熟專題三者循環：理論給預測、計算給可行性、實驗給裁決，次序依問題而定。
 
-- **Theory first**: without a framework data are just numbers; predictions enable discriminating experiments, as with electromagnetic waves and antimatter.
-- **Experiment first**: nature is the final judge; superconductivity and cosmic acceleration came from observational surprises.
-- **Computation**: simulation explores inaccessible parameter regions and tests full theoretical consequences, indispensable in climate and materials science.
-- **Direction**: mature projects cycle all three in an order set by the question.
+- **Strongest argument of the theory camp**: without a theoretical framework, data are merely numbers; putting prediction first is what makes it possible to design discriminating experiments, and historically both electromagnetic waves and antimatter were cases of theory coming first.
+- **Strongest argument of the experiment camp**: nature is the final judge, and major discoveries such as superconductivity and the accelerated expansion of the universe all came from observational surprises; theory can be refined for years in a wrong direction.
+- **Strongest argument of the computation camp**: simulation is a third path, able to explore parameter regions inaccessible to experiment and to test all the consequences of a theory, and climate science and materials science have already proved it irreplaceable.
+- **Direction of adjudication**: a mature project cycles through all three: theory gives predictions, computation gives feasibility, and experiment gives the verdict, with the order depending on the question.
 
 ### 分歧二：個人天才還是團隊科學？ Individual genius versus team science
 
@@ -140,9 +128,9 @@ Here $k$ is parameter count and $\hat{L}$ maximum likelihood; smaller AIC is bet
 - **團隊派**：現代儀器與數據規模超出個人能力，LIGO 與大型強子對撞機的發現依賴數千人協作；團隊也提供內部批判，減少錯誤。
 - **裁決方向**：專題階段個人負責完整推理鏈，但主動尋求團隊式批判——同儕討論、導師會議、公開匯報。
 
-- **Individual**: breakthroughs often come from deep individual thought and consensus can flatten originality; Einstein's 1905 papers exemplify individual work.
-- **Team**: modern instruments and data exceed individual capacity, as LIGO and the LHC show, and teams supply internal criticism.
-- **Direction**: own the full reasoning chain individually, but actively seek team-style criticism.
+- **Individual camp**: breakthrough ideas often come from an individual's deep thinking, and team consensus flattens originality; Einstein's 1905 papers are the exemplar of individual work.
+- **Team camp**: the scale of modern instruments and data exceeds individual capacity, and the discoveries of LIGO and the Large Hadron Collider rely on the collaboration of thousands of people; a team also provides internal criticism, reducing errors.
+- **Direction of adjudication**: at the project stage, the individual is responsible for the complete chain of reasoning, but should actively seek team-style criticism: peer discussion, advisor meetings, and public presentations.
 
 ### 分歧三：好奇心驅動還是任務驅動？ Curiosity-driven versus mission-driven
 
@@ -150,9 +138,9 @@ Here $k$ is parameter count and $\hat{L}$ maximum likelihood; smaller AIC is bet
 - **任務派**：資源有限，氣候與健康等迫切問題需要定向研究；巴斯德象限顯示用途導向同樣能產生基礎知識。
 - **裁決方向**：專題選題用 FINER 平衡兩者，向評審說明時同時陳述知識缺口與潛在用途。
 
-- **Curiosity-driven**: later value of basic research is unpredictable; lasers and MRI came from pure curiosity, and short-term utility screening kills breakthroughs.
-- **Mission-driven**: resources are finite and urgent problems need directed research; Pasteur's quadrant shows use-orientation also yields basic knowledge.
-- **Direction**: balance with FINER, stating both knowledge gap and potential use.
+- **Curiosity camp**: the ex post value of basic research is unpredictable, and both lasers and magnetic resonance imaging originated in purely curiosity-driven exploration; screening by short-term use would kill breakthroughs.
+- **Mission camp**: resources are limited, and urgent problems such as climate and health need directed research; Pasteur's quadrant shows that a use orientation can likewise produce basic knowledge.
+- **Direction of adjudication**: use FINER to balance the two when choosing a project topic, and when explaining it to examiners, state both the knowledge gap and the potential use at the same time.
 
 ## 問題 3：10 個深度理解問題 Ten Probing Questions
 
@@ -167,86 +155,86 @@ Here $k$ is parameter count and $\hat{L}$ maximum likelihood; smaller AIC is bet
 9. 程式碼與數據備份為何屬於研究誠信？
 10. 負結果如何寫成有價值的報告？
 
-1. How do you design a six-month plan with measurable milestones?
-2. Why must literature review precede data collection?
-3. How do you adjudicate conflicting papers systematically?
-4. Why does question quality determine project success?
-5. After failure, how do you separate execution error from hypothesis error?
-6. Why is time management the strongest predictor of completion?
-7. Why does advisor choice go beyond topic?
-8. How do you distinguish genuine findings from p-hacking?
-9. Why are code and data backup part of research integrity?
-10. How do you write a negative result as valuable knowledge?
+1. How do you design a six-month research plan and set measurable milestones?
+2. Why must the literature review be completed before data collection?
+3. When the conclusions of two papers conflict, how do you adjudicate systematically?
+4. Why does the quality of the research question determine the success or failure of the project?
+5. After an experiment fails, how do you distinguish an execution error from a hypothesis error?
+6. Why is time management the strongest predictor of completing the project?
+7. Why should choosing an advisor not look only at the research topic?
+8. How do you distinguish a genuine discovery from p-value manipulation?
+9. Why do code and data backups belong to research integrity?
+10. How do you write a negative result into a valuable report?
 
 ## 深入 1：研究問題設計 Research Question Design
 
 好問題的特徵：明確（變量與關係寫清）、可檢驗（有數據能推翻）、可行（資源與時間內完成）、有缺口（文獻未答）。用 FINER 量表評分，總分低於六分應改題而非硬做。把大問題拆成子問題，每個子問題對應一個里程碑與交付物；拆不下去的問題通常尚未想清。
 
-Good questions are explicit, testable, feasible and aimed at a literature gap. Score with FINER; below six, change the question. Split big questions into sub-questions each tied to a milestone and deliverable; unsplittable questions are usually not yet understood.
+The characteristics of a good question are: explicit (the variables and relationships are written clearly), testable (there are data that could overturn it), feasible (it can be completed within the resources and time available), and having a gap (the literature has not answered it). Score it with the FINER rubric; if the total score is below six points, you should change the topic rather than force it through. Split a large question into sub-questions, each corresponding to a milestone and a deliverable; a question that cannot be split down has usually not yet been thought through clearly.
 
 寫問題陳述用一頁紙：背景三句、缺口一句、問題一句、方法三句、預期貢獻一句、風險與備案兩句。導師在五分鐘內讀完並指出最大風險，這頁紙就是專題的合約。範例：以機器學習分類恆星光譜，缺口是低信噪比下的分類準確率，問題是某架構能否在信噪比低於十時保持九成準確率，方法用公開光譜數據加合成噪聲，風險是數據量不足，備案是數據增強。
 
-Write a one-page statement: three sentences background, one gap, one question, three method, one contribution, two risks with fallbacks. Advisors read it in five minutes and identify the largest risk; it is the project contract. Example: machine-learning stellar spectral classification at low signal-to-noise, with data augmentation as fallback.
+Write the question statement on one page: three sentences of background, one sentence for the gap, one sentence for the question, three sentences for the method, one sentence for the expected contribution, and two sentences for risks and the fallback. The advisor reads it within five minutes and points out the largest risk; this page is the project's contract. Example: using machine learning to classify stellar spectra, the gap is classification accuracy under a low signal-to-noise ratio, the question is whether a certain architecture can maintain ninety percent accuracy when the signal-to-noise ratio is below ten, the method uses public spectral data plus synthetic noise, the risk is insufficient data volume, and the fallback is data augmentation.
 
 問題演化是正常的，但每次改題要記錄理由與日期，避免期末無法解釋方向變化。改題成本隨時間上升，第三週前改題便宜，第十週改題昂貴，這是里程碑前置的理由。
 
-Question evolution is normal, but log reasons and dates. Changing topic is cheap before week three and expensive by week ten, which is why milestones are front-loaded.
+Question evolution is normal, but every change of topic should have its reason and date recorded, to avoid being unable at the end of the term to explain the change of direction. The cost of changing topic rises with time: changing topic before the third week is cheap, and changing topic in the tenth week is expensive; this is the reason for front-loading the milestones.
 
 ## 深入 2：文獻綜述方法 Literature Review Methodology
 
 綜述步驟：定義檢索詞與數據庫、篩選標題摘要、精讀核心論文、繪製引文圖、寫缺口陳述。精讀用 BACK 法：背景、假設、主張、關鍵圖表。綜述的產出不是論文摘要堆疊，而是按主題組織的論證：已知甚麼、爭議甚麼、缺甚麼、你的專題補哪一塊。
 
-Review steps: define search terms and databases, screen titles and abstracts, read core papers with BACK, map citations, write the gap statement. Output is a thematically organised argument — known, disputed, missing, and which piece your project fills — not stacked summaries.
+Review steps: define the search terms and databases, screen titles and abstracts, read the core papers closely, draw the citation graph, and write the gap statement. Close reading uses the BACK method: background, assumptions, claims, and key figures and tables. The output of a review is not a stack of paper summaries, but an argument organised by theme: what is known, what is disputed, what is missing, and which piece your project fills.
 
 未知之未知（unknown unknowns）靠引文圖的邊緣發現：與核心簇弱連結的論文常帶來跨領域方法。每週固定兩小時追蹤新文獻，用引用提醒而非漫無目的瀏覽。記錄檢索策略本身——數據庫、關鍵詞、日期、納入排除標準——使綜述可重現，這是系統性綜述與隨意閱讀的分界。
 
-Unknown unknowns hide at citation-graph edges, where weakly linked papers import cross-field methods. Spend two fixed hours weekly tracking new literature via citation alerts. Record the search strategy itself so the review is reproducible, the line between systematic review and casual reading.
+Unknown unknowns are discovered through the edges of the citation graph: papers weakly linked to the core cluster often bring in cross-disciplinary methods. Set aside a fixed two hours each week to track new literature, using citation alerts rather than aimless browsing. Record the search strategy itself, namely the databases, keywords, dates, and inclusion and exclusion criteria, so that the review is reproducible; this is the dividing line between a systematic review and casual reading.
 
 衝突文獻的裁決：比較樣本、方法、功效與分析選擇，多數衝突源於方法差異而非誰造假。寫綜述時並列呈現衝突並提出你的專題如何判別，這正是問題價值的證明。
 
-Adjudicate conflicts by comparing samples, methods, power and analysis choices; most conflicts come from method differences, not fraud. Present conflicts side by side and show how your project discriminates, proving the question's value.
+Adjudicating conflicting literature: compare the samples, methods, power, and analysis choices; most conflicts originate in method differences rather than in someone fabricating results. When writing the review, present the conflicts side by side and propose how your project will discriminate between them; this is precisely the proof of the question's value.
 
 ## 深入 3：研究方法與可重現性 Methodology and Reproducibility
 
 方法設計先寫失效模式清單：儀器漂移、樣本污染、程式錯誤、分析自由度。每項失效模式配一個對策：校準程序、對照組、單元測試、預先登記。對照與盲法是物理實驗的傳統強項，計算專題則靠隨機種子固定、環境版本鎖定與數據校驗和。
 
-Design begins with a failure-mode list: instrument drift, contamination, code bugs, analysis flexibility, each paired with calibration, controls, unit tests or pre-registration. Computational projects fix random seeds, lock environment versions and checksum data.
+Method design begins by writing a list of failure modes: instrument drift, sample contamination, program errors, and analysis degrees of freedom. Each failure mode is paired with a countermeasure: calibration procedures, control groups, unit tests, and pre-registration. Controls and blinding are the traditional strengths of physics experiments, whereas computational projects rely on fixing random seeds, locking environment versions, and data checksums.
 
 版本控制工作流：程式碼與寫作入 Git，每日提交、里程碑打標籤；數據與程式碼分開存放，大檔案用專門儲存並記錄校驗和；期末把倉庫歸檔並取得持久識別符，使報告中的每個數字都能追溯到確切的程式版本。研究日誌記錄每日進度、決策與理由，是期末寫作與誠信審查的依據。
 
-Version-control workflow: code and writing in Git with daily commits and milestone tags; data stored separately with checksums; archive the repository at the end with a persistent identifier so every reported number traces to an exact code version. The research log records decisions and reasons.
+Version-control workflow: code and writing go into Git, with daily commits and tags at milestones; data and code are stored separately, and large files use dedicated storage with checksums recorded; at the end of the term, archive the repository and obtain a persistent identifier, so that every number in the report can be traced back to the exact program version. The research log records daily progress, decisions, and reasons, and is the basis for end-of-term writing and integrity review.
 
 可重現性檢查清單：原始數據唯讀保存、處理步驟全自動化、隨機種子記錄、軟件版本記錄、圖表由程式生成而非手改。做到這五項，他人重現你的結果只需一條指令。
 
-Reproducibility checklist: raw data read-only, fully automated processing, recorded seeds and software versions, figures generated by code. Meeting all five lets others reproduce results with one command.
+Reproducibility checklist: raw data are stored read-only, processing steps are fully automated, random seeds are recorded, software versions are recorded, and figures are generated by program rather than edited by hand. If these five items are achieved, others need only one command to reproduce your result.
 
 ## 深入 4：科研溝通 Communication Pipeline
 
 溝通管線：研究日誌（每日）→ 導師會議（每週或雙週）→ 中期匯報 → 期末報告與演講 → 公開歸檔。每級溝通的聽眾與深度不同，但核心敘事一致：問題、方法、證據、意義、限制。導師會議前寄一頁進度摘要，會議時間用於決策而非匯報流水帳。
 
-Communication pipeline: daily log, weekly or biweekly advisor meetings, midterm presentation, final report and talk, public archive. Audiences differ but the narrative is constant: question, method, evidence, significance, limitations. Send a one-page summary before meetings so time goes to decisions.
+Communication pipeline: research log (daily), then advisor meetings (weekly or biweekly), then the midterm presentation, then the final report and talk, then public archiving. The audience and depth of each level of communication differ, but the core narrative is consistent: question, method, evidence, significance, and limitations. Send a one-page progress summary before an advisor meeting, so that meeting time is used for decisions rather than reciting a running account.
 
 寫作結構：標題陳述結論、摘要含問題方法結果意義、引言建立缺口、方法可重現、結果只陳述不詮釋、討論詮釋並承認限制、結論回答開頭的問題。圖表標題寫結論句，誤差棒必須定義。負結果的寫法：報告功效與效應量上限，把「沒發現」轉化為「效應若存在必小於某值」的定量陳述，這是有價值的知識。
 
-Writing structure: conclusion-stating title, abstract with question-method-result-significance, introduction establishing the gap, reproducible methods, results without interpretation, discussion with limitations, conclusion answering the opening question. Figure titles state conclusions and error bars are defined. Negative results report power and effect-size upper bounds.
+Writing structure: the title states the conclusion, the abstract contains the question, method, results, and significance, the introduction establishes the gap, the methods are reproducible, the results only state without interpreting, the discussion interprets and acknowledges limitations, and the conclusion answers the opening question. Figure and table titles are written as conclusion sentences, and error bars must be defined. The way to write a negative result is to report the power and the upper bound on the effect size, converting "did not find it" into the quantitative statement "if the effect exists, it must be smaller than a certain value"; this is valuable knowledge.
 
 學術誠信：引用他人想法、數據與程式碼必須致謝；不捏造、不篡改、不選擇性隱藏；合作貢獻如實申報。誠信違規的代價是整個研究生涯，任何短期收益都不值得。
 
-Integrity: credit others' ideas, data and code; never fabricate, falsify or selectively hide; declare contributions honestly. The cost of misconduct is an entire research career.
+Academic integrity: citing other people's ideas, data, and code must be acknowledged; do not fabricate, do not falsify, and do not selectively hide; declare collaborative contributions truthfully. The cost of an integrity violation is an entire research career, and no short-term gain is worth it.
 
 ## 深入 5：時間管理與專題週期 Time Management and Project Lifecycle
 
 六個月計劃範例：第一月文獻與問題定義，第二月方法設計與試點，第三至四月執行與數據收集，第五月分析，第六月寫作與匯報。每階段留兩成緩衝應付意外；試點階段的目的是盡早暴露方法問題，試點失敗是成功的前置投資。
 
-Six-month example: month one literature and question, month two method and pilot, months three to four execution, month five analysis, month six writing. Keep twenty percent buffer; pilots exist to expose method problems early, so pilot failure is successful investment.
+Six-month plan example: the first month is literature and question definition, the second month is method design and a pilot, the third to fourth months are execution and data collection, the fifth month is analysis, and the sixth month is writing and presentation. Leave a twenty percent buffer in each stage to cope with surprises; the purpose of the pilot stage is to expose method problems early, and a pilot failure is an upfront investment in success.
 
 每週節奏：週一訂本週交付物、每日研究日誌、週五檢討進度偏差並調整下週計劃。進度偏差連續兩週為負，就要縮減範圍而非加班硬撐——範圍可談判，質量不可。導師選擇看指導風格與回饋速度多於題目熱度：回饋慢的導師使專題在錯誤方向上走得更遠。
 
-Weekly rhythm: Monday deliverables, daily log, Friday deviation review. Two consecutive negative weeks mean cut scope rather than overwork; scope is negotiable, quality is not. Choose advisors by feedback speed and style over topic heat.
+Weekly rhythm: on Monday set this week's deliverables, keep a daily research log, and on Friday review the progress deviation and adjust next week's plan. If the progress deviation is negative for two consecutive weeks, reduce the scope rather than forcing through with overtime: scope is negotiable, quality is not. Choosing an advisor should look at supervision style and feedback speed more than topic heat: an advisor with slow feedback makes the project go further in the wrong direction.
 
 期末檢討：對照最初的一頁問題陳述，逐項核對交付；記錄學到的技能與下次改進；歸檔數據、程式碼與報告。專題的真正產出除了結果，還有可遷移的研究能力證據。
 
-Final review: check delivery against the original one-page statement, record skills learned and improvements, archive data, code and report. Beyond results, the project produces transferable evidence of research ability.
+Final review: against the original one-page question statement, check delivery item by item; record the skills learned and improvements for next time; and archive the data, code, and report. The project's real output, besides the results, is also transferable evidence of research ability.
 
 ## 圖表 Diagrams
 
@@ -338,16 +326,16 @@ gantt
 9. **衝突文獻的統合分析**：統一效應量、檢查異質性、按方法分組，衝突多源於方法差異而非造假。
 10. **研究倫理情境**：發現數據處理錯誤影響結論，立即告知導師、更正記錄、評估是否需通知合作者，誠實是唯一選項。
 
-1. **Six-month plan**: stellar spectra example — review, data pipeline and baseline, experiments, error analysis, writing, one demonstrable deliverable monthly.
-2. **Review reveals unknowns**: citation-graph edges found a cross-field method that changed the analysis route.
-3. **FINER example**: gravitational-wave Hubble constant scores nine, with event-rate feasibility the managed risk.
-4. **Good versus bad data**: check calibration, controls, outlier and missingness patterns; bad data correlate with instrument state, not physics variables.
-5. **Git workflow**: daily commits, milestone tags, data checksums, archived persistent identifier.
-6. **Negative results**: report power and excluded parameter space so others can design from it.
-7. **Reproducibility checklist**: read-only raw data, automated pipeline, seeds and versions, code-generated figures.
-8. **Advisor style**: feedback frequency, meeting form, attitude to failure, graduate destinations; fit beats topic heat.
-9. **Meta-analysis of conflicts**: unify effect sizes, check heterogeneity, subgroup by method.
-10. **Ethics scenario**: on finding an error affecting conclusions, inform the advisor, correct records, assess notifying collaborators; honesty is the only option.
+1. **Six-month plan**: taking stellar spectral classification as the example, the first month is the review, the second month is the data pipeline and baseline model, the third to fourth months are experiments, the fifth month is error analysis, and the sixth month is writing, with one demonstrable deliverable each month.
+2. **Review reveals the unknown**: the edge of the citation graph revealed a cross-disciplinary method paper, which changed the analysis route of the original plan, proving the value of doing the review first.
+3. **FINER scoring example**: measuring the Hubble constant with gravitational waves, feasibility is limited by the event rate and is given one point, the rest are given two points each, for a total score of nine points; it is worth doing, but the time risk must be managed.
+4. **Distinguishing good data from bad data**: check the calibration records, control-group performance, outlier proportion, and missingness patterns; the sign of bad data is that it correlates with instrument state rather than with physical variables.
+5. **Git workflow**: daily commits, milestone tags, data checksums, and archiving at the end of the term to obtain a persistent identifier, so that the numbers in the report are traceable.
+6. **Publishing a negative result**: report the power and the effect upper bound, and explain the parameter space excluded, so that the negative result becomes a basis for later researchers' designs.
+7. **Reproducibility checklist**: raw data read-only, a fully automated pipeline, seeds and versions recorded, and figures generated by program; deliver only when all five items pass.
+8. **Advisor style assessment**: ask about feedback frequency, meeting format, attitude toward failure, and graduates' destinations; a style match beats topic heat.
+9. **Meta-analysis of conflicting literature**: unify the effect sizes, check heterogeneity, and group by method; conflicts mostly originate in method differences rather than fabrication.
+10. **Research ethics scenario**: on discovering that a data-processing error affects the conclusion, immediately inform the advisor, correct the record, and assess whether collaborators need to be notified; honesty is the only option.
 
 ## 深度總結 Deep Insights Summary
 
@@ -357,27 +345,27 @@ gantt
 4. 負結果定量化後是知識，隱藏負結果才是浪費。
 5. 時間管理的核心是早暴露錯誤與及時縮減範圍。
 
-1. Success is largely decided at question and design stage; execution cashes it in.
-2. Literature review output is a gap statement, not stacked summaries.
-3. Reproducibility comes from procedure: pre-registration, version control, automation.
-4. Quantified negative results are knowledge; hiding them is waste.
-5. Time management means exposing errors early and cutting scope in time.
+1. The success or failure of a project is largely already decided at the topic-selection and design stages; execution merely cashes it in.
+2. The output of a literature review is a gap statement, not a stack of summaries.
+3. Reproducibility relies on procedural design: pre-registration, version control, and an automated pipeline.
+4. A negative result, once quantified, is knowledge; hiding a negative result is the waste.
+5. The core of time management is exposing errors early and cutting scope in time.
 
 ## 附錄：每週自檢清單 Weekly Self-Check
 
 每週五用十分鐘回答以下問題並寫入研究日誌：本週交付物完成了嗎？進度偏差是多少？最大的風險是甚麼，有沒有新證據改變貝氏信念？下週的單一最重要交付物是甚麼？需要導師決策的事項列好了嗎？數據與程式碼備份了嗎？這六個問題持續回答六個月，專題就不會失控。研究日誌同時是期末報告的方法與討論章節的素材庫，寫作時直接取用決策記錄，避免憑記憶重構而失真。
 
-Every Friday spend ten minutes answering in the log: deliverable done, deviation size, largest risk, any belief-changing evidence, next week's single key deliverable, decisions needed from the advisor, backups done. Sustained for six months, the project cannot drift; the log also supplies methods and discussion material.
+Every Friday, use ten minutes to answer the following questions and write them into the research log: Was this week's deliverable completed? How large is the progress deviation? What is the largest risk, and is there any new evidence changing your Bayesian belief? What is next week's single most important deliverable? Have the matters needing an advisor decision been listed? Have the data and code been backed up? Answering these six questions continuously for six months means the project will not go out of control. The research log is also the material library for the methods and discussion chapters of the final report; when writing, take the decision records directly, avoiding reconstructing from memory and thereby distorting them.
 
 導師會議的準備同樣程序化：會議前一天寄出一頁摘要，含本週進展、數據圖一張、遇到的障礙、需要決策的選項與你的建議。會議中記錄決策與理由，會後當天把記錄寄回導師確認。這套習慣使指導關係高效且有據可查，也訓練了職場最重要的溝通技能：帶著方案而非問題去見決策者。
 
-Prepare advisor meetings procedurally: send a one-page summary the day before with progress, one data figure, obstacles, decision options and your recommendation. Record decisions in the meeting and email confirmation the same day, training the key workplace skill of bringing solutions, not just problems.
+Preparation for advisor meetings is likewise procedural: the day before the meeting, send a one-page summary containing this week's progress, one data figure, the obstacles encountered, the options needing a decision, and your recommendation. During the meeting, record the decisions and reasons, and after the meeting, on the same day, send the record back to the advisor for confirmation. This habit makes the supervision relationship efficient and documented, and also trains the most important workplace communication skill: going to the decision-maker with solutions rather than problems.
 
 ## 自學建議與 References
 
 自學建議：選一個小問題完整走完六階段，用 Git 管理全部檔案，期末寫一份含負結果討論的報告；讀 Stokes 的巴斯德象限與 Open Science Collaboration 的重現研究原文。
 
-Study advice: take one small question through all six stages with Git managing everything, write a final report including negative-result discussion, and read Stokes on Pasteur's quadrant and the Open Science Collaboration replication study in the original.
+Study advice: choose a small question and go completely through the six stages, use Git to manage all the files, and at the end of the term write a report containing a discussion of negative results; read Stokes on Pasteur's quadrant and the Open Science Collaboration's replication research in the original.
 
 - Stokes, D. E. (1997). *Pasteur's Quadrant: Basic Science and Technological Innovation*. Brookings Institution Press.
 - Akaike, H. (1974). A new look at the statistical model identification. *IEEE Transactions on Automatic Control*, 19(6), 716–723.

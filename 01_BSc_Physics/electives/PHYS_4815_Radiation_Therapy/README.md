@@ -7,7 +7,7 @@
 
 放射治療物理是物理學直接承擔人命的分支：劑量算錯百分之幾，腫瘤控制率與正常組織併發症便同時移動。醫學物理師的工作，是把加速器產生的兆伏光子／電子／質子束，經劑量測量、治療計劃系統計算、影像引導與質量保證，精確送到腫瘤，同時避開危及器官。原文模板只有泛泛口號，本重寫回到實質內容：吸收劑量、百分深度劑量、線性二次模型、IMRT／VMAT、質子 Bragg 峰與 QA 文化。所有數值為教學量級，臨床決策須遵從專業指引與醫生判斷。
 
-Radiation therapy physics carries direct clinical stakes: a few percent dose error moves tumour control and normal-tissue complication together. Teaching values only; clinical decisions follow professional guidelines and physicians.
+Radiation therapy physics is the branch of physics that directly bears responsibility for human life: if the dose is calculated wrong by a few percent, the tumour control rate and normal-tissue complications move at the same time. The medical physicist's work is to take the megavoltage photon, electron and proton beams produced by an accelerator and, through dose measurement, treatment-planning-system calculation, image guidance and quality assurance, deliver them precisely to the tumour while avoiding organs at risk. The original template contained only generic slogans; this rewrite returns to substantive content: absorbed dose, percentage depth dose, the linear-quadratic model, IMRT/VMAT, the proton Bragg peak and QA culture. All values are of teaching magnitude, and clinical decisions must follow professional guidelines and physicians' judgement.
 
 ---
 
@@ -43,24 +43,29 @@ Radiation therapy physics carries direct clinical stakes: a few percent dose err
 ### Model 1 — Dose is energy per mass, biology is not dose alone 劑量是單位質量能量，生物效應不止於劑量
 $$D=\frac{d\bar\varepsilon}{dm},\qquad 1\ \mathrm{Gy}=1\ \mathrm{J/kg} \tag{1}$$
 同樣 2 Gy，單次與分次生物效應不同；光子與質子同劑量效應亦可不同（RBE）。物理劑量是起點，生物模型是翻譯器。
-Same gray, different fractionation or particle, different biology.
+The same 2 Gy has different biological effects when given as a single dose versus in fractions; photons and protons at the same dose can also have different effects (RBE). Physical dose is the starting point, and the biological model is the translator.
 
 ### Model 2 — Photons attenuate, protons stop 光子衰減，質子停下
 兆伏光子深度劑量：建成後近指數衰減，穿出身體；質子在 Bragg 峰釋放最大劑量後幾乎停止，峰後劑量近零。物理決定治療幾何。
+
+For megavoltage photons, the depth dose builds up and then attenuates nearly exponentially, passing out of the body; protons release their maximum dose at the Bragg peak and then almost stop, with dose beyond the peak close to zero. Physics determines the treatment geometry.
+
 $$I(x)=I_0e^{-\mu x} \tag{2}$$
 驗算：$\mu=0.05\,\mathrm{cm^{-1}}$（教學量級），$x=10\,\mathrm{cm}$，$I/I_0=e^{-0.5}\approx0.61$ ✓。實際 PDD 含散射與反平方律，不可只用此式臨床計算。
 
+Check: $\mu=0.05\,\mathrm{cm^{-1}}$ (teaching magnitude), $x=10\,\mathrm{cm}$, $I/I_0=e^{-0.5}\approx0.61$ ✓. The actual PDD includes scatter and the inverse-square law, so this formula alone must not be used for clinical calculation.
+
 ### Model 3 — Targets are volumes with margins 靶區是帶邊界的體積
 GTV $\subset$ CTV $\subset$ PTV（ICRU 報告定義）：邊界補償微觀擴散、器官運動與擺位誤差。邊界太大傷正常組織，太小漏照腫瘤——影像引導（IGRT）縮小邊界。
-Margins trade tumour coverage against normal-tissue dose; IGRT shrinks them.
+GTV $\subset$ CTV $\subset$ PTV (as defined in the ICRU reports): the margins compensate for microscopic spread, organ motion and setup error. Margins that are too large harm normal tissue, while margins that are too small miss the tumour — image guidance (IGRT) shrinks the margins.
 
 ### Model 4 — Fractionation exploits repair differences 分次照射利用修復差異
 腫瘤與晚反應正常組織修復能力不同（$\alpha/\beta$ 比），分次可拉開治療比。線性二次模型量化此事（見 Deep Dive 3）。
-Fractionation widens the therapeutic ratio via differential repair.
+Tumours and late-responding normal tissues differ in repair capacity (the $\alpha/\beta$ ratio), so fractionation can widen the therapeutic ratio. The linear-quadratic model quantifies this (see Deep Dive 3).
 
 ### Model 5 — QA is a safety culture, not paperwork 質量保證是安全文化
 獨立劑量核查、機器 QA、計劃 QA、病人身份與部位核對，層層防線。歷史事故（如 Therac-25, 1980s）教訓：軟件與流程失效可致命，防線須獨立。
-Independent checks at every layer; Therac-25 taught why.
+Independent dose checking, machine QA, plan QA, and checking patient identity and treatment site form layer upon layer of defence. The lesson of historical accidents (such as Therac-25, 1980s) is that software and process failures can be fatal, and the defences must be independent.
 
 ```mermaid
 mindmap
@@ -90,18 +95,27 @@ mindmap
 
 ### Disagreement 1 — Photons vs protons 光子 vs 質子
 - **Proton 最強論點：** Bragg 峰使 integral dose 大幅降低，兒童與長生存期病人次發癌風險更低；峰後無出口劑量。
+  **Strongest proton argument:** The Bragg peak greatly reduces integral dose, and children and long-surviving patients have a lower risk of second cancers; there is no exit dose beyond the peak.
 - **Photon 最強論點：** 成本低、普及、IMRT 已高度適形；質子射程不確定度（約 3.5% 量級）與 RBE 變化抵消部分優勢，隨機試驗證據仍在累積。
+  **Strongest photon argument:** Cost is low, availability is widespread, and IMRT is already highly conformal; proton range uncertainty (of the order of 3.5%) and RBE variation offset part of the advantage, and randomised-trial evidence is still accumulating.
 - **Synthesis：** 適應症選擇：兒童、顱底、再照射等最受益；普遍替代光子證據不足。Select by indication, not hype.
+  **Synthesis:** Select by indication: children, skull-base cases, re-irradiation and similar cases benefit most; the evidence for universally replacing photons is insufficient.
 
 ### Disagreement 2 — Hypofractionation vs conventional fractionation 大分割 vs 常規分割
 - **Hypofractionation：** 少次大劑量（如乳癌、攝護腺試驗支持），方便、成本低，LQ 模型預測低 $\alpha/\beta$ 腫瘤受益。
+  **Hypofractionation:** Fewer, larger doses (supported, for example, by breast and prostate trials) are convenient and low in cost, and the LQ model predicts benefit for tumours with low $\alpha/\beta$.
 - **Conventional：** 長期毒性數據最完整；大分割對晚反應組織風險需謹慎，LQ 在大劑量每分次外推有爭議。
+  **Conventional:** Long-term toxicity data are the most complete; the risk of hypofractionation to late-responding tissues requires caution, and LQ extrapolation at large dose per fraction is controversial.
 - **Synthesis：** 依病種試驗證據採用，不以模型外推代替臨床數據。Follow trial evidence by disease site.
+  **Synthesis:** Adopt it according to trial evidence by disease site, and do not let model extrapolation replace clinical data.
 
 ### Disagreement 3 — AI auto-planning vs human planner AI 自動計劃 vs 人工計劃
 - **AI：** 速度、一致性、減少計劃者間差異；知識型計劃已臨床使用。
+  **AI:** Speed, consistency and reduced variation between planners; knowledge-based planning is already in clinical use.
 - **Human：** 罕見解剖、權衡取捨、責任歸屬需人判斷；AI 訓練數據偏差可系統化錯誤。
+  **Human:** Rare anatomy, trade-offs and accountability require human judgement; bias in AI training data can systematise errors.
 - **Synthesis：** AI 出初稿、人審核修訂、獨立 QA 不變。責任在人，工具在機。AI drafts, humans decide, QA verifies.
+  **Synthesis:** AI produces the first draft, humans review and revise it, and independent QA remains unchanged. Responsibility lies with people; the tool lies with the machine.
 
 ```mermaid
 flowchart TD
@@ -119,15 +133,25 @@ flowchart TD
 ## 3. Ten Deep Questions 十條深度問題
 
 1. 為何兆伏光子表面劑量低（skin sparing）？
+   1. Why is the surface dose from megavoltage photons low (skin sparing)?
 2. PDD、TMR、TAR 有何區別，何時用哪個？
+   2. How do PDD, TMR and TAR differ, and when is each used?
 3. 電離室劑量測量如何溯源到初級標準（IAEA TRS-398）？
+   3. How is ionisation-chamber dose measurement traced back to primary standards (IAEA TRS-398)?
 4. LQ 模型 $\alpha/\beta$ 如何由存活曲線得出？
+   4. How is the LQ model's $\alpha/\beta$ obtained from the survival curve?
 5. BED 如何比較不同分次方案？
+   5. How does BED compare different fractionation regimens?
 6. IMRT 逆向計劃的目標函數如何權衡靶區與 OAR？
+   6. How does the objective function in IMRT inverse planning balance the target against OARs?
 7. 質子射程不確定度來源有哪些？
+   7. What are the sources of proton range uncertainty?
 8. DVH 的局限：它丟失了什麼空間資訊？
+   8. The limitation of the DVH: what spatial information does it lose?
 9. 蒙特卡洛劑量計算為何是金標準卻慢？
+   9. Why is Monte Carlo dose calculation the gold standard yet slow?
 10. QA 防線如何設計才「獨立」？
+   10. How must QA defences be designed to be "independent"?
 
 ---
 
@@ -135,11 +159,14 @@ flowchart TD
 
 ### Deep Dive 1 — Photon beam dosimetry 光子束劑量學
 兆伏光子先產生次級電子，電子前衝沉積劑量，故劑量最大值在皮下數毫米至厘米（建成區，skin sparing）。PDD 定義為深度 $d$ 劑量對最大劑量深度之比（固定源皮距）。電離室參考劑量學依 IAEA TRS-398：水中吸收劑量 $D_{w,Q}=M_QN_{D,w,Q_0}k_{Q,Q_0}$，校準係數溯源初級標準實驗室。
+
+Megavoltage photons first produce secondary electrons, and the electrons surge forward depositing dose, so the dose maximum lies a few millimetres to centimetres below the skin (the build-up region, skin sparing). PDD is defined as the ratio of the dose at depth $d$ to the dose at the depth of maximum dose (at fixed source-to-surface distance). Ionisation-chamber reference dosimetry follows IAEA TRS-398: the absorbed dose to water is $D_{w,Q}=M_QN_{D,w,Q_0}k_{Q,Q_0}$, and the calibration coefficient is traceable to a primary standards laboratory.
+
 $$D_{w,Q}=M_Q\,N_{D,w,Q_0}\,k_{Q,Q_0} \tag{3}$$
 
 ### Deep Dive 2 — Treatment planning and DVH 治療計劃與劑量體積直方圖
 正向計劃（試錯射束）對逆向計劃（給目標與限制，優化器求強度圖）。DVH 把三維劑量壓成曲線：靶區看 $D_{95}$（95% 體積接受的劑量），OAR 看最大劑量與 $V_{20}$ 等指標。DVH 丟失空間位置，必須連同劑量雲圖審閱。
-DVH loses spatial information; always review dose wash too.
+Forward planning (trial-and-error beams) stands against inverse planning (given objectives and constraints, the optimiser solves for the intensity map). The DVH compresses three-dimensional dose into curves: for the target one looks at $D_{95}$ (the dose received by 95% of the volume), and for OARs at maximum dose and indices such as $V_{20}$. The DVH loses spatial position and must be reviewed together with the dose-cloud display.
 
 ```mermaid
 sequenceDiagram
@@ -156,11 +183,17 @@ sequenceDiagram
 
 ### Deep Dive 3 — Linear-quadratic model and BED 線性二次模型與生物等效劑量
 細胞存活分數（Lea–Catcheside 傳統，LQ 形式由多位作者發展）：
+
+The cell surviving fraction (in the Lea–Catcheside tradition, with the LQ form developed by several authors):
+
 $$S=e^{-\alpha D-\beta D^2} \tag{4}$$
 分次方案生物等效劑量：
+
+The biologically effective dose of a fractionation regimen:
+
 $$\mathrm{BED}=nd\left(1+\frac{d}{\alpha/\beta}\right) \tag{5}$$
 驗算：$30\times2$ Gy，腫瘤 $\alpha/\beta=10$ Gy：$\mathrm{BED}=60(1+0.2)=72\ \mathrm{Gy}_{10}$ ✓。晚反應組織 $\alpha/\beta=3$ Gy：$\mathrm{BED}=60(1+2/3)=100\ \mathrm{Gy}_3$——同物理劑量，晚組織 BED 更高，說明分次保護的量化方式。LQ 在每分次大劑量（>8–10 Gy）外推有爭議，須註明。
-BED compares fractionations; note LQ extrapolation limits.
+Check: $30\times2$ Gy with tumour $\alpha/\beta=10$ Gy gives $\mathrm{BED}=60(1+0.2)=72\ \mathrm{Gy}_{10}$ ✓. For late-responding tissue with $\alpha/\beta=3$ Gy, $\mathrm{BED}=60(1+2/3)=100\ \mathrm{Gy}_3$ — at the same physical dose, the late-tissue BED is higher, which shows how the protection from fractionation is quantified. LQ extrapolation at large dose per fraction (>8–10 Gy) is controversial and must be noted.
 
 ```mermaid
 gantt
@@ -176,6 +209,9 @@ gantt
 
 ### Deep Dive 4 — Protons, Bragg peak and range uncertainty 質子、布拉格峰與射程不確定度
 質子阻止本領隨速度下降而升，劑量峰在射程末端；擴展 Bragg 峰（SOBP）覆蓋靶區深度。射程不確定度來自 CT 轉換、解剖變化、擺位；臨床以射程邊界與穩健優化（robust optimisation）應對。RBE 慣用 1.1，但峰末端升高，是研究熱點。
+
+Proton stopping power rises as speed falls, and the dose peak lies at the end of the range; the spread-out Bragg peak (SOBP) covers the target depth. Range uncertainty comes from CT conversion, anatomical change and setup; clinically it is handled with range margins and robust optimisation. RBE is conventionally taken as 1.1, but it rises at the distal end of the peak, which is a research hotspot.
+
 $$-\frac{dE}{dx}\propto\frac{z^2}{v^2}\ln(\cdots)\quad\text{(Bethe–Bloch form)} \tag{6}$$
 
 ```mermaid
@@ -192,7 +228,7 @@ stateDiagram-v2
 
 ### Deep Dive 5 — Imaging, IGRT and adaptive therapy 影像、影像引導與自適應治療
 錐形束 CT 每日校位縮小 PTV 邊界；MR 引導（MR-linac）軟組織對比更佳，可每日自適應重計劃。代價：時間、成本、劑量（影像劑量入賬）。自適應的物理問題：變形配準誤差與劑量累積不確定度。
-Daily imaging shrinks margins; deformable registration error is the price.
+Daily cone-beam CT setup shrinks the PTV margin; MR guidance (MR-linac) gives better soft-tissue contrast and allows daily adaptive replanning. The costs are time, expense and dose (imaging dose is accounted for). The physics problem of adaptation is deformable-registration error and dose-accumulation uncertainty.
 
 ```mermaid
 classDiagram
@@ -223,15 +259,25 @@ pie title Integral dose comparison 整體劑量比較（示意）
 ## 5. Ten Numbered Solutions 十條編號詳解
 
 1. **Skin sparing：** 次級電子前衝，劑量建成於皮下；表面劑量低，皮膚反應減輕。電子束則相反，表面劑量高。
+   1. **Skin sparing:** Secondary electrons surge forward and dose builds up below the skin; surface dose is low and skin reaction is reduced. Electron beams are the opposite, with high surface dose.
 2. **PDD/TMR：** PDD 固定源皮距，含反平方律；TMR 固定源軸距，適合等中心治療計算。選錯定義劑量全錯。
+   2. **PDD/TMR:** PDD is at fixed source-to-surface distance and includes the inverse-square law; TMR is at fixed source-to-axis distance and suits isocentric treatment calculations. Choosing the wrong definition makes the whole dose wrong.
 3. **TRS-398 溯源：** 電離室校準係數 $N_{D,w}$ 溯源初級標準，$k_Q$ 修正射束質；溫度氣壓、極性、複合修正逐項入賬。
+   3. **TRS-398 traceability:** The ionisation-chamber calibration coefficient $N_{D,w}$ is traceable to a primary standard, and $k_Q$ corrects for beam quality; temperature-pressure, polarity and recombination corrections are each accounted for item by item.
 4. **$\alpha/\beta$：** 存活曲線線性項與二次項相等處劑量；低值（晚組織約 3 Gy）曲線彎曲大，對分次敏感。
+   4. **$\alpha/\beta$:** The dose at which the linear and quadratic terms of the survival curve are equal; a low value (about 3 Gy for late tissue) means the curve bends greatly and is sensitive to fractionation.
 5. **BED 比較：** 用式 (5)，驗算見 Deep Dive 3；比較時 $\alpha/\beta$ 必須一致標註（$\mathrm{Gy}_{10}$ vs $\mathrm{Gy}_3$ 不可混比）。
+   5. **BED comparison:** Use equation (5), with the check in Deep Dive 3; when comparing, $\alpha/\beta$ must be labelled consistently ($\mathrm{Gy}_{10}$ versus $\mathrm{Gy}_3$ must not be mixed in a comparison).
 6. **逆向計劃：** 目標函數加權懲罰靶區欠量與 OAR 超量；權重即臨床取捨的數學表達，須醫生確認。
+   6. **Inverse planning:** The objective function applies weighted penalties to target underdosage and OAR overdosage; the weights are the mathematical expression of clinical trade-offs and must be confirmed by the physician.
 7. **射程不確定度：** CT-HU 轉換、組織變化、擺位、計算模型；以百分比邊界加穩健優化處理。
+   7. **Range uncertainty:** CT-HU conversion, tissue change, setup and the calculation model; it is handled with a percentage margin plus robust optimisation.
 8. **DVH 局限：** 無空間資訊：同 DVH 可對應熱點在靶內或 OAR 內，必須看劑量雲。
+   8. **DVH limitation:** It has no spatial information: the same DVH can correspond to a hotspot inside the target or inside an OAR, so the dose cloud must be viewed.
 9. **蒙特卡洛：** 逐粒子輸運最準確，統計噪聲 $\sim1/\sqrt N$ 使其慢；GPU 加速與解析算法互補驗證。
+   9. **Monte Carlo:** Particle-by-particle transport is the most accurate, and statistical noise $\sim1/\sqrt N$ makes it slow; GPU acceleration and analytical algorithms provide complementary validation.
 10. **獨立 QA：** 不同人、不同方法、不同數據路徑核查；同路徑重算不算獨立。Therac-25 教訓在此。
+   10. **Independent QA:** Checking by a different person, a different method and a different data path; recalculating by the same path does not count as independent. The Therac-25 lesson lies here.
 
 ---
 
@@ -248,6 +294,8 @@ pie title Integral dose comparison 整體劑量比較（示意）
 
 ## 7. Study Checklist 學習清單
 能定義 Gy 與 PDD；能算 BED 並標註 $\alpha/\beta$；能畫 GTV/CTV/PTV 關係；能解釋 Bragg 峰與射程不確定度；能說 QA 為何須獨立。臨床數字以指引為準，本檔為教學量級。
+
+Be able to define the Gy and PDD; to calculate BED and label $\alpha/\beta$; to draw the GTV/CTV/PTV relationship; to explain the Bragg peak and range uncertainty; and to say why QA must be independent. Clinical numbers follow the guidelines; this file is of teaching magnitude.
 
 ---
 

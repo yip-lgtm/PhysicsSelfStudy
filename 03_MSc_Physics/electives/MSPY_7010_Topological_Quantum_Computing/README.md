@@ -5,9 +5,9 @@
 > 拓撲相、馬約拉納費米子、容錯量子計算與非阿貝爾任意子
 > **Bilingual deep-study file · 中英對照深度自學檔案**
 
-拓撲量子計算的承諾很誘人：如果量子資訊不是存在某個脆弱的局部自由度，而是存在系統的整體拓撲性質中，局部噪聲便「讀不到」它，也就破壞不了它。Kitaev（2003）把任意子編織形式化為容錯計算；Nayak、Simon、Stern、Freedman 與 Das Sarma（2008）寫下綱領性綜述；此後二十年，理論成熟而實驗艱難——馬約拉納零模的證據反覆被提出、被質疑、被撤回。本課要同時學會理論之美與證據標準之嚴。
+拓撲量子計算的承諾很誘人：如果量子資訊不是存在某個脆弱的局部自由度，而是存在系統的整體拓撲性質中，局部噪聲便「讀不到」它，也就破壞不了它。Kitaev (2003)把任意子編織形式化為容錯計算；Nayak、Simon、Stern、Freedman 與 Das Sarma (2008)寫下綱領性綜述；此後二十年，理論成熟而實驗艱難——馬約拉納零模的證據反覆被提出、被質疑、被撤回。本課要同時學會理論之美與證據標準之嚴。
 
-Topological quantum computing promises hardware-level protection: store information in global topological properties that local noise cannot read, hence cannot destroy. The theory is mature; the experimental evidence remains contested. Both lessons matter.
+The promise of topological quantum computing is enticing: if quantum information is stored not in some fragile local degree of freedom but in the global topological properties of the system, local noise cannot “read” it and therefore cannot destroy it. Kitaev (2003) formalised anyon braiding as fault-tolerant computation; Nayak, Simon, Stern, Freedman and Das Sarma (2008) wrote the programmatic review; over the following twenty years the theory matured while experiment proved hard — evidence for Majorana zero modes has repeatedly been proposed, questioned and retracted. This course teaches both the beauty of the theory and the strictness of the evidence standard.
 
 ---
 
@@ -41,26 +41,30 @@ Topological quantum computing promises hardware-level protection: store informat
 
 ### Model 1 — Topology protects quantum information 拓撲保護量子資訊
 資訊存於基態簡併流形，局部算符無法分辨簡併態，錯誤需跨越能隙或繞系統一周。保護是「指數級」而非絕對：有限尺寸下簡併分裂 $\sim e^{-L/\xi}$。
-Information lives in a degenerate ground-state manifold local operators cannot distinguish. Protection is exponential in size, not absolute.
+Information is stored in the ground-state degeneracy manifold; local operators cannot distinguish the degenerate states, and an error must cross the energy gap or wind around the whole system. The protection is “exponential” rather than absolute: at finite size the degeneracy splits as $\sim e^{-L/\xi}$.
 
 $$\Delta E \sim e^{-L/\xi} \tag{1}$$
 驗算 check: $L=5\xi \Rightarrow e^{-5}\approx0.0067$，即分裂壓到原尺度約 $0.7\%$ ✓。
 
+Check: $L=5\xi \Rightarrow e^{-5}\approx0.0067$, i.e. the splitting is suppressed to about $0.7\%$ of the original scale ✓.
+
 ### Model 2 — Anyons are exotic quasiparticles 任意子是奇異準粒子
-三維中粒子交換兩次等價不交換，統計只有玻色／費米；二維中交換路徑有拓撲區別，任意子相位 $e^{i\theta}$ 任意，$\theta=\pi/m$ 等分數統計由此而來。Wilczek（1982）命名 anyon。
-In 2D, exchange paths are topologically distinct; statistics can be fractional.
+三維中粒子交換兩次等價不交換，統計只有玻色／費米；二維中交換路徑有拓撲區別，任意子相位 $e^{i\theta}$ 任意，$\theta=\pi/m$ 等分數統計由此而來。Wilczek (1982)命名 anyon。
+In three dimensions, exchanging particles twice is equivalent to not exchanging them, so statistics are only bosonic or fermionic; in two dimensions, exchange paths are topologically distinct, the anyon phase $e^{i\theta}$ is arbitrary, and fractional statistics such as $\theta=\pi/m$ arise from this. Wilczek (1982) named the anyon.
 
 ### Model 3 — Fault tolerance from physics, not only engineering 容錯來自物理，非只工程
-傳統糾錯靠冗餘與主動測量；拓撲方案把保護內建於哈密頓量。代價是：需要先造出並控制拓撲相本身。Built-in protection, but you must first realise and control the phase.
+傳統糾錯靠冗餘與主動測量；拓撲方案把保護內建於哈密頓量。代價是：需要先造出並控制拓撲相本身。
+
+Traditional error correction relies on redundancy and active measurement; the topological scheme builds protection into the Hamiltonian itself. The price is that one must first create and control the topological phase itself.
 
 ### Model 4 — Majorana zero modes are building blocks 馬約拉納零模是構建模塊
 $$\gamma=\gamma^\dagger,\qquad \{\gamma_i,\gamma_j\}=2\delta_{ij} \tag{2}$$
 兩個馬約拉納組成一個普通費米子 $c=(\gamma_1+i\gamma_2)/2$；資訊存在非定域宇稱 $i\gamma_1\gamma_2$ 中，單點噪聲讀不到。
-Two Majoranas make one fermion; information sits in non-local parity.
+Two Majoranas form one ordinary fermion $c=(\gamma_1+i\gamma_2)/2$; the information is stored in the non-local parity $i\gamma_1\gamma_2$, which single-point noise cannot read.
 
 ### Model 5 — Non-Abelian braiding is computation 非阿貝爾編織即計算
 交換非阿貝爾任意子，融合空間態被酉矩陣旋轉；編織序列即量子門。Fibonacci 任意子僅編織通用；Ising 任意子（馬約拉納）編織只給 Clifford 門，需補充非拓撲的 $\pi/8$ 門或魔術態蒸餾。
-Fibonacci braiding is universal; Ising braiding gives Clifford gates only.
+On exchanging non-Abelian anyons, the fusion-space state is rotated by a unitary matrix; a braiding sequence is a quantum gate. Fibonacci anyons are universal by braiding alone; Ising anyons (Majoranas) give only Clifford gates by braiding and need a supplementary non-topological $\pi/8$ gate or magic-state distillation.
 
 ```mermaid
 mindmap
@@ -86,19 +90,28 @@ mindmap
 ## 2. Three Fundamental Disagreements 三個根本分歧
 
 ### Disagreement 1 — Have Majorana zero modes been observed? 馬約拉納零模被觀測到了嗎？
-- **Strongest pro：** 半導體-超導納米線（Mourik et al., 2012 起）反覆見零偏壓電導峰，接近 $2e^2/h$ 量子化平台（Zhang et al., 2018），與馬約拉納預言相符；磁場、柵壓依賴亦大致符合。
+- **Strongest pro：** 半導體-超導納米線（Mourik et al. (2012) 起）反覆見零偏壓電導峰，接近 $2e^2/h$ 量子化平台 Zhang et al. (2018)，與馬約拉納預言相符；磁場、柵壓依賴亦大致符合。
+  Semiconductor–superconductor nanowires (from Mourik et al. (2012) onwards) repeatedly show a zero-bias conductance peak, approaching the quantised plateau at $2e^2/h$, Zhang et al. (2018), consistent with the Majorana prediction; the magnetic-field and gate-voltage dependences also broadly agree.
 - **Strongest con：** 零偏壓峰也可由平庸 Andreev 束縛態、無序、Kondo 效應產生；多篇高調論文被撤回或數據處理受質疑。單一電導峰不是證明，需非定域性、宇稱壽命、編織統計多重證據。
-- **Synthesis：** 社群共識轉向「多證據標準」：量子化電導 + 能隙重開 + 非定域關聯 + 宇稱讀出。截至本課寫作，編織演示仍是未竟目標。Multi-evidence standard; braiding not yet demonstrated.
+  A zero-bias peak can also be produced by trivial Andreev bound states, disorder or the Kondo effect; several high-profile papers have been retracted or had their data processing questioned. A single conductance peak is not a proof; multiple lines of evidence — non-locality, parity lifetime and braiding statistics — are required.
+- **Synthesis：** 社群共識轉向「多證據標準」：量子化電導 + 能隙重開 + 非定域關聯 + 宇稱讀出。截至本課寫作，編織演示仍是未竟目標。
+  The community consensus is shifting to a “multi-evidence standard”: quantised conductance + gap reopening + non-local correlations + parity readout. As of the writing of this course, a braiding demonstration remains an unfinished goal.
 
 ### Disagreement 2 — Which platform: $\nu=5/2$ FQH vs semiconductor-superconductor? 哪個平台？
-- **FQH side：** $\nu=5/2$ 態（Willett et al., 1987）被認為 Moore–Read 非阿貝爾序，干涉實驗（Willett et al., 2010）支持非阿貝爾統計；但溫度極低、操控任意子困難。
+- **FQH side：** $\nu=5/2$ 態 Willett et al. (1987)被認為 Moore–Read 非阿貝爾序，干涉實驗 Willett et al. (2010)支持非阿貝爾統計；但溫度極低、操控任意子困難。
+  The $\nu=5/2$ state, Willett et al. (1987), is believed to be Moore–Read non-Abelian order, and interferometry experiments, Willett et al. (2010), support non-Abelian statistics; but the temperature is extremely low and manipulating the anyons is difficult.
 - **Nanowire side：** 柵極可調、可擴展、與半導體製程相容；但無序與平庸態模仿信號，材料質量是瓶頸。
-- **Synthesis：** FQH 物理較乾淨，納米線工程較可擴展；爭議本質是「乾淨但難控」對「可控但骯髒」。Clean-but-uncontrollable vs controllable-but-disordered.
+  Gate-tunable, scalable and compatible with semiconductor fabrication; but disorder and trivial states mimic the signals, and material quality is the bottleneck.
+- **Synthesis：** FQH 物理較乾淨，納米線工程較可擴展；爭議本質是「乾淨但難控」對「可控但骯髒」。
+  The FQH physics is cleaner and the nanowire engineering more scalable; the dispute is essentially “clean but hard to control” versus “controllable but dirty”.
 
 ### Disagreement 3 — Topological vs conventional surface-code QEC 拓撲對傳統表面碼
 - **Topological side：** 內建保護可降低糾錯開銷，邏輯錯誤率隨尺寸指數壓低，無需每步主動 syndrome 測量（理想情形）。
+  Built-in protection can reduce the error-correction overhead, the logical error rate is exponentially suppressed with size, and no active syndrome measurement is needed at every step (in the ideal case).
 - **Surface-code side：** 表面碼已在超導平台演示邏輯比特隨碼距改善（Google, 2023–2024）；拓撲硬件尚無邏輯比特。現實開銷比較必須用已演示數字，非理想投影。
-- **Synthesis：** 兩者可融合：馬約拉納比特仍可用表面碼式測量糾錯（measurement-based topological codes）。融合路線或許最現實。Hybrid measurement-based schemes may win.
+  The surface code has already demonstrated a logical qubit improving with code distance on a superconducting platform (Google, 2023–2024); topological hardware still has no logical qubit. A realistic overhead comparison must use demonstrated numbers, not ideal projections.
+- **Synthesis：** 兩者可融合：馬約拉納比特仍可用表面碼式測量糾錯（measurement-based topological codes）。融合路線或許最現實。
+  The two can be fused: Majorana qubits can still use surface-code-style measurement-based error correction (measurement-based topological codes). The hybrid route may be the most realistic.
 
 ```mermaid
 flowchart TD
@@ -116,15 +129,25 @@ flowchart TD
 ## 3. Ten Deep Questions 十條深度問題
 
 1. 編織矩陣 $R$ 如何由交換路徑的拓撲決定？
+   1. How is the braiding matrix $R$ determined by the topology of the exchange path?
 2. 為何 $2n$ 個馬約拉納給 $2^{n-1}$ 維固定宇稱空間（原文 $2^n$ 說法需修正）？
+   2. Why do $2n$ Majoranas give a $2^{n-1}$-dimensional fixed-parity space (the original $2^n$ statement needs correction)?
 3. $\gamma=\gamma^\dagger$ 為何意味粒子即反粒子？
+   3. Why does $\gamma=\gamma^\dagger$ mean the particle is its own antiparticle?
 4. Kitaev 鏈在 $\mu=0$ 極限如何顯出端點零模？
+   4. How does the Kitaev chain in the $\mu=0$ limit reveal end zero modes?
 5. p+ip 超導體渦旋芯為何束縛馬約拉納模？
+   5. Why does the vortex core of a p+ip superconductor bind a Majorana mode?
 6. Fibonacci 任意子為何僅編織通用？
+   6. Why are Fibonacci anyons universal by braiding alone?
 7. Ising 編織為何只給 Clifford 門？
+   7. Why does Ising braiding give only Clifford gates?
 8. TQFT／模張量範疇如何編碼融合與編織？
+   8. How do TQFT / modular tensor categories encode fusion and braiding?
 9. $\nu=12/5$ Read–Rezayi 態為何預言 Fibonacci 任意子？
+   9. Why does the $\nu=12/5$ Read–Rezayi state predict Fibonacci anyons?
 10. 拓撲保護的「閾值」與表面碼閾值有何不同？
+   10. How does the “threshold” of topological protection differ from the surface-code threshold?
 
 ---
 
@@ -132,14 +155,16 @@ flowchart TD
 
 ### Deep Dive 1 — Topological phases and Chern insulators 拓撲相與陳絕緣體
 二維能帶的 Berry 曲率積分給陳數：
+
+The integral of the Berry curvature of a two-dimensional band gives the Chern number:
 $$C=\frac{1}{2\pi}\int_{BZ}\Omega(\mathbf k)\,d^2k\in\mathbb Z,\qquad \sigma_{xy}=C\frac{e^2}{h} \tag{3}$$
-整數量子霍爾（von Klitzing, 1980）是首例；Haldane（1988）無磁場陳絕緣體；拓撲絕緣體（Kane & Mele, 2005）把不變量推廣到時間反演對稱。體-邊對應：$C\neq0$ 必有手性邊緣模，背散射被拓撲禁止。
-Bulk invariant dictates protected edge modes.
+整數量子霍爾von Klitzing (1980)是首例；Haldane (1988)無磁場陳絕緣體；拓撲絕緣體Kane & Mele (2005)把不變量推廣到時間反演對稱。體-邊對應：$C\neq0$ 必有手性邊緣模，背散射被拓撲禁止。
+The integer quantum Hall effect von Klitzing (1980) was the first example; Haldane (1988) proposed a Chern insulator without a magnetic field; topological insulators Kane & Mele (2005) generalised the invariant to time-reversal symmetry. Bulk–boundary correspondence: $C\neq0$ necessarily implies chiral edge modes, and backscattering is topologically forbidden.
 
 ### Deep Dive 2 — Kitaev chain 馬約拉納的最小模型
 $$H=-\mu\sum_j c_j^\dagger c_j-t\sum_j(c_j^\dagger c_{j+1}+\mathrm{h.c.})+\Delta\sum_j(c_jc_{j+1}+\mathrm{h.c.}) \tag{4}$$
-（Kitaev, 2001）當 $|\mu|<2t$ 為拓撲相，端點各一零模；$\mu=0,t=\Delta$ 甜蜜點上，哈密頓量只耦合相鄰馬約拉納，兩端 $\gamma$ 完全解耦——非定域編碼的教科書圖像。相變點 $|\mu|=2t$ 能隙關閉。
-At the sweet spot end Majoranas decouple exactly.
+Kitaev (2001)當 $|\mu|<2t$ 為拓撲相，端點各一零模；$\mu=0,t=\Delta$ 甜蜜點上，哈密頓量只耦合相鄰馬約拉納，兩端 $\gamma$ 完全解耦——非定域編碼的教科書圖像。相變點 $|\mu|=2t$ 能隙關閉。
+Kitaev (2001): when $|\mu|<2t$ the chain is in the topological phase, with one zero mode at each end; at the sweet spot $\mu=0$, $t=\Delta$, the Hamiltonian couples only neighbouring Majoranas and the two end $\gamma$ modes are completely decoupled — the textbook picture of non-local encoding. At the transition point $|\mu|=2t$ the gap closes.
 
 ```mermaid
 stateDiagram-v2
@@ -152,6 +177,8 @@ stateDiagram-v2
 
 ### Deep Dive 3 — Fusion, braiding and universality 融合、編織與通用性
 Ising 融合：$\sigma\times\sigma=1+\psi$；Fibonacci：$\tau\times\tau=1+\tau$。融合空間維數增長率由量子維數決定，Fibonacci 為黃金比 $\phi=(1+\sqrt5)/2\approx1.618$（驗算 ✓）。編織矩陣在融合基中非對角，生成稠密酉群（Fibonacci）或 Clifford 群（Ising）。
+
+Ising fusion: $\sigma\times\sigma=1+\psi$; Fibonacci: $\tau\times\tau=1+\tau$. The growth rate of the fusion-space dimension is set by the quantum dimension, which for Fibonacci anyons is the golden ratio $\phi=(1+\sqrt5)/2\approx1.618$ (check ✓). Braiding matrices are non-diagonal in the fusion basis and generate a dense unitary group (Fibonacci) or the Clifford group (Ising).
 $$\tau\times\tau=1+\tau,\qquad d_\tau=\phi\approx1.618 \tag{5}$$
 
 ```mermaid
@@ -166,8 +193,8 @@ sequenceDiagram
 ```
 
 ### Deep Dive 4 — Platforms and evidence standards 平台與證據標準
-納米線方案（Lutchyn et al., 2010；Oreg et al., 2010）：強自旋軌道耦合半導體 + s 波超導近鄰效應 + Zeeman 場，有效 p 波。判據清單：零偏壓峰量子化 $2e^2/h$、能隙關閉重開、兩端關聯、宇稱壽命、庫侖島宇稱效應。任何單一判據不足。FQH $\nu=5/2$ 干涉與 $\nu=12/5$（Read–Rezayi, 1999）提供對照路線。
-No single signature suffices; demand the full checklist.
+納米線方案Lutchyn et al. (2010)；Oreg et al. (2010)：強自旋軌道耦合半導體 + s 波超導近鄰效應 + Zeeman 場，有效 p 波。判據清單：零偏壓峰量子化 $2e^2/h$、能隙關閉重開、兩端關聯、宇稱壽命、庫侖島宇稱效應。任何單一判據不足。FQH $\nu=5/2$ 干涉與 $\nu=12/5$Read–Rezayi (1999)提供對照路線。
+The nanowire scheme Lutchyn et al. (2010)；Oreg et al. (2010): a semiconductor with strong spin–orbit coupling + s-wave superconductor proximity effect + Zeeman field gives effective p-wave pairing. The criteria checklist: zero-bias-peak quantisation at $2e^2/h$, gap closing and reopening, end-to-end correlation, parity lifetime, and the Coulomb-island parity effect. No single criterion is sufficient. FQH $\nu=5/2$ interferometry and $\nu=12/5$ Read–Rezayi (1999) provide a contrasting route.
 
 ```mermaid
 gantt
@@ -183,8 +210,8 @@ gantt
 ```
 
 ### Deep Dive 5 — Measurement-only and hybrid schemes 僅測量與混合方案
-Bonderson、Freedman、Nayak（2008）與後續工作：以成對宇稱測量序列模擬編織，免物理移動任意子，適合納米線網絡。魔術態蒸餾補 Ising 非通用性。與表面碼融合的「拓撲比特 + 主動糾錯」把指數保護與工程糾錯疊加，開銷估算最務實。
-Parity measurements replace physical braiding; magic states restore universality.
+Bonderson、Freedman、Nayak (2008)與後續工作：以成對宇稱測量序列模擬編織，免物理移動任意子，適合納米線網絡。魔術態蒸餾補 Ising 非通用性。與表面碼融合的「拓撲比特 + 主動糾錯」把指數保護與工程糾錯疊加，開銷估算最務實。
+Bonderson, Freedman and Nayak (2008) and subsequent work: sequences of pairwise parity measurements simulate braiding, avoiding physically moving the anyons, which suits nanowire networks. Magic-state distillation supplements the non-universality of Ising anyons. The “topological qubit + active error correction” fused with the surface code stacks exponential protection on top of engineering error correction, giving the most pragmatic overhead estimates.
 
 ```mermaid
 classDiagram
@@ -217,15 +244,25 @@ pie title Evidence checklist weight 證據權重（示意）
 ## 5. Ten Numbered Solutions 十條編號詳解
 
 1. **編織矩陣：** 交換路徑在構形空間屬辮群（braid group）非對稱群；$R$ 矩陣與 $F$ 矩陣（融合基變換）共同決定編織表示，滿足 Yang–Baxter 與六邊形方程。
+   Braiding matrix: exchange paths in configuration space belong to the braid group, not the symmetric group; the $R$ matrix together with the $F$ matrix (fusion-basis change) determines the braiding representation, satisfying the Yang–Baxter and hexagon equations.
 2. **簡併計數（修正原文）：** $2n$ 個馬約拉納 = $n$ 個費米子，總維數 $2^n$；固定總宇稱後 $2^{n-1}$。原文「$n$ 粒子 $2^n$ 簡併」不精確，必須註明宇稱約束。Correct counting needs the parity constraint.
+   Degeneracy counting (correcting the original): $2n$ Majoranas = $n$ fermions, of total dimension $2^n$; after fixing the total parity, $2^{n-1}$. The original “$n$ particles, $2^n$ degeneracy” is imprecise; the parity constraint must be stated.
 3. **自共軛：** $\gamma=\gamma^\dagger$ 表示產生算符等於湮滅算符，激發即自身反粒子，電荷不確定、能量為零（粒子-空穴對稱釘住）。
+   Self-conjugacy: $\gamma=\gamma^\dagger$ means the creation operator equals the annihilation operator, the excitation is its own antiparticle, its charge is indefinite and its energy is zero (pinned by particle–hole symmetry).
 4. **Kitaev 鏈零模：** 改寫 $c_j=(\gamma_{2j-1}+i\gamma_{2j})/2$，甜蜜點哈密頓量耦合 $\gamma_{2j}$ 與 $\gamma_{2j+1}$，剩 $\gamma_1,\gamma_{2N}$ 解耦，即端點零模。
-5. **p+ip 渦旋：** 奇宇稱配對 + 粒子-空穴對稱，渦旋芯束縛零模（Read & Green, 2000）；渦旋即 Ising 任意子，編織渦旋即編織任意子。
+   Kitaev-chain zero modes: rewriting $c_j=(\gamma_{2j-1}+i\gamma_{2j})/2$, the sweet-spot Hamiltonian couples $\gamma_{2j}$ with $\gamma_{2j+1}$, leaving $\gamma_1,\gamma_{2N}$ decoupled, i.e. the end zero modes.
+5. **p+ip 渦旋：** 奇宇稱配對 + 粒子-空穴對稱，渦旋芯束縛零模Read & Green (2000)；渦旋即 Ising 任意子，編織渦旋即編織任意子。
+   p+ip vortex: odd-parity pairing + particle–hole symmetry means the vortex core binds a zero mode Read & Green (2000); the vortex is an Ising anyon, and braiding vortices is braiding anyons.
 6. **Fibonacci 通用：** 編織生成元在融合空間稠密（Freedman et al.），Solovay–Kitaev 保證高效近似任意門；量子維數 $\phi>1$ 是關鍵。
+   Fibonacci universality: the braiding generators are dense in the fusion space (Freedman et al.), and Solovay–Kitaev guarantees efficient approximation of arbitrary gates; quantum dimension $\phi>1$ is the key.
 7. **Ising 非通用：** 編織門屬 Clifford 群，經典可高效模擬（Gottesman–Knill）；需 $\pi/8$ 相位門或魔術態補足。原文特徵值表述簡化過度，應以融合基 $R$ 矩陣為準。
+   Ising non-universality: the braiding gates belong to the Clifford group and are efficiently classically simulable (Gottesman–Knill); a $\pi/8$ phase gate or magic states are needed to supplement them. The original eigenvalue statement is oversimplified; the fusion-basis $R$ matrices are the proper standard.
 8. **TQFT 框架：** 模張量範疇：物件=任意子類型，態射=融合空間，$F$/$R$ 符號編碼結合與編織；Chern–Simons 理論是其場論實現。
+   TQFT framework: a modular tensor category — objects = anyon types, morphisms = fusion spaces, and the $F$/$R$ symbols encode associativity and braiding; Chern–Simons theory is its field-theory realisation.
 9. **Read–Rezayi：** $\nu=12/5$ 為 $\nu=2+2/5$，$2/5$ 部分預言 $k=3$ Read–Rezayi 序，準空穴為 Fibonacci 任意子；實驗證據仍在累積，未定論。
+   Read–Rezayi: $\nu=12/5$ is $\nu=2+2/5$, and the $2/5$ part is predicted to be $k=3$ Read–Rezayi order whose quasiholes are Fibonacci anyons; the experimental evidence is still accumulating and the matter is not settled.
 10. **閾值概念：** 拓撲保護無單一「1% 閾值」；邏輯錯誤由 $e^{-L/\xi}$、熱激發 $e^{-\Delta/k_BT}$、準粒子中毒率共同決定。原文「~1%」混同表面碼閾值，須分開。Do not conflate surface-code threshold with topological protection.
+   Threshold concept: topological protection has no single “1% threshold”; logical errors are determined jointly by $e^{-L/\xi}$, thermal excitation $e^{-\Delta/k_BT}$ and the quasiparticle-poisoning rate. The original “~1%” conflates this with the surface-code threshold and the two must be separated.
 
 ---
 
@@ -244,6 +281,8 @@ pie title Evidence checklist weight 證據權重（示意）
 
 ## 7. Study Checklist 學習清單
 能寫 Kitaev 鏈哈密頓量並找甜蜜點；能正確數簡併（含宇稱）；能區分 Ising 與 Fibonacci 通用性；能列馬約拉納證據清單並批評單峰宣稱；能解釋 $e^{-L/\xi}$ 保護的有限尺寸極限。
+
+Be able to write the Kitaev-chain Hamiltonian and find the sweet spot; be able to count the degeneracy correctly (including parity); be able to distinguish Ising from Fibonacci universality; be able to list the Majorana evidence checklist and criticise single-peak claims; be able to explain the finite-size limit of $e^{-L/\xi}$ protection.
 
 ---
 

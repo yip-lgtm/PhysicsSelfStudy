@@ -3,7 +3,7 @@
 > HKUST PHYS 4080：進階研討匯報與批判性學術討論。Advanced seminar presentations and critical discourse.
 > 本課訓練的不是「把投影片讀完」，而是把一個物理論證壓縮成聽眾能跟隨、能質疑、能帶走的結構。
 
-This course does not train students merely to read slides aloud; it trains them to compress a physical argument into a structure that an audience can follow, challenge and take away.
+HKUST PHYS 4080: advanced seminar presentations and critical academic discussion. What this course trains is not "reading the slides to the end", but compressing a physical argument into a structure that an audience can follow, challenge and take away.
 
 ---
 
@@ -122,13 +122,13 @@ The strongest case for breadth is that interdisciplinary audiences need a map; r
 
 五十分鐘研討的經典分配：標題與鉤子兩分鐘、背景與前沿八分鐘、方法十二分鐘、結果十八分鐘、含義與限制五分鐘、答問五分鐘以上另計，合計五十分鐘講述。每張投影片須通過「所以呢」測試：標題寫結論句而非主題詞，例如「校準後殘差降至 0.2 nm」勝過「校準結果」。Alley（2013）以斷言—證據結構取代傳統條列標題，實驗顯示聽眾回憶與理解均改善。
 
-A classic fifty-minute allocation is two minutes for title and hook, eight for background and state of the art, twelve for methods, eighteen for results, five for implications and limitations, and five or more for Q&A. Every slide must pass the "so what" test: titles should state conclusions rather than topics, so "residuals fall to 0.2 nm after calibration" beats "calibration results". Alley (2013) replaces conventional bullet titles with assertion–evidence structure, which experiments show improves audience recall and understanding.
+A classic allocation for a fifty-minute seminar is two minutes for title and hook, eight minutes for background and state of the art, twelve minutes for methods, eighteen minutes for results, five minutes for implications and limitations, and five minutes or more for Q&A counted separately, making fifty minutes of speaking in total. Every slide must pass the "so what" test: titles should state conclusions rather than topics, so "residuals fall to 0.2 nm after calibration" beats "calibration results". Alley (2013) replaces conventional bullet titles with assertion–evidence structure, which experiments show improves audience recall and understanding.
 
 $$T_{\rm total}=T_{\rm hook}+T_{\rm bg}+T_{\rm method}+T_{\rm results}+T_{\rm impl}+T_{\rm Q\&A}=50\ {\rm min}$$
 
 講述速度約每分鐘一百三十字計，五十分鐘約六千五百字；寫逐字稿不是為了背誦，而是暴露超時與邏輯斷裂。排練時計時並錄影，刪去不服務核心主張的投影片——刪減是匯報設計的主要工作。
 
-At roughly 130 spoken words per minute, fifty minutes hold about 6,500 words; writing a full script is not for memorisation but to expose overtime and logical breaks. Rehearse with a timer and recording, and delete slides that do not serve the core claim — deletion is the main work of talk design.
+At roughly 130 characters spoken per minute, fifty minutes hold about 6,500 characters; writing a full script is not for memorisation but to expose overtime and logical breaks. Rehearse with a timer and recording, and delete slides that do not serve the core claim — deletion is the main work of talk design.
 
 ```mermaid
 flowchart TD
@@ -248,7 +248,7 @@ gantt
 
 見 Deep Dive 1：鉤子二、背景八、方法十二、結果十八、含義五、答問另計。原則是結果佔最大份額、背景只給理解結果所需的最小地圖、方法講到可信即可而細節放備用投影片。超時通常源於背景膨脹，排練時先砍背景。
 
-See Deep Dive 1: two minutes of hook, eight of background, twelve of methods, eighteen of results, five of implications, Q&A extra. Results take the largest share, background gives only the minimum map needed to understand them, and methods go as far as credibility requires with details on backup slides. Overtime usually comes from bloated background, so cut background first in rehearsal.
+See Deep Dive 1: two minutes for the hook, eight minutes for background, twelve minutes for methods, eighteen minutes for results, five minutes for implications, and Q&A counted separately. Results take the largest share, background gives only the minimum map needed to understand them, and methods go as far as credibility requires with details on backup slides. Overtime usually comes from bloated background, so cut background first in rehearsal.
 
 ### 詳解 2：前沿圖的作用
 
@@ -278,7 +278,7 @@ Papers are read repeatedly and structured for logical completeness; talks are he
 
 三十秒約七十五字：問題、方法、結果、請求各一句。它在會議走廊與研討後交談中決定對方是否願意深入，是學術網絡的門票。寫好後背熟骨架而非逐字稿，依對方背景調整術語密度。
 
-Thirty seconds is about seventy-five words: one sentence each for problem, method, result and request. In conference corridors and post-seminar conversations it decides whether someone will engage further, making it a ticket into academic networks. Memorise the skeleton rather than a script, and adjust terminology density to the listener.
+Thirty seconds is about seventy-five characters: one sentence each for problem, method, result and request. In conference corridors and post-seminar conversations it decides whether someone will engage further, making it a ticket into academic networks. Memorise the skeleton rather than a script, and adjust terminology density to the listener.
 
 ### 詳解 7：類比的設計
 
@@ -327,6 +327,13 @@ stateDiagram-v2
 - [ ] 排練計時達標並錄影檢視
 - [ ] 跟進名單與材料已準備
 
+- [ ] The state-of-the-art figure contains specific literature and numbers
+- [ ] Every slide title is a conclusion sentence
+- [ ] Error-bar definitions and systematic uncertainties are stated explicitly
+- [ ] Ten sharp self-questions and backup slides are ready
+- [ ] Rehearsal timing meets the target and the recording has been reviewed
+- [ ] The follow-up list and materials are prepared
+
 ---
 
 ## References 參考文獻
@@ -339,3 +346,5 @@ stateDiagram-v2
 - Tufte, E. R. (1983). *The Visual Display of Quantitative Information*. Graphics Press.
 
 > 修正紀錄：原文的曝光公式 \(I=R\times T\times C\) 與研討課無關，已刪除，改以貝葉斯更新、顯著性合成、加權量表與訊號偵測 \(d'\) 等正式模型取代；原文未核實的注意力統計未予保留。
+
+> Correction record: the original exposure formula \(I=R\times T\times C\) was unrelated to a seminar course and has been deleted, replaced by formal models including Bayesian updating, significance combination, a weighted rubric and signal-detection \(d'\); the original unverified attention statistics were not retained.

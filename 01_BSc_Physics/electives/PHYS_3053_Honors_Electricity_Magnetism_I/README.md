@@ -13,8 +13,8 @@ The through-line begins with electrostatic boundary value problems, passes throu
 先修工具包括向量微積分、常微分方程、Legendre 多項式與球諧函數；若這些工具不熟，課程的困難往往不是物理概念，而是把邊界條件正確翻譯成數學條件的能力不足。
 Prerequisite tools include vector calculus, ordinary differential equations, Legendre polynomials and spherical harmonics; when they are shaky, the difficulty is usually not the physics idea but the ability to translate boundary conditions into correct mathematical conditions.
 
-主要參考為 Griffiths 2017《Introduction to Electrodynamics》第三至四章及第八章，以及 Jackson 1999《Classical Electrodynamics》第一至四章與第十一章，前者重物理圖像，後者重數學嚴謹度。
-The main references are Griffiths 2017, *Introduction to Electrodynamics*, Chapters 3–4 and 8, and Jackson 1999, *Classical Electrodynamics*, Chapters 1–4 and 11; the former emphasises physical pictures, the latter mathematical rigour.
+主要參考為 Griffiths (2017)《Introduction to Electrodynamics》第三至四章及第八章，以及 Jackson (1999)《Classical Electrodynamics》第一至四章與第十一章，前者重物理圖像，後者重數學嚴謹度。
+The main references are Griffiths (2017), *Introduction to Electrodynamics*, Chapters 3–4 and 8, and Jackson (1999), *Classical Electrodynamics*, Chapters 1–4 and 11; the former emphasises physical pictures, the latter mathematical rigour.
 
 ## 核心心智模型 Core Mental Models
 
@@ -23,8 +23,8 @@ The main references are Griffiths 2017, *Introduction to Electrodynamics*, Chapt
 只要區域內滿足 Poisson 或 Laplace 方程，邊界上電勢或其法向導數被完整指定，解便唯一；因此鏡像法、猜測法與分離變量法只要滿足方程和全部邊界條件，就必然是正確答案。
 Once Poisson's or Laplace's equation holds inside a region and either the potential or its normal derivative is fully specified on the boundary, the solution is unique; hence the method of images, an educated guess, or separation of variables must be correct if it satisfies the equation and every boundary condition.
 
-這條定理把「我找到一個看似合理的解」升級為「這就是唯一物理解」，也是數值有限元方法收斂性的理論背景，Green 1828 年的勢論工作正是其源頭之一。
-The theorem upgrades "I found a plausible solution" to "this is the unique physical solution", and it underlies convergence of finite-element numerics; the potential theory of Green 1828 is one of its origins.
+這條定理把「我找到一個看似合理的解」升級為「這就是唯一物理解」，也是數值有限元方法收斂性的理論背景，Green (1828) 年的勢論工作正是其源頭之一。
+The theorem upgrades "I found a plausible solution" to "this is the unique physical solution", and it underlies convergence of finite-element numerics; the potential theory of Green (1828) is one of its origins.
 
 $$
 \nabla^2 V=-\frac{\rho}{\epsilon_0},\qquad V|_S=f\ \text{or}\ \left.\frac{\partial V}{\partial n}\right|_S=g
@@ -38,8 +38,8 @@ Before solving, ask three questions: where is the region, where are the sources,
 當觀察距離遠大於源的尺度，複雜電荷分佈可按 $1/r$ 的冪次逐階簡化：總電荷給出單極項，電荷重心偏移給出偶極項，形狀的非球對稱給出四極項。
 When the observation distance greatly exceeds the source size, a complicated charge distribution simplifies order by order in powers of $1/r$: total charge gives the monopole, displacement of the charge centroid gives the dipole, and non-spherical shape gives the quadrupole.
 
-Legendre 1782 年引入的多項式 $P_l(\cos\theta)$ 正是這種展開的角向基底，每一階的衰減速度與角向圖樣都不同，因此遠場測量可以反推源的矩。
-The polynomials $P_l(\cos\theta)$ introduced by Legendre 1782 form the angular basis of this expansion; each order decays at a different rate with a different angular pattern, so far-field measurements can be inverted to infer source moments.
+Legendre (1782) 年引入的多項式 $P_l(\cos\theta)$ 正是這種展開的角向基底，每一階的衰減速度與角向圖樣都不同，因此遠場測量可以反推源的矩。
+The polynomials $P_l(\cos\theta)$ introduced by Legendre (1782) form the angular basis of this expansion; each order decays at a different rate with a different angular pattern, so far-field measurements can be inverted to infer source moments.
 
 $$
 \frac{1}{|\mathbf{r}-\mathbf{r}'|}=\sum_{l=0}^{\infty}\frac{r'^l}{r^{l+1}}P_l(\cos\gamma),\qquad r>r'
@@ -68,8 +68,8 @@ In a linear isotropic medium $\mathbf{D}=\epsilon\mathbf{E}$ and $\mathbf{B}=\mu
 與其逐點計算物體內部複雜的 $\rho\mathbf{E}+\mathbf{J}\times\mathbf{B}$，不如在物體外選一個方便的封閉面，把場的動量流積分起來，總力便由表面積分給出。
 Instead of integrating the complicated $\rho\mathbf{E}+\mathbf{J}\times\mathbf{B}$ point by point inside a body, choose a convenient closed surface outside it and integrate the field momentum flux; the total force follows from a surface integral.
 
-Maxwell 1865 年建立的場論圖像在這裡最具體：場不只是傳遞力的媒介，它本身攜帶能量、動量與應力，Poynting 向量與應力張量分別是能量流與動量流。
-The field picture established by Maxwell 1865 is most concrete here: the field is not merely a mediator of force but itself carries energy, momentum and stress, with the Poynting vector and stress tensor as energy flux and momentum flux respectively.
+Maxwell (1865) 年建立的場論圖像在這裡最具體：場不只是傳遞力的媒介，它本身攜帶能量、動量與應力，Poynting 向量與應力張量分別是能量流與動量流。
+The field picture established by Maxwell (1865) is most concrete here: the field is not merely a mediator of force but itself carries energy, momentum and stress, with the Poynting vector and stress tensor as energy flux and momentum flux respectively.
 
 $$
 T_{ij}=\epsilon_0\!\left(E_iE_j-\tfrac12\delta_{ij}E^2\right)+\frac{1}{\mu_0}\!\left(B_iB_j-\tfrac12\delta_{ij}B^2\right),\qquad F_i=\oint_S T_{ij}n_j\,dS
@@ -83,8 +83,8 @@ It is also the standard post-processing method in numerical software such as COM
 電場與磁場的劃分依賴觀察者的運動狀態：純電場在運動參考系中會出現磁場分量，純磁場亦然；不變的對象是反對稱場張量 $F^{\mu\nu}$。
 The split into electric and magnetic fields depends on the observer's motion: a pure electric field acquires a magnetic component in a moving frame and vice versa; the invariant object is the antisymmetric field tensor $F^{\mu\nu}$.
 
-Lorentz 1904 年的變換與 Einstein 1905 年的相對論顯示 Maxwell 方程本來就是協變的，電磁學不需要被「修正」去適應相對論，反而是它先預示了時空結構。
-The transformation of Lorentz 1904 and the relativity of Einstein 1905 show that Maxwell's equations were covariant all along; electromagnetism did not need fixing to fit relativity, it anticipated the structure of spacetime.
+Lorentz (1904) 年的變換與 Einstein (1905) 年的相對論顯示 Maxwell 方程本來就是協變的，電磁學不需要被「修正」去適應相對論，反而是它先預示了時空結構。
+The transformation of Lorentz (1904) and the relativity of Einstein (1905) show that Maxwell's equations were covariant all along; electromagnetism did not need fixing to fit relativity, it anticipated the structure of spacetime.
 
 $$
 \partial_\mu F^{\mu\nu}=\mu_0 J^\nu,\qquad \partial_{[\alpha}F_{\beta\gamma]}=0
@@ -287,8 +287,8 @@ Dielectric polarisation has three microscopic mechanisms with response times spa
 極化率的典型量級分別約 $10^{-40}$、$10^{-39}$、$10^{-38}\ \mathrm{F\,m^2}$，取向極化最強但最慢且強烈依賴溫度，因為熱擾動與電場取向競爭。
 Typical polarisabilities are roughly $10^{-40}$, $10^{-39}$ and $10^{-38}\ \mathrm{F\,m^2}$ respectively; orientational polarisation is strongest but slowest and strongly temperature-dependent because thermal agitation competes with field alignment.
 
-Clausius 1879 年與 Mossotti 1850 年的關係把微觀極化率 $\alpha$ 與宏觀介電常數連起來，核心是 Lorentz 局域場修正：分子感受到的場比宏觀平均場多一項 $\mathbf{P}/3\epsilon_0$。
-The relation of Clausius 1879 and Mossotti 1850 links microscopic polarisability $\alpha$ to macroscopic permittivity through the Lorentz local-field correction: a molecule feels the macroscopic field plus $\mathbf{P}/3\epsilon_0$.
+Clausius (1879) 年與 Mossotti (1850) 年的關係把微觀極化率 $\alpha$ 與宏觀介電常數連起來，核心是 Lorentz 局域場修正：分子感受到的場比宏觀平均場多一項 $\mathbf{P}/3\epsilon_0$。
+The relation of Clausius (1879) and Mossotti (1850) links microscopic polarisability $\alpha$ to macroscopic permittivity through the Lorentz local-field correction: a molecule feels the macroscopic field plus $\mathbf{P}/3\epsilon_0$.
 
 $$
 \frac{\epsilon_r-1}{\epsilon_r+2}=\frac{n\alpha}{3\epsilon_0}
@@ -377,24 +377,24 @@ $$
 退磁因子強烈依賴形狀：沿長針方向磁化 $N\approx0$，垂直薄盤磁化 $N\approx1$，所以同一塊鐵做成長棒與薄片，表觀磁化率可以差幾個數量級，量測材料本徵性質時必須先扣除形狀效應。
 The demagnetising factor depends strongly on shape: magnetising along a long needle gives $N\approx0$ and normal to a thin disk $N\approx1$, so the same iron as rod or sheet can show apparent susceptibilities differing by orders of magnitude, and intrinsic properties require correcting for shape first.
 
-抗磁性存在於一切物質：外場使電子軌道產生 Larmor 進動（Larmor 1897 年），感應磁矩反抗外場，磁化率為負且近乎不依賴溫度；超導體的 Meissner 效應（Meissner 與 Ochsenfeld 1933 年）是極端版本，理想情況下 $\chi_m=-1$、內部 $\mathbf{B}=0$。
-Diamagnetism occurs in all matter: the field drives Larmor precession of electron orbits (Larmor 1897) and the induced moment opposes the field, giving negative, nearly temperature-independent susceptibility; the Meissner effect in superconductors (Meissner and Ochsenfeld 1933) is the extreme case, ideally $\chi_m=-1$ with $\mathbf{B}=0$ inside.
+抗磁性存在於一切物質：外場使電子軌道產生 Larmor 進動（Larmor (1897) 年），感應磁矩反抗外場，磁化率為負且近乎不依賴溫度；超導體的 Meissner 效應（Meissner 與 Ochsenfeld (1933) 年）是極端版本，理想情況下 $\chi_m=-1$、內部 $\mathbf{B}=0$。
+Diamagnetism occurs in all matter: the field drives Larmor precession of electron orbits (Larmor (1897)) and the induced moment opposes the field, giving negative, nearly temperature-independent susceptibility; the Meissner effect in superconductors (Meissner and Ochsenfeld (1933)) is the extreme case, ideally $\chi_m=-1$ with $\mathbf{B}=0$ inside.
 
 $$
 \chi_m^{\text{dia}}\approx-\frac{\mu_0 n Z e^2\langle r^2\rangle}{6m_e}
 $$
 
-順磁性需要永久原子磁矩：無外場時熱擾動使取向隨機，外場使磁矩部分對齊，Langevin 1905 年的經典理論給出平均磁矩正比於 Langevin 函數 $L(x)=\coth x-1/x$，其中 $x=\mu B/(k_BT)$。
-Paramagnetism needs permanent atomic moments: thermal agitation randomises orientations without a field and the field aligns them partially, with the classical theory of Langevin 1905 giving mean moment proportional to the Langevin function $L(x)=\coth x-1/x$ for $x=\mu B/(k_BT)$.
+順磁性需要永久原子磁矩：無外場時熱擾動使取向隨機，外場使磁矩部分對齊，Langevin (1905) 年的經典理論給出平均磁矩正比於 Langevin 函數 $L(x)=\coth x-1/x$，其中 $x=\mu B/(k_BT)$。
+Paramagnetism needs permanent atomic moments: thermal agitation randomises orientations without a field and the field aligns them partially, with the classical theory of Langevin (1905) giving mean moment proportional to the Langevin function $L(x)=\coth x-1/x$ for $x=\mu B/(k_BT)$.
 
-小 $x$ 時 $L(x)\approx x/3$，磁化率服從 Curie 1895 年的定律 $\chi_m=C/T$：溫度加倍、對齊減半；量子版本把 Langevin 函數換成 Brillouin 函數，但高溫極限相同。
-For small $x$, $L(x)\approx x/3$ and susceptibility obeys the law of Curie 1895, $\chi_m=C/T$: doubling temperature halves alignment; the quantum version replaces the Langevin function by the Brillouin function with the same high-temperature limit.
+小 $x$ 時 $L(x)\approx x/3$，磁化率服從 Curie (1895) 年的定律 $\chi_m=C/T$：溫度加倍、對齊減半；量子版本把 Langevin 函數換成 Brillouin 函數，但高溫極限相同。
+For small $x$, $L(x)\approx x/3$ and susceptibility obeys the law of Curie (1895), $\chi_m=C/T$: doubling temperature halves alignment; the quantum version replaces the Langevin function by the Brillouin function with the same high-temperature limit.
 
 以一個 Bohr 磁子 $\mu_B=9.27\times10^{-24}\ \mathrm{J\,T^{-1}}$ 在 $B=1\ \mathrm{T}$、$T=300\ \mathrm{K}$ 為例，$x=\mu_BB/(k_BT)\approx2.24\times10^{-3}$，平均對齊只有 $L(x)\approx7.46\times10^{-4}$，即不足千分之一，這解釋了室溫順磁效應為何微弱。
 For one Bohr magneton $\mu_B=9.27\times10^{-24}\ \mathrm{J\,T^{-1}}$ at $B=1\ \mathrm{T}$ and $T=300\ \mathrm{K}$, $x=\mu_BB/(k_BT)\approx2.24\times10^{-3}$ and mean alignment is only $L(x)\approx7.46\times10^{-4}$, under one part in a thousand, explaining why room-temperature paramagnetism is weak.
 
-鐵磁性來自交換作用使相鄰自旋自發平行，Weiss 1907 年以分子場唯象描述，Curie 溫度以上服從 Curie–Weiss 定律 $\chi_m=C/(T-\theta)$，鐵的 Curie 溫度約 $1043\ \mathrm{K}$，超過後鐵磁有序消失、只剩順磁響應。
-Ferromagnetism comes from exchange interaction aligning neighbouring spins spontaneously, described phenomenologically by the molecular field of Weiss 1907; above the Curie temperature susceptibility follows the Curie–Weiss law $\chi_m=C/(T-\theta)$, and for iron, with Curie temperature near $1043\ \mathrm{K}$, ferromagnetic order vanishes above it leaving only paramagnetic response.
+鐵磁性來自交換作用使相鄰自旋自發平行，Weiss (1907) 年以分子場唯象描述，Curie 溫度以上服從 Curie–Weiss 定律 $\chi_m=C/(T-\theta)$，鐵的 Curie 溫度約 $1043\ \mathrm{K}$，超過後鐵磁有序消失、只剩順磁響應。
+Ferromagnetism comes from exchange interaction aligning neighbouring spins spontaneously, described phenomenologically by the molecular field of Weiss (1907); above the Curie temperature susceptibility follows the Curie–Weiss law $\chi_m=C/(T-\theta)$, and for iron, with Curie temperature near $1043\ \mathrm{K}$, ferromagnetic order vanishes above it leaving only paramagnetic response.
 
 宏觀鐵磁體分成磁疇，疇內已飽和而疇間取向不同，疇壁移動與磁矩轉動給出 $B$–$H$ 遲滯迴線；迴線面積 $\oint H\,dB$ 是每單位體積每週期耗散的能量，變壓器選軟磁材料正是要把這面積壓小，永磁體則要把矯頑力做大。
 A macroscopic ferromagnet splits into domains, saturated internally but differently oriented, and domain-wall motion plus moment rotation produce the $B$–$H$ hysteresis loop; loop area $\oint H\,dB$ is energy dissipated per unit volume per cycle, so transformer cores use soft magnets to shrink it while permanent magnets maximise coercivity.
@@ -433,8 +433,8 @@ graph TD
 
 ## Deep Dive 5：相對論電磁學 Relativistic Electromagnetism
 
-相對論電磁學的出發點是一個實驗事實：Maxwell 方程預言真空光速 $c=1/\sqrt{\epsilon_0\mu_0}$ 與光源運動無關，Lorentz 1904 年的變換、Einstein 1905 年的狹義相對論與 Minkowski 1908 年的時空幾何共同顯示，電磁學本來就是協變理論。
-Relativistic electromagnetism starts from an experimental fact: Maxwell's equations predict a vacuum light speed $c=1/\sqrt{\epsilon_0\mu_0}$ independent of source motion, and the transformation of Lorentz 1904, the special relativity of Einstein 1905 and the spacetime geometry of Minkowski 1908 together show electromagnetism was covariant all along.
+相對論電磁學的出發點是一個實驗事實：Maxwell 方程預言真空光速 $c=1/\sqrt{\epsilon_0\mu_0}$ 與光源運動無關，Lorentz (1904) 年的變換、Einstein (1905) 年的狹義相對論與 Minkowski (1908) 年的時空幾何共同顯示，電磁學本來就是協變理論。
+Relativistic electromagnetism starts from an experimental fact: Maxwell's equations predict a vacuum light speed $c=1/\sqrt{\epsilon_0\mu_0}$ independent of source motion, and the transformation of Lorentz (1904), the special relativity of Einstein (1905) and the spacetime geometry of Minkowski (1908) together show electromagnetism was covariant all along.
 
 四維勢 $A^\mu=(\phi/c,\mathbf{A})$ 與四維電流 $J^\mu=(c\rho,\mathbf{J})$ 把標勢、向量勢、電荷密度與電流密度各自打包成四維向量，電荷守恆 $\partial_\mu J^\mu=0$ 則是連續方程的協變寫法。
 The four-potential $A^\mu=(\phi/c,\mathbf{A})$ and four-current $J^\mu=(c\rho,\mathbf{J})$ package scalar and vector potentials and charge and current densities into four-vectors, with charge conservation $\partial_\mu J^\mu=0$ as the covariant continuity equation.
@@ -462,8 +462,8 @@ Two Lorentz invariants fix the character of a field: $\mathbf{E}\cdot\mathbf{B}$
 若 $\mathbf{E}\cdot\mathbf{B}\neq0$，任何變換都不能消去其中一個場，最多只能變到 $\mathbf{E}'\parallel\mathbf{B}'$；這是判斷「換個參考系能否簡化」時先算不變量、再動手變換的理由。
 If $\mathbf{E}\cdot\mathbf{B}\neq0$ no transformation can eliminate either field, at best reaching $\mathbf{E}'\parallel\mathbf{B}'$; this is why one computes invariants before attempting a transformation to simplify a field.
 
-勻速運動點電荷的場是 Heaviside 1889 年先預言、相對論自然給出的結果：場線指向電荷的現時位置而非遲滯位置，橫向場增強 $\gamma$ 倍、縱向場壓低 $1/\gamma^2$ 倍，高速時場被壓成垂直於運動方向的薄餅。
-The field of a uniformly moving point charge, predicted by Heaviside 1889 and delivered naturally by relativity, points from the present position rather than the retarded one, with transverse field enhanced by $\gamma$ and longitudinal field reduced by $1/\gamma^2$, flattening into a pancake normal to the motion at high speed.
+勻速運動點電荷的場是 Heaviside (1889) 年先預言、相對論自然給出的結果：場線指向電荷的現時位置而非遲滯位置，橫向場增強 $\gamma$ 倍、縱向場壓低 $1/\gamma^2$ 倍，高速時場被壓成垂直於運動方向的薄餅。
+The field of a uniformly moving point charge, predicted by Heaviside (1889) and delivered naturally by relativity, points from the present position rather than the retarded one, with transverse field enhanced by $\gamma$ and longitudinal field reduced by $1/\gamma^2$, flattening into a pancake normal to the motion at high speed.
 
 $$
 \mathbf{E}=\frac{q}{4\pi\epsilon_0}\frac{(1-\beta^2)\,\hat{\mathbf{R}}}{R^2\left(1-\beta^2\sin^2\theta\right)^{3/2}},\qquad \mathbf{B}=\frac{\mathbf{v}\times\mathbf{E}}{c^2}
@@ -478,11 +478,11 @@ The magnetic force from a current-carrying wire can be re-read relativistically:
 這個例子說明磁力是電力的相對論修正，量級由 $v^2/c^2$ 控制卻因導線中電荷數目龐大而可觀；它也提醒我們，$\mathbf{E}$ 與 $\mathbf{B}$ 的劃分是觀察者依賴的，$F^{\mu\nu}$ 才是客觀對象。
 The example shows magnetic force as a relativistic correction to electric force, scaled by $v^2/c^2$ yet sizable because a wire contains enormous numbers of charges; it also reminds us that the $\mathbf{E}$–$\mathbf{B}$ split is observer-dependent while $F^{\mu\nu}$ is the objective object.
 
-Lorenz 1867 年的規範條件 $\partial_\mu A^\mu=0$ 使每個四維勢分量服從波動方程 $\Box A^\mu=\mu_0J^\mu$，解是遲滯勢：場點在時刻 $t$ 只感受源在遲滯時刻 $t_r=t-|\mathbf{r}-\mathbf{r}_s(t_r)|/c$ 的狀態，資訊以光速傳播被寫進公式。
-The gauge condition of Lorenz 1867, $\partial_\mu A^\mu=0$, makes each four-potential component obey the wave equation $\Box A^\mu=\mu_0J^\mu$, solved by retarded potentials: a field point at time $t$ feels the source only at retarded time $t_r=t-|\mathbf{r}-\mathbf{r}_s(t_r)|/c$, with information travelling at light speed built into the formula.
+Lorenz (1867) 年的規範條件 $\partial_\mu A^\mu=0$ 使每個四維勢分量服從波動方程 $\Box A^\mu=\mu_0J^\mu$，解是遲滯勢：場點在時刻 $t$ 只感受源在遲滯時刻 $t_r=t-|\mathbf{r}-\mathbf{r}_s(t_r)|/c$ 的狀態，資訊以光速傳播被寫進公式。
+The gauge condition of Lorenz (1867), $\partial_\mu A^\mu=0$, makes each four-potential component obey the wave equation $\Box A^\mu=\mu_0J^\mu$, solved by retarded potentials: a field point at time $t$ feels the source only at retarded time $t_r=t-|\mathbf{r}-\mathbf{r}_s(t_r)|/c$, with information travelling at light speed built into the formula.
 
-任意運動點電荷的場由 Liénard 1898 年與 Wiechert 1900 年的勢給出，分成隨距離 $1/R^2$ 衰減的速度場與 $1/R$ 衰減的加速度場，後者就是輻射；電荷不加速便不輻射，這是天線與同步輻射光源的共同起點。
-Fields of an arbitrarily moving point charge follow from the potentials of Liénard 1898 and Wiechert 1900, splitting into a velocity field falling as $1/R^2$ and an acceleration field falling as $1/R$, the latter being radiation; an unaccelerated charge does not radiate, the shared starting point of antennas and synchrotron light sources.
+任意運動點電荷的場由 Liénard (1898) 年與 Wiechert (1900) 年的勢給出，分成隨距離 $1/R^2$ 衰減的速度場與 $1/R$ 衰減的加速度場，後者就是輻射；電荷不加速便不輻射，這是天線與同步輻射光源的共同起點。
+Fields of an arbitrarily moving point charge follow from the potentials of Liénard (1898) and Wiechert (1900), splitting into a velocity field falling as $1/R^2$ and an acceleration field falling as $1/R$, the latter being radiation; an unaccelerated charge does not radiate, the shared starting point of antennas and synchrotron light sources.
 
 應用上，相對論場變換是加速器磁鐵設計、電漿物理中 $\mathbf{E}\times\mathbf{B}$ 漂移與理想磁流體條件 $\mathbf{E}+\mathbf{v}\times\mathbf{B}=0$、以及脈衝星磁層建模的日常工具；凡是速度不可忽略或精度要求高處，先算不變量再選參考系。
 In applications, relativistic field transformation is a daily tool in accelerator magnet design, plasma $\mathbf{E}\times\mathbf{B}$ drift and the ideal-MHD condition $\mathbf{E}+\mathbf{v}\times\mathbf{B}=0$, and pulsar magnetosphere modelling; wherever speeds are non-negligible or precision matters, compute invariants first and then choose the frame.
@@ -714,3 +714,42 @@ Verifying invariants, in $S$ we have $\mathbf{E}\cdot\mathbf{B}=0$ and $E^2-c^2B
 
 檢查：$E^2-c^2B^2>0$ 預言存在純電場系，正是原來的 $S$ 系，自洽；$\beta\to0$ 時 $\mathbf{E}'\to\mathbf{E}$、$\mathbf{B}'\to0$，回到非相對論極限；運動觀察者量到毫特斯拉量級磁場，顯示「純電場」只是參考系的說法。
 Check: $E^2-c^2B^2>0$ predicts a purely electric frame exists, namely the original $S$, consistently; as $\beta\to0$, $\mathbf{E}'\to\mathbf{E}$ and $\mathbf{B}'\to0$, recovering the non-relativistic limit, while the moving observer measures a millitesla-scale magnetic field, showing "pure electric field" is only a frame-dependent statement.
+
+## 關鍵概念 Key Concepts
+
+| 中文術語 Chinese term | English term | Note |
+|---|---|---|
+| 邊界值問題 | Boundary value problem | Region, sources and Dirichlet or Neumann boundary conditions are settled before solving. |
+| 唯一性定理 | Uniqueness theorem | A solution satisfying the equation and every boundary condition is the unique physical solution. |
+| 多極展開 | Multipole expansion | Monopole, dipole and quadrupole terms simplify a charge distribution order by order in the far field. |
+| 電介質 | Dielectric | Electronic, ionic and orientational polarisation respond on different timescales. |
+| 極化 | Polarisation | Bound charge is given by the divergence and normal component of polarisation. |
+| 磁化 | Magnetisation | Magnetic moment per unit volume; non-uniform magnetisation and surfaces leave net bound current. |
+| 束縛電荷 | Bound charge | In a uniformly polarised medium, bound charge resides on the surface. |
+| 束縛電流 | Bound current | Magnetisation is written as bound current rather than magnetic charge. |
+| 退磁因子 | Demagnetising factor | Shape-dependent; a sphere has a factor of one third. |
+| Maxwell 應力張量 | Maxwell stress tensor | A surface integral of field momentum flux gives the total electromagnetic force. |
+| 場張量 | Field tensor | Its six independent components are the three components of the electric field and the three of the magnetic field. |
+| Lorentz 不變量 | Lorentz invariant | The two invariants decide whether a purely electric or purely magnetic frame exists. |
+
+## References
+
+- Legendre (1782)
+- Green (1828)
+- Mossotti (1850)
+- Maxwell (1865)
+- Lorenz (1867)
+- Clausius (1879)
+- Heaviside (1889)
+- Curie (1895)
+- Larmor (1897)
+- Liénard (1898)
+- Wiechert (1900)
+- Lorentz (1904)
+- Einstein (1905)
+- Langevin (1905)
+- Weiss (1907)
+- Minkowski (1908)
+- Meissner and Ochsenfeld (1933)
+- Jackson (1999)
+- Griffiths (2017)
