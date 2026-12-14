@@ -1,10 +1,11 @@
 # MSPY 6410 — AdS/CFT Correspondence（AdS/CFT 對應）
 
 > MSc Physics Elective | HKUST MSPY 6410
-> Gauge-gravity duality, holographic principle, entanglement,
-> applications to QCD and condensed matter
 > 規範–重力對偶、全息原理、糾纏熵、QCD 與凝聚態應用
 > Bilingual 深度自學檔案 · 中英對照
+> Gauge-gravity duality, holographic principle, entanglement entropy,
+> applications to QCD and condensed matter
+> Bilingual in-depth self-study file · Chinese-English parallel text
 
 ## 本課定位 Course Orientation
 
@@ -34,6 +35,19 @@ Ryu & Takayanagi 2006 的糾纏熵公式開啟現代階段：
 幾何與量子信息被證明是同一件事的兩面。
 The entanglement formula of Ryu & Takayanagi 2006 opened the modern
 phase: geometry and quantum information are two faces of one fact.
+
+## Key Concepts
+
+| 中文術語 | English | 說明/Note |
+|---|---|---|
+| 全息原理 | holographic principle | Black-hole entropy scales with area, not volume; maximum information is set by the boundary. |
+| 糾纏熵 | entanglement entropy | For a boundary subregion, it equals the area of a bulk minimal surface divided by 4G_N. |
+| 共形場論 | conformal field theory | The boundary theory in one fewer dimension, dual to quantum gravity in anti-de Sitter space. |
+| 反德西特時空 | anti-de Sitter space | The bulk spacetime whose boundary carries a conformal structure, not a metric. |
+| 強弱對偶 | strong-weak duality | A strongly coupled boundary corresponds to classical gravity in the bulk. |
+| 全息字典 | holographic dictionary | The bulk metric maps to the boundary stress tensor, and a gauge field maps to a conserved current. |
+| 重整化群 | renormalization group | The bulk radial direction corresponds to boundary energy scale; moving into the bulk integrates out high-energy modes. |
+| 全息超導 | holographic superconductor | A charged scalar condenses in a black-hole background, dual to a boundary superconducting order parameter. |
 
 ---
 
@@ -81,8 +95,9 @@ the super-isometry group of $AdS_5\times S^5$ exactly.
 
 體內徑向座標 $z$ 對應邊界重整化群尺度：
 近邊界 $z\to0$ 是紫外，深處 $z$ 大是紅外。
-The bulk radial coordinate $z$ is the boundary RG scale:
-near the boundary is ultraviolet, deep inside is infrared.
+The bulk radial coordinate $z$ corresponds to the boundary
+renormalization-group scale: near the boundary, $z\to0$, is the
+ultraviolet, and deep inside, where $z$ is large, is the infrared.
 
 「走進體內」就是「積分掉高能模式」——Wilson 重整化群
 獲得了幾何實現。
@@ -110,8 +125,9 @@ halves vanishes, the bulk tears in two: connectivity is entanglement.
 
 一種立場：AdS/CFT 是量子引力的定義，邊界 CFT 存在且完備，
 體內引力由此定義，不需獨立證明。
-One stance: AdS/CFT defines quantum gravity; the boundary CFT exists
-completely, and bulk gravity is defined through it.
+One stance: AdS/CFT is the definition of quantum gravity; the boundary
+CFT exists and is complete, bulk gravity is thereby defined through it,
+and no independent proof is needed.
 
 另一立場：它是猜想的等價，應在兩邊都可計算的區域逐項驗證——
 BPS 譜、相關函數、可積性、局域化結果至今全部吻合。
@@ -257,10 +273,11 @@ g_{YM}^2=4\pi g_s,\qquad \frac{L^4}{\ell_P^4}\sim N^2$$
 
 $N\to\infty$ 使體內引力經典（$G_N\to0$），
 $\lambda\to\infty$ 使弦長相對 $L$ 可忽略（超引力近似）。
+兩個極限缺一不可。
 $N\to\infty$ makes bulk gravity classical ($G_N\to0$);
-$\lambda\to\infty$ makes the string length negligible against $L$
-(the supergravity approximation). 兩個極限缺一不可。
-Both limits are needed; neither alone gives classical Einstein gravity.
+$\lambda\to\infty$ makes the string length negligible relative to $L$
+(the supergravity approximation). Both limits are indispensable;
+neither one alone is sufficient.
 
 ## 六、Deep Dive 3：全息字典 Holographic Dictionary
 
@@ -275,14 +292,17 @@ $$Z_{\mathrm{CFT}}[\phi_0]=\left\langle
 =Z_{\mathrm{AdS}}[\phi\to\phi_0\ \text{at}\ z\to0]$$
 
 體內標量質量與邊界算符維度由
-Bulk scalar mass and boundary operator dimension obey
+The bulk scalar mass and the boundary operator dimension are
+related by
 
 $$m^2L^2=\Delta(\Delta-d)$$
 
 聯繫；$m^2$ 可略負（Breitenlohner–Freedman 界限
 $m^2L^2\ge-d^2/4$）而不失穩，這是 AdS 特有的穩定機制。
-$m^2$ may be slightly negative above the Breitenlohner–Freedman bound
-$m^2L^2\ge-d^2/4$ without instability, an AdS-specific stability mechanism.
+They are connected by this relation; $m^2$ may be slightly negative
+(subject to the Breitenlohner–Freedman bound $m^2L^2\ge-d^2/4$)
+without becoming unstable, which is a stability mechanism specific
+to AdS.
 
 對應表：體內度規 $\leftrightarrow$ 邊界應力張量 $T_{\mu\nu}$；
 規範場 $\leftrightarrow$ 守恆流 $J_\mu$；黑洞 $\leftrightarrow$ 熱態；
@@ -308,10 +328,11 @@ $$S_A=\frac{\mathrm{Area}(\gamma_A)}{4G_N^{(d+1)}}$$
 
 $\gamma_A$ 是錨定在 $\partial A$ 的極小（協變情形極值）曲面；
 Faulkner & Lewkowycz & Maldacena 2013 用複製技巧證明其量子修正版。
-$\gamma_A$ is the minimal (covariantly, extremal) surface anchored on
-$\partial A$; Faulkner & Lewkowycz & Maldacena 2013 derived the quantum
-correction via the replica trick. 黑洞熵是 $A$ 為全邊界的特例。
-Black-hole entropy is the special case where $A$ is the whole boundary.
+黑洞熵是 $A$ 為全邊界的特例。
+$\gamma_A$ is the minimal (in the covariant case, extremal) surface
+anchored on $\partial A$; Faulkner & Lewkowycz & Maldacena 2013 used
+the replica trick to prove its quantum-corrected version. Black-hole
+entropy is the special case in which $A$ is the entire boundary.
 
 剪切黏度由黑洞吸收截面給出，Kovtun & Son & Starinets 2005 得
 Shear viscosity follows from black-hole absorption;
@@ -327,12 +348,13 @@ so it is not an unconditional universal bound.
 
 全息 QCD 自下而上模型：硬牆在 $z=z_0$ 截斷給離散譜，
 軟牆用脹子背景 $e^{-cz^2}$ 給線性 Regge 軌跡 $m_n^2\propto n$。
-Bottom-up holographic QCD: a hard wall at $z=z_0$ gives a discrete
-spectrum; a soft-wall dilaton $e^{-cz^2}$ gives linear Regge
-trajectories $m_n^2\propto n$. 這些是擬合成功的唯象模型，
+這些是擬合成功的唯象模型，
 不是 QCD 的推導——區別必須保留。
-These are successful phenomenological fits, not derivations of QCD,
-and the distinction must be kept.
+Bottom-up holographic QCD models: a hard wall truncated at $z=z_0$
+gives a discrete spectrum; a soft wall using a dilaton background
+$e^{-cz^2}$ gives linear Regge trajectories $m_n^2\propto n$. These
+are phenomenological models that fit successfully, not derivations
+of QCD — the distinction must be preserved.
 
 Wilson 圈 $\langle W(C)\rangle\sim\exp(-S_{NG}^{\min})$：
 禁閉幾何中極小曲面面積正比於夸克間距，得 $V(r)\sim\sigma r$；
@@ -356,13 +378,15 @@ $$S=\int d^5x\sqrt{-g}\left[\frac{R-2\Lambda}{2\kappa^2}
 Hartnoll & Herzog & Horowitz 2008 的結果：臨界溫度
 $T_c\approx0.058\sqrt{\rho}$（以電荷密度 $\rho$ 為單位，
 探針極限、$\Delta=2$ 算符），相變為二階、平均場指數。
-Hartnoll & Herzog & Horowitz 2008 found
-$T_c\approx0.058\sqrt{\rho}$ in units of charge density
-(probe limit, $\Delta=2$ operator), a second-order transition
-with mean-field exponents. 係數依模型而變，不是普適預言；
+係數依模型而變，不是普適預言；
 普適的是機制：強耦合凝聚不需準粒子配對圖像。
-The coefficient is model-dependent, not universal; the mechanism is
-the point — strong-coupling condensation without a quasiparticle picture.
+The result of Hartnoll & Herzog & Horowitz 2008: the critical
+temperature is $T_c\approx0.058\sqrt{\rho}$ (in units of the charge
+density $\rho$, in the probe limit, for a $\Delta=2$ operator), and
+the phase transition is second order with mean-field exponents. The
+coefficient varies with the model and is not a universal prediction;
+what is universal is the mechanism: strong-coupling condensation
+does not require a quasiparticle-pairing picture.
 
 奇異金屬的線性電阻 $\rho(T)\sim T$、Planckian 耗散
 $\tau^{-1}\sim k_BT/\hbar$ 在全息模型中自然出現，
@@ -443,8 +467,10 @@ $L\gg\ell_s$, so bulk curvature is gentle on string scales and
 supergravity applies; $N\gg1$ further suppresses quantum gravity fluctuations.
 反之邊界弱耦合對應體內強弦效應，兩邊總有一邊可算——
 但中間區域兩邊都難，靠可積性等特殊工具。
-Conversely weak boundary coupling means strong bulk string effects;
-one side is always calculable, except the middle, where integrability helps.
+Conversely, weak boundary coupling corresponds to strong string
+effects in the bulk; one of the two sides is always calculable —
+but in the intermediate region both sides are difficult, and one
+must rely on special tools such as integrability.
 
 ### 詳解 6：Wilson 圈面積律 Wilson Loop
 
@@ -455,8 +481,9 @@ $A_{\min}$ the minimal area ending on $C$.
 矩形圈（寬 $r$、長 $\mathcal{T}$）給 $V(r)=A_{\min}/(2\pi\alpha'\mathcal{T})$；
 禁閉幾何中曲面貼著紅外牆，$A_{\min}\propto r\mathcal{T}$，
 得線性勢 $V\sim\sigma r$，即面積律。
-For a rectangular loop, $V(r)=A_{\min}/(2\pi\alpha'\mathcal{T})$;
-in confining geometries the surface hugs the IR wall,
+For a rectangular loop (of width $r$ and length $\mathcal{T}$),
+$V(r)=A_{\min}/(2\pi\alpha'\mathcal{T})$; in confining geometries
+the surface hugs the infrared wall,
 $A_{\min}\propto r\mathcal{T}$, giving $V\sim\sigma r$ — the area law.
 
 ### 詳解 7：RT 公式 RT Formula
@@ -467,8 +494,9 @@ Black-hole entropy is thermal entropy of the whole system;
 RT generalizes it to subregion entanglement: minimal area over $4G_N$.
 純態中 $S_A=S_{\bar A}$ 對應同一曲面；混合態與協變情形
 用極值曲面（HRT 處方）。
-For pure states $S_A=S_{\bar A}$ from the same surface;
-covariant settings use extremal surfaces (the HRT prescription).
+In a pure state, $S_A=S_{\bar A}$ corresponds to one and the same
+surface; for mixed states and in covariant settings, extremal
+surfaces are used (the HRT prescription).
 它把糾纏的強次可加性等量子信息不等式變成幾何事實。
 Quantum-information inequalities such as strong subadditivity
 become geometric facts.
@@ -497,23 +525,26 @@ background and find where a normalizable mode appears;
 in the probe limit with $\Delta=2$, $T_c\approx0.058\sqrt{\rho}$.
 與 BCS 不同：無費米面、無弱耦合配對，
 序參量凝聚是強耦合集體現象，$2\Delta/T_c$ 比值偏大。
-Unlike BCS there is no Fermi surface or weak-coupling pairing;
-condensation is a strong-coupling collective phenomenon
-with a larger $2\Delta/T_c$ ratio. 係數依模型選擇而變。
-The coefficient varies with model choices.
+係數依模型選擇而變。
+Unlike BCS: there is no Fermi surface and no weak-coupling pairing;
+order-parameter condensation is a strong-coupling collective
+phenomenon, and the $2\Delta/T_c$ ratio is comparatively large.
+The coefficient varies with the choice of model.
 
 ### 詳解 10：AdS/CMT 的價值 Value of AdS/CMT
 
 強關聯電子系統無準粒子，微擾工具失效；
 全息模型以黑洞視界提供耗散與標度行為，
 自然給出線性電阻、Planckian 耗散與非費米液體譜。
-Strongly correlated electrons lack quasiparticles and perturbation
-theory fails; holographic models use the horizon for dissipation and
-scaling, naturally giving linear resistivity, Planckian dissipation,
-and non-Fermi-liquid spectra. 這些是機制層面的定性成功；
+這些是機制層面的定性成功；
 材料專屬的定量預言仍超出目前能力，必須如此標明。
-These are qualitative, mechanism-level successes; material-specific
-quantitative prediction remains beyond current reach and must be labelled so.
+Strongly correlated electron systems have no quasiparticles, and
+perturbative tools fail; holographic models use the black-hole
+horizon to provide dissipation and scaling behaviour, naturally
+giving linear resistivity, Planckian dissipation, and
+non-Fermi-liquid spectra. These are qualitative successes at the
+level of mechanism; material-specific quantitative predictions still
+lie beyond current capability, and this must be stated as such.
 
 ---
 
@@ -604,15 +635,27 @@ graph TD
 
 - 必讀 Essential: Maldacena 1997 原論文；
   Witten 1998；Ammon & Erdmenger 2015 教科書。
+  Essential reading: the original Maldacena 1997 paper;
+  Witten 1998; the Ammon & Erdmenger 2015 textbook.
 - 進階 Advanced: Hartnoll & Lucas & Sachdev 2018（AdS/CMT）；
   Rangamani & Takayanagi 2017（全息糾纏）。
+  Advanced reading: Hartnoll & Lucas & Sachdev 2018 (AdS/CMT);
+  Rangamani & Takayanagi 2017 (holographic entanglement).
 - 練習 Practice: 用 RT 公式算二維 CFT 區間糾纏熵；
   由 GKPW 算標量兩點函數；重現 $\eta/s$ 推導。
+  Practice: use the RT formula to compute the entanglement entropy
+  of an interval in a two-dimensional CFT; compute a scalar two-point
+  function from GKPW; reproduce the derivation of $\eta/s$.
 - 工具 Tools: Mathematica 做黑洞背景常微分方程；
   張量網絡做糾纏幾何的離散類比。
+  Tools: use Mathematica for the ordinary differential equations of
+  black-hole backgrounds; use tensor networks as a discrete analogue
+  of entanglement geometry.
 
-> 學者年份索引 Scholar index: Bekenstein 1973; Hawking 1975;
-> 't Hooft 1993; Susskind 1995; Maldacena 1997;
-> Gubser & Klebanov & Polyakov 1998; Witten 1998;
-> Kovtun & Son & Starinets 2005; Ryu & Takayanagi 2006;
-> Hartnoll & Herzog & Horowitz 2008; Van Raamsdonk 2010。
+## References 參考文獻
+
+> 學者年份索引 Scholar index: Bekenstein (1973); Hawking (1975);
+> 't Hooft (1993); Susskind (1995); Maldacena (1997);
+> Gubser & Klebanov & Polyakov (1998); Witten (1998);
+> Kovtun & Son & Starinets (2005); Ryu & Takayanagi (2006);
+> Hartnoll & Herzog & Horowitz (2008); Van Raamsdonk (2010)。
